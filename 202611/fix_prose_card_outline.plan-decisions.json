@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "failure_reason",
+      "kind": "choice",
+      "ask": "Should the Prose Card say why Bob Prose could not read a note once its retries run out?",
+      "why": "A silent failure is exactly what hid this bug; one honest line costs little",
+      "choices": [
+        {
+          "key": "show",
+          "label": "Bob Prose keeps a final failed snapshot; the card shows bob's error message"
+        },
+        {
+          "key": "generic",
+          "label": "API statuses stay as is; the card says \"No outline yet\" and the error goes to the console"
+        }
+      ],
+      "default": "show",
+      "effective_default": "show",
+      "requested_verified": false
+    }
+  ]
+}
