@@ -1,7 +1,8 @@
 ---
 tier: tale
 title: Finish cabinet threshold acceptance and land bob-cli-rz
-goal: Stored Closed projects fold by default, every Prose view refreshes its visible
+goal:
+  Stored Closed projects fold by default, every Prose view refreshes its visible
   children, and bob-cli-rz closes with verified evidence.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-rz.land
@@ -14,6 +15,12 @@ status: done
   [202611/cabinet_count_thresholds.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/cabinet_count_thresholds.md)
 - **BEAD:**
   [bob-cli-rz](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-rz/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-rz.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-rz.land.md)
+- **COMMITS:**
+  - [b6f6dc9](https://github.com/bobs-org/bob-plugins/commit/b6f6dc96ecd1cea452d4f8845520253540ec4ede)
+    — fix(cabinets): fold stored Closed group and refresh Prose cabinets per view and
+    metadata
 
 # Finish cabinet threshold acceptance and land bob-cli-rz
 
