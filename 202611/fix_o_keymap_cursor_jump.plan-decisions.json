@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "esc_cursor_target",
+      "kind": "choice",
+      "ask": "When Esc removes an untouched `o`/`O` scaffold, should the cursor go back to where the key was pressed?",
+      "why": "The prune restores the pre-o bytes, so the pre-o cursor is exact for every scaffold",
+      "choices": [
+        {
+          "key": "origin",
+          "label": "Cursor returns to the pressed line and column, as if `o` never ran (Vim's `o<Esc>u`)"
+        },
+        {
+          "key": "neighbor",
+          "label": "Cursor lands on the line above the removed scaffold, at column 0"
+        }
+      ],
+      "default": "origin",
+      "effective_default": "origin",
+      "requested_verified": false
+    }
+  ]
+}
