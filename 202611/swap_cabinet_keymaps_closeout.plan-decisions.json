@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "acceptance_rerun",
+      "kind": "choice",
+      "ask": "Should you rerun the full real-Obsidian Cabinets suite to re-prove the key flows on master?",
+      "why": "That run exercised key fragments identical to master and the deployed bundle.",
+      "choices": [
+        {
+          "key": "skip",
+          "label": "Rely on the unit suites and 1i0's real-Obsidian run, where every key check passed"
+        },
+        {
+          "key": "rerun",
+          "label": "About 8 minutes under xvfb; judge only the key rows, since 5 non-key checks still fail"
+        }
+      ],
+      "default": "skip",
+      "effective_default": "skip",
+      "requested_verified": false
+    },
+    {
+      "id": "stall_bead",
+      "kind": "choice",
+      "ask": "If 1i0 has ended without landing fixes for the 5 non-key Cabinets failures, file one bead?",
+      "why": "Otherwise the failures vanish when 1i0's workspace is recycled.",
+      "choices": [
+        {
+          "key": "file",
+          "label": "One /sase_new_task bead naming the 5 checks, so they outlive 1i0's workspace"
+        },
+        {
+          "key": "skip",
+          "label": "Leave the failures to Bryan; nothing is recorded"
+        }
+      ],
+      "default": "file",
+      "effective_default": "file",
+      "requested_verified": false
+    }
+  ]
+}
