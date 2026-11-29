@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "scope",
+      "kind": "choice",
+      "ask": "Should `\\` become `#` at the start of every empty capture item, not only at the very start of the draft?",
+      "why": "type leads already apply to any bulk-draft item, and `.` -> `@` uses the same item-start rule",
+      "choices": [
+        {
+          "key": "item_start",
+          "label": "Fires on the blank draft and on every empty blank-line item of a bulk draft"
+        },
+        {
+          "key": "draft_start",
+          "label": "Fires only on the draft's first item; later items keep a literal line-start `\\`"
+        }
+      ],
+      "default": "item_start",
+      "effective_default": "item_start",
+      "requested_verified": false
+    },
+    {
+      "id": "memory_capture_alias",
+      "kind": "toggle",
+      "ask": "Correct the glossary Capture Alias strand for the item-start `\\` alias and the retired Go To alias?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:capture-alias"
+        ]
+      },
+      "corrects": "The only app-local alias is a blank draft's `\\` \u2192 `/`, which opens Go To.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:capture-alias",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capture Alias",
+            "Capture",
+            "Task Link",
+            "Task Type",
+            "Pomodoro",
+            "Task Relation",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Task Freshness",
+            "Task Successor",
+            "Keep Streak",
+            "Area Note",
+            "Root Parent",
+            "Walker Footer",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip"
+          ]
+        }
+      ]
+    }
+  ]
+}
