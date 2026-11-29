@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish item-start backslash restoration and land bob-cli-s0
-goal:
-  Restore the literal backslash on empty-menu Space or Escape, correct compatibility
+goal: Restore the literal backslash on empty-menu Space or Escape, correct compatibility
   docs, verify the result, and close bob-cli-s0.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-s0.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-s0
-create_time: 2026-11-29 15:12:15
-status: wip
+status: done
 ---
 
 - **PARENT:**
