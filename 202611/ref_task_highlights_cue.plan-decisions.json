@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "scope",
+      "kind": "choice",
+      "ask": "Should the cue mark every line where \u2318\u21b5 opens Highlights, not just ref tasks and their Task Links?",
+      "why": "One rule (cue iff \u2318\u21b5 opens Highlights) matches the \u2318\u21b5 Gmail cue's promise",
+      "choices": [
+        {
+          "key": "every_open",
+          "label": "Also cues \ud83d\udd16 bookmarks and highlight lines in ref notes, e.g. `\u2318\u21b5 Highlights \u00b7 p. 12`"
+        },
+        {
+          "key": "reading_only",
+          "label": "Cues only ref reading tasks and Task Links/embeds to them; bookmarks keep the status chip"
+        }
+      ],
+      "default": "every_open",
+      "effective_default": "every_open",
+      "requested_verified": false
+    }
+  ]
+}
