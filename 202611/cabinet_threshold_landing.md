@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish cabinet threshold acceptance and land bob-cli-rz
-goal:
-  Stored Closed projects fold by default, every Prose view refreshes its visible
+goal: Stored Closed projects fold by default, every Prose view refreshes its visible
   children, and bob-cli-rz closes with verified evidence.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-rz.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-rz
-create_time: 2026-11-29 11:44:29
-status: wip
+status: done
 ---
 
 - **PARENT:**
