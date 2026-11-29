@@ -1,120 +1,109 @@
 ---
 tier: epic
 title: Required prose summaries
-goal: "Every prose note carries a one-line `summary:` that bob checks, cards and
-  cabinets show, and conversions preserve. Prose sections can hold an optional one-line
-  summary that renders as a dek under the heading. Extract lifts a section summary into
-  frontmatter, or prompts for one when the section has none. Inline lowers the note's
-  summary back into its section. The vault's existing prose notes all have summaries.
+goal: 'Every prose note carries a one-line `summary:` that bob checks, cards and cabinets
+  show, and conversions preserve. Prose sections can hold an optional one-line summary
+  that renders as a dek under the heading. Extract lifts a section summary into frontmatter,
+  or prompts for one when the section has none. Inline lowers the note''s summary
+  back into its section. The vault''s existing prose notes all have summaries.
 
-  "
+  '
 decisions:
   adopt_requires_summary:
-    ask:
-      Should converting a note to prose (bob prose adopt -w and Convert note to prose…)
-      also require a summary?
+    ask: Should converting a note to prose (bob prose adopt -w and Convert note to
+      prose…) also require a summary?
     choices:
-      require:
-        adopt -w refuses without one, and the Convert modal gains the same Summary field
-        as extract
-      nudge:
-        adopt takes -S but still converts without one; the finding and the card's ＋ Add
-        summary nudge
+      require: adopt -w refuses without one, and the Convert modal gains the same
+        Summary field as extract
+      nudge: adopt takes -S but still converts without one; the finding and the card's
+        ＋ Add summary nudge
     default: require
-    why:
-      every prose note bob creates then starts with a summary, so the rule has no back
-      door
+    why: every prose note bob creates then starts with a summary, so the rule has
+      no back door
     answer: require
   memory_glossary:
-    ask:
-      Update the Prose Card, Prose Note, and Cabinet glossary strands for required
+    ask: Update the Prose Card, Prose Note, and Cabinet glossary strands for required
       summaries?
     memory:
-      - glossary:Prose Card
-      - glossary:Prose Note
-      - glossary:Cabinet
+    - glossary:Prose Card
+    - glossary:Prose Note
+    - glossary:Cabinet
     corrects: A missing dek shows nothing.
     default: true
     answer: true
   memory_decision_record:
-    ask:
-      Record the summary design (frontmatter plus one-line [!summary] section callouts)
+    ask: Record the summary design (frontmatter plus one-line [!summary] section callouts)
       as a decision?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: false
 phases:
-  - id: cli-model
-    title: bob summary model, findings, and outline fields
-    depends_on: []
-    size: medium
-    description:
-      "cli-model: add one summary helper for the frontmatter rules and the
-      section-summary grammar. Emit summary findings, add outline JSON fields and the
-      stub rule, show summaries in `bob prose list` and `bob prose outline`, and
-      document the contract in docs/prose.md."
-  - id: cli-convert
-    title: Summaries through extract, inline, and adopt
-    depends_on:
-      - cli-model
-    size: medium
-    description:
-      "cli-convert: lift section summaries into frontmatter on extract and lower them
-      back on inline. Add `-S, --summary` to extract and adopt with the summary-required
-      refusal, report the summary in ProseConversion, extend the round-trip tests, and
-      update docs."
-  - id: prose-plugin
-    title: Bob Prose modals and section deks
-    depends_on:
-      - cli-convert
-    size: medium
-    description:
-      "prose-plugin: in bob-articles, add the required Summary field to the extract
-      modal (plus adopt per decision). Keep inputs focused across re-previews, draw
-      one-line summary callouts as section deks, handle older bob, and ship docs, tests,
-      version, and sync."
-  - id: card-plugin
-    title: Prose Card, Prose cabinet, and Outline cabinet summaries
-    depends_on:
-      - cli-model
-    size: medium
-    description:
-      "card-plugin: in bob-ledger-tools, add the Prose Card's ＋ Add summary ghost. Give
-      Prose cabinet rows muted summaries, add-summary ghosts, a missing-summary chip,
-      and summary-aware repaint. Show section summaries in the Outline cabinet. Ship
-      docs, tests, version, and sync."
-  - id: vault
-    title: Summaries for the vault's prose notes
-    depends_on:
-      - cli-model
-    size: xsmall
-    description:
-      'vault: write summaries for every prose note in the vault. Add `summary: ""` to
-      the prose template, a Summary column to prose.base, and the rule to the vault''s
-      AGENTS.md. Verify with `bob prose list`.'
-  - id: memory
-    title: Glossary and decision memory
-    depends_on:
-      - cli-convert
-      - prose-plugin
-      - card-plugin
-      - vault
-    size: small
-    description:
-      "memory: apply the accepted memory decisions (the glossary strand updates led by
-      the Prose Card correction, plus the decision record when accepted) through
-      /sase_memory_write. Then regenerate AGENTS.md and the docs glossary."
+- id: cli-model
+  title: bob summary model, findings, and outline fields
+  depends_on: []
+  size: medium
+  description: 'cli-model: add one summary helper for the frontmatter rules and the
+    section-summary grammar. Emit summary findings, add outline JSON fields and the
+    stub rule, show summaries in `bob prose list` and `bob prose outline`, and document
+    the contract in docs/prose.md.'
+- id: cli-convert
+  title: Summaries through extract, inline, and adopt
+  depends_on:
+  - cli-model
+  size: medium
+  description: 'cli-convert: lift section summaries into frontmatter on extract and
+    lower them back on inline. Add `-S, --summary` to extract and adopt with the summary-required
+    refusal, report the summary in ProseConversion, extend the round-trip tests, and
+    update docs.'
+- id: prose-plugin
+  title: Bob Prose modals and section deks
+  depends_on:
+  - cli-convert
+  size: medium
+  description: 'prose-plugin: in bob-articles, add the required Summary field to the
+    extract modal (plus adopt per decision). Keep inputs focused across re-previews,
+    draw one-line summary callouts as section deks, handle older bob, and ship docs,
+    tests, version, and sync.'
+- id: card-plugin
+  title: Prose Card, Prose cabinet, and Outline cabinet summaries
+  depends_on:
+  - cli-model
+  size: medium
+  description: 'card-plugin: in bob-ledger-tools, add the Prose Card''s ＋ Add summary
+    ghost. Give Prose cabinet rows muted summaries, add-summary ghosts, a missing-summary
+    chip, and summary-aware repaint. Show section summaries in the Outline cabinet.
+    Ship docs, tests, version, and sync.'
+- id: vault
+  title: Summaries for the vault's prose notes
+  depends_on:
+  - cli-model
+  size: xsmall
+  description: 'vault: write summaries for every prose note in the vault. Add `summary:
+    ""` to the prose template, a Summary column to prose.base, and the rule to the
+    vault''s AGENTS.md. Verify with `bob prose list`.'
+- id: memory
+  title: Glossary and decision memory
+  depends_on:
+  - cli-convert
+  - prose-plugin
+  - card-plugin
+  - vault
+  size: small
+  description: 'memory: apply the accepted memory decisions (the glossary strand updates
+    led by the Prose Card correction, plus the decision record when accepted) through
+    /sase_memory_write. Then regenerate AGENTS.md and the docs glossary.'
 proposed_by: bbugyi200.apollo.ge
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-11-29 11:52:58
 status: wip
+bead_id: bob-cli-s1
 ---
 
-- **PROMPT:**
-  [prompts/202611/prose_summaries.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/prose_summaries.md)
+- **PROMPT:** [prompts/202611/prose_summaries.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/prose_summaries.md)
+- **BEAD:** [bob-cli-s1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s1/README.md)
 
 # Plan: Required prose summaries
 
