@@ -1,105 +1,97 @@
 ---
 tier: epic
 title: Cabinet count thresholds and a child-Prose cabinet
-goal: "Each property-card cabinet can start open based on how many items it holds, using
-  `{ open_up_to: N }` rules in Bob's config.yml. The rule is decided once per session,
-  so a cabinet never snaps shut while it is being read. Bryan's chezmoi config ships
-  considered defaults. Area, project, and prose cards gain a derived Prose cabinet that
-  lists their direct child prose notes.
+goal: 'Each property-card cabinet can start open based on how many items it holds,
+  using `{ open_up_to: N }` rules in Bob''s config.yml. The rule is decided once per
+  session, so a cabinet never snaps shut while it is being read. Bryan''s chezmoi
+  config ships considered defaults. Area, project, and prose cards gain a derived
+  Prose cabinet that lists their direct child prose notes.
 
-  "
+  '
 decisions:
   records_threshold:
     ask: Which open threshold should the Records cabinet get in the chezmoi config?
     choices:
-      five:
-        "open_up_to: 5; no album opens today (smallest holds 12), future tiny albums
-        open"
-      twelve:
-        "open_up_to: 12; movies (12 records) opens, matching the record group-fold
-        constant"
+      five: 'open_up_to: 5; no album opens today (smallest holds 12), future tiny
+        albums open'
+      twelve: 'open_up_to: 12; movies (12 records) opens, matching the record group-fold
+        constant'
     default: five
     why: Keeps Records folded as Bryan left it, and the 23-106 record walls stay shut
     answer: five
   memory_glossary:
-    ask:
-      Update the cabinet, area-card, project-card, and prose-card glossary strands for
-      thresholds and Prose?
+    ask: Update the cabinet, area-card, project-card, and prose-card glossary strands
+      for thresholds and Prose?
     memory:
-      - glossary:cabinet
-      - glossary:area-card
-      - glossary:project-card
-      - glossary:prose-card
-    corrects:
-      Above it come content cabinets (Areas, Projects, Notebooks, and Albums on an
-      [[area-card]] or [[project-card]], Records on an [[album-card]], Outline on a
-      prose card)
+    - glossary:cabinet
+    - glossary:area-card
+    - glossary:project-card
+    - glossary:prose-card
+    corrects: Above it come content cabinets (Areas, Projects, Notebooks, and Albums
+      on an [[area-card]] or [[project-card]], Records on an [[album-card]], Outline
+      on a prose card)
     default: true
     answer: true
   memory_decision_record:
-    ask:
-      Add a decision record saying count thresholds latch once per session and derived
-      cabinets hide nothing?
+    ask: Add a decision record saying count thresholds latch once per session and
+      derived cabinets hide nothing?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: false
 phases:
-  - id: counts
-    title: Trustworthy cabinet counts and the applied.count contract
-    depends_on: []
-    size: medium
-    description:
-      "counts: first make the bob-plugins cabinet suite green by fixing bob-cli-rq's
-      stale assertion. Then the stored host-catalog counter stops counting 🧩
-      owner-group bullets and stops calling Closed projects nested. The Projects header
-      leads with the open count. Every content provider returns `count`, the number its
-      closed header leads with, and Records parses its count from the `[!records]` head."
-  - id: thresholds
-    title: open_up_to grammar and the per-session default latch
-    depends_on:
-      - counts
-    size: medium
-    description:
-      "thresholds: the `cabinets:` loader parses `{ open_up_to: N }` into tagged rule
-      descriptors and evaluates only the most-specific matching rule against the painted
-      count. A latch keyed by config fingerprint keeps an automatic default stable for
-      the whole session. Count is passed at both IsOpen sites. Covers the boundary,
-      precedence, and latch tests, the cabinets.md grammar docs, and the bob-cli
-      configuration reference row."
-  - id: prose_cabinet
-    title: Outline router fix and the derived Prose cabinet
-    depends_on:
-      - thresholds
-    size: medium
-    description:
-      "prose_cabinet: fixes the semantic toggle so Outline routes to its delegated prose
-      fold. Adds a rank-45 `prose` cabinet kind and a read-only navGroupsTree child
-      accessor with a built notification. Adds a passive provider that lists direct
-      child prose notes on area, project, and prose cards and repaints affected cards
-      when parents change. Also covers its tests and the plugin docs for the new `_`
-      behavior."
-  - id: rollout
-    title: Chezmoi defaults, real-Obsidian acceptance, and memory
-    depends_on:
-      - prose_cabinet
-    size: medium
-    description:
-      "rollout: writes the considered `cabinets:` block to the chezmoi bob config and
-      applies it. Checks that bob-cli still loads the config. Extends the real-Obsidian
-      cabinets e2e and reviews screenshots of the named vault notes. Applies only the
-      accepted memory decisions, then regenerates the bob-cli glossary and decisions
-      docs and deploys the plugins."
+- id: counts
+  title: Trustworthy cabinet counts and the applied.count contract
+  depends_on: []
+  size: medium
+  description: 'counts: first make the bob-plugins cabinet suite green by fixing bob-cli-rq''s
+    stale assertion. Then the stored host-catalog counter stops counting 🧩 owner-group
+    bullets and stops calling Closed projects nested. The Projects header leads with
+    the open count. Every content provider returns `count`, the number its closed
+    header leads with, and Records parses its count from the `[!records]` head.'
+- id: thresholds
+  title: open_up_to grammar and the per-session default latch
+  depends_on:
+  - counts
+  size: medium
+  description: 'thresholds: the `cabinets:` loader parses `{ open_up_to: N }` into
+    tagged rule descriptors and evaluates only the most-specific matching rule against
+    the painted count. A latch keyed by config fingerprint keeps an automatic default
+    stable for the whole session. Count is passed at both IsOpen sites. Covers the
+    boundary, precedence, and latch tests, the cabinets.md grammar docs, and the bob-cli
+    configuration reference row.'
+- id: prose_cabinet
+  title: Outline router fix and the derived Prose cabinet
+  depends_on:
+  - thresholds
+  size: medium
+  description: 'prose_cabinet: fixes the semantic toggle so Outline routes to its
+    delegated prose fold. Adds a rank-45 `prose` cabinet kind and a read-only navGroupsTree
+    child accessor with a built notification. Adds a passive provider that lists direct
+    child prose notes on area, project, and prose cards and repaints affected cards
+    when parents change. Also covers its tests and the plugin docs for the new `_`
+    behavior.'
+- id: rollout
+  title: Chezmoi defaults, real-Obsidian acceptance, and memory
+  depends_on:
+  - prose_cabinet
+  size: medium
+  description: 'rollout: writes the considered `cabinets:` block to the chezmoi bob
+    config and applies it. Checks that bob-cli still loads the config. Extends the
+    real-Obsidian cabinets e2e and reviews screenshots of the named vault notes. Applies
+    only the accepted memory decisions, then regenerates the bob-cli glossary and
+    decisions docs and deploys the plugins.'
 proposed_by: bbugyi200.athena.1hs
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: telegram
 create_time: 2026-11-29 06:21:00
 status: wip
+bead_id: bob-cli-rz
 ---
 
-- **PROMPT:**
-  [prompts/202611/cabinet_count_thresholds.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/cabinet_count_thresholds.md)
+- **PROMPT:** [prompts/202611/cabinet_count_thresholds.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/cabinet_count_thresholds.md)
+- **BEAD:** [bob-cli-rz](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-rz/README.md)
 
 # Plan: Cabinet count thresholds and a child-Prose cabinet
 
