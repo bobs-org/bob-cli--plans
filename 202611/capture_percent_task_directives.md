@@ -1,117 +1,105 @@
 ---
 tier: epic
-title:
-  Capture `%` task directives — `%f` fresh, and `%s` / `%z` / `%p` replace `s:` / `z:` /
-  `$`
-goal: 'Capture answers every "how" question with one `%` sigil: `%f` / `%f0` create a
-  task that is already reviewed (fresh Next, or fresh Ready P0) so it skips today''s GTD
-  walk, and `%s<N>`, `%z<when>`, and `%p<N>` replace the trailing-only `s:<N>`,
-  `z:<when>`, and `$<N>` markers with byte-identical behavior. Old spellings fail loudly
-  with one-click rewrites, and the `%` menu teaches each directive with live,
+title: Capture `%` task directives — `%f` fresh, and `%s` / `%z` / `%p` replace `s:`
+  / `z:` / `$`
+goal: 'Capture answers every "how" question with one `%` sigil: `%f` / `%f0` create
+  a task that is already reviewed (fresh Next, or fresh Ready P0) so it skips today''s
+  GTD walk, and `%s<N>`, `%z<when>`, and `%p<N>` replace the trailing-only `s:<N>`,
+  `z:<when>`, and `$<N>` markers with byte-identical behavior. Old spellings fail
+  loudly with one-click rewrites, and the `%` menu teaches each directive with live,
   bob-computed descriptions on the CLI, in shell completion, and in Bob Mac Capture.
 
   '
 decisions:
   upkeep_birth_stamps:
-    ask:
-      Should a `%f0` capture's birth stamp count toward the daily "✓ N today" upkeep
+    ask: Should a `%f0` capture's birth stamp count toward the daily "✓ N today" upkeep
       meter?
     choices:
-      count:
-        Counts like any Ready stamp; no evaluator change in Rust or bob-ledger-tools
-      exclude:
-        Rows stamped on their created day stop counting; Rust and bob-ledger-tools both
-        change
+      count: Counts like any Ready stamp; no evaluator change in Rust or bob-ledger-tools
+      exclude: Rows stamped on their created day stop counting; Rust and bob-ledger-tools
+        both change
     default: count
-    why: "%f0 is a human confirmation, and counting needs no second rule in two engines"
+    why: '%f0 is a human confirmation, and counting needs no second rule in two engines'
     answer: count
   memory_glossary:
-    ask:
-      Update glossary task-freshness, schedule-log, and snoozed-task for `%f`, `%p<N>`,
-      and `%z`?
+    ask: Update glossary task-freshness, schedule-log, and snoozed-task for `%f`,
+      `%p<N>`, and `%z`?
     memory:
-      - glossary:task-freshness
-      - glossary:schedule-log
-      - glossary:snoozed-task
-    corrects:
-      Supported Bob keymaps, Alt+F, and `bob capture` edits of existing tasks stamp it;
-      creation and automation never do.
+    - glossary:task-freshness
+    - glossary:schedule-log
+    - glossary:snoozed-task
+    corrects: Supported Bob keymaps, Alt+F, and `bob capture` edits of existing tasks
+      stamp it; creation and automation never do.
     default: true
     answer: true
   memory_decision_records:
-    ask:
-      Record two decisions (line-owned `%` task directives; `%f` confirms at birth) and
-      mark capture-sigils partly superseded?
+    ask: Record two decisions (line-owned `%` task directives; `%f` confirms at birth)
+      and mark capture-sigils partly superseded?
     memory:
-      - decisions
-      - decisions:capture-sigils-say-where-what-how
+    - decisions
+    - decisions:capture-sigils-say-where-what-how
     default: false
     answer: true
 phases:
-  - id: groundwork
-    title: One directive registry and the three latent `%` bugs
-    depends_on: []
-    size: small
-    description:
-      "groundwork: add the single `%` directive registry every later phase extends, and
-      fix the resolver mislabel, the SeenMarkers collision, and the hardcoded directive
-      lists, with no grammar change."
-  - id: migrate
-    title: "`%s`, `%z`, and `%p` replace `s:`, `z:`, and `$`"
-    depends_on:
-      - groundwork
-    size: large
-    description:
-      "migrate: lex the three line-owned task directives at either line edge into the
-      existing TerminalMarkers fields, retire the old spellings with teaching errors and
-      rewrites, sweep source copy and the bob-plugins snooze twin, migrate tests,
-      grammar 35, breaking."
-  - id: fresh
-    title: "`%f` and `%f0` fresh capture"
-    depends_on:
-      - migrate
-    size: large
-    description:
-      "fresh: create fresh Next (`%f`) or fresh Ready P0 (`%f0`) tasks through
-      stamp_fresh, enforce the eligibility and conflict rules on every parse surface,
-      add additive JSON and human output, grammar 36."
-  - id: complete
-    title: Two-stage `%` completion with live descriptions
-    depends_on:
-      - fresh
-    size: large
-    description:
-      "complete: grouped Stage 1 `%` rows plus Stage 2 rows for `%f`, `%s`, `%z`, and
-      `%p` with live dates, intervals, priority windows, and snooze times, chained by
-      the existing continuation protocol and mirrored in shell completion."
-  - id: docs
-    title: Documentation sweep and memory
-    depends_on:
-      - complete
-    size: medium
-    description:
-      "docs: rewrite every bob-cli doc page that teaches `s:`, `z:`, or `$` for the `%`
-      family, fix the freshness who-stamps contract, add search-smoke coverage, and
-      apply the accepted memory decisions."
-  - id: mac
-    title: Bob Mac Capture presentation
-    depends_on:
-      - complete
-    size: small
-    description:
-      "mac: tint the new `fresh` span, render the Item/Task directive groups and row
-      kinds, refresh fixtures and docs that quote the old spellings, and watch the
-      exact-SHA macOS run to green."
+- id: groundwork
+  title: One directive registry and the three latent `%` bugs
+  depends_on: []
+  size: small
+  description: 'groundwork: add the single `%` directive registry every later phase
+    extends, and fix the resolver mislabel, the SeenMarkers collision, and the hardcoded
+    directive lists, with no grammar change.'
+- id: migrate
+  title: '`%s`, `%z`, and `%p` replace `s:`, `z:`, and `$`'
+  depends_on:
+  - groundwork
+  size: large
+  description: 'migrate: lex the three line-owned task directives at either line edge
+    into the existing TerminalMarkers fields, retire the old spellings with teaching
+    errors and rewrites, sweep source copy and the bob-plugins snooze twin, migrate
+    tests, grammar 35, breaking.'
+- id: fresh
+  title: '`%f` and `%f0` fresh capture'
+  depends_on:
+  - migrate
+  size: large
+  description: 'fresh: create fresh Next (`%f`) or fresh Ready P0 (`%f0`) tasks through
+    stamp_fresh, enforce the eligibility and conflict rules on every parse surface,
+    add additive JSON and human output, grammar 36.'
+- id: complete
+  title: Two-stage `%` completion with live descriptions
+  depends_on:
+  - fresh
+  size: large
+  description: 'complete: grouped Stage 1 `%` rows plus Stage 2 rows for `%f`, `%s`,
+    `%z`, and `%p` with live dates, intervals, priority windows, and snooze times,
+    chained by the existing continuation protocol and mirrored in shell completion.'
+- id: docs
+  title: Documentation sweep and memory
+  depends_on:
+  - complete
+  size: medium
+  description: 'docs: rewrite every bob-cli doc page that teaches `s:`, `z:`, or `$`
+    for the `%` family, fix the freshness who-stamps contract, add search-smoke coverage,
+    and apply the accepted memory decisions.'
+- id: mac
+  title: Bob Mac Capture presentation
+  depends_on:
+  - complete
+  size: small
+  description: 'mac: tint the new `fresh` span, render the Item/Task directive groups
+    and row kinds, refresh fixtures and docs that quote the old spellings, and watch
+    the exact-SHA macOS run to green.'
 proposed_by: bbugyi200.apollo.research.6t.linker.w0
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-11-29 14:26:37
 status: wip
+bead_id: bob-cli-s3
 ---
 
-- **PROMPT:**
-  [prompts/202611/capture_percent_task_directives.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/capture_percent_task_directives.md)
+- **PROMPT:** [prompts/202611/capture_percent_task_directives.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/capture_percent_task_directives.md)
+- **BEAD:** [bob-cli-s3](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s3/README.md)
 
 # Plan: Capture `%` task directives
 
