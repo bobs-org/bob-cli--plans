@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "vault_binding",
+      "kind": "choice",
+      "ask": "Should the fix also move the vault's Ctrl+Shift+O hotkey to open-task-note?",
+      "why": "The alias fixes it on its own, with no vault config edit.",
+      "choices": [
+        {
+          "key": "keep",
+          "label": "Vault hotkeys.json untouched; the plugin alias alone fixes every host on its next sync"
+        },
+        {
+          "key": "rebind",
+          "label": "Vault binds open-task-note and empties the legacy entry; the edit syncs to every host"
+        }
+      ],
+      "default": "keep",
+      "effective_default": "keep",
+      "requested_verified": false
+    }
+  ]
+}
