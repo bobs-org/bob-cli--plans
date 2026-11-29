@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "mac_hold",
+      "kind": "toggle",
+      "ask": "Should Bob Mac Capture also hold later keys and Return after a glued `.` on an `x=` line, as it does for `-`?",
+      "why": "A fast `x=build1.` then Return would otherwise capture a literal `BUILD1.` session.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "memory_capture_alias",
+      "kind": "toggle",
+      "ask": "Should the capture-alias glossary strand list `.` as a second `x=` past-segment alias for `~`?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:capture-alias"
+        ]
+      },
+      "corrects": "Aliases that change meaning (`x`/`s`, and `-` in `x=`) hold later edits and Return until bob answers.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:capture-alias",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capture Alias",
+            "Capture",
+            "Task Link",
+            "Task Type",
+            "Pomodoro",
+            "Task Relation",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Task Freshness",
+            "Task Successor",
+            "Keep Streak",
+            "Area Note",
+            "Root Parent",
+            "Walker Footer",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip"
+          ]
+        }
+      ]
+    }
+  ]
+}
