@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "drawer_scope",
+      "kind": "choice",
+      "ask": "Should Ctrl+] also lift entries out of named drawers other than Notes?",
+      "why": "One rule covers every drawer, and Bob-written drawers stay nonempty",
+      "choices": [
+        {
+          "key": "any",
+          "label": "An entry in any task drawer becomes a requirement, and a drawer it empties loses its header"
+        },
+        {
+          "key": "notes",
+          "label": "Only Notes-drawer entries lift; other drawers keep refusing with req_in_drawer"
+        }
+      ],
+      "default": "any",
+      "effective_default": "any",
+      "requested_verified": false
+    }
+  ]
+}
