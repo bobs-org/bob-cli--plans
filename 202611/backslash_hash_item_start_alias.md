@@ -1,50 +1,46 @@
 ---
 tier: epic
 title: Make backslash the item-start alias for hash
-goal: 'Typing `\` at the start of an empty capture item types `#` and opens the
-  task-type menu, so type leads apply with one unshifted key; bob decides the alias and
-  Bob Mac Capture drops its blank-draft `\` -> `/` Go To gesture.
+goal: 'Typing `\` at the start of an empty capture item types `#` and opens the task-type
+  menu, so type leads apply with one unshifted key; bob decides the alias and Bob
+  Mac Capture drops its blank-draft `\` -> `/` Go To gesture.
 
   '
 phases:
-  - id: bob_rewrite
-    title: bob-cli item-start backslash-to-hash alias and tip
-    depends_on: []
-    size: small
-    description:
-      "bob_rewrite: add the hash_item_start forward alias, its typing tip, tests, CLI
-      help, capture docs, and the glossary bullet."
-  - id: mac_capture
-    title: Retire the blank-draft Go To alias and adopt hash_item_start
-    depends_on:
-      - bob_rewrite
-    size: medium
-    description:
-      "mac_capture: route blank-draft backslash through bob's alias path, drop the Go To
-      arm, add the lesson, fixtures, tests, docs, and macOS CI."
+- id: bob_rewrite
+  title: bob-cli item-start backslash-to-hash alias and tip
+  depends_on: []
+  size: small
+  description: 'bob_rewrite: add the hash_item_start forward alias, its typing tip,
+    tests, CLI help, capture docs, and the glossary bullet.'
+- id: mac_capture
+  title: Retire the blank-draft Go To alias and adopt hash_item_start
+  depends_on:
+  - bob_rewrite
+  size: medium
+  description: 'mac_capture: route blank-draft backslash through bob''s alias path,
+    drop the Go To arm, add the lesson, fixtures, tests, docs, and macOS CI.'
 decisions:
   scope:
-    ask:
-      Should `\` become `#` at the start of every empty capture item, not only at the
-      very start of the draft?
+    ask: Should `\` become `#` at the start of every empty capture item, not only
+      at the very start of the draft?
     choices:
-      item_start:
-        Fires on the blank draft and on every empty blank-line item of a bulk draft
-      draft_start:
-        Fires only on the draft's first item; later items keep a literal line-start `\`
+      item_start: Fires on the blank draft and on every empty blank-line item of a
+        bulk draft
+      draft_start: Fires only on the draft's first item; later items keep a literal
+        line-start `\`
     default: item_start
-    why:
-      type leads already apply to any bulk-draft item, and `.` -> `@` uses the same
-      item-start rule
+    why: type leads already apply to any bulk-draft item, and `.` -> `@` uses the
+      same item-start rule
     answer: item_start
   memory_capture_alias:
-    ask:
-      Correct the glossary Capture Alias strand for the item-start `\` alias and the
-      retired Go To alias?
+    ask: Correct the glossary Capture Alias strand for the item-start `\` alias and
+      the retired Go To alias?
     memory:
-      - glossary:capture-alias
+    - glossary:capture-alias
     default: true
-    corrects: The only app-local alias is a blank draft's `\` → `/`, which opens Go To.
+    corrects: The only app-local alias is a blank draft's `\` → `/`, which opens Go
+      To.
     answer: true
 proposed_by: bbugyi200.apollo.gd
 proposed_with: claude/opus
@@ -52,10 +48,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-11-29 11:33:01
 status: wip
+bead_id: bob-cli-s0
 ---
 
-- **PROMPT:**
-  [prompts/202611/backslash_hash_item_start_alias.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/backslash_hash_item_start_alias.md)
+- **PROMPT:** [prompts/202611/backslash_hash_item_start_alias.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/backslash_hash_item_start_alias.md)
+- **BEAD:** [bob-cli-s0](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s0/README.md)
 
 # Make `\` the item-start alias for `#`
 
