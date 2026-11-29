@@ -1,7 +1,8 @@
 ---
 tier: tale
 title: Finish item-start backslash restoration and land bob-cli-s0
-goal: Restore the literal backslash on empty-menu Space or Escape, correct compatibility
+goal:
+  Restore the literal backslash on empty-menu Space or Escape, correct compatibility
   docs, verify the result, and close bob-cli-s0.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-s0.land
@@ -14,6 +15,11 @@ status: done
   [202611/backslash_hash_item_start_alias.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/backslash_hash_item_start_alias.md)
 - **BEAD:**
   [bob-cli-s0](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s0/README.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-s0.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-s0.land.md)
+- **COMMITS:**
+  - [cce38f8](https://github.com/bobs-org/bob-mac-capture/commit/cce38f8f06f86a2bb72fe11ea4ff86391ee67a54)
+    — feat(mac-capture)\!: restore item-start backslash menu keys
 
 # Finish item-start backslash restoration and land bob-cli-s0
 
