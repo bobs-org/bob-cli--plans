@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "offclock_fills",
+      "kind": "choice",
+      "ask": "How should an x= gap fill land on the off-clock clock?",
+      "why": "love.md already holds off-clock tasks, so one link keeps root attribution and the rule intact",
+      "choices": [
+        {
+          "key": "links",
+          "label": "Only by linking an existing off-clock task; the counted-links rule stays the one clock rule"
+        },
+        {
+          "key": "marker",
+          "label": "Links, plus a task-free off-clock marker on x= fills; reopens two accepted clock decisions"
+        }
+      ],
+      "default": "links",
+      "effective_default": "links",
+      "requested_verified": false
+    },
+    {
+      "id": "memory_gap_time_term",
+      "kind": "toggle",
+      "ask": "Should a new Gap Time glossary strand define untracked time, keeping it as an alias?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:gap-time"
+        ]
+      },
+      "requested": "As a part of this change, we should add an excellent new glossary term for \"untracked time\".",
+      "provenance": "asked",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:gap-time",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/glossary/gap-time.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "memory_surface_strands",
+      "kind": "toggle",
+      "ask": "Should the Day Strip, Stats Strip, menu bar, and Off-Clock strands describe their shipped Gap Time behavior?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:day-strip",
+          "glossary:stats-strip",
+          "glossary:mac-menu-bar-pomodoro-indicator",
+          "glossary:off-clock-pomodoro"
+        ]
+      },
+      "corrects": "five facts (Worked, Reviewed, Done, Created, Review closed)",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:day-strip",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Day Strip"
+          ]
+        },
+        {
+          "selector": "glossary:stats-strip",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Stats Strip",
+            "Task Type",
+            "Pomodoro",
+            "Keep Streak",
+            "Task Link",
+            "Task Relation",
+            "Capture",
+            "Task Freshness",
+            "Task Successor",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Walker Footer",
+            "Area Note",
+            "Root Parent",
+            "Prose Note",
+            "Bank Row"
+          ]
+        },
+        {
+          "selector": "glossary:mac-menu-bar-pomodoro-indicator",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Mac Menu Bar Pomodoro Indicator",
+            "Pomodoro",
+            "Task Type",
+            "Capture",
+            "Task Link",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Task Relation",
+            "Keep Streak",
+            "Area Note",
+            "Root Parent",
+            "Task Freshness",
+            "Task Successor",
+            "Walker Footer",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip"
+          ]
+        },
+        {
+          "selector": "glossary:off-clock-pomodoro",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Off-Clock Pomodoro",
+            "Pomodoro",
+            "Keep Streak",
+            "Task Type",
+            "Task Link",
+            "Task Relation",
+            "Capture",
+            "Task Freshness",
+            "Task Successor",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Walker Footer",
+            "Area Note",
+            "Root Parent",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memory_gap_time_records",
+      "kind": "toggle",
+      "ask": "Should the epic file the four Gap Time decision records and mark the records they partly supersede?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:gap-time-is-read-from-the-ledger",
+          "decisions:idle-capture-shows-the-day-ribbon",
+          "decisions:idle-capture-shows-ledger-agenda",
+          "decisions:gap-fill-tokens-pin-the-clock",
+          "decisions:settled-events-fill-their-buffers",
+          "decisions:ended-off-clock-events-settle"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:gap-time-is-read-from-the-ledger",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/gap-time-is-read-from-the-ledger.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:idle-capture-shows-the-day-ribbon",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/idle-capture-shows-the-day-ribbon.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:idle-capture-shows-ledger-agenda",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "An Empty Capture Draft Shows Today's Ledger Agenda"
+          ]
+        },
+        {
+          "selector": "decisions:gap-fill-tokens-pin-the-clock",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/gap-fill-tokens-pin-the-clock.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:settled-events-fill-their-buffers",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/settled-events-fill-their-buffers.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:ended-off-clock-events-settle",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Ended Off-Clock Events Settle Into Closed Sessions"
+          ]
+        }
+      ]
+    }
+  ]
+}
