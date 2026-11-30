@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish linked-fill acceptance and close the clock-pin epic
-goal:
-  Verify linked past recordings, correct their contract, and close bob-cli-s8.3.1 and
-  parent phase bob-cli-s8.3.
+goal: Verify linked past recordings, correct their contract, and close bob-cli-s8.3.1
+  and parent phase bob-cli-s8.3.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-s8.3.1.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-s8.3.1
-create_time: 2026-11-30 15:06:26
-status: wip
+status: done
 ---
 
 - **PARENT:**
