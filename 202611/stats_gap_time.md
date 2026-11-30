@@ -1,7 +1,8 @@
 ---
 tier: tale
 title: Stats Gap Time metrics, day spans, and open-row diagnostics
-goal: Complete bob-cli-s8.4 with clock-independent gaps and pooled coverage, bounded
+goal:
+  Complete bob-cli-s8.4 with clock-independent gaps and pooled coverage, bounded
   day-span JSON, forgotten-open-row health, tests, docs, and verified performance.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-s8.4
@@ -14,6 +15,11 @@ status: done
   [202611/gap_time.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/gap_time.md)
 - **BEAD:**
   [bob-cli-s8.4](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s8/bob-cli-s8.4.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-s8.4](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-s8.4.md)
+- **COMMITS:**
+  - [0eef605](https://github.com/bobs-org/bob-cli/commit/0eef6055f3509e2c5e01e0e105d5db8681e06df8)
+    — feat(stats): report Gap Time, day spans, and open-past health
 
 # Stats Gap Time: metrics, day ribbons, and forgotten open rows
 
