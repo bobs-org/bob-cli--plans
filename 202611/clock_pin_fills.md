@@ -1,57 +1,53 @@
 ---
 tier: epic
 title: Clock-pinned Gap Time fills
-goal:
-  Complete bob-cli-s8.3 with stable whole-gap clock pins, existing-task off-clock
+goal: Complete bob-cli-s8.3 with stable whole-gap clock pins, existing-task off-clock
   recordings, matching completion, and executable day-span fill tokens.
 phases:
-  - id: clock-pin-placement
-    title: Execute clock-pinned past recordings without consuming placeholders
-    size: medium
-    depends_on: []
-    description:
-      "clock-pin-placement: add exact-minute clock-pin parsing, shared uncovered-stretch
-      resolution, whole-stretch placement, teaching refusals, and fresh-row recording,
-      with parser/editor and transaction regressions. Preserve every legacy x= path."
-  - id: linked-past-recording
-    title: Link existing tasks into past recordings and stamp their clock
-    size: medium
-    depends_on:
-      - clock-pin-placement
-    description:
-      "linked-past-recording: add an all-link parent-line tail to x= items, resolve and
-      attach those tasks to the selected recording in the existing transaction, reuse
-      close outcomes and counted-link clock stamping, and expose the clock in preview
-      and result."
-  - id: fill-completion
-    title: Complete clock pins and existing-task fill lineups
-    size: medium
-    depends_on:
-      - linked-past-recording
-    description:
-      "fill-completion: add whole-gap picker rows from the shared resolver and existing
-      task-link completion within x= link tails, including incomplete clock prefixes,
-      suffix-only rewrites, caret ranges, and compatibility tests."
-  - id: fill-token-contract
-    title: Publish executable day-span fills and finish the capture contract
-    size: medium
-    depends_on:
-      - fill-completion
-    description:
-      "fill-token-contract: add day_span fill and open_hint fields, prove every emitted
-      fill through vector-driven capture dry runs and representative writes, finish the
-      docs, and supply full verification evidence to the child epic land agent."
+- id: clock-pin-placement
+  title: Execute clock-pinned past recordings without consuming placeholders
+  size: medium
+  depends_on: []
+  description: 'clock-pin-placement: add exact-minute clock-pin parsing, shared uncovered-stretch
+    resolution, whole-stretch placement, teaching refusals, and fresh-row recording,
+    with parser/editor and transaction regressions. Preserve every legacy x= path.'
+- id: linked-past-recording
+  title: Link existing tasks into past recordings and stamp their clock
+  size: medium
+  depends_on:
+  - clock-pin-placement
+  description: 'linked-past-recording: add an all-link parent-line tail to x= items,
+    resolve and attach those tasks to the selected recording in the existing transaction,
+    reuse close outcomes and counted-link clock stamping, and expose the clock in
+    preview and result.'
+- id: fill-completion
+  title: Complete clock pins and existing-task fill lineups
+  size: medium
+  depends_on:
+  - linked-past-recording
+  description: 'fill-completion: add whole-gap picker rows from the shared resolver
+    and existing task-link completion within x= link tails, including incomplete clock
+    prefixes, suffix-only rewrites, caret ranges, and compatibility tests.'
+- id: fill-token-contract
+  title: Publish executable day-span fills and finish the capture contract
+  size: medium
+  depends_on:
+  - fill-completion
+  description: 'fill-token-contract: add day_span fill and open_hint fields, prove
+    every emitted fill through vector-driven capture dry runs and representative writes,
+    finish the docs, and supply full verification evidence to the child epic land
+    agent.'
 proposed_by: bbugyi200.apollo.bob-cli-s8.3
 proposed_with: codex/gpt-6-astra
 parent_bead: bob-cli-s8.3
 create_time: 2026-11-30 06:42:02
 status: wip
+bead_id: bob-cli-s8.3.1
 ---
 
-- **PROMPT:**
-  [prompts/202611/clock_pin_fills.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/clock_pin_fills.md)
-- **PARENT:**
-  [202611/gap_time.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/gap_time.md)
+- **PROMPT:** [prompts/202611/clock_pin_fills.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/clock_pin_fills.md)
+- **PARENT:** [202611/gap_time.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/gap_time.md)
+- **BEAD:** [bob-cli-s8.3.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s8/bob-cli-s8.3.1.md)
 
 # Clock-pinned Gap Time fills
 
