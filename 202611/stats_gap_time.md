@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Stats Gap Time metrics, day spans, and open-row diagnostics
-goal:
-  Complete bob-cli-s8.4 with clock-independent gaps and pooled coverage, bounded
+goal: Complete bob-cli-s8.4 with clock-independent gaps and pooled coverage, bounded
   day-span JSON, forgotten-open-row health, tests, docs, and verified performance.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-s8.4
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-s8.4
-create_time: 2026-11-30 16:26:48
-status: wip
+status: done
 ---
 
 - **PARENT:**
