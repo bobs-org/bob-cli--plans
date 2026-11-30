@@ -1,56 +1,52 @@
 ---
 tier: epic
 title: Shorten reconcile locking and expose lock contention
-goal:
-  Reconcile plans from validated snapshots outside the maintenance lock, writers wake
-  promptly on release, and reconcile and tick report lock waits and hold time.
+goal: Reconcile plans from validated snapshots outside the maintenance lock, writers
+  wake promptly on release, and reconcile and tick report lock waits and hold time.
 phases:
-  - id: lock-guard
-    title: Instrument the shared maintenance lock and unify bounded polling
-    size: medium
-    depends_on: []
-    description:
-      "lock-guard: introduce an owning maintenance-lock guard, owner diagnostics,
-      monotonic timing, and a reusable injectable 150 ms polling helper; migrate
-      existing lock consumers without changing their budgets or exit semantics."
-  - id: snapshot-inputs
-    title: Make reconcile consume a complete captured read set
-    size: medium
-    depends_on:
-      - lock-guard
-    description:
-      "snapshot-inputs: route reconcile's write-planning inputs through captured bytes
-      and validated inventories, including configuration, resolver lookups, archives,
-      and theme inputs; keep the existing lock placement until coverage is complete."
-  - id: reconcile-window
-    title: Move planning outside the lock and integrate responsive retries
-    size: medium
-    depends_on:
-      - snapshot-inputs
-    description:
-      "reconcile-window: separate planning, lock acquisition, full validation, guarded
-      application, and reporting; poll only the pending lock acquisition, retain other
-      backoffs, and publish additive lock timings in reconcile JSON and tick detail."
-  - id: acceptance
-    title: Verify the contract and measure lock-hold improvements
-    size: medium
-    depends_on:
-      - reconcile-window
-    description:
-      "acceptance: complete race and CLI coverage, update locking and retry
-      documentation, compare baseline and final binaries on isolated fixtures, record
-      athena median and p95 timings, and run the required repository gates."
+- id: lock-guard
+  title: Instrument the shared maintenance lock and unify bounded polling
+  size: medium
+  depends_on: []
+  description: 'lock-guard: introduce an owning maintenance-lock guard, owner diagnostics,
+    monotonic timing, and a reusable injectable 150 ms polling helper; migrate existing
+    lock consumers without changing their budgets or exit semantics.'
+- id: snapshot-inputs
+  title: Make reconcile consume a complete captured read set
+  size: medium
+  depends_on:
+  - lock-guard
+  description: 'snapshot-inputs: route reconcile''s write-planning inputs through
+    captured bytes and validated inventories, including configuration, resolver lookups,
+    archives, and theme inputs; keep the existing lock placement until coverage is
+    complete.'
+- id: reconcile-window
+  title: Move planning outside the lock and integrate responsive retries
+  size: medium
+  depends_on:
+  - snapshot-inputs
+  description: 'reconcile-window: separate planning, lock acquisition, full validation,
+    guarded application, and reporting; poll only the pending lock acquisition, retain
+    other backoffs, and publish additive lock timings in reconcile JSON and tick detail.'
+- id: acceptance
+  title: Verify the contract and measure lock-hold improvements
+  size: medium
+  depends_on:
+  - reconcile-window
+  description: 'acceptance: complete race and CLI coverage, update locking and retry
+    documentation, compare baseline and final binaries on isolated fixtures, record
+    athena median and p95 timings, and run the required repository gates.'
 proposed_by: bbugyi200.athena.bob-cli-s9.11
 proposed_with: codex/gpt-6-astra
 parent_bead: bob-cli-s9.11
 create_time: 2026-11-30 11:20:19
 status: wip
+bead_id: bob-cli-s9.11.1
 ---
 
-- **PROMPT:**
-  [prompts/202611/reconcile_lock.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/reconcile_lock.md)
-- **PARENT:**
-  [202611/bob_obsidian_mac_latency.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/bob_obsidian_mac_latency.md)
+- **PROMPT:** [prompts/202611/reconcile_lock.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/reconcile_lock.md)
+- **PARENT:** [202611/bob_obsidian_mac_latency.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/bob_obsidian_mac_latency.md)
+- **BEAD:** [bob-cli-s9.11.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s9/bob-cli-s9.11.1.md)
 
 # Reconcile outside the maintenance lock
 
