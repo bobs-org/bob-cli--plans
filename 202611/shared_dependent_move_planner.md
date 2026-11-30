@@ -1,47 +1,43 @@
 ---
 tier: epic
 title: Shared dependent-move planner
-goal:
-  Complete bob-cli-sd.4 with a pure shared dependency-move engine, byte-identical merge
-  behavior, moving-label policies, and passing rule vectors.
+goal: Complete bob-cli-sd.4 with a pure shared dependency-move engine, byte-identical
+  merge behavior, moving-label policies, and passing rule vectors.
 phases:
-  - id: extract
-    title: Extract the dependency move core without changing merge
-    size: medium
-    depends_on: []
-    description:
-      "extract: extract shared dependency discovery, graph checks, rewrites, mirrors, id
-      stamping, and plain-link absorption from task_merge; preserve merge output and
-      refusal behavior with a byte-exact regression fixture."
-  - id: policy
-    title: Implement moving-label planning and frozen MOVED records
-    size: medium
-    depends_on:
-      - extract
-    description:
-      "policy: implement ordered label moves with target eligibility, stay reasons, id
-      minting, project-aware cycle checks, fan-out, per-source attribution, and MOVED
-      records over staged snapshots."
-  - id: conformance
-    title: Complete rule vectors and prove planner invariants
-    size: medium
-    depends_on:
-      - policy
-    description:
-      "conformance: run every dependent-move rule vector, repair fixture placeholders to
-      use real domain shapes, add adversarial batch and preservation coverage, and prove
-      the BLOCKS plus MOVED accounting invariant."
+- id: extract
+  title: Extract the dependency move core without changing merge
+  size: medium
+  depends_on: []
+  description: 'extract: extract shared dependency discovery, graph checks, rewrites,
+    mirrors, id stamping, and plain-link absorption from task_merge; preserve merge
+    output and refusal behavior with a byte-exact regression fixture.'
+- id: policy
+  title: Implement moving-label planning and frozen MOVED records
+  size: medium
+  depends_on:
+  - extract
+  description: 'policy: implement ordered label moves with target eligibility, stay
+    reasons, id minting, project-aware cycle checks, fan-out, per-source attribution,
+    and MOVED records over staged snapshots.'
+- id: conformance
+  title: Complete rule vectors and prove planner invariants
+  size: medium
+  depends_on:
+  - policy
+  description: 'conformance: run every dependent-move rule vector, repair fixture
+    placeholders to use real domain shapes, add adversarial batch and preservation
+    coverage, and prove the BLOCKS plus MOVED accounting invariant.'
 proposed_by: bbugyi200.athena.bob-cli-sd.4
 proposed_with: codex/gpt-6-astra
 parent_bead: bob-cli-sd.4
 create_time: 2026-11-30 14:09:24
 status: wip
+bead_id: bob-cli-sd.4.1
 ---
 
-- **PROMPT:**
-  [prompts/202611/shared_dependent_move_planner.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/shared_dependent_move_planner.md)
-- **PARENT:**
-  [202611/closing_labels_move_dependents.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/closing_labels_move_dependents.md)
+- **PROMPT:** [prompts/202611/shared_dependent_move_planner.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/shared_dependent_move_planner.md)
+- **PARENT:** [202611/closing_labels_move_dependents.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/closing_labels_move_dependents.md)
+- **BEAD:** [bob-cli-sd.4.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-sd/bob-cli-sd.4.1.md)
 
 # Shared dependent-move planner for bob-cli-sd.4
 
