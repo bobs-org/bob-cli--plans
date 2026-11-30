@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Period Gap Time facts, When charts, and brief evidence
-goal:
-  Complete bob-cli-s8.6 with pooled period coverage, shared span charts, brief facts,
-  and verified parity across CLI surfaces.
+goal: Complete bob-cli-s8.6 with pooled period coverage, shared span charts, brief
+  facts, and verified parity across CLI surfaces.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-s8.6
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-s8.6
-create_time: 2026-11-30 18:23:11
-status: wip
+status: done
 ---
 
 - **PARENT:**
