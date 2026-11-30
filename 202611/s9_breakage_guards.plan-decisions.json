@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "dataview_pills",
+      "kind": "choice",
+      "ask": "Turn Dataview's Live Preview pills back on (s9.4 turned them off) so Bob's repair flags return?",
+      "why": "s9.4 removed a documented ledger-tools feature by accident; the epic puts correctness first",
+      "choices": [
+        {
+          "key": "restore",
+          "label": "Chips and dashed repair flags return; the rest of s9.4's indexer trim stays"
+        },
+        {
+          "key": "keep_off",
+          "label": "Live Preview keeps raw inline-field text; non-canonical stamps get no repair flag"
+        }
+      ],
+      "default": "restore",
+      "effective_default": "restore",
+      "requested_verified": false
+    }
+  ]
+}
