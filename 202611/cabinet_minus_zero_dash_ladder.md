@@ -1,97 +1,90 @@
 ---
 tier: epic
-title: "Cabinet keys: -0 for Properties and a two-way -- ladder that previews itself"
-goal: "On every property card, a first `-` arms one cabinet pick that shows on the card
-  and in the footer exactly what `--` will do; `-0` toggles Properties; bare `_` is
-  Vim's again; and `--` closes an open Properties first, then fills the stack from the
-  bottom and drains it from the top, one drawer per press, turning only at full or
-  empty.
+title: 'Cabinet keys: -0 for Properties and a two-way -- ladder that previews itself'
+goal: 'On every property card, a first `-` arms one cabinet pick that shows on the
+  card and in the footer exactly what `--` will do; `-0` toggles Properties; bare
+  `_` is Vim''s again; and `--` closes an open Properties first, then fills the stack
+  from the bottom and drains it from the top, one drawer per press, turning only at
+  full or empty.
 
-  "
+  '
 decisions:
   underscore_hint:
-    ask:
-      Show a one-time "Properties moved to -0" footer hint on the first bare _ per
-      session?
+    ask: Show a one-time "Properties moved to -0" footer hint on the first bare _
+      per session?
     default: true
-    why:
-      Eases a week-old habit at no cost; _ still reaches Vim and the hint is deleted
+    why: Eases a week-old habit at no cost; _ still reaches Vim and the hint is deleted
       later
     answer: true
   memory_glossary:
-    ask:
-      Rewrite the nine glossary strands (Cabinet, Property Card, seven cards) that spell
-      out the old keys?
+    ask: Rewrite the nine glossary strands (Cabinet, Property Card, seven cards) that
+      spell out the old keys?
     memory:
-      - glossary:cabinet
-      - glossary:property-card
-      - glossary:area-card
-      - glossary:project-card
-      - glossary:bank-card
-      - glossary:notebook-card
-      - glossary:prose-card
-      - glossary:record-card
-      - glossary:ref-card
+    - glossary:cabinet
+    - glossary:property-card
+    - glossary:area-card
+    - glossary:project-card
+    - glossary:bank-card
+    - glossary:notebook-card
+    - glossary:prose-card
+    - glossary:record-card
+    - glossary:ref-card
     default: true
     corrects: In Live Preview Vim normal mode, `_` toggles Properties.
     answer: true
 phases:
-  - id: ladder-model
-    title: Ladder resolver, heading memory, and two listener/keycap fixes
-    depends_on: []
-    size: medium
-    description:
-      "ladder-model: add the pure `--` resolver, the session heading memory with its
-      settle overlay, and the ladder snapshot as an unwired, exhaustively tested
-      fragment; fix the pick's workspace-listener leak and temporal cards' missing
-      keyLive."
-  - id: preview-surfaces
-    title: Typed footer payload and on-card target painting
-    depends_on:
-      - ladder-model
-    size: medium
-    description:
-      "preview-surfaces: replace the footer's regex round-trip with a typed cabinets
-      payload, add the lead-sentence, chip-gauge, and target rendering, teach the card
-      chrome to paint a `--` target and verb tag, and ship the CSS, all dormant and
-      tested."
-  - id: minus-switch
-    title: The atomic -0 / -- grammar switch
-    depends_on:
-      - preview-surfaces
-    size: medium
-    description:
-      "minus-switch: make `-` always arm, add `-0`, return `_` to Vim, drive `--`
-      through the resolver with the preview promise, wire both previews, update
-      tooltips, commands, unit and e2e key sequences, then run the gates and deploy."
-  - id: docs-acceptance
-    title: Docs rewrite and per-family live acceptance
-    depends_on:
-      - minus-switch
-    size: medium
-    description:
-      "docs-acceptance: rewrite the cabinets reference and every card page that
-      documents the old keys, add a live arm, preview, and `--` check for each card
-      family to the real-Obsidian cabinets e2e, fix what it finds, and deploy."
-  - id: memory-docs
-    title: Glossary strands and generated bob-cli docs
-    depends_on:
-      - docs-acceptance
-    size: small
-    description:
-      "memory-docs: rewrite the glossary strands the memory decision covers, republish
-      memory, and regenerate and check bob-cli's generated glossary and mounted plugin
-      pages."
+- id: ladder-model
+  title: Ladder resolver, heading memory, and two listener/keycap fixes
+  depends_on: []
+  size: medium
+  description: 'ladder-model: add the pure `--` resolver, the session heading memory
+    with its settle overlay, and the ladder snapshot as an unwired, exhaustively tested
+    fragment; fix the pick''s workspace-listener leak and temporal cards'' missing
+    keyLive.'
+- id: preview-surfaces
+  title: Typed footer payload and on-card target painting
+  depends_on:
+  - ladder-model
+  size: medium
+  description: 'preview-surfaces: replace the footer''s regex round-trip with a typed
+    cabinets payload, add the lead-sentence, chip-gauge, and target rendering, teach
+    the card chrome to paint a `--` target and verb tag, and ship the CSS, all dormant
+    and tested.'
+- id: minus-switch
+  title: The atomic -0 / -- grammar switch
+  depends_on:
+  - preview-surfaces
+  size: medium
+  description: 'minus-switch: make `-` always arm, add `-0`, return `_` to Vim, drive
+    `--` through the resolver with the preview promise, wire both previews, update
+    tooltips, commands, unit and e2e key sequences, then run the gates and deploy.'
+- id: docs-acceptance
+  title: Docs rewrite and per-family live acceptance
+  depends_on:
+  - minus-switch
+  size: medium
+  description: 'docs-acceptance: rewrite the cabinets reference and every card page
+    that documents the old keys, add a live arm, preview, and `--` check for each
+    card family to the real-Obsidian cabinets e2e, fix what it finds, and deploy.'
+- id: memory-docs
+  title: Glossary strands and generated bob-cli docs
+  depends_on:
+  - docs-acceptance
+  size: small
+  description: 'memory-docs: rewrite the glossary strands the memory decision covers,
+    republish memory, and regenerate and check bob-cli''s generated glossary and mounted
+    plugin pages.'
 proposed_by: bbugyi200.apollo.research.6x.linker.w0
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-11-30 12:36:32
 status: wip
+bead_id: bob-cli-sa
 ---
 
-- **PROMPT:**
-  [prompts/202611/cabinet_minus_zero_dash_ladder.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/cabinet_minus_zero_dash_ladder.md)
+- **PROMPT:** [prompts/202611/cabinet_minus_zero_dash_ladder.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/cabinet_minus_zero_dash_ladder.md)
+- **BEAD:** [bob-cli-sa](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-sa/README.md)
 
 # Plan: Cabinet keys: `-0` for Properties and a two-way `--` ladder that previews itself
 
