@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Capture fresh Next and Ready tasks with %f and %f0
-goal:
-  Complete bob-cli-s3.3 with canonical birth stamps, shared eligibility, additive
+goal: Complete bob-cli-s3.3 with canonical birth stamps, shared eligibility, additive
   output, and grammar 36.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-s3.3
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-s3.3
-create_time: 2026-11-29 19:28:43
-status: wip
+status: done
 ---
 
 - **PARENT:**
