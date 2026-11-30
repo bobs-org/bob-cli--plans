@@ -1,46 +1,42 @@
 ---
 tier: epic
 title: Real-Obsidian profiling and plugin performance budgets
-goal:
-  Measure real Obsidian gestures by plugin on an isolated vault copy, enforce bundle and
-  editor CPU budgets, and publish the baseline needed to complete bob-cli-s9.13.
+goal: Measure real Obsidian gestures by plugin on an isolated vault copy, enforce
+  bundle and editor CPU budgets, and publish the baseline needed to complete bob-cli-s9.13.
 phases:
-  - id: profiler
-    title: Private real-Obsidian gesture profiler
-    size: medium
-    depends_on: []
-    description:
-      "profiler: build a private scratch-vault runner, verified gesture matrix, early
-      instrumentation, and sanitized CPU attribution reports in bob-plugins."
-  - id: budgets
-    title: Plugin bundle and editor CPU budgets
-    size: medium
-    depends_on: []
-    description:
-      "budgets: add checked-in bundle ceilings and a synthetic editor-update CPU gate
-      that executes production registered extensions, with baseline evidence and npm
-      test integration."
-  - id: evidence
-    title: Profile the vault and publish the baseline
-    size: medium
-    depends_on:
-      - profiler
-      - budgets
-    description:
-      "evidence: run all three plugin configurations on athena, publish sanitized JSON
-      and Markdown artifacts, document reproduction, and verify and deploy the combined
-      tooling."
+- id: profiler
+  title: Private real-Obsidian gesture profiler
+  size: medium
+  depends_on: []
+  description: 'profiler: build a private scratch-vault runner, verified gesture matrix,
+    early instrumentation, and sanitized CPU attribution reports in bob-plugins.'
+- id: budgets
+  title: Plugin bundle and editor CPU budgets
+  size: medium
+  depends_on: []
+  description: 'budgets: add checked-in bundle ceilings and a synthetic editor-update
+    CPU gate that executes production registered extensions, with baseline evidence
+    and npm test integration.'
+- id: evidence
+  title: Profile the vault and publish the baseline
+  size: medium
+  depends_on:
+  - profiler
+  - budgets
+  description: 'evidence: run all three plugin configurations on athena, publish sanitized
+    JSON and Markdown artifacts, document reproduction, and verify and deploy the
+    combined tooling.'
 proposed_by: bbugyi200.athena.bob-cli-s9.13
 proposed_with: codex/gpt-6-astra
 parent_bead: bob-cli-s9.13
 create_time: 2026-11-30 10:34:19
 status: wip
+bead_id: bob-cli-s9.13.1
 ---
 
-- **PROMPT:**
-  [prompts/202611/obsidian_performance_harness.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/obsidian_performance_harness.md)
-- **PARENT:**
-  [202611/bob_obsidian_mac_latency.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/bob_obsidian_mac_latency.md)
+- **PROMPT:** [prompts/202611/obsidian_performance_harness.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/obsidian_performance_harness.md)
+- **PARENT:** [202611/bob_obsidian_mac_latency.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/bob_obsidian_mac_latency.md)
+- **BEAD:** [bob-cli-s9.13.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s9/bob-cli-s9.13.1.md)
 
 # Real-Obsidian profiling and plugin performance budgets
 
