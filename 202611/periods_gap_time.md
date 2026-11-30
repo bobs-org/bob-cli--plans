@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Period Gap Time facts, When charts, and brief evidence
-goal: Complete bob-cli-s8.6 with pooled period coverage, shared span charts, brief
-  facts, and verified parity across CLI surfaces.
+goal:
+  Complete bob-cli-s8.6 with pooled period coverage, shared span charts, brief facts,
+  and verified parity across CLI surfaces.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-s8.6
 proposed_with: codex/gpt-6-astra
@@ -14,6 +15,11 @@ status: done
   [202611/gap_time.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/gap_time.md)
 - **BEAD:**
   [bob-cli-s8.6](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s8/bob-cli-s8.6.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-s8.6](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-s8.6.md)
+- **COMMITS:**
+  - [16c16f6](https://github.com/bobs-org/bob-cli/commit/16c16f6985ba33f55a48e083924edbc8d6456b69)
+    — feat(periods): add Gap Time reports and briefs
 
 # Complete period Gap Time reporting for bob-cli-s8.6
 
