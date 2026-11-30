@@ -1,93 +1,84 @@
 ---
 tier: epic
 title: Finish the shared vault cache and migrate remaining note scanners
-goal:
-  Complete bob-cli-s9.10 with verified incremental note consumers, unchanged outputs,
+goal: Complete bob-cli-s9.10 with verified incremental note consumers, unchanged outputs,
   and measured warm latency improvements.
 phases:
-  - id: core-ready
-    title: Recover the shared cache prerequisite and measure the remaining scans
-    size: medium
-    depends_on: []
-    description:
-      "core-ready: recover or verify the approved cache-core implementation, make its
-      existing tests pass against current master, and establish optimized post-core scan
-      baselines and a shared consumer-test harness before migrations start."
-  - id: snapshot-facts
-    title: Cache note facts without freezing cross-note classification
-    size: medium
-    depends_on:
-      - core-ready
-    description:
-      "snapshot-facts: add reusable note-local frontmatter and body facts; migrate
-      VaultSnapshot loading while rebuilding album claims, role classification, links,
-      and overlays from current inputs; verify props and notebook consumers."
-  - id: project-facts
-    title: Cache project parsing and preserve current schedule judgments
-    size: medium
-    depends_on:
-      - snapshot-facts
-    description:
-      "project-facts: migrate projects list and typed-note parsing to shared per-file
-      facts, recompute schedule and cross-note results after load, and measure projects,
-      plan, and walks without weakening writer preimages."
-  - id: ref-facts
-    title: Cache reference note and reading-task facts
-    size: medium
-    depends_on:
-      - project-facts
-    description:
-      "ref-facts: cache note-local reference metadata and reading-task candidates, then
-      rebuild selection, lineage, archive pairing, blocked reasons, and optional git
-      dates from current inputs; prove ref list parity and cross-binary invalidation."
-  - id: gmail-facts
-    title: Cache Gmail list inputs while reading live receipt journals
-    size: medium
-    depends_on:
-      - snapshot-facts
-    description:
-      "gmail-facts: cache saved-mail frontmatter and note-local backlink/watching facts
-      while preserving hidden-folder membership, byte/error handling, and current
-      account-scoped archive receipts and dead-link journals."
-  - id: stats-facts
-    title: Cache stats input facts for stats and periods
-    size: medium
-    depends_on:
-      - snapshot-facts
-    description:
-      "stats-facts: reuse canonical task facts and cache daily/note inputs for
-      StatsIndex; recompute date validity, archive residence, homes, journal state, and
-      day spans after load; verify stats and periods against bypass."
-  - id: capture-facts
-    title: Reuse note facts in capture targets and interactive capture readers
-    size: medium
-    depends_on:
-      - project-facts
-      - ref-facts
-    description:
-      "capture-facts: migrate capture target discovery and remaining measured capture
-      readers to shared facts, preserving record-registry failure and notebook policies;
-      measure capture-pomodoros, completion, and the related-lane budget."
-  - id: reconcile-facts
-    title: Reuse parsed reconcile inputs without weakening its captured read set
-    size: medium
-    depends_on:
-      - project-facts
-    description:
-      "reconcile-facts: cache expensive file-local parsing against exact captured input
-      digests, preserve all source reads and preflight validation, and measure task
-      reconcile with unchanged lock and retry behavior."
+- id: core-ready
+  title: Recover the shared cache prerequisite and measure the remaining scans
+  size: medium
+  depends_on: []
+  description: 'core-ready: recover or verify the approved cache-core implementation,
+    make its existing tests pass against current master, and establish optimized post-core
+    scan baselines and a shared consumer-test harness before migrations start.'
+- id: snapshot-facts
+  title: Cache note facts without freezing cross-note classification
+  size: medium
+  depends_on:
+  - core-ready
+  description: 'snapshot-facts: add reusable note-local frontmatter and body facts;
+    migrate VaultSnapshot loading while rebuilding album claims, role classification,
+    links, and overlays from current inputs; verify props and notebook consumers.'
+- id: project-facts
+  title: Cache project parsing and preserve current schedule judgments
+  size: medium
+  depends_on:
+  - snapshot-facts
+  description: 'project-facts: migrate projects list and typed-note parsing to shared
+    per-file facts, recompute schedule and cross-note results after load, and measure
+    projects, plan, and walks without weakening writer preimages.'
+- id: ref-facts
+  title: Cache reference note and reading-task facts
+  size: medium
+  depends_on:
+  - project-facts
+  description: 'ref-facts: cache note-local reference metadata and reading-task candidates,
+    then rebuild selection, lineage, archive pairing, blocked reasons, and optional
+    git dates from current inputs; prove ref list parity and cross-binary invalidation.'
+- id: gmail-facts
+  title: Cache Gmail list inputs while reading live receipt journals
+  size: medium
+  depends_on:
+  - snapshot-facts
+  description: 'gmail-facts: cache saved-mail frontmatter and note-local backlink/watching
+    facts while preserving hidden-folder membership, byte/error handling, and current
+    account-scoped archive receipts and dead-link journals.'
+- id: stats-facts
+  title: Cache stats input facts for stats and periods
+  size: medium
+  depends_on:
+  - snapshot-facts
+  description: 'stats-facts: reuse canonical task facts and cache daily/note inputs
+    for StatsIndex; recompute date validity, archive residence, homes, journal state,
+    and day spans after load; verify stats and periods against bypass.'
+- id: capture-facts
+  title: Reuse note facts in capture targets and interactive capture readers
+  size: medium
+  depends_on:
+  - project-facts
+  - ref-facts
+  description: 'capture-facts: migrate capture target discovery and remaining measured
+    capture readers to shared facts, preserving record-registry failure and notebook
+    policies; measure capture-pomodoros, completion, and the related-lane budget.'
+- id: reconcile-facts
+  title: Reuse parsed reconcile inputs without weakening its captured read set
+  size: medium
+  depends_on:
+  - project-facts
+  description: 'reconcile-facts: cache expensive file-local parsing against exact
+    captured input digests, preserve all source reads and preflight validation, and
+    measure task reconcile with unchanged lock and retry behavior.'
 proposed_by: bbugyi200.athena.bob-cli-s9.10
 proposed_with: codex/gpt-6-astra
 parent_bead: bob-cli-s9.10
 create_time: 2026-11-30 18:29:54
 status: wip
+bead_id: bob-cli-s9.10.1
 ---
 
-- **PROMPT:**
-  [prompts/202611/remaining_note_caches.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/remaining_note_caches.md)
-- **PARENT:**
-  [202611/bob_obsidian_mac_latency.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/bob_obsidian_mac_latency.md)
+- **PROMPT:** [prompts/202611/remaining_note_caches.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/remaining_note_caches.md)
+- **PARENT:** [202611/bob_obsidian_mac_latency.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/bob_obsidian_mac_latency.md)
+- **BEAD:** [bob-cli-s9.10.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s9/bob-cli-s9.10.1.md)
 
 # Finish the remaining scanning commands through the shared vault cache
 
