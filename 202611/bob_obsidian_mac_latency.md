@@ -1,235 +1,218 @@
 ---
 tier: epic
 title: Make Bob operations in Obsidian fast on the 8 GB MacBook
-goal: "Bob gestures in Obsidian on the MacBook stop paying for full-vault rescans,
-  ungated plugin refreshes, subprocess storms, and lock waits: scanning bob commands run
-  several times faster when the cache is warm, one save or note switch no longer
-  triggers whole-vault work, the renderer stays within enforced performance budgets, and
-  background sync and tick no longer hold the shared lock while idle.
+goal: 'Bob gestures in Obsidian on the MacBook stop paying for full-vault rescans,
+  ungated plugin refreshes, subprocess storms, and lock waits: scanning bob commands
+  run several times faster when the cache is warm, one save or note switch no longer
+  triggers whole-vault work, the renderer stays within enforced performance budgets,
+  and background sync and tick no longer hold the shared lock while idle.
 
-  "
+  '
 decisions:
   sync_interval:
     ask: How often should the Mac vault-sync LaunchAgent run?
     choices:
       s60: Every 60 s; other hosts see Mac edits up to about a minute later
-      s120:
-        Every 120 s; least background work, up to about two minutes of cross-host lag
-      watcher: fswatch-driven; syncs ~5 s after a local edit, polls remote every 120 s
+      s120: Every 120 s; least background work, up to about two minutes of cross-host
+        lag
+      watcher: fswatch-driven; syncs ~5 s after a local edit, polls remote every 120
+        s
     default: s60
-    why:
-      Cuts idle git and network work fourfold while keeping cross-host lag near a minute
+    why: Cuts idle git and network work fourfold while keeping cross-host lag near
+      a minute
     answer: s60
   walk_marks_lazy:
-    ask:
-      Record a new decision making hidden-panel walk refresh lazy (refresh on show), and
-      implement it in Mac Capture?
+    ask: Record a new decision making hidden-panel walk refresh lazy (refresh on show),
+      and implement it in Mac Capture?
     memory:
-      - decisions
-      - decisions:idle-capture-mirrors-walk-attention
+    - decisions
+    - decisions:idle-capture-mirrors-walk-attention
     default: false
     answer: true
 phases:
-  - id: bench-clock
-    title: Scan benchmark harness and the DATE=gdate clock fix
-    depends_on: []
-    size: medium
-    description:
-      "bench-clock: add a stdlib-Python benchmark for read-only scanning bob commands
-      (median/p95, A/B across binaries, DATE=gdate mode), then stop bob spawning a date
-      process per clock read, memoize the configured timezone, and hoist per-item clock
-      reads out of project parsing."
-  - id: mail-observer
-    title: Gate the Gmail receipt refresh and scope the Find-panel observer
-    depends_on: []
-    size: medium
-    description:
-      "mail-observer: in bob-plugins, stop the whole-vault gmail list refresh firing on
-      every save and note switch, collapse its double editor redraw, replace the
-      document-wide MutationObserver in the cabinet absorb editor with a scoped,
-      record-driven, disconnecting one, and strip bare DATE command values from bob
-      spawn environments."
-  - id: mac-dotfiles
-    title: Mac dotfiles for sync cadence, Hammerspoon, and SSH multiplexing
-    depends_on: []
-    size: small
-    description:
-      "mac-dotfiles: in chezmoi, set the vault-sync LaunchAgent cadence per the
-      sync_interval decision with a reload script, slow the Hammerspoon ping to 10 s,
-      run the Hammerspoon pomodoro bob calls without a login shell, and multiplex SSH
-      for the vault's GitHub remote."
-  - id: vault-config
-    title: Audit and apply Obsidian indexer settings in the vault
-    depends_on: []
-    size: medium
-    description:
-      "vault-config: audit, then apply cold-tree exclusions and third-party indexer
-      settings in the vault's tracked .obsidian config (Excluded files, Dataview, Tasks,
-      Metadata Menu, Linter, community and core plugins), remove the stale
-      bob-copy-chips enablement, and report the monster notes for Bryan to decide on."
-  - id: sync-lock
-    title: Lock-free vault-sync precheck and vault git tuning
-    depends_on: []
-    size: medium
-    description:
-      "sync-lock: make bob vault-sync run its read-only work check (recovery markers,
-      git status, ls-remote) before taking bob_sync.lock and exit without the lock when
-      there is no work, re-verifying under the lock otherwise, and idempotently enable
-      the vault repo's untracked cache, commit graph, and macOS fsmonitor."
-  - id: plugins-retire
-    title: Retirement step for renamed or removed Bob plugins
-    depends_on: []
-    size: medium
-    description:
-      "plugins-retire: add a retired-plugins manifest to bob-plugins and teach bob
-      plugins sync to back up and remove stamped retired plugin folders and their
-      community-plugins.json entries, with dry-run preview, additive JSON, and updated
-      help and docs."
-  - id: dedupe-tasks
-    title: One task index per command and aligned task-index exclusions
-    depends_on:
-      - bench-clock
-    size: medium
-    description:
-      "dedupe-tasks: make plan evaluate its NEXT and PENDING lanes against one shared
-      RichTaskIndex, remove the duplicate scan in projects list, and make the Tasks
-      index path walk honor the shared always-excluded note directories."
-  - id: dedupe-notes
-    title: Remove repeated note scans in props, ref list, and gmail list
-    depends_on:
-      - bench-clock
-    size: medium
-    description:
-      "dedupe-notes: make props show resolve roles without a vault-wide record discovery
-      when frontmatter suffices and load its snapshot and capture targets once, merge
-      ref list's three walks, make gmail list read each file once, and parallelize
-      VaultSnapshot loading on the worker_threads pool."
-  - id: cache-core
-    title: Shared incremental vault cache with the Tasks index as first consumer
-    depends_on:
-      - dedupe-tasks
-    size: large
-    description:
-      "cache-core: build one content-keyed per-file fact cache in the bob CLI cache
-      directory (stat inventory, fingerprints, racy-entry rule, versioned namespaces,
-      atomic best-effort writes, BOB_NO_CACHE bypass) and move the Tasks index onto it
-      with differential tests proving cached equals uncached."
-  - id: cache-notes
-    title: Move the remaining scanning commands onto the shared cache
-    depends_on:
-      - cache-core
-      - dedupe-notes
-    size: large
-    description:
-      "cache-notes: extend the cache with note-level fact namespaces (frontmatter and
-      roles, project scan, ref rows, gmail receipts, stats task records, capture
-      targets) and migrate every benchmarked scanning command still well above the
-      stat-walk floor."
-  - id: reconcile-lock
-    title: Shrink reconcile's lock window and make lock waits observable
-    depends_on:
-      - sync-lock
-    size: large
-    description:
-      "reconcile-lock: record lock owner and hold time on bob_sync.lock, make task
-      reconcile plan from a snapshot outside the lock and validate its whole read set
-      under it, and replace full jittered sleeps on lock contention with short polling
-      up to the same deadline."
-  - id: tick-gates
-    title: Dirty-input gates for no-change tick steps
-    depends_on:
-      - cache-core
-      - reconcile-lock
-    size: medium
-    description:
-      "tick-gates: let bob tick skip the projects and tasks steps when their input
-      fingerprint is unchanged and no time boundary they read has passed, with date,
-      config, settings, and a periodic full run invalidating the shortcut, and
-      investigate the no-change refs full scan."
-  - id: perf-harness
-    title: Real-Obsidian profiling harness and plugin performance budgets
-    depends_on: []
-    size: large
-    description:
-      "perf-harness: in bob-plugins, profile real Obsidian under xvfb against a private
-      scratch copy of the vault to attribute gesture cost by plugin, and add bundle-size
-      ceilings and a synthetic-keystroke CPU budget to npm test."
-  - id: plugin-background
-    title: Plugin startup and background work
-    depends_on:
-      - mail-observer
-      - perf-harness
-    size: large
-    description:
-      "plugin-background: fix the relation index's per-chunk publish storm, route all
-      synchronous config.yml reads through one mtime-keyed loader, stop always-on short
-      timers, and defer refresh lanes while a vault write burst (sync or tick) is in
-      progress."
-  - id: plugin-editor
-    title: Editor hot path in the Bob plugins
-    depends_on:
-      - mail-observer
-      - perf-harness
-    size: large
-    description:
-      "plugin-editor: viewport-scope the full-document ViewPlugins, stop rebuilding
-      decorations on pure selection changes, and fold the per-line mark plugins into
-      shared passes, guided by the harness attribution and enforced by its keystroke
-      budget."
-  - id: plugin-gestures
-    title: Dependency gestures and the freshness memo
-    depends_on:
-      - mail-observer
-      - perf-harness
-    size: large
-    description:
-      "plugin-gestures: replace the serial full-vault cachedRead loops in
-      dependency-edit gestures with prefiltered warm candidate notes, and make the
-      freshness memo recompute only files that changed."
-  - id: mac-walks
-    title: Lazy hidden-panel walk refresh in Mac Capture
-    depends_on: []
-    size: medium
-    description:
-      "mac-walks: when walk_marks_lazy is accepted, record the superseding decision and
-      make Mac Capture mark walk attention dirty on vault events while hidden and
-      refresh on show; otherwise close without changes."
-  - id: acceptance
-    title: Before/after acceptance and follow-up triage
-    depends_on:
-      - bench-clock
-      - mail-observer
-      - mac-dotfiles
-      - vault-config
-      - sync-lock
-      - plugins-retire
-      - dedupe-tasks
-      - dedupe-notes
-      - cache-core
-      - cache-notes
-      - reconcile-lock
-      - tick-gates
-      - perf-harness
-      - plugin-background
-      - plugin-editor
-      - plugin-gestures
-      - mac-walks
-    size: small
-    description:
-      "acceptance: rerun the CLI benchmark (released binary vs master build) and the
-      Obsidian harness against their baselines, confirm the vault settings survived Mac
-      Obsidian, and record follow-ups, including whether the deferred daemon option's
-      reopen condition is met."
+- id: bench-clock
+  title: Scan benchmark harness and the DATE=gdate clock fix
+  depends_on: []
+  size: medium
+  description: 'bench-clock: add a stdlib-Python benchmark for read-only scanning
+    bob commands (median/p95, A/B across binaries, DATE=gdate mode), then stop bob
+    spawning a date process per clock read, memoize the configured timezone, and hoist
+    per-item clock reads out of project parsing.'
+- id: mail-observer
+  title: Gate the Gmail receipt refresh and scope the Find-panel observer
+  depends_on: []
+  size: medium
+  description: 'mail-observer: in bob-plugins, stop the whole-vault gmail list refresh
+    firing on every save and note switch, collapse its double editor redraw, replace
+    the document-wide MutationObserver in the cabinet absorb editor with a scoped,
+    record-driven, disconnecting one, and strip bare DATE command values from bob
+    spawn environments.'
+- id: mac-dotfiles
+  title: Mac dotfiles for sync cadence, Hammerspoon, and SSH multiplexing
+  depends_on: []
+  size: small
+  description: 'mac-dotfiles: in chezmoi, set the vault-sync LaunchAgent cadence per
+    the sync_interval decision with a reload script, slow the Hammerspoon ping to
+    10 s, run the Hammerspoon pomodoro bob calls without a login shell, and multiplex
+    SSH for the vault''s GitHub remote.'
+- id: vault-config
+  title: Audit and apply Obsidian indexer settings in the vault
+  depends_on: []
+  size: medium
+  description: 'vault-config: audit, then apply cold-tree exclusions and third-party
+    indexer settings in the vault''s tracked .obsidian config (Excluded files, Dataview,
+    Tasks, Metadata Menu, Linter, community and core plugins), remove the stale bob-copy-chips
+    enablement, and report the monster notes for Bryan to decide on.'
+- id: sync-lock
+  title: Lock-free vault-sync precheck and vault git tuning
+  depends_on: []
+  size: medium
+  description: 'sync-lock: make bob vault-sync run its read-only work check (recovery
+    markers, git status, ls-remote) before taking bob_sync.lock and exit without the
+    lock when there is no work, re-verifying under the lock otherwise, and idempotently
+    enable the vault repo''s untracked cache, commit graph, and macOS fsmonitor.'
+- id: plugins-retire
+  title: Retirement step for renamed or removed Bob plugins
+  depends_on: []
+  size: medium
+  description: 'plugins-retire: add a retired-plugins manifest to bob-plugins and
+    teach bob plugins sync to back up and remove stamped retired plugin folders and
+    their community-plugins.json entries, with dry-run preview, additive JSON, and
+    updated help and docs.'
+- id: dedupe-tasks
+  title: One task index per command and aligned task-index exclusions
+  depends_on:
+  - bench-clock
+  size: medium
+  description: 'dedupe-tasks: make plan evaluate its NEXT and PENDING lanes against
+    one shared RichTaskIndex, remove the duplicate scan in projects list, and make
+    the Tasks index path walk honor the shared always-excluded note directories.'
+- id: dedupe-notes
+  title: Remove repeated note scans in props, ref list, and gmail list
+  depends_on:
+  - bench-clock
+  size: medium
+  description: 'dedupe-notes: make props show resolve roles without a vault-wide record
+    discovery when frontmatter suffices and load its snapshot and capture targets
+    once, merge ref list''s three walks, make gmail list read each file once, and
+    parallelize VaultSnapshot loading on the worker_threads pool.'
+- id: cache-core
+  title: Shared incremental vault cache with the Tasks index as first consumer
+  depends_on:
+  - dedupe-tasks
+  size: large
+  description: 'cache-core: build one content-keyed per-file fact cache in the bob
+    CLI cache directory (stat inventory, fingerprints, racy-entry rule, versioned
+    namespaces, atomic best-effort writes, BOB_NO_CACHE bypass) and move the Tasks
+    index onto it with differential tests proving cached equals uncached.'
+- id: cache-notes
+  title: Move the remaining scanning commands onto the shared cache
+  depends_on:
+  - cache-core
+  - dedupe-notes
+  size: large
+  description: 'cache-notes: extend the cache with note-level fact namespaces (frontmatter
+    and roles, project scan, ref rows, gmail receipts, stats task records, capture
+    targets) and migrate every benchmarked scanning command still well above the stat-walk
+    floor.'
+- id: reconcile-lock
+  title: Shrink reconcile's lock window and make lock waits observable
+  depends_on:
+  - sync-lock
+  size: large
+  description: 'reconcile-lock: record lock owner and hold time on bob_sync.lock,
+    make task reconcile plan from a snapshot outside the lock and validate its whole
+    read set under it, and replace full jittered sleeps on lock contention with short
+    polling up to the same deadline.'
+- id: tick-gates
+  title: Dirty-input gates for no-change tick steps
+  depends_on:
+  - cache-core
+  - reconcile-lock
+  size: medium
+  description: 'tick-gates: let bob tick skip the projects and tasks steps when their
+    input fingerprint is unchanged and no time boundary they read has passed, with
+    date, config, settings, and a periodic full run invalidating the shortcut, and
+    investigate the no-change refs full scan.'
+- id: perf-harness
+  title: Real-Obsidian profiling harness and plugin performance budgets
+  depends_on: []
+  size: large
+  description: 'perf-harness: in bob-plugins, profile real Obsidian under xvfb against
+    a private scratch copy of the vault to attribute gesture cost by plugin, and add
+    bundle-size ceilings and a synthetic-keystroke CPU budget to npm test.'
+- id: plugin-background
+  title: Plugin startup and background work
+  depends_on:
+  - mail-observer
+  - perf-harness
+  size: large
+  description: 'plugin-background: fix the relation index''s per-chunk publish storm,
+    route all synchronous config.yml reads through one mtime-keyed loader, stop always-on
+    short timers, and defer refresh lanes while a vault write burst (sync or tick)
+    is in progress.'
+- id: plugin-editor
+  title: Editor hot path in the Bob plugins
+  depends_on:
+  - mail-observer
+  - perf-harness
+  size: large
+  description: 'plugin-editor: viewport-scope the full-document ViewPlugins, stop
+    rebuilding decorations on pure selection changes, and fold the per-line mark plugins
+    into shared passes, guided by the harness attribution and enforced by its keystroke
+    budget.'
+- id: plugin-gestures
+  title: Dependency gestures and the freshness memo
+  depends_on:
+  - mail-observer
+  - perf-harness
+  size: large
+  description: 'plugin-gestures: replace the serial full-vault cachedRead loops in
+    dependency-edit gestures with prefiltered warm candidate notes, and make the freshness
+    memo recompute only files that changed.'
+- id: mac-walks
+  title: Lazy hidden-panel walk refresh in Mac Capture
+  depends_on: []
+  size: medium
+  description: 'mac-walks: when walk_marks_lazy is accepted, record the superseding
+    decision and make Mac Capture mark walk attention dirty on vault events while
+    hidden and refresh on show; otherwise close without changes.'
+- id: acceptance
+  title: Before/after acceptance and follow-up triage
+  depends_on:
+  - bench-clock
+  - mail-observer
+  - mac-dotfiles
+  - vault-config
+  - sync-lock
+  - plugins-retire
+  - dedupe-tasks
+  - dedupe-notes
+  - cache-core
+  - cache-notes
+  - reconcile-lock
+  - tick-gates
+  - perf-harness
+  - plugin-background
+  - plugin-editor
+  - plugin-gestures
+  - mac-walks
+  size: small
+  description: 'acceptance: rerun the CLI benchmark (released binary vs master build)
+    and the Obsidian harness against their baselines, confirm the vault settings survived
+    Mac Obsidian, and record follow-ups, including whether the deferred daemon option''s
+    reopen condition is met.'
 proposed_by: bbugyi200.athena.1i8
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-11-30 10:21:59
 status: wip
+bead_id: bob-cli-s9
 ---
 
-- **PROMPT:**
-  [prompts/202611/bob_obsidian_mac_latency.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/bob_obsidian_mac_latency.md)
+- **PROMPT:** [prompts/202611/bob_obsidian_mac_latency.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/bob_obsidian_mac_latency.md)
+- **BEAD:** [bob-cli-s9](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s9/README.md)
 
 # Plan: Make Bob operations in Obsidian fast on the 8 GB MacBook
 
