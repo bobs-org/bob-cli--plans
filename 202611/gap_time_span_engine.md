@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Gap Time day-span engine and capture compatibility
-goal:
-  Complete bob-cli-s8.1 with a shared pure interval engine, stable x= behavior,
+goal: Complete bob-cli-s8.1 with a shared pure interval engine, stable x= behavior,
   conformance vectors, and the Gap Time contract.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-s8.1
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-s8.1
-create_time: 2026-11-30 04:18:00
-status: wip
+status: done
 ---
 
 - **PARENT:**
