@@ -1,7 +1,8 @@
 ---
 tier: tale
 title: Capture fresh Next and Ready tasks with %f and %f0
-goal: Complete bob-cli-s3.3 with canonical birth stamps, shared eligibility, additive
+goal:
+  Complete bob-cli-s3.3 with canonical birth stamps, shared eligibility, additive
   output, and grammar 36.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-s3.3
@@ -14,6 +15,11 @@ status: done
   [202611/capture_percent_task_directives.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/capture_percent_task_directives.md)
 - **BEAD:**
   [bob-cli-s3.3](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s3/bob-cli-s3.3.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-s3.3](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-s3.3.md)
+- **COMMITS:**
+  - [4904aca](https://github.com/bobs-org/bob-cli/commit/4904aca6219d8c09851515ff320d9c86f44649c6)
+    — feat(capture): add %f/%f0 fresh task directives
 
 # Capture fresh Next and Ready tasks with `%f` and `%f0`
 
