@@ -1,50 +1,48 @@
 ---
 tier: epic
 title: Ctrl+J moves a close line's inline Work Log entry onto its own bullet
-goal: "In Bob Mac Capture, Ctrl+J at the end of an `x` / `x=` close line that holds one
-  inline Work Log entry moves that entry onto its own `- ` bullet and opens a fresh `- `
-  row, so `x=build3 2 athena agent` becomes `x=build3` / `- 2 athena agent` / `- ` and
-  the draft stays valid. bob computes the edit; the app only applies it.
+goal: 'In Bob Mac Capture, Ctrl+J at the end of an `x` / `x=` close line that holds
+  one inline Work Log entry moves that entry onto its own `- ` bullet and opens a
+  fresh `- ` row, so `x=build3 2 athena agent` becomes `x=build3` / `- 2 athena agent`
+  / `- ` and the draft stays valid. bob computes the edit; the app only applies it.
 
-  "
+  '
 decisions:
   dangling_entry:
-    ask:
-      Should Ctrl+J also move a half-typed entry (`x 2`, `x *`) onto its own bullet,
+    ask: Should Ctrl+J also move a half-typed entry (`x 2`, `x *`) onto its own bullet,
       caret after the number or star?
     default: true
     why: Same gesture and intent; avoids the mixing error a plain `- ` row would cause
     answer: true
 phases:
-  - id: bob_newline_edits
-    title: bob capture-parse reports close-line newline edits
-    depends_on: []
-    size: medium
-    description:
-      "bob_newline_edits: add the additive top-level `newline_edits` array to
-      `capture-parse` JSON. Each entry moves a lone inline Work Log entry on a close or
-      past line onto its own bullet. bob verifies every edit by re-parsing the edited
-      draft. Includes tests, help text, and docs."
-  - id: mac_ctrl_j
-    title: Mac Capture applies newline edits on Ctrl+J
-    depends_on:
-      - bob_newline_edits
-    size: medium
-    description:
-      "mac_ctrl_j: decode `newline_edits` tolerantly, resolve the edit for a collapsed
-      caret against a fresh parse, and apply it as one native Ctrl+J text edit.
-      Otherwise Ctrl+J keeps its current behavior. Includes Swift tests, keyboard docs,
-      and macOS CI."
+- id: bob_newline_edits
+  title: bob capture-parse reports close-line newline edits
+  depends_on: []
+  size: medium
+  description: 'bob_newline_edits: add the additive top-level `newline_edits` array
+    to `capture-parse` JSON. Each entry moves a lone inline Work Log entry on a close
+    or past line onto its own bullet. bob verifies every edit by re-parsing the edited
+    draft. Includes tests, help text, and docs.'
+- id: mac_ctrl_j
+  title: Mac Capture applies newline edits on Ctrl+J
+  depends_on:
+  - bob_newline_edits
+  size: medium
+  description: 'mac_ctrl_j: decode `newline_edits` tolerantly, resolve the edit for
+    a collapsed caret against a fresh parse, and apply it as one native Ctrl+J text
+    edit. Otherwise Ctrl+J keeps its current behavior. Includes Swift tests, keyboard
+    docs, and macOS CI.'
 proposed_by: bbugyi200.apollo.gp.f0.f0
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-11-30 17:12:40
 status: wip
+bead_id: bob-cli-sg
 ---
 
-- **PROMPT:**
-  [prompts/202611/ctrl_j_close_log_bullet.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/ctrl_j_close_log_bullet.md)
+- **PROMPT:** [prompts/202611/ctrl_j_close_log_bullet.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/ctrl_j_close_log_bullet.md)
+- **BEAD:** [bob-cli-sg](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-sg/README.md)
 
 # Plan: Ctrl+J moves a close line's inline Work Log entry onto its own bullet
 
