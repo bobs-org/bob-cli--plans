@@ -1,143 +1,130 @@
 ---
 tier: epic
 title: Closing labels that move dependents
-goal:
-  Let a configured cancel or complete relation label hand the source task's open
+goal: Let a configured cancel or complete relation label hand the source task's open
   dependents to the target before the source closes, record every move on the closed
-  source as a frozen MOVED line, and enable it for superseded by, implemented by, and
-  verified by.
+  source as a frozen MOVED line, and enable it for superseded by, implemented by,
+  and verified by.
 decisions:
   duplicate_of:
     ask: Should `duplicate of` also move dependents in the first enablement?
     default: true
-    why:
-      Research R5 and case D show the same false unblock; a closed canonical target is a
-      no-op
+    why: Research R5 and case D show the same false unblock; a closed canonical target
+      is a no-op
     answer: true
   memory_decision_record:
     ask: Should the plan add the decisions record closing-labels-can-move-dependents?
     memory:
-      - decisions:closing-labels-can-move-dependents
+    - decisions:closing-labels-can-move-dependents
     default: false
     answer: false
   memory_glossary_task_relation:
-    ask:
-      Should the plan update the Task Relation glossary strand for dependents move and
-      MOVED lines?
+    ask: Should the plan update the Task Relation glossary strand for dependents move
+      and MOVED lines?
     memory:
-      - glossary:task-relation
+    - glossary:task-relation
     default: false
     answer: true
 phases:
-  - id: contract
-    title: Docs contract and shared vectors for moving closes
-    size: medium
-    depends_on: []
-    description:
-      "contract: write the §23 Moving dependents contract, amend CL2/CL4/CP2/CP4, §4
-      slots, §19 M2, §21 ML2, the dependency registry and §14 MOVED grammar, config and
-      JSON references, and author tests/fixtures/dependent_moves/vectors.json plus
-      README."
-  - id: config
-    title: Long-form close labels in Rust config and label surfaces
-    size: medium
-    depends_on:
-      - contract
-    description:
-      "config: parse string-or-mapping entries with dependents free|move, expose
-      DependentsPolicy, and emit moves_dependents on relations list, capture-complete
-      rows, and capture-parse spans, passing the config vectors."
-  - id: moved-line
-    title: MOVED managed line in Rust grammar and registry
-    size: medium
-    depends_on:
-      - contract
-    description:
-      "moved-line: add the frozen 🧱 MOVED line parser, formatter, and slot; join it to
-      the managed-line registry so Task Link, tree-close, mentions, drawer, tidy, slot,
-      and rebasing code treat it like BLOCKS; pass moved_line vectors and MC rows."
-  - id: planner
-    title: Shared dependent-move planner extracted from task merge
-    size: large
-    depends_on:
-      - moved-line
-    description:
-      "planner: extract merge's dependent re-pointer into src/native/dependent_moves
-      with cycle and missing-id policy knobs, add stay-and-free fates, target
-      eligibility, fan-out, and MOVED records; keep bob task merge byte-identical; pass
-      rule vectors."
-  - id: capture
-    title: Capture composes moving closes before cancel and complete
-    size: large
-    depends_on:
-      - config
-      - planner
-    description:
-      "capture: run the planner for moving closing edges before the cancel and complete
-      writers in one staged batch, report dependents rows and copy in JSON and human
-      output, add the capture-complete estimate, and prove the six invariants."
-  - id: relate
-    title: bob task relate explicit relation gesture command
-    size: large
-    depends_on:
-      - capture
-    description:
-      "relate: add bob task relate with the merge shell (lock, sync, retry, guarded
-      writes, one commit, dry-run parity) reusing capture's relation and close
-      composition byte-for-byte, with pull-in picks, JSON, docs, and completion."
-  - id: mac
-    title: Mac Capture presents moving closes
-    size: small
-    depends_on:
-      - capture
-    description:
-      "mac: decode moves_dependents and dependents rows tolerantly, add the
-      moves-dependents capsule and badge, render bob's moved and stayed rows and
-      submit-hint suffix, regenerate fixtures from a real bob, and gate on macOS CI."
-  - id: plugins-lines
-    title: MOVED line across Obsidian recognisers and chips
-    size: medium
-    depends_on:
-      - contract
-    description:
-      "plugins-lines: teach every JS managed-line recogniser and twin about MOVED,
-      exempt it from mentions and Task Link scans, render the frozen moved chip in Live
-      Preview and Reading view, add the reopen-notice clause, and copy moved_line
-      vectors."
-  - id: plugins-nav
-    title: Obsidian config, cue, and bob task relate delegation
-    size: large
-    depends_on:
-      - relate
-      - plugins-lines
-    description:
-      "plugins-nav: parse long-form labels in nav and cycler, show moves-dependents row
-      meta and consequence strip, and delegate moving closes through a new ledger
-      api.taskRelate with preview, offers, guarded undo, walk settle, and mobile
-      refusal."
-  - id: enable
-    title: Enable moving labels in chezmoi and verify end to end
-    size: small
-    depends_on:
-      - capture
-      - relate
-      - mac
-      - plugins-lines
-      - plugins-nav
-    description:
-      "enable: after every surface ships, switch superseded by, implemented by, verified
-      by (and duplicate of when accepted) to dependents: move in chezmoi, apply it,
-      verify each surface on a scratch vault, and land accepted memory changes."
+- id: contract
+  title: Docs contract and shared vectors for moving closes
+  size: medium
+  depends_on: []
+  description: 'contract: write the §23 Moving dependents contract, amend CL2/CL4/CP2/CP4,
+    §4 slots, §19 M2, §21 ML2, the dependency registry and §14 MOVED grammar, config
+    and JSON references, and author tests/fixtures/dependent_moves/vectors.json plus
+    README.'
+- id: config
+  title: Long-form close labels in Rust config and label surfaces
+  size: medium
+  depends_on:
+  - contract
+  description: 'config: parse string-or-mapping entries with dependents free|move,
+    expose DependentsPolicy, and emit moves_dependents on relations list, capture-complete
+    rows, and capture-parse spans, passing the config vectors.'
+- id: moved-line
+  title: MOVED managed line in Rust grammar and registry
+  size: medium
+  depends_on:
+  - contract
+  description: 'moved-line: add the frozen 🧱 MOVED line parser, formatter, and slot;
+    join it to the managed-line registry so Task Link, tree-close, mentions, drawer,
+    tidy, slot, and rebasing code treat it like BLOCKS; pass moved_line vectors and
+    MC rows.'
+- id: planner
+  title: Shared dependent-move planner extracted from task merge
+  size: large
+  depends_on:
+  - moved-line
+  description: 'planner: extract merge''s dependent re-pointer into src/native/dependent_moves
+    with cycle and missing-id policy knobs, add stay-and-free fates, target eligibility,
+    fan-out, and MOVED records; keep bob task merge byte-identical; pass rule vectors.'
+- id: capture
+  title: Capture composes moving closes before cancel and complete
+  size: large
+  depends_on:
+  - config
+  - planner
+  description: 'capture: run the planner for moving closing edges before the cancel
+    and complete writers in one staged batch, report dependents rows and copy in JSON
+    and human output, add the capture-complete estimate, and prove the six invariants.'
+- id: relate
+  title: bob task relate explicit relation gesture command
+  size: large
+  depends_on:
+  - capture
+  description: 'relate: add bob task relate with the merge shell (lock, sync, retry,
+    guarded writes, one commit, dry-run parity) reusing capture''s relation and close
+    composition byte-for-byte, with pull-in picks, JSON, docs, and completion.'
+- id: mac
+  title: Mac Capture presents moving closes
+  size: small
+  depends_on:
+  - capture
+  description: 'mac: decode moves_dependents and dependents rows tolerantly, add the
+    moves-dependents capsule and badge, render bob''s moved and stayed rows and submit-hint
+    suffix, regenerate fixtures from a real bob, and gate on macOS CI.'
+- id: plugins-lines
+  title: MOVED line across Obsidian recognisers and chips
+  size: medium
+  depends_on:
+  - contract
+  description: 'plugins-lines: teach every JS managed-line recogniser and twin about
+    MOVED, exempt it from mentions and Task Link scans, render the frozen moved chip
+    in Live Preview and Reading view, add the reopen-notice clause, and copy moved_line
+    vectors.'
+- id: plugins-nav
+  title: Obsidian config, cue, and bob task relate delegation
+  size: large
+  depends_on:
+  - relate
+  - plugins-lines
+  description: 'plugins-nav: parse long-form labels in nav and cycler, show moves-dependents
+    row meta and consequence strip, and delegate moving closes through a new ledger
+    api.taskRelate with preview, offers, guarded undo, walk settle, and mobile refusal.'
+- id: enable
+  title: Enable moving labels in chezmoi and verify end to end
+  size: small
+  depends_on:
+  - capture
+  - relate
+  - mac
+  - plugins-lines
+  - plugins-nav
+  description: 'enable: after every surface ships, switch superseded by, implemented
+    by, verified by (and duplicate of when accepted) to dependents: move in chezmoi,
+    apply it, verify each surface on a scratch vault, and land accepted memory changes.'
 proposed_by: bbugyi200.athena.1ic
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-11-30 13:04:32
 status: wip
+bead_id: bob-cli-sd
 ---
 
-- **PROMPT:**
-  [prompts/202611/closing_labels_move_dependents.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/closing_labels_move_dependents.md)
+- **PROMPT:** [prompts/202611/closing_labels_move_dependents.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/closing_labels_move_dependents.md)
+- **BEAD:** [bob-cli-sd](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-sd/README.md)
 
 # Closing labels that move dependents
 
