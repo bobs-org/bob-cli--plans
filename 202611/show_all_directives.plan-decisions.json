@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "inapplicable_rows",
+      "kind": "choice",
+      "ask": "Should the `%` menu also list directives that cannot apply to the current line, as disabled teaching rows?",
+      "why": "The bug is a clipped viewport; Bob already sends every applicable row by tested design",
+      "choices": [
+        {
+          "key": "hide",
+          "label": "Mac sizing fix plus bob-cli docs; a task line shows 8 rows, a bare-URL item 4"
+        },
+        {
+          "key": "teach",
+          "label": "Bob also returns all nine rows, disabling the inapplicable ones; adds Rust, tests, docs"
+        }
+      ],
+      "default": "hide",
+      "effective_default": "hide",
+      "requested_verified": false
+    }
+  ]
+}
