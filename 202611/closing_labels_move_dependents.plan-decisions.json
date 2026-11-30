@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "duplicate_of",
+      "kind": "toggle",
+      "ask": "Should `duplicate of` also move dependents in the first enablement?",
+      "why": "Research R5 and case D show the same false unblock; a closed canonical target is a no-op",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "memory_decision_record",
+      "kind": "toggle",
+      "ask": "Should the plan add the decisions record closing-labels-can-move-dependents?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:closing-labels-can-move-dependents"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:closing-labels-can-move-dependents",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/closing-labels-can-move-dependents.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "memory_glossary_task_relation",
+      "kind": "toggle",
+      "ask": "Should the plan update the Task Relation glossary strand for dependents move and MOVED lines?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "glossary:task-relation"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "glossary:task-relation",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Task Relation",
+            "Capture",
+            "Pomodoro",
+            "Task Link",
+            "Task Freshness",
+            "Task Successor",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Snoozed Task",
+            "Walker Footer",
+            "Task Type",
+            "Keep Streak",
+            "Area Note",
+            "Root Parent",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip"
+          ]
+        }
+      ]
+    }
+  ]
+}
