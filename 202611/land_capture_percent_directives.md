@@ -2,10 +2,11 @@
 tier: tale
 size: medium
 title: Finish and land bob-cli-s3 — the `%` task-directive gaps the land review found
-goal: Close the last gaps in epic bob-cli-s3 and close it. Bare `%` shows the Task
-  group on new-task drafts. The `%z` time picker works on new tasks. No user-facing
-  copy, help text, or doc page still teaches `s:` / `z:` / `$` as live syntax or reports
-  a stale grammar revision.
+goal:
+  Close the last gaps in epic bob-cli-s3 and close it. Bare `%` shows the Task group on
+  new-task drafts. The `%z` time picker works on new tasks. No user-facing copy, help
+  text, or doc page still teaches `s:` / `z:` / `$` as live syntax or reports a stale
+  grammar revision.
 proposed_by: bbugyi200.apollo.bob-cli-s3.land
 proposed_with: claude/opus
 bead: bob-cli-s3
@@ -16,6 +17,11 @@ status: done
   [202611/capture_percent_task_directives.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/capture_percent_task_directives.md)
 - **BEAD:**
   [bob-cli-s3](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s3/README.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-s3.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-s3.land.md)
+- **COMMITS:**
+  - [cdd2b8f](https://github.com/bobs-org/bob-cli/commit/cdd2b8f601cac69be1bc96313192f087acaef99e)
+    — fix(capture): offer Task % directives on new-task drafts
 
 # Plan: finish and land bob-cli-s3 (`%` task directives)
 
