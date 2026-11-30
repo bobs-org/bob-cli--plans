@@ -1,200 +1,177 @@
 ---
 tier: epic
-title: "Gap Time: see and shrink the untracked time inside each day"
-goal: "Every day's untracked time — the minutes between the first Pomodoro's start and
-  the last one's end that no session covers — becomes Gap Time: one bob-computed,
+title: 'Gap Time: see and shrink the untracked time inside each day'
+goal: 'Every day''s untracked time — the minutes between the first Pomodoro''s start
+  and the last one''s end that no session covers — becomes Gap Time: one bob-computed,
   read-only measure with a live open gap, painted as the same calm day ribbon (sessions
-  as beads, gaps as bare thread) in the Day Strip, period Stats Strips, the Stats Dash,
-  the capture panel's idle view, and the menu bar; every gap carries a clock-pinned x=
-  fill token that records the whole gap in one capture, so tracked time can actually
+  as beads, gaps as bare thread) in the Day Strip, period Stats Strips, the Stats
+  Dash, the capture panel''s idle view, and the menu bar; every gap carries a clock-pinned
+  x= fill token that records the whole gap in one capture, so tracked time can actually
   rise.
 
-  "
+  '
 decisions:
   offclock_fills:
     ask: How should an x= gap fill land on the off-clock clock?
     choices:
-      links:
-        Only by linking an existing off-clock task; the counted-links rule stays the one
-        clock rule
-      marker:
-        Links, plus a task-free off-clock marker on x= fills; reopens two accepted clock
-        decisions
+      links: Only by linking an existing off-clock task; the counted-links rule stays
+        the one clock rule
+      marker: Links, plus a task-free off-clock marker on x= fills; reopens two accepted
+        clock decisions
     default: links
-    why:
-      love.md already holds off-clock tasks, so one link keeps root attribution and the
-      rule intact
+    why: love.md already holds off-clock tasks, so one link keeps root attribution
+      and the rule intact
     answer: links
   memory_gap_time_term:
-    ask:
-      Should a new Gap Time glossary strand define untracked time, keeping it as an
-      alias?
+    ask: Should a new Gap Time glossary strand define untracked time, keeping it as
+      an alias?
     memory:
-      - glossary:gap-time
+    - glossary:gap-time
     default: true
-    requested:
-      As a part of this change, we should add an excellent new glossary term for
-      "untracked time".
+    requested: As a part of this change, we should add an excellent new glossary term
+      for "untracked time".
     answer: true
   memory_surface_strands:
-    ask:
-      Should the Day Strip, Stats Strip, menu bar, and Off-Clock strands describe their
-      shipped Gap Time behavior?
+    ask: Should the Day Strip, Stats Strip, menu bar, and Off-Clock strands describe
+      their shipped Gap Time behavior?
     memory:
-      - glossary:day-strip
-      - glossary:stats-strip
-      - glossary:mac-menu-bar-pomodoro-indicator
-      - glossary:off-clock-pomodoro
+    - glossary:day-strip
+    - glossary:stats-strip
+    - glossary:mac-menu-bar-pomodoro-indicator
+    - glossary:off-clock-pomodoro
     default: true
     corrects: five facts (Worked, Reviewed, Done, Created, Review closed)
     answer: true
   memory_gap_time_records:
-    ask:
-      Should the epic file the four Gap Time decision records and mark the records they
-      partly supersede?
+    ask: Should the epic file the four Gap Time decision records and mark the records
+      they partly supersede?
     memory:
-      - decisions:gap-time-is-read-from-the-ledger
-      - decisions:idle-capture-shows-the-day-ribbon
-      - decisions:idle-capture-shows-ledger-agenda
-      - decisions:gap-fill-tokens-pin-the-clock
-      - decisions:settled-events-fill-their-buffers
-      - decisions:ended-off-clock-events-settle
+    - decisions:gap-time-is-read-from-the-ledger
+    - decisions:idle-capture-shows-the-day-ribbon
+    - decisions:idle-capture-shows-ledger-agenda
+    - decisions:gap-fill-tokens-pin-the-clock
+    - decisions:settled-events-fill-their-buffers
+    - decisions:ended-off-clock-events-settle
     default: false
     answer: true
 phases:
-  - id: span-engine
-    title:
-      "bob-cli: the pure day-span engine, shared interval primitive, vectors, and the
-      Gap Time contract"
-    depends_on: []
-    size: large
-    description:
-      "span-engine: build src/native/day_span (settled and live views, union math,
-      ranked gaps, warnings), share one session-interval parser, rebase Timeline::build
-      on the engine with byte-identical x= behavior, pin it in conformance vectors, and
-      write docs/gap-time.md."
-  - id: settle-buffers
-    title: "bob-cli: settled off-clock events occupy their buffered span"
-    depends_on: []
-    size: small
-    description:
-      "settle-buffers: make reconcile settle ended off-clock Event Tasks on the
-      [buffer::] span instead of the bare meeting span, so travel and prep stop leaving
-      phantom gaps."
-  - id: clock-pin-fills
-    title:
-      "bob-cli: x= clock pins (~HHMM), whole-gap picker rows, fill tokens, and off-clock
-      fills"
-    depends_on:
-      - span-engine
-    size: large
-    description:
-      "clock-pin-fills: turn the reserved four-digit x= suffix into a clock pin whose
-      untyped form fills the whole gap, add whole-gap picker rows, emit fill tokens from
-      the engine, stop pinned fills from consuming placeholders, and make off-clock
-      fills one gesture."
-  - id: stats-gap-time
-    title:
-      "bob-cli: span metric kind (gaps, coverage), day_spans JSON, and the open-past-row
-      lint"
-    depends_on:
-      - clock-pin-fills
-    size: large
-    description:
-      "stats-gap-time: index open timed rows, add the span kind with gaps and coverage
-      built-ins plus gap-size and hour parts, emit bounded per-day day_spans and a
-      window gap_time summary, and lint forgotten open rows."
-  - id: agenda-gap-time
-    title: "bob-cli: day_span on capture-pomodoros --tasks and bob pomodoro --gaps"
-    depends_on:
-      - clock-pin-fills
-    size: medium
-    description:
-      "agenda-gap-time: add the live day_span block to the idle agenda JSON on the
-      lightweight daily path, a colored text ribbon to its human output, and the opt-in
-      [GAPS] idle-line token."
-  - id: periods-gap-time
-    title:
-      "bob-cli: Gaps period fact, pooled coverage, When chart data, briefs, and
-      cross-surface parity"
-    depends_on:
-      - stats-gap-time
-      - agenda-gap-time
-    size: large
-    description:
-      "periods-gap-time: append gaps to the period facts with a pooled coverage hint,
-      emit charts.when (week weave rows, child span columns), feed gaps to periods
-      brief, and prove every surface reports the same settled totals."
-  - id: day-strip-ribbon
-    title: "bob-plugins: Day Strip GAPS fact, live day ribbon, and click-to-copy fills"
-    depends_on:
-      - stats-gap-time
-    size: large
-    description:
-      "day-strip-ribbon: add the sixth GAPS fact with its open-gap hint and a shared
-      day-ribbon renderer lane with a minute now tick, tooltips, keyboard access,
-      copy-on-click fills, a toggle, and updated height budgets."
-  - id: period-strip-when
-    title: "bob-plugins: period Gaps fact, coverage hint, and the When chart view"
-    depends_on:
-      - periods-gap-time
-      - day-strip-ribbon
-    size: large
-    description:
-      "period-strip-when: paint the Gaps fact and pooled coverage hint, and add When to
-      the chart switch: a seven-day weave on weeks and tracked-over-span columns on
-      quarters, years, and all time."
-  - id: stats-dash-gap-time
-    title:
-      "bob-plugins: Stats Dash coverage and gaps tiles, span bars, Gap time panels, and
-      overview opt-in"
-    depends_on:
-      - period-strip-when
-    size: large
-    description:
-      "stats-dash-gap-time: render the ratio and minutes tiles, a span-bar focus chart,
-      a pinned-day Gap time panel with ribbon and repair list, gap-size and hour-profile
-      window panels, and opt Bryan's overview in."
-  - id: mac-day-ribbon
-    title: "bob-mac-capture: the idle agenda day ribbon row"
-    depends_on:
-      - agenda-gap-time
-    size: large
-    description:
-      "mac-day-ribbon: decode day_span, draw one fixed ribbon row under the title with
-      right-aligned totals and an open-gap hint, tick it each minute, fold it to text,
-      speak bob's summary, and land it green on exact-SHA macOS CI."
-  - id: menu-bar-gaps
-    title: "chezmoi: Hammerspoon Gap Time lines and a truthful phi anchor"
-    depends_on:
-      - agenda-gap-time
-    size: medium
-    description:
-      "menu-bar-gaps: request and parse the [GAPS] token with fallbacks, add Gap Time
-      tooltip and dropdown lines, anchor the phi reminder to bob's last end, and update
-      the README spec."
-  - id: gap-time-memory
-    title: "memory: Gap Time glossary strand, strand corrections, and decision records"
-    depends_on:
-      - settle-buffers
-      - stats-dash-gap-time
-      - mac-day-ribbon
-      - menu-bar-gaps
-    size: small
-    description:
-      "gap-time-memory: write the Gap Time strand, correct the surface strands to what
-      shipped, file the decision records only if approved, and republish with sase
-      memory init."
+- id: span-engine
+  title: 'bob-cli: the pure day-span engine, shared interval primitive, vectors, and
+    the Gap Time contract'
+  depends_on: []
+  size: large
+  description: 'span-engine: build src/native/day_span (settled and live views, union
+    math, ranked gaps, warnings), share one session-interval parser, rebase Timeline::build
+    on the engine with byte-identical x= behavior, pin it in conformance vectors,
+    and write docs/gap-time.md.'
+- id: settle-buffers
+  title: 'bob-cli: settled off-clock events occupy their buffered span'
+  depends_on: []
+  size: small
+  description: 'settle-buffers: make reconcile settle ended off-clock Event Tasks
+    on the [buffer::] span instead of the bare meeting span, so travel and prep stop
+    leaving phantom gaps.'
+- id: clock-pin-fills
+  title: 'bob-cli: x= clock pins (~HHMM), whole-gap picker rows, fill tokens, and
+    off-clock fills'
+  depends_on:
+  - span-engine
+  size: large
+  description: 'clock-pin-fills: turn the reserved four-digit x= suffix into a clock
+    pin whose untyped form fills the whole gap, add whole-gap picker rows, emit fill
+    tokens from the engine, stop pinned fills from consuming placeholders, and make
+    off-clock fills one gesture.'
+- id: stats-gap-time
+  title: 'bob-cli: span metric kind (gaps, coverage), day_spans JSON, and the open-past-row
+    lint'
+  depends_on:
+  - clock-pin-fills
+  size: large
+  description: 'stats-gap-time: index open timed rows, add the span kind with gaps
+    and coverage built-ins plus gap-size and hour parts, emit bounded per-day day_spans
+    and a window gap_time summary, and lint forgotten open rows.'
+- id: agenda-gap-time
+  title: 'bob-cli: day_span on capture-pomodoros --tasks and bob pomodoro --gaps'
+  depends_on:
+  - clock-pin-fills
+  size: medium
+  description: 'agenda-gap-time: add the live day_span block to the idle agenda JSON
+    on the lightweight daily path, a colored text ribbon to its human output, and
+    the opt-in [GAPS] idle-line token.'
+- id: periods-gap-time
+  title: 'bob-cli: Gaps period fact, pooled coverage, When chart data, briefs, and
+    cross-surface parity'
+  depends_on:
+  - stats-gap-time
+  - agenda-gap-time
+  size: large
+  description: 'periods-gap-time: append gaps to the period facts with a pooled coverage
+    hint, emit charts.when (week weave rows, child span columns), feed gaps to periods
+    brief, and prove every surface reports the same settled totals.'
+- id: day-strip-ribbon
+  title: 'bob-plugins: Day Strip GAPS fact, live day ribbon, and click-to-copy fills'
+  depends_on:
+  - stats-gap-time
+  size: large
+  description: 'day-strip-ribbon: add the sixth GAPS fact with its open-gap hint and
+    a shared day-ribbon renderer lane with a minute now tick, tooltips, keyboard access,
+    copy-on-click fills, a toggle, and updated height budgets.'
+- id: period-strip-when
+  title: 'bob-plugins: period Gaps fact, coverage hint, and the When chart view'
+  depends_on:
+  - periods-gap-time
+  - day-strip-ribbon
+  size: large
+  description: 'period-strip-when: paint the Gaps fact and pooled coverage hint, and
+    add When to the chart switch: a seven-day weave on weeks and tracked-over-span
+    columns on quarters, years, and all time.'
+- id: stats-dash-gap-time
+  title: 'bob-plugins: Stats Dash coverage and gaps tiles, span bars, Gap time panels,
+    and overview opt-in'
+  depends_on:
+  - period-strip-when
+  size: large
+  description: 'stats-dash-gap-time: render the ratio and minutes tiles, a span-bar
+    focus chart, a pinned-day Gap time panel with ribbon and repair list, gap-size
+    and hour-profile window panels, and opt Bryan''s overview in.'
+- id: mac-day-ribbon
+  title: 'bob-mac-capture: the idle agenda day ribbon row'
+  depends_on:
+  - agenda-gap-time
+  size: large
+  description: 'mac-day-ribbon: decode day_span, draw one fixed ribbon row under the
+    title with right-aligned totals and an open-gap hint, tick it each minute, fold
+    it to text, speak bob''s summary, and land it green on exact-SHA macOS CI.'
+- id: menu-bar-gaps
+  title: 'chezmoi: Hammerspoon Gap Time lines and a truthful phi anchor'
+  depends_on:
+  - agenda-gap-time
+  size: medium
+  description: 'menu-bar-gaps: request and parse the [GAPS] token with fallbacks,
+    add Gap Time tooltip and dropdown lines, anchor the phi reminder to bob''s last
+    end, and update the README spec.'
+- id: gap-time-memory
+  title: 'memory: Gap Time glossary strand, strand corrections, and decision records'
+  depends_on:
+  - settle-buffers
+  - stats-dash-gap-time
+  - mac-day-ribbon
+  - menu-bar-gaps
+  size: small
+  description: 'gap-time-memory: write the Gap Time strand, correct the surface strands
+    to what shipped, file the decision records only if approved, and republish with
+    sase memory init.'
 proposed_by: bbugyi200.apollo.research.6u.linker.w0
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-11-30 04:07:01
 status: wip
+bead_id: bob-cli-s8
 ---
 
-- **PROMPT:**
-  [prompts/202611/gap_time.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/gap_time.md)
+- **PROMPT:** [prompts/202611/gap_time.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202611/gap_time.md)
+- **BEAD:** [bob-cli-s8](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s8/README.md)
 
 # Gap Time: see and shrink the untracked time inside each day
 
