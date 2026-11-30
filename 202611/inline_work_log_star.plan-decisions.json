@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "inline_dot_alias",
+      "kind": "toggle",
+      "ask": "Should typing `.` right after the close on its own line (`x .`) also become `*`?",
+      "why": "The `.` alias exists so a star never needs Shift; the inline form would still need it.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "mac_star_pending_row",
+      "kind": "choice",
+      "ask": "How should Bob Mac Capture's misleading pending row for a dangling star (`x *`, `- *`) be handled?",
+      "why": "The bug predates this change (`- *` shows it), and Swift adds a macOS CI gate.",
+      "choices": [
+        {
+          "key": "bead",
+          "label": "File a follow-up task bead; this plan changes no Swift"
+        },
+        {
+          "key": "fix",
+          "label": "Fix it here with a small Swift change and tests, gated on the macOS CI run"
+        }
+      ],
+      "default": "bead",
+      "effective_default": "bead",
+      "requested_verified": false
+    },
+    {
+      "id": "glossary_capture_alias",
+      "kind": "toggle",
+      "ask": "Update the glossary `capture-alias` strand to list the inline `x .` \u2192 `x *` alias?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:capture-alias"
+        ]
+      },
+      "corrects": "only where that sigil would act at the caret by opening its picker, filling a close slot, or starting a Work Log star bullet.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:capture-alias",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capture Alias",
+            "Capture",
+            "Work Log",
+            "Task Link",
+            "Task Type",
+            "Pomodoro",
+            "Keep Streak",
+            "Task Relation",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Task Freshness",
+            "Task Successor",
+            "Area Note",
+            "Root Parent",
+            "Snoozed Task",
+            "Walker Footer",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip"
+          ]
+        }
+      ]
+    }
+  ]
+}
