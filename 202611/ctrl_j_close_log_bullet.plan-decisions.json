@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "dangling_entry",
+      "kind": "toggle",
+      "ask": "Should Ctrl+J also move a half-typed entry (`x 2`, `x *`) onto its own bullet, caret after the number or star?",
+      "why": "Same gesture and intent; avoids the mixing error a plain `- ` row would cause",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
