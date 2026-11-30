@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "enforce_in_sync",
+      "kind": "choice",
+      "ask": "Should bob projects sync also insert the blank line in every project note, backfilling existing notes?",
+      "why": "The task says \"always\", and sync already owns ^prj hygiene every 15 minutes.",
+      "choices": [
+        {
+          "key": "enforce",
+          "label": "Sync spaces the ~86 existing notes on its next tick and repairs any future drift"
+        },
+        {
+          "key": "template_only",
+          "label": "Only new notes are born spaced; the ~86 existing notes stay flush until hand-edited"
+        }
+      ],
+      "default": "enforce",
+      "effective_default": "enforce",
+      "requested_verified": false
+    }
+  ]
+}
