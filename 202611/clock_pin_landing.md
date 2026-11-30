@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Finish linked-fill acceptance and close the clock-pin epic
-goal: Verify linked past recordings, correct their contract, and close bob-cli-s8.3.1
-  and parent phase bob-cli-s8.3.
+goal:
+  Verify linked past recordings, correct their contract, and close bob-cli-s8.3.1 and
+  parent phase bob-cli-s8.3.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-s8.3.1.land
 proposed_with: codex/gpt-6-astra
@@ -14,6 +15,11 @@ status: done
   [202611/clock_pin_fills.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/clock_pin_fills.md)
 - **BEAD:**
   [bob-cli-s8.3.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s8/bob-cli-s8.3.1.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-s8.3.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-s8.3.1.land.md)
+- **COMMITS:**
+  - [37395b5](https://github.com/bobs-org/bob-cli--plans/commit/37395b50d0f3680181cf4b92b6cf8278a1ec2f19)
+    — docs(plans): mark clock-pin fill plan complete
 
 # Finish clock-pinned fill acceptance and land bob-cli-s8.3.1
 
