@@ -2,16 +2,14 @@
 tier: tale
 size: medium
 title: Finish and land bob-cli-s3 — the `%` task-directive gaps the land review found
-goal:
-  Close the last gaps in epic bob-cli-s3 and close it. Bare `%` shows the Task group on
-  new-task drafts. The `%z` time picker works on new tasks. No user-facing copy, help
-  text, or doc page still teaches `s:` / `z:` / `$` as live syntax or reports a stale
-  grammar revision.
+goal: Close the last gaps in epic bob-cli-s3 and close it. Bare `%` shows the Task
+  group on new-task drafts. The `%z` time picker works on new tasks. No user-facing
+  copy, help text, or doc page still teaches `s:` / `z:` / `$` as live syntax or reports
+  a stale grammar revision.
 proposed_by: bbugyi200.apollo.bob-cli-s3.land
 proposed_with: claude/opus
 bead: bob-cli-s3
-create_time: 2026-11-30 01:04:13
-status: wip
+status: done
 ---
 
 - **PARENT:**
