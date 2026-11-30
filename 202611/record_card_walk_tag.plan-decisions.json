@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "surfaces",
+      "kind": "choice",
+      "ask": "Should the walk tag also mark the walk field in the Record Card editor (=) and the album's Schema rows?",
+      "why": "A mark only teaches if it means the same thing everywhere a field is listed",
+      "choices": [
+        {
+          "key": "family",
+          "label": "Mark it on the card, the = editor, and album Schema rows; one mark means one thing everywhere"
+        },
+        {
+          "key": "card",
+          "label": "Mark it on the record card only; smaller change, editor and album schema stay as today"
+        }
+      ],
+      "default": "family",
+      "effective_default": "family",
+      "requested_verified": false
+    }
+  ]
+}
