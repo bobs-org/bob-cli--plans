@@ -1,7 +1,8 @@
 ---
 tier: tale
 title: Gap Time day-span engine and capture compatibility
-goal: Complete bob-cli-s8.1 with a shared pure interval engine, stable x= behavior,
+goal:
+  Complete bob-cli-s8.1 with a shared pure interval engine, stable x= behavior,
   conformance vectors, and the Gap Time contract.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-s8.1
@@ -14,6 +15,11 @@ status: done
   [202611/gap_time.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/gap_time.md)
 - **BEAD:**
   [bob-cli-s8.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s8/bob-cli-s8.1.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-s8.1](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-s8.1.md)
+- **COMMITS:**
+  - [56e7e16](https://github.com/bobs-org/bob-cli/commit/56e7e161261d0cde8296e49690c86b09e4fe8c54)
+    — feat(day-span): add pure Gap Time engine, conformance vectors, and contract
 
 # Gap Time: pure day-span engine and capture compatibility
 
