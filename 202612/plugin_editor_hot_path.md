@@ -1,95 +1,87 @@
 ---
 tier: epic
 title: Bound Bob plugin work during editing
-goal:
-  Bob editor updates reuse document facts, render visible marks incrementally, and meet
-  tighter measured CPU budgets without changing appearance or behavior.
+goal: Bob editor updates reuse document facts, render visible marks incrementally,
+  and meet tighter measured CPU budgets without changing appearance or behavior.
 phases:
-  - id: editor-core
-    title: Shared editor facts and incremental decoration support
-    size: medium
-    depends_on: []
-    description:
-      "editor-core: establish shared visible-line facts, document-fact caching,
-      selection invalidation, and meaningful CPU/correctness probes without changing
-      feature semantics."
-  - id: daily-context
-    title: Bound daily-note and mail decoration work
-    size: medium
-    depends_on:
-      - editor-core
-    description:
-      "daily-context: migrate calendar, Pomodoro theme/home, ledger type, mail receipt,
-      Gmail hint, and no-reply renderers to cached context and incremental visible
-      decorations."
-  - id: task-structure
-    title: Bound requirement, drawer, anatomy, and bank marks
-    size: medium
-    depends_on:
-      - editor-core
-    description:
-      "task-structure: reuse structural document facts and line indexes for requirement,
-      drawer, anatomy, and bank renderers, preserving ownership and selection reveal."
-  - id: task-marks
-    title: Share task-line mark scans and selection updates
-    size: medium
-    depends_on:
-      - editor-core
-    description:
-      "task-marks: move freshness, priority, date, task tag/theme, root, progress,
-      unblocked, Today, and snooze mark providers onto shared visible-line facts and
-      bounded invalidation."
-  - id: link-marks
-    title: Share dependency and link mark scans
-    size: medium
-    depends_on:
-      - editor-core
-    description:
-      "link-marks: migrate dependency, BLOCKS, relation, block-fold, task-link, frees,
-      off-clock, and keep-moving marks to shared facts while preserving all refresh
-      effects and interactions."
-  - id: chips
-    title: Cache chip context and update only affected spans
-    size: medium
-    depends_on:
-      - editor-core
-    description:
-      "chips: remove repeated full-note fence scans and selection rebuilds from
-      bob-chips Live Preview, preserving copy/run payloads and authoring behavior."
-  - id: card-hosts
-    title: Audit card hosts and remaining editor extensions
-    size: medium
-    depends_on:
-      - editor-core
-    description:
-      "card-hosts: bound the remaining card, catalog, heading, banner, and editor-host
-      parsing paths; document necessary whole-document work and preserve layout
-      ownership."
-  - id: editor-acceptance
-    title: Verify editor parity and tighten measured budgets
-    size: medium
-    depends_on:
-      - daily-context
-      - task-structure
-      - task-marks
-      - link-marks
-      - chips
-      - card-hosts
-    description:
-      "editor-acceptance: integrate coverage, prove viewport and selection correctness
-      in real Obsidian, publish before/after measurements, lower CPU and bundle
-      ceilings, and deploy verified builds."
+- id: editor-core
+  title: Shared editor facts and incremental decoration support
+  size: medium
+  depends_on: []
+  description: 'editor-core: establish shared visible-line facts, document-fact caching,
+    selection invalidation, and meaningful CPU/correctness probes without changing
+    feature semantics.'
+- id: daily-context
+  title: Bound daily-note and mail decoration work
+  size: medium
+  depends_on:
+  - editor-core
+  description: 'daily-context: migrate calendar, Pomodoro theme/home, ledger type,
+    mail receipt, Gmail hint, and no-reply renderers to cached context and incremental
+    visible decorations.'
+- id: task-structure
+  title: Bound requirement, drawer, anatomy, and bank marks
+  size: medium
+  depends_on:
+  - editor-core
+  description: 'task-structure: reuse structural document facts and line indexes for
+    requirement, drawer, anatomy, and bank renderers, preserving ownership and selection
+    reveal.'
+- id: task-marks
+  title: Share task-line mark scans and selection updates
+  size: medium
+  depends_on:
+  - editor-core
+  description: 'task-marks: move freshness, priority, date, task tag/theme, root,
+    progress, unblocked, Today, and snooze mark providers onto shared visible-line
+    facts and bounded invalidation.'
+- id: link-marks
+  title: Share dependency and link mark scans
+  size: medium
+  depends_on:
+  - editor-core
+  description: 'link-marks: migrate dependency, BLOCKS, relation, block-fold, task-link,
+    frees, off-clock, and keep-moving marks to shared facts while preserving all refresh
+    effects and interactions.'
+- id: chips
+  title: Cache chip context and update only affected spans
+  size: medium
+  depends_on:
+  - editor-core
+  description: 'chips: remove repeated full-note fence scans and selection rebuilds
+    from bob-chips Live Preview, preserving copy/run payloads and authoring behavior.'
+- id: card-hosts
+  title: Audit card hosts and remaining editor extensions
+  size: medium
+  depends_on:
+  - editor-core
+  description: 'card-hosts: bound the remaining card, catalog, heading, banner, and
+    editor-host parsing paths; document necessary whole-document work and preserve
+    layout ownership.'
+- id: editor-acceptance
+  title: Verify editor parity and tighten measured budgets
+  size: medium
+  depends_on:
+  - daily-context
+  - task-structure
+  - task-marks
+  - link-marks
+  - chips
+  - card-hosts
+  description: 'editor-acceptance: integrate coverage, prove viewport and selection
+    correctness in real Obsidian, publish before/after measurements, lower CPU and
+    bundle ceilings, and deploy verified builds.'
 proposed_by: bbugyi200.athena.bob-cli-s9.15
 proposed_with: codex/gpt-6-astra
 parent_bead: bob-cli-s9.15
 create_time: 2026-12-01 16:52:00
 status: wip
+bead_id: bob-cli-s9.15.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/plugin_editor_hot_path.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/plugin_editor_hot_path.md)
-- **PARENT:**
-  [202611/bob_obsidian_mac_latency.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/bob_obsidian_mac_latency.md)
+- **PROMPT:** [prompts/202612/plugin_editor_hot_path.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/plugin_editor_hot_path.md)
+- **PARENT:** [202611/bob_obsidian_mac_latency.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/bob_obsidian_mac_latency.md)
+- **BEAD:** [bob-cli-s9.15.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s9/bob-cli-s9.15.1.md)
 
 # Plan: Bound Bob plugin work during editing
 
