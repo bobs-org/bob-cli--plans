@@ -1,223 +1,206 @@
 ---
 tier: epic
-title: "Line-owned %c: the clipboard lands where you type it"
-goal: "`%c` files the clipboard beneath the line it is typed on, on every line that
-  writes a block, so the screenshot draft (`@bob+gap-time` / `- [ ] Fix issue %c`) and
-  every other note-bearing context just works. Every line that writes nothing refuses
-  honestly and identically in the `%` menu, `capture-parse`, the dry-run preview, and
-  the commit. Bob sends exact preview rows so Bob Mac Capture shows each clip, tinted,
-  exactly where it will land.
+title: 'Line-owned %c: the clipboard lands where you type it'
+goal: '`%c` files the clipboard beneath the line it is typed on, on every line that
+  writes a block, so the screenshot draft (`@bob+gap-time` / `- [ ] Fix issue %c`)
+  and every other note-bearing context just works. Every line that writes nothing
+  refuses honestly and identically in the `%` menu, `capture-parse`, the dry-run preview,
+  and the commit. Bob sends exact preview rows so Bob Mac Capture shows each clip,
+  tinted, exactly where it will land.
 
-  "
+  '
 decisions:
   bare_close_clip:
-    ask:
-      When `%c` stands alone as a Work Log entry (`x %c`, `- %c` under `x`), should each
-      clip line log as its own entry?
+    ask: When `%c` stands alone as a Work Log entry (`x %c`, `- %c` under `x`), should
+      each clip line log as its own entry?
     choices:
-      entries:
-        Each clipboard line logs as its own stamped Work Log entry, like any `%c` slot
+      entries: Each clipboard line logs as its own stamped Work Log entry, like any
+        `%c` slot
       refuse: Refuse with a rewrite that asks for entry text (`x <text> %c`)
     default: entries
-    why: The slot rule already says a bullet that holds only `%c` becomes the clip lines
+    why: The slot rule already says a bullet that holds only `%c` becomes the clip
+      lines
     answer: entries
   star_entry_clip:
-    ask:
-      When a `*` Work Log entry carries `%c`, should every worked task's copy of that
-      entry get the clip?
+    ask: When a `*` Work Log entry carries `%c`, should every worked task's copy of
+      that entry get the clip?
     choices:
-      every:
-        Every copy nests the same clip bytes from one read, like multi-target fan-out
+      every: Every copy nests the same clip bytes from one read, like multi-target
+        fan-out
       first: Only the first worked task's copy carries the clip
     default: every
-    why:
-      The clip is part of the entry, and fan-out already puts one read at many targets
+    why: The clip is part of the entry, and fan-out already puts one read at many
+      targets
     answer: every
   record_checkbox:
-    ask:
-      When clipboard lines filed into a record note start with a checkbox, should Bob
-      escape them so the capture succeeds?
+    ask: When clipboard lines filed into a record note start with a checkbox, should
+      Bob escape them so the capture succeeds?
     choices:
-      escape:
-        Escape to `\[ ]` so the capture succeeds and `bob records check` stays green
+      escape: Escape to `\[ ]` so the capture succeeds and `bob records check` stays
+        green
       refuse: Refuse with a teaching error, like notebooks' `notebook_holds_no_tasks`
     default: escape
     why: A copied excerpt should not block a record; imported content stays inert
     answer: escape
   memory_clip_decision:
-    ask:
-      Record a new decision that `%c` is line-owned, and mark the two older capture
+    ask: Record a new decision that `%c` is line-owned, and mark the two older capture
       decisions it partly supersedes?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: true
   memory_project_glossary:
-    ask:
-      Update the Project Note Capture glossary entry so it no longer says project drafts
-      refuse every `%c`?
+    ask: Update the Project Note Capture glossary entry so it no longer says project
+      drafts refuse every `%c`?
     memory:
-      - glossary:project-note-capture
+    - glossary:project-note-capture
     default: false
     answer: true
 phases:
-  - id: clip-agree
-    title: One clip placement resolver behind every surface
-    depends_on: []
-    size: medium
-    description:
-      "clip-agree: add one pure clip placement resolver, shared by the item parser,
-      `capture-parse`, and `%` completion, so the menu, editor, dry-run, and commit
-      refuse the same `%c` contexts with the same coded, personalized sentence. Start
-      the four-surfaces corpus test. Closes bob-cli-gk. Not breaking."
-  - id: clip-bug-fixes
-    title: Fix the live %c data-loss and notebook defects
-    depends_on: []
-    size: small
-    description:
-      "clip-bug-fixes: make `@route+id [ ] text %c` write its clip nested under the new
-      requirement (bob-cli-so), stop notebook child bullets leaking a literal `%c`, and
-      stop bodyless notebook clips writing an empty wrapper bullet (bob-cli-sp).
-      Regression tests for all three."
-  - id: preview-rows
-    title: Exact preview rows on the capture JSON wire
-    depends_on:
-      - clip-agree
-    size: medium
-    description:
-      "preview-rows: add an additive `preview_rows[]` ({text, depth, role}) to every
-      capture item that writes a new block. The rows are a projection of the exact
-      staged bytes, roles survive requirement canonicalization, and human output prints
-      from them. This fixes today's requirement Notes-drawer preview drift."
-  - id: mac-preview-rows
-    title: Bob Mac Capture renders Bob's preview rows and refusals once
-    depends_on:
-      - preview-rows
-    size: medium
-    description:
-      "mac-preview-rows: in bob-mac-capture, prefer `preview_rows` over stitching,
-      render clip rows tinted at their real indentation, and show a coded Bob refusal
-      once with Copy Diagnostic and no Retry (Retry stays for I/O failures). Gate the
-      work on macOS CI."
-  - id: clip-line-owned
-    title: "Grammar 41: %c becomes line-owned"
-    depends_on:
-      - clip-agree
-      - clip-bug-fixes
-      - preview-rows
-    size: large
-    description:
-      "clip-line-owned: the one `feat(capture)!` break. `%c` gets content scope; each
-      physical line owns at most one clip site; marker-only bullets become slots. Child
-      sites anchor under their own line, and the shared snapshot and per-site clip plans
-      keep one read and atomic rollback. Adds per-site `clips[]` and capture-parse
-      `anchor`, keeps every context that accepts `%c` today working, and bumps grammar
-      to 41."
-  - id: clip-existing-tasks
-    title: Clips on existing tasks, links, and fan-out
-    depends_on:
-      - clip-line-owned
-    size: medium
-    description:
-      "clip-existing-tasks: lift the `multi_note_marker` clip refusal so the screenshot
-      draft, `@route+id#drawer` bullets, a header `%c` with bullets, non-close
-      `@route:id` link notes, `@route+id &dep %c`, and multi-target bullets all place
-      line-owned clips. Uses the shared resolver and the corpus."
-  - id: clip-notebooks
-    title: Clips throughout notebooks
-    depends_on:
-      - clip-line-owned
-    size: medium
-    description:
-      "clip-notebooks: line-owned clips and slots in notebook notes, sub-notes, notebook
-      lists and `#Section` bullets, plus notebook-creation seeding (`@parent^id@ Summary
-      %n %c` and seed bullets). Keeps `notebook_holds_no_tasks`."
-  - id: clip-projects
-    title: Clips in project-note rows, section lists, and Pomodoro notes
-    depends_on:
-      - clip-line-owned
-    size: medium
-    description:
-      "clip-projects: line-owned clips on project-note `## Tasks` rows, their nested
-      lines, and bold sections, while the project parent line stays honestly refused.
-      Also adds section-list slots and bodyless `%n %c` Pomodoro notes."
-  - id: clip-worklogs
-    title: Clips in Pomodoro-close and past Work Logs
-    depends_on:
-      - clip-line-owned
-    size: medium
-    description:
-      "clip-worklogs: `%c` on `x` / `x=` inline entries, Work Log bullets, star bullets,
-      and detail bullets nests under the stamped entry. Bare and star behavior follow
-      the plan decisions; link closes and the `x=` all-link tail stay refused with
-      rewrites."
-  - id: clip-records
-    title: Clips in record notes
-    depends_on:
-      - clip-line-owned
-    size: medium
-    description:
-      "clip-records: `%c` on record create and update parent lines files into `##
-      Notes`, on note bullets nests or slots, and on bold sections lands under `##
-      <Section>`; `field::` values stay opaque. Clipboard checkbox lines follow the
-      record_checkbox decision, and `--clip` is admitted the same way."
-  - id: clip-expectation
-    title: The clip you previewed is the clip you capture
-    depends_on:
-      - clip-line-owned
-    size: small
-    description:
-      "clip-expectation: capture JSON reports `clip_sha256` over the clipboard values a
-      run selected. `bob capture` accepts an expected digest and refuses with
-      `clip_changed`, writing and staging nothing, when the clipboard changed since the
-      preview. Mirrors the meeting-notes `--expect-sha256` precedent."
-  - id: clip-destinations
-    title: Every clip names its destination
-    depends_on:
-      - clip-existing-tasks
-      - clip-notebooks
-      - clip-projects
-      - clip-worklogs
-      - clip-records
-    size: medium
-    description:
-      'clip-destinations: the `%c` menu row names where the clip will land ("→ under
-      “Fix issue” · requirement"). Task, Pomodoro, and section block-diff rows that a
-      clip wrote carry additive `clip` provenance, following the merge `origin`
-      precedent. Human output tints them.'
-  - id: mac-clip-destinations
-    title: Bob Mac Capture clip targets, grouped cards, and clip_changed
-    depends_on:
-      - mac-preview-rows
-      - clip-destinations
-      - clip-expectation
-    size: medium
-    description:
-      "mac-clip-destinations: in bob-mac-capture, decode `clips[]` and block-row `clip`
-      provenance. Clip card headers name the target, several sites share one grouped
-      card with thumbnails deduped by saved path, and in-place text is not repeated.
-      Submit passes the previewed digest, and `clip_changed` refreshes the preview. Gate
-      the work on macOS CI."
-  - id: clip-memory
-    title: Record the line-owned clip rule in memory
-    depends_on:
-      - clip-existing-tasks
-      - clip-projects
-    size: small
-    description:
-      "clip-memory: apply only the accepted memory decisions: add the new decision
-      record with supersession marks, and correct the project-note glossary. File a
-      `PROPOSED FOLLOW-UP:` note for each declined one."
+- id: clip-agree
+  title: One clip placement resolver behind every surface
+  depends_on: []
+  size: medium
+  description: 'clip-agree: add one pure clip placement resolver, shared by the item
+    parser, `capture-parse`, and `%` completion, so the menu, editor, dry-run, and
+    commit refuse the same `%c` contexts with the same coded, personalized sentence.
+    Start the four-surfaces corpus test. Closes bob-cli-gk. Not breaking.'
+- id: clip-bug-fixes
+  title: Fix the live %c data-loss and notebook defects
+  depends_on: []
+  size: small
+  description: 'clip-bug-fixes: make `@route+id [ ] text %c` write its clip nested
+    under the new requirement (bob-cli-so), stop notebook child bullets leaking a
+    literal `%c`, and stop bodyless notebook clips writing an empty wrapper bullet
+    (bob-cli-sp). Regression tests for all three.'
+- id: preview-rows
+  title: Exact preview rows on the capture JSON wire
+  depends_on:
+  - clip-agree
+  size: medium
+  description: 'preview-rows: add an additive `preview_rows[]` ({text, depth, role})
+    to every capture item that writes a new block. The rows are a projection of the
+    exact staged bytes, roles survive requirement canonicalization, and human output
+    prints from them. This fixes today''s requirement Notes-drawer preview drift.'
+- id: mac-preview-rows
+  title: Bob Mac Capture renders Bob's preview rows and refusals once
+  depends_on:
+  - preview-rows
+  size: medium
+  description: 'mac-preview-rows: in bob-mac-capture, prefer `preview_rows` over stitching,
+    render clip rows tinted at their real indentation, and show a coded Bob refusal
+    once with Copy Diagnostic and no Retry (Retry stays for I/O failures). Gate the
+    work on macOS CI.'
+- id: clip-line-owned
+  title: 'Grammar 41: %c becomes line-owned'
+  depends_on:
+  - clip-agree
+  - clip-bug-fixes
+  - preview-rows
+  size: large
+  description: 'clip-line-owned: the one `feat(capture)!` break. `%c` gets content
+    scope; each physical line owns at most one clip site; marker-only bullets become
+    slots. Child sites anchor under their own line, and the shared snapshot and per-site
+    clip plans keep one read and atomic rollback. Adds per-site `clips[]` and capture-parse
+    `anchor`, keeps every context that accepts `%c` today working, and bumps grammar
+    to 41.'
+- id: clip-existing-tasks
+  title: Clips on existing tasks, links, and fan-out
+  depends_on:
+  - clip-line-owned
+  size: medium
+  description: 'clip-existing-tasks: lift the `multi_note_marker` clip refusal so
+    the screenshot draft, `@route+id#drawer` bullets, a header `%c` with bullets,
+    non-close `@route:id` link notes, `@route+id &dep %c`, and multi-target bullets
+    all place line-owned clips. Uses the shared resolver and the corpus.'
+- id: clip-notebooks
+  title: Clips throughout notebooks
+  depends_on:
+  - clip-line-owned
+  size: medium
+  description: 'clip-notebooks: line-owned clips and slots in notebook notes, sub-notes,
+    notebook lists and `#Section` bullets, plus notebook-creation seeding (`@parent^id@
+    Summary %n %c` and seed bullets). Keeps `notebook_holds_no_tasks`.'
+- id: clip-projects
+  title: Clips in project-note rows, section lists, and Pomodoro notes
+  depends_on:
+  - clip-line-owned
+  size: medium
+  description: 'clip-projects: line-owned clips on project-note `## Tasks` rows, their
+    nested lines, and bold sections, while the project parent line stays honestly
+    refused. Also adds section-list slots and bodyless `%n %c` Pomodoro notes.'
+- id: clip-worklogs
+  title: Clips in Pomodoro-close and past Work Logs
+  depends_on:
+  - clip-line-owned
+  size: medium
+  description: 'clip-worklogs: `%c` on `x` / `x=` inline entries, Work Log bullets,
+    star bullets, and detail bullets nests under the stamped entry. Bare and star
+    behavior follow the plan decisions; link closes and the `x=` all-link tail stay
+    refused with rewrites.'
+- id: clip-records
+  title: Clips in record notes
+  depends_on:
+  - clip-line-owned
+  size: medium
+  description: 'clip-records: `%c` on record create and update parent lines files
+    into `## Notes`, on note bullets nests or slots, and on bold sections lands under
+    `## <Section>`; `field::` values stay opaque. Clipboard checkbox lines follow
+    the record_checkbox decision, and `--clip` is admitted the same way.'
+- id: clip-expectation
+  title: The clip you previewed is the clip you capture
+  depends_on:
+  - clip-line-owned
+  size: small
+  description: 'clip-expectation: capture JSON reports `clip_sha256` over the clipboard
+    values a run selected. `bob capture` accepts an expected digest and refuses with
+    `clip_changed`, writing and staging nothing, when the clipboard changed since
+    the preview. Mirrors the meeting-notes `--expect-sha256` precedent.'
+- id: clip-destinations
+  title: Every clip names its destination
+  depends_on:
+  - clip-existing-tasks
+  - clip-notebooks
+  - clip-projects
+  - clip-worklogs
+  - clip-records
+  size: medium
+  description: 'clip-destinations: the `%c` menu row names where the clip will land
+    ("→ under “Fix issue” · requirement"). Task, Pomodoro, and section block-diff
+    rows that a clip wrote carry additive `clip` provenance, following the merge `origin`
+    precedent. Human output tints them.'
+- id: mac-clip-destinations
+  title: Bob Mac Capture clip targets, grouped cards, and clip_changed
+  depends_on:
+  - mac-preview-rows
+  - clip-destinations
+  - clip-expectation
+  size: medium
+  description: 'mac-clip-destinations: in bob-mac-capture, decode `clips[]` and block-row
+    `clip` provenance. Clip card headers name the target, several sites share one
+    grouped card with thumbnails deduped by saved path, and in-place text is not repeated.
+    Submit passes the previewed digest, and `clip_changed` refreshes the preview.
+    Gate the work on macOS CI.'
+- id: clip-memory
+  title: Record the line-owned clip rule in memory
+  depends_on:
+  - clip-existing-tasks
+  - clip-projects
+  size: small
+  description: 'clip-memory: apply only the accepted memory decisions: add the new
+    decision record with supersession marks, and correct the project-note glossary.
+    File a `PROPOSED FOLLOW-UP:` note for each declined one.'
 proposed_by: bbugyi200.apollo.research.72.linker.w0
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-01 12:12:47
 status: wip
+bead_id: bob-cli-sr
 ---
 
-- **PROMPT:**
-  [prompts/202612/capture_clip_line_owned.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_clip_line_owned.md)
+- **PROMPT:** [prompts/202612/capture_clip_line_owned.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_clip_line_owned.md)
+- **BEAD:** [bob-cli-sr](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-sr/README.md)
 
 # Plan: Line-owned `%c` — the clipboard lands where you type it
 
