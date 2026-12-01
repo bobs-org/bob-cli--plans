@@ -2,9 +2,8 @@
 tier: tale
 size: medium
 title: Complete reconcile snapshot and retry correctness and land the lock epic
-goal:
-  Reconcile preserves complete snapshot semantics, bounded retries, and visible lock
-  diagnostics, then bob-cli-s9.11.1 and parent phase bob-cli-s9.11 close normally.
+goal: Reconcile preserves complete snapshot semantics, bounded retries, and visible
+  lock diagnostics, then bob-cli-s9.11.1 and parent phase bob-cli-s9.11 close normally.
 proposed_by: bbugyi200.athena.bob-cli-s9.11.1.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-s9.11.1
@@ -15,11 +14,6 @@ status: done
   [202611/reconcile_lock.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/reconcile_lock.md)
 - **BEAD:**
   [bob-cli-s9.11.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s9/bob-cli-s9.11.1.md)
-- **AGENTS:**
-  - [bbugyi200.athena.bob-cli-s9.11.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-s9.11.1.land.md)
-- **COMMITS:**
-  - [883e4d5](https://github.com/bobs-org/bob-cli/commit/883e4d53166273515ace48d4c75d625bf1a32a4d)
-    — fix(reconcile): freeze snapshot membership and restore retry wait diagnostics
 
 # Finish reconcile snapshot and retry correctness, then land bob-cli-s9.11.1
 
