@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "record_decision",
+      "kind": "toggle",
+      "ask": "Should the bob-cli phase add a decisions-web record for the default-fit rule?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:bare-start-fits-before-next-event"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:bare-start-fits-before-next-event",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/bare-start-fits-before-next-event.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
