@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "memory_glossary",
+      "kind": "toggle",
+      "ask": "Should glossary:cabinet and glossary:property-card say `--` toggles Properties on a card with no rung?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:cabinet",
+          "glossary:property-card"
+        ]
+      },
+      "corrects": "a card with no rung consumes `--` without changing anything.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:cabinet",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Cabinet",
+            "Copy Chip",
+            "Notebook",
+            "Prose Card",
+            "Album Card",
+            "Task Type",
+            "Keep Streak",
+            "Pomodoro",
+            "Area Note",
+            "Project Note",
+            "Root Parent",
+            "Capture",
+            "Prose Note",
+            "Album Note",
+            "Task Link",
+            "Record Note",
+            "Task Relation",
+            "Task Freshness",
+            "Task Successor",
+            "Snoozed Task",
+            "Walker Footer",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro",
+            "Event Task"
+          ]
+        },
+        {
+          "selector": "glossary:property-card",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Property Card",
+            "Notebook",
+            "Prose Card",
+            "Ref Card",
+            "Bank Card",
+            "Cabinet",
+            "Keep Streak",
+            "Pomodoro",
+            "Task Type",
+            "Area Note",
+            "Project Note",
+            "Root Parent",
+            "Capture",
+            "Copy Chip",
+            "Prose Note",
+            "Task Drawer",
+            "Ref Panel",
+            "Album Card",
+            "Task Link",
+            "Record Note",
+            "Task Relation",
+            "Album Note",
+            "Task Freshness",
+            "Task Successor",
+            "Snoozed Task",
+            "Walker Footer",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro",
+            "Event Task"
+          ]
+        }
+      ]
+    }
+  ]
+}
