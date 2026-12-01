@@ -1,59 +1,55 @@
 ---
 tier: epic
 title: Complete capture moving-close composition and previews
-goal:
-  Capture moves eligible dependents before cancel or complete, reports their
-  consequences, offers note-local completion estimates, and passes all six accepted
-  invariants so bob-cli-sd.5 can close.
+goal: Capture moves eligible dependents before cancel or complete, reports their consequences,
+  offers note-local completion estimates, and passes all six accepted invariants so
+  bob-cli-sd.5 can close.
 phases:
-  - id: compose
-    title: Compose dependent moves before capture closes
-    size: medium
-    depends_on: []
-    description:
-      "compose: wire the existing label-policy planner into guarded capture staging
-      before cancel and complete recovery, retain per-source reports, publish the
-      additive dependents result, preserve safe write ordering, and test the core
-      gestures."
-  - id: present
-    title: Render moved dependents and final task blocks
-    size: medium
-    depends_on:
-      - compose
-    description:
-      "present: complete human result rows, warning deduplication, final-position
-      reporting, moved_dependent task blocks, and exact copy-vector coverage for both
-      effects."
-  - id: estimate
-    title: Add note-local moving-close completion estimates
-    size: small
-    depends_on: []
-    description:
-      "estimate: add optional dependents_estimate and the bob-authored consequence
-      suffix to cancel and complete completion verdicts using only the source BLOCKS
-      line."
-  - id: acceptance
-    title: Prove capture moving-close invariants and update its docs
-    size: medium
-    depends_on:
-      - compose
-      - present
-      - estimate
-    description:
-      "acceptance: add end-to-end coverage for vault cases A-E, staged chains and
-      fan-out, all six invariants, legacy parity, and guarded failure behavior; update
-      only capture implementation documentation and provide evidence to the land agent."
+- id: compose
+  title: Compose dependent moves before capture closes
+  size: medium
+  depends_on: []
+  description: 'compose: wire the existing label-policy planner into guarded capture
+    staging before cancel and complete recovery, retain per-source reports, publish
+    the additive dependents result, preserve safe write ordering, and test the core
+    gestures.'
+- id: present
+  title: Render moved dependents and final task blocks
+  size: medium
+  depends_on:
+  - compose
+  description: 'present: complete human result rows, warning deduplication, final-position
+    reporting, moved_dependent task blocks, and exact copy-vector coverage for both
+    effects.'
+- id: estimate
+  title: Add note-local moving-close completion estimates
+  size: small
+  depends_on: []
+  description: 'estimate: add optional dependents_estimate and the bob-authored consequence
+    suffix to cancel and complete completion verdicts using only the source BLOCKS
+    line.'
+- id: acceptance
+  title: Prove capture moving-close invariants and update its docs
+  size: medium
+  depends_on:
+  - compose
+  - present
+  - estimate
+  description: 'acceptance: add end-to-end coverage for vault cases A-E, staged chains
+    and fan-out, all six invariants, legacy parity, and guarded failure behavior;
+    update only capture implementation documentation and provide evidence to the land
+    agent.'
 proposed_by: bbugyi200.athena.bob-cli-sd.5
 proposed_with: codex/gpt-6-astra
 parent_bead: bob-cli-sd.5
 create_time: 2026-12-01 07:08:48
 status: wip
+bead_id: bob-cli-sd.5.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/capture_moving_closes.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_moving_closes.md)
-- **PARENT:**
-  [202611/closing_labels_move_dependents.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/closing_labels_move_dependents.md)
+- **PROMPT:** [prompts/202612/capture_moving_closes.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_moving_closes.md)
+- **PARENT:** [202611/closing_labels_move_dependents.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/closing_labels_move_dependents.md)
+- **BEAD:** [bob-cli-sd.5.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-sd/bob-cli-sd.5.1.md)
 
 # Complete capture support for closing labels that move dependents
 
