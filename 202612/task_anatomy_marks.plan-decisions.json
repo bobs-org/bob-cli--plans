@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "memory_note_bullet",
+      "kind": "toggle",
+      "ask": "Publish the new glossary:note-bullet strand drafted in this plan?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:note-bullet"
+        ]
+      },
+      "requested": "As a part of this change we should add an excellent new glossary term for \"note bullet\".",
+      "provenance": "asked",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:note-bullet",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/glossary/note-bullet.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "memory_anatomy_decision",
+      "kind": "toggle",
+      "ask": "Publish the new decisions:task-block-anatomy record drafted in this plan?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:task-block-anatomy"
+        ]
+      },
+      "requested": "We should also add a new decisions memory strand that describes a task's expected \"anatomy\". This decisions memory strand should include the most important decisions we have ever made (not just this particular change) related to a task's \"anatomy\".",
+      "provenance": "asked",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:task-block-anatomy",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/task-block-anatomy.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "memory_task_drawer",
+      "kind": "toggle",
+      "ask": "Also teach glossary:task-drawer that its entries are note bullets and REOPEN LOG is never a drawer?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "glossary:task-drawer"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "glossary:task-drawer",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Task Drawer",
+            "Capture",
+            "Project Note",
+            "Keep Streak",
+            "Notebook",
+            "Task Relation",
+            "Pomodoro",
+            "Task Type",
+            "Record Note",
+            "Area Note",
+            "Root Parent",
+            "Task Link",
+            "Task Freshness",
+            "Task Successor",
+            "Snoozed Task",
+            "Walker Footer",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro",
+            "Event Task"
+          ]
+        }
+      ]
+    }
+  ]
+}
