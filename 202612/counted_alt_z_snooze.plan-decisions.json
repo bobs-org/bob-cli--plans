@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "ineligible_targets",
+      "kind": "choice",
+      "ask": "Should a counted Alt+Z skip ineligible targets and still snooze the rest?",
+      "why": "Counted Alt+F already skips what it can't handle; Pomodoro link lists often hold Blocked rows",
+      "choices": [
+        {
+          "key": "skip",
+          "label": "Snooze the eligible targets; the card and notice list each skipped one with its reason"
+        },
+        {
+          "key": "refuse",
+          "label": "Any ineligible target refuses the whole gesture and nothing is written"
+        }
+      ],
+      "default": "skip",
+      "effective_default": "skip",
+      "requested_verified": false
+    },
+    {
+      "id": "task_card_parity",
+      "kind": "choice",
+      "ask": "Should the Task Card `z` row also snooze every target of a counted or Task Link batch session?",
+      "why": "Docs promise `z` opens the same card as Alt+Z; the batch runtime makes parity small",
+      "choices": [
+        {
+          "key": "parity",
+          "label": "`z` on a multi-target Task Card opens the same batch card; the single-task refusal goes away"
+        },
+        {
+          "key": "alt_z_only",
+          "label": "Only N<Alt+Z> batches; the Task Card keeps its single-task refusal"
+        }
+      ],
+      "default": "parity",
+      "effective_default": "parity",
+      "requested_verified": false
+    }
+  ]
+}
