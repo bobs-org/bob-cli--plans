@@ -2,8 +2,7 @@
 tier: tale
 size: medium
 title: Finish the shared vault cache landing and close bob-cli-s9.10.1
-goal:
-  Close the remaining bob-cli-s9.10.1 gaps (warm envelope re-serialization, stats-facts
+goal: Close the remaining bob-cli-s9.10.1 gaps (warm envelope re-serialization, stats-facts
   test matrix, namespace docs, final benchmarks), then land the epic and its parent
   phase bob-cli-s9.10.
 proposed_by: bbugyi200.athena.bob-cli-s9.10.1.land
@@ -16,11 +15,6 @@ status: done
   [202611/remaining_note_caches.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/remaining_note_caches.md)
 - **BEAD:**
   [bob-cli-s9.10.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s9/bob-cli-s9.10.1.md)
-- **AGENTS:**
-  - [bbugyi200.athena.bob-cli-s9.10.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-s9.10.1.land.md)
-- **COMMITS:**
-  - [35522a4](https://github.com/bobs-org/bob-cli/commit/35522a4ebaf9b26a72bcba5222b04bbbf5c90b01)
-    — perf(cache): skip unchanged envelope rewrites and finish stats coverage
 
 # Finish the shared vault cache landing and close bob-cli-s9.10.1
 
