@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "explain_path_miss",
+      "kind": "choice",
+      "ask": "Should bob also say when xelatex is installed but not on PATH, instead of telling you to install TeX?",
+      "why": "Today's hint said to install TeX you already had, and Terminal doctor says xelatex is fine",
+      "choices": [
+        {
+          "key": "explain",
+          "label": "bob-cli render errors and the doctor row name the off-PATH xelatex and its directory"
+        },
+        {
+          "key": "skip",
+          "label": "Only the Mac Capture PATH fix lands; bob keeps today's install-TeX wording"
+        }
+      ],
+      "default": "explain",
+      "effective_default": "explain",
+      "requested_verified": false
+    }
+  ]
+}
