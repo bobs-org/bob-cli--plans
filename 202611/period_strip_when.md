@@ -1,8 +1,7 @@
 ---
 tier: tale
 title: Period strip Gaps, coverage, and When
-goal:
-  Complete bob-cli-s8.8 with pooled coverage, a live weekly weave, and larger-period
+goal: Complete bob-cli-s8.8 with pooled coverage, a live weekly weave, and larger-period
   span columns in the Obsidian period strip.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-s8.8
@@ -15,11 +14,6 @@ status: done
   [202611/gap_time.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/gap_time.md)
 - **BEAD:**
   [bob-cli-s8.8](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s8/bob-cli-s8.8.md)
-- **AGENTS:**
-  - [bbugyi200.apollo.bob-cli-s8.8](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-s8.8.md)
-- **COMMITS:**
-  - [eee521e](https://github.com/bobs-org/bob-cli/commit/eee521e100369dd52541ef30a546b9b716b02736)
-    — docs(periods): describe When chart rendering
 
 # Period strip: Gaps, pooled coverage, and When
 
