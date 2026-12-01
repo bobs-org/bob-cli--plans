@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Period strip Gaps, coverage, and When
-goal:
-  Complete bob-cli-s8.8 with pooled coverage, a live weekly weave, and larger-period
+goal: Complete bob-cli-s8.8 with pooled coverage, a live weekly weave, and larger-period
   span columns in the Obsidian period strip.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-s8.8
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-s8.8
-create_time: 2026-11-30 21:59:10
-status: wip
+status: done
 ---
 
 - **PARENT:**
