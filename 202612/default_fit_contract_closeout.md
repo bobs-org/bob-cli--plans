@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Keep fitted start reports consistent and land bob-cli-sm
-goal: New-task default-fit reports match the saved ledger and authored task text,
-  and bob-cli-sm closes with verified integration.
+goal:
+  New-task default-fit reports match the saved ledger and authored task text, and
+  bob-cli-sm closes with verified integration.
 size: small
 proposed_by: bbugyi200.athena.bob-cli-sm.land
 proposed_with: codex/gpt-6-astra
@@ -14,6 +15,11 @@ status: done
   [202612/bare_start_fits_before_next_event.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/bare_start_fits_before_next_event.md)
 - **BEAD:**
   [bob-cli-sm](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-sm/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-sm.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-sm.land.md)
+- **COMMITS:**
+  - [8c3fc81](https://github.com/bobs-org/bob-cli--plans/commit/8c3fc8100ed2545407141dd54ea2c93108461909)
+    — chore(plans): mark default-fit epic plan done
 
 # Keep every fitted start report consistent, then land bob-cli-sm
 
