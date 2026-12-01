@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Finish the Obsidian profiler and land its epic
-goal: Produce faithful plugin-attributed gesture baselines and effective CPU gates,
-  then close bob-cli-s9.13.1 and parent phase bob-cli-s9.13.
+goal:
+  Produce faithful plugin-attributed gesture baselines and effective CPU gates, then
+  close bob-cli-s9.13.1 and parent phase bob-cli-s9.13.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-s9.13.1.land
 proposed_with: codex/gpt-6-astra
@@ -14,6 +15,11 @@ status: done
   [202611/obsidian_performance_harness.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/obsidian_performance_harness.md)
 - **BEAD:**
   [bob-cli-s9.13.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s9/bob-cli-s9.13.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-s9.13.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-s9.13.1.land.md)
+- **COMMITS:**
+  - [b9f2168](https://github.com/bobs-org/bob-plugins/commit/b9f21686245a22bd97d2b6f33bbd6d2a883cb340)
+    — feat(perf): repair Obsidian profiler and repeat harness
 
 # Finish the Obsidian profiler and land its epic
 
