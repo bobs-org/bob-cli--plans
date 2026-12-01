@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Repair capture moving-close composition and finish its landing
-goal:
-  Legal cross-note moving-close chains commit safely, reports name final task positions,
-  and bob-cli-sd.5.1 plus parent phase bob-cli-sd.5 close after verification.
+goal: Legal cross-note moving-close chains commit safely, reports name final task
+  positions, and bob-cli-sd.5.1 plus parent phase bob-cli-sd.5 close after verification.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-sd.5.1.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-sd.5.1
-create_time: 2026-12-01 10:32:31
-status: wip
+status: done
 ---
 
 - **PARENT:**
