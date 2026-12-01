@@ -1,9 +1,8 @@
 ---
 tier: tale
 title: Day Strip Gap Time and shared day ribbon
-goal:
-  Complete bob-cli-s8.7 with the GAPS fact, accessible live day ribbon, copyable fills,
-  verified layout, and deployed plugins.
+goal: Complete bob-cli-s8.7 with the GAPS fact, accessible live day ribbon, copyable
+  fills, verified layout, and deployed plugins.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-s8.7
 proposed_with: codex/gpt-6-astra
@@ -15,12 +14,6 @@ status: done
   [202611/gap_time.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/gap_time.md)
 - **BEAD:**
   [bob-cli-s8.7](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s8/bob-cli-s8.7.md)
-- **AGENTS:**
-  - [bbugyi200.apollo.bob-cli-s8.7](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-s8.7.md)
-- **COMMITS:**
-  - [82d39c1](https://github.com/bobs-org/bob-cli/commit/82d39c103eacc29aee10e51c945aadb70dc46ce5)
-    — docs(stats): Day Strip GAPS fact, shared ribbon contract and budgets, day_ribbon
-    config, Gap Time Obsidian surface
 
 # Finish bob-cli-s8.7: Day Strip Gap Time and shared day ribbon
 
