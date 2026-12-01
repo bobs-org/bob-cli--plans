@@ -1,75 +1,69 @@
 ---
 tier: epic
 title: Dependency gestures and incremental freshness
-goal:
-  Dependency gestures read warm candidate notes safely, and freshness recomputes
+goal: Dependency gestures read warm candidate notes safely, and freshness recomputes
   affected notes while preserving all gesture outcomes and review semantics.
 phases:
-  - id: baseline
-    title: Measure a real dependency edit and incremental freshness work
-    size: medium
-    depends_on: []
-    description:
-      "baseline: extend the isolated Obsidian profiler with a dependency edit, add
-      deterministic scan and freshness counters, and publish a baseline before
-      production changes."
-  - id: candidates
-    title: Build conservative warm candidate discovery for both gesture plugins
-    size: medium
-    depends_on:
-      - baseline
-    description:
-      "candidates: add plugin-local source twins for metadata-assisted discovery and
-      bounded parallel reads, with content-backed completeness, invalidation,
-      open-buffer precedence, and tests."
-  - id: navigation
-    title: Replace navigation recovery and picker scans
-    size: medium
-    depends_on:
-      - candidates
-    description:
-      "navigation: integrate warm candidates into dependency recovery and dependency and
-      relation stage fallbacks, preserving gesture writes and tightening the performance
-      gate."
-  - id: cycler
-    title: Replace status cycler identity and recovery scans
-    size: medium
-    depends_on:
-      - candidates
-    description:
-      "cycler: integrate warm candidates into 120, 130, and 135 identity, reference,
-      recovery, and successor paths, retaining stale-metadata fallback and write guards."
-  - id: freshness
-    title: Reuse freshness evaluation for unchanged notes
-    size: medium
-    depends_on:
-      - baseline
-    description:
-      "freshness: retain per-note rows and evaluated results, invalidate changed inputs
-      and affected dependents, and reuse evaluations in queue, count, and lint
-      projections."
-  - id: evidence
-    title: Verify integrated gesture correctness and performance
-    size: medium
-    depends_on:
-      - navigation
-      - cycler
-      - freshness
-    description:
-      "evidence: run integrated gates, compare the real-Obsidian dependency profile and
-      work counts against baseline, deploy, and prepare closure evidence for the child
-      epic land agent."
+- id: baseline
+  title: Measure a real dependency edit and incremental freshness work
+  size: medium
+  depends_on: []
+  description: 'baseline: extend the isolated Obsidian profiler with a dependency
+    edit, add deterministic scan and freshness counters, and publish a baseline before
+    production changes.'
+- id: candidates
+  title: Build conservative warm candidate discovery for both gesture plugins
+  size: medium
+  depends_on:
+  - baseline
+  description: 'candidates: add plugin-local source twins for metadata-assisted discovery
+    and bounded parallel reads, with content-backed completeness, invalidation, open-buffer
+    precedence, and tests.'
+- id: navigation
+  title: Replace navigation recovery and picker scans
+  size: medium
+  depends_on:
+  - candidates
+  description: 'navigation: integrate warm candidates into dependency recovery and
+    dependency and relation stage fallbacks, preserving gesture writes and tightening
+    the performance gate.'
+- id: cycler
+  title: Replace status cycler identity and recovery scans
+  size: medium
+  depends_on:
+  - candidates
+  description: 'cycler: integrate warm candidates into 120, 130, and 135 identity,
+    reference, recovery, and successor paths, retaining stale-metadata fallback and
+    write guards.'
+- id: freshness
+  title: Reuse freshness evaluation for unchanged notes
+  size: medium
+  depends_on:
+  - baseline
+  description: 'freshness: retain per-note rows and evaluated results, invalidate
+    changed inputs and affected dependents, and reuse evaluations in queue, count,
+    and lint projections.'
+- id: evidence
+  title: Verify integrated gesture correctness and performance
+  size: medium
+  depends_on:
+  - navigation
+  - cycler
+  - freshness
+  description: 'evidence: run integrated gates, compare the real-Obsidian dependency
+    profile and work counts against baseline, deploy, and prepare closure evidence
+    for the child epic land agent.'
 proposed_by: bbugyi200.athena.bob-cli-s9.16
 proposed_with: codex/gpt-6-astra
 parent_bead: bob-cli-s9.16
 create_time: 2026-12-01 16:45:24
 status: wip
+bead_id: bob-cli-s9.16.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/dependency_gestures_incremental_freshness.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/dependency_gestures_incremental_freshness.md)
-- **PARENT:**
-  [202611/bob_obsidian_mac_latency.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/bob_obsidian_mac_latency.md)
+- **PROMPT:** [prompts/202612/dependency_gestures_incremental_freshness.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/dependency_gestures_incremental_freshness.md)
+- **PARENT:** [202611/bob_obsidian_mac_latency.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/bob_obsidian_mac_latency.md)
+- **BEAD:** [bob-cli-s9.16.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s9/bob-cli-s9.16.1.md)
 
 # Dependency gestures and incremental freshness
 
