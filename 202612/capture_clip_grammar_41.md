@@ -1,71 +1,66 @@
 ---
 tier: epic
 title: Complete line-owned clipboard capture in grammar 41
-goal:
-  Complete bob-cli-sr.5 with per-line clip placement, one shared clipboard snapshot,
-  atomic multi-site persistence, exact preview and anchor output, and a single
-  grammar-40-to-41 cutover that preserves all previously supported contexts.
+goal: Complete bob-cli-sr.5 with per-line clip placement, one shared clipboard snapshot,
+  atomic multi-site persistence, exact preview and anchor output, and a single grammar-40-to-41
+  cutover that preserves all previously supported contexts.
 phases:
-  - id: clip-plan-storage
-    title: Prepare plural clip storage and atomic persistence
-    size: medium
-    depends_on: []
-    description:
-      "clip-plan-storage: replace the single planned clip with an ordered collection
-      throughout capture, commit, and attachment-origin recording; preserve grammar 40
-      and all current bytes. Test reservation reuse and rollback across several plans."
-  - id: clip-source-anchors
-    title: Prepare line-owned parsing behind the grammar-40 adapter
-    size: medium
-    depends_on:
-      - clip-plan-storage
-    description:
-      "clip-source-anchors: introduce shared source anchors and per-line clip
-      collection, including slots and coded refusals, for execution and editor parsing.
-      Keep the public parser on grammar-40 ownership through one explicit compatibility
-      adapter; test the line-owned representation directly without exposing new syntax."
-  - id: clip-block-assembly
-    title: Place clip sites in task and ordinary note blocks
-    size: medium
-    depends_on:
-      - clip-source-anchors
-    description:
-      "clip-block-assembly: make the task and ordinary-note planners consume effective
-      clip sites and splice them after their anchor subtrees or in slots. Preserve
-      requirement canonicalization, drawer identity, preview roles, and imported-data
-      escaping. Grammar 40 still supplies only its existing effective parent site."
-  - id: clip-context-adapters
-    title: Finish existing notebook and fan-out paths and per-site output
-    size: medium
-    depends_on:
-      - clip-block-assembly
-    description:
-      "clip-context-adapters: adapt every currently accepted notebook, sub-note,
-      clipboard-note, list, fan-out, and merge-in path to the shared site machinery. Add
-      clips output and parse-span anchors from one model, retaining the legacy clip
-      output. Keep public grammar-40 ownership and refusals until the cutover phase."
-  - id: clip-grammar-cutover
-    title: Activate grammar 41 and verify the complete public contract
-    size: medium
-    depends_on:
-      - clip-context-adapters
-    description:
-      "clip-grammar-cutover: remove the grammar-40 ownership adapter, make percent-c
-      Content scoped, enable line-owned sites and slots, and bump grammar 40 to 41 in
-      one feat(capture)! commit. Complete the four-surface fixture corpus and update the
-      help and docs. Preserve the outer epic's later-phase refusals and run all required
-      gates."
+- id: clip-plan-storage
+  title: Prepare plural clip storage and atomic persistence
+  size: medium
+  depends_on: []
+  description: 'clip-plan-storage: replace the single planned clip with an ordered
+    collection throughout capture, commit, and attachment-origin recording; preserve
+    grammar 40 and all current bytes. Test reservation reuse and rollback across several
+    plans.'
+- id: clip-source-anchors
+  title: Prepare line-owned parsing behind the grammar-40 adapter
+  size: medium
+  depends_on:
+  - clip-plan-storage
+  description: 'clip-source-anchors: introduce shared source anchors and per-line
+    clip collection, including slots and coded refusals, for execution and editor
+    parsing. Keep the public parser on grammar-40 ownership through one explicit compatibility
+    adapter; test the line-owned representation directly without exposing new syntax.'
+- id: clip-block-assembly
+  title: Place clip sites in task and ordinary note blocks
+  size: medium
+  depends_on:
+  - clip-source-anchors
+  description: 'clip-block-assembly: make the task and ordinary-note planners consume
+    effective clip sites and splice them after their anchor subtrees or in slots.
+    Preserve requirement canonicalization, drawer identity, preview roles, and imported-data
+    escaping. Grammar 40 still supplies only its existing effective parent site.'
+- id: clip-context-adapters
+  title: Finish existing notebook and fan-out paths and per-site output
+  size: medium
+  depends_on:
+  - clip-block-assembly
+  description: 'clip-context-adapters: adapt every currently accepted notebook, sub-note,
+    clipboard-note, list, fan-out, and merge-in path to the shared site machinery.
+    Add clips output and parse-span anchors from one model, retaining the legacy clip
+    output. Keep public grammar-40 ownership and refusals until the cutover phase.'
+- id: clip-grammar-cutover
+  title: Activate grammar 41 and verify the complete public contract
+  size: medium
+  depends_on:
+  - clip-context-adapters
+  description: 'clip-grammar-cutover: remove the grammar-40 ownership adapter, make
+    percent-c Content scoped, enable line-owned sites and slots, and bump grammar
+    40 to 41 in one feat(capture)! commit. Complete the four-surface fixture corpus
+    and update the help and docs. Preserve the outer epic''s later-phase refusals
+    and run all required gates.'
 proposed_by: bbugyi200.apollo.bob-cli-sr.5
 proposed_with: codex/gpt-6-astra
 parent_bead: bob-cli-sr.5
 create_time: 2026-12-01 14:36:16
 status: wip
+bead_id: bob-cli-sr.5.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/capture_clip_grammar_41.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_clip_grammar_41.md)
-- **PARENT:**
-  [202612/capture_clip_line_owned.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/capture_clip_line_owned.md)
+- **PROMPT:** [prompts/202612/capture_clip_grammar_41.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_clip_grammar_41.md)
+- **PARENT:** [202612/capture_clip_line_owned.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/capture_clip_line_owned.md)
+- **BEAD:** [bob-cli-sr.5.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-sr/bob-cli-sr.5.1.md)
 
 # Grammar 41: complete bob-cli-sr.5
 
