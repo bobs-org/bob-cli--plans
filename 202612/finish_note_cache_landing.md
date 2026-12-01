@@ -2,15 +2,13 @@
 tier: tale
 size: medium
 title: Finish the shared vault cache landing and close bob-cli-s9.10.1
-goal:
-  Close the remaining bob-cli-s9.10.1 gaps (warm envelope re-serialization, stats-facts
+goal: Close the remaining bob-cli-s9.10.1 gaps (warm envelope re-serialization, stats-facts
   test matrix, namespace docs, final benchmarks), then land the epic and its parent
   phase bob-cli-s9.10.
 proposed_by: bbugyi200.athena.bob-cli-s9.10.1.land
 proposed_with: claude/opus
 bead: bob-cli-s9.10.1
-create_time: 2026-12-01 07:39:49
-status: wip
+status: done
 ---
 
 - **PARENT:**
