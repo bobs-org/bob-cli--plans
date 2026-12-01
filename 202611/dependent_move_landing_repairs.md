@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Repair dependent-move landing gaps
-goal:
-  Fix occurrence-safe stayed reports, inverse mirrors, and canonical slots, then close
-  bob-cli-sd.4.1 and parent phase bob-cli-sd.4.
+goal: Fix occurrence-safe stayed reports, inverse mirrors, and canonical slots, then
+  close bob-cli-sd.4.1 and parent phase bob-cli-sd.4.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-sd.4.1.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-sd.4.1
-create_time: 2026-11-30 22:12:32
-status: wip
+status: done
 ---
 
 - **PARENT:**
