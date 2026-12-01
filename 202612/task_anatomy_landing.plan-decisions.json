@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "pull_forward_scope",
+      "kind": "choice",
+      "ask": "How far should the pull-forward log lookup fix go?",
+      "why": "Same two call sites; docs and the block-id-prompt twin already promise Schedule-only",
+      "choices": [
+        {
+          "key": "schedule_only",
+          "label": "Only a Schedule Log gets the entry (fixes bob-cli-ry; it closes here)"
+        },
+        {
+          "key": "exclude_reopen",
+          "label": "Only REOPEN LOG stops matching; Work/Rotten stay wrong and bob-cli-ry stays open"
+        }
+      ],
+      "default": "schedule_only",
+      "effective_default": "schedule_only",
+      "requested_verified": false
+    }
+  ]
+}
