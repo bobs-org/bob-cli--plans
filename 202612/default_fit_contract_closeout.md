@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Keep fitted start reports consistent and land bob-cli-sm
-goal:
-  New-task default-fit reports match the saved ledger and authored task text, and
-  bob-cli-sm closes with verified integration.
+goal: New-task default-fit reports match the saved ledger and authored task text,
+  and bob-cli-sm closes with verified integration.
 size: small
 proposed_by: bbugyi200.athena.bob-cli-sm.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-sm
-create_time: 2026-12-01 13:50:15
-status: wip
+status: done
 ---
 
 - **PARENT:**
