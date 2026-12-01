@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "quoted_names",
+      "kind": "choice",
+      "ask": "Should a quoted literal (`=#\"SNACK\"`) refuse to mint a non-type Pomodoro name too?",
+      "why": "Matches \"ready to migrate\"; reopening a name costs one config line",
+      "choices": [
+        {
+          "key": "close",
+          "label": "Quoted literals refuse like `=snack`; adding the type under `types:` is the one way in"
+        },
+        {
+          "key": "keep",
+          "label": "Quoted literals stay the explicit, never-offered escape hatch for minting any name"
+        }
+      ],
+      "default": "close",
+      "effective_default": "close",
+      "requested_verified": false
+    },
+    {
+      "id": "exact_commit",
+      "kind": "toggle",
+      "ask": "Should named Pomodoro selection become whole-slug only, retiring the prefix fallback?",
+      "why": "Prefix selection only picks existing sessions, which closure keeps type-named",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "return_grace",
+      "kind": "toggle",
+      "ask": "Should a Return within ~350 ms of an expansion act like Tab instead of submitting?",
+      "why": "Keeps the old accept-then-submit reflex from submitting early or leaking a Return",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "memory_closure_record",
+      "kind": "toggle",
+      "ask": "Add a decision record stating Pomodoro names are minted only from configured types?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:pomodoro-names-are-configured-types"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:pomodoro-names-are-configured-types",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/pomodoro-names-are-configured-types.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "memory_expansion_record",
+      "kind": "toggle",
+      "ask": "Add a decision record for unique-prefix type expansion (bob computes, Mac applies)?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:capture-expands-unique-type-prefixes"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:capture-expands-unique-type-prefixes",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/capture-expands-unique-type-prefixes.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
