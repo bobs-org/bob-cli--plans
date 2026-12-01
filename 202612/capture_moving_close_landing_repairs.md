@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Repair capture moving-close composition and finish its landing
-goal: Legal cross-note moving-close chains commit safely, reports name final task
-  positions, and bob-cli-sd.5.1 plus parent phase bob-cli-sd.5 close after verification.
+goal:
+  Legal cross-note moving-close chains commit safely, reports name final task positions,
+  and bob-cli-sd.5.1 plus parent phase bob-cli-sd.5 close after verification.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-sd.5.1.land
 proposed_with: codex/gpt-6-astra
@@ -14,6 +15,11 @@ status: done
   [202612/capture_moving_closes.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/capture_moving_closes.md)
 - **BEAD:**
   [bob-cli-sd.5.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-sd/bob-cli-sd.5.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-sd.5.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-sd.5.1.land.md)
+- **COMMITS:**
+  - [8df1f58](https://github.com/bobs-org/bob-cli/commit/8df1f580f67ffee3fc359f01a972de6d76cc2e78)
+    — fix(capture): repair moving-close cross-note ordering and final report lines
 
 # Repair capture moving-close composition and finish its landing
 
