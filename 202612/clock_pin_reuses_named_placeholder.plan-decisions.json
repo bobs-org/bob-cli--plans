@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "unnamed_clock_fill",
+      "kind": "choice",
+      "ask": "What should an unnamed clock pin (`x=~HHMM`, the spelling every Gap Time fill token uses) record?",
+      "why": "Fill vectors seed a LATER placeholder to prove fills never borrow; no name, no session",
+      "choices": [
+        {
+          "key": "fresh",
+          "label": "A fresh unnamed row as today; Gap Time fill tokens never borrow planned work"
+        },
+        {
+          "key": "placeholder",
+          "label": "The next non-MEET placeholder and its links, like `x=~`; fills may record planned work"
+        }
+      ],
+      "default": "fresh",
+      "effective_default": "fresh",
+      "requested_verified": false
+    },
+    {
+      "id": "memory_clock_pin_supersession",
+      "kind": "toggle",
+      "ask": "Supersede part of `decisions:gap-fill-tokens-pin-the-clock` with a new named-clock-pin record?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:gap-fill-tokens-pin-the-clock",
+          "decisions:named-clock-pins-record-their-placeholder"
+        ]
+      },
+      "corrects": "Clock-pinned fills never consume planned placeholders.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:gap-fill-tokens-pin-the-clock",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Gap Fill Tokens Pin The Clock"
+          ]
+        },
+        {
+          "selector": "decisions:named-clock-pins-record-their-placeholder",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/named-clock-pins-record-their-placeholder.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
