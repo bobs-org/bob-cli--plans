@@ -1,83 +1,75 @@
 ---
 tier: epic
 title: Reduce plugin startup and background work
-goal:
-  Bob plugins share config reads and minute ticks, batch relation scans and burst
+goal: Bob plugins share config reads and minute ticks, batch relation scans and burst
   refreshes, and preserve immediate edits and midnight catch-up with measured lower
   background cost.
 phases:
-  - id: background-baseline
-    title: Measure startup and a full background minute
-    size: medium
-    depends_on: []
-    description:
-      "background-baseline: extend the isolated Obsidian profiler with a focused
-      background mode and bounded idle duration; record a baseline before runtime
-      changes."
-  - id: shared-config
-    title: Share config snapshots across the plugin bundles
-    size: medium
-    depends_on:
-      - background-baseline
-    description:
-      "shared-config: replace all eighteen synchronous config.yml read sites and
-      duplicated path resolvers with one tested snapshot loader, preserving caller
-      defaults and errors."
-  - id: relation-publish
-    title: Publish the initial relation scan once
-    size: medium
-    depends_on:
-      - shared-config
-    description:
-      "relation-publish: keep chunked relation reads but suppress scan-only intermediate
-      rebuilds and notifications, preserving live edits, API flushes, and scan
-      cancellation."
-  - id: minute-ticker
-    title: Consolidate minute timers and catch up on visibility
-    size: medium
-    depends_on:
-      - relation-publish
-    description:
-      "minute-ticker: move ledger-tools minute callbacks to one lifecycle-owned ticker
-      that sleeps while hidden and catches up exactly once on restoration, including
-      across midnight."
-  - id: command-chip
-    title: Stop polling an inactive command chip
-    size: small
-    depends_on:
-      - minute-ticker
-    description:
-      "command-chip: use command-run and sequence events to start and stop status-chip
-      polling, preserving background-run progress and terminal settle feedback."
-  - id: burst-refresh
-    title: Coalesce refresh work during vault write bursts
-    size: medium
-    depends_on:
-      - command-chip
-    description:
-      "burst-refresh: add a bounded per-vault burst coordinator for expensive ledger
-      refresh lanes, keeping invalidation immediate and isolated edits and explicit
-      gestures responsive."
-  - id: background-acceptance
-    title: Verify and measure the complete background-work change
-    size: medium
-    depends_on:
-      - burst-refresh
-    description:
-      "background-acceptance: compare matched baseline and final profiles, enforce
-      operation budgets, run package and real-Obsidian gates, deploy, and prepare
-      evidence for the child epic land agent."
+- id: background-baseline
+  title: Measure startup and a full background minute
+  size: medium
+  depends_on: []
+  description: 'background-baseline: extend the isolated Obsidian profiler with a
+    focused background mode and bounded idle duration; record a baseline before runtime
+    changes.'
+- id: shared-config
+  title: Share config snapshots across the plugin bundles
+  size: medium
+  depends_on:
+  - background-baseline
+  description: 'shared-config: replace all eighteen synchronous config.yml read sites
+    and duplicated path resolvers with one tested snapshot loader, preserving caller
+    defaults and errors.'
+- id: relation-publish
+  title: Publish the initial relation scan once
+  size: medium
+  depends_on:
+  - shared-config
+  description: 'relation-publish: keep chunked relation reads but suppress scan-only
+    intermediate rebuilds and notifications, preserving live edits, API flushes, and
+    scan cancellation.'
+- id: minute-ticker
+  title: Consolidate minute timers and catch up on visibility
+  size: medium
+  depends_on:
+  - relation-publish
+  description: 'minute-ticker: move ledger-tools minute callbacks to one lifecycle-owned
+    ticker that sleeps while hidden and catches up exactly once on restoration, including
+    across midnight.'
+- id: command-chip
+  title: Stop polling an inactive command chip
+  size: small
+  depends_on:
+  - minute-ticker
+  description: 'command-chip: use command-run and sequence events to start and stop
+    status-chip polling, preserving background-run progress and terminal settle feedback.'
+- id: burst-refresh
+  title: Coalesce refresh work during vault write bursts
+  size: medium
+  depends_on:
+  - command-chip
+  description: 'burst-refresh: add a bounded per-vault burst coordinator for expensive
+    ledger refresh lanes, keeping invalidation immediate and isolated edits and explicit
+    gestures responsive.'
+- id: background-acceptance
+  title: Verify and measure the complete background-work change
+  size: medium
+  depends_on:
+  - burst-refresh
+  description: 'background-acceptance: compare matched baseline and final profiles,
+    enforce operation budgets, run package and real-Obsidian gates, deploy, and prepare
+    evidence for the child epic land agent.'
 proposed_by: bbugyi200.athena.bob-cli-s9.14
 proposed_with: codex/gpt-6-astra
 parent_bead: bob-cli-s9.14
 create_time: 2026-12-01 16:48:37
 status: wip
+bead_id: bob-cli-s9.14.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/plugin_background.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/plugin_background.md)
-- **PARENT:**
-  [202611/bob_obsidian_mac_latency.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/bob_obsidian_mac_latency.md)
+- **PROMPT:** [prompts/202612/plugin_background.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/plugin_background.md)
+- **PARENT:** [202611/bob_obsidian_mac_latency.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/bob_obsidian_mac_latency.md)
+- **BEAD:** [bob-cli-s9.14.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s9/bob-cli-s9.14.1.md)
 
 # Plugin startup and background work
 
