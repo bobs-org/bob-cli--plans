@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "row_cap",
+      "kind": "choice",
+      "ask": "Should the six-row cap make room for every header above the first six rows, so short cards never scroll?",
+      "why": "Mixed requirement + successor cards always have 2+ headers, so a one-header cap hides a successor",
+      "choices": [
+        {
+          "key": "walk",
+          "label": "Cap at the first six rows plus their headers and folds; cards with six or fewer rows never scroll"
+        },
+        {
+          "key": "header",
+          "label": "Keep one header plus six rows; mixed cards with five or six rows still scroll slightly"
+        }
+      ],
+      "default": "walk",
+      "effective_default": "walk",
+      "requested_verified": false
+    }
+  ]
+}
