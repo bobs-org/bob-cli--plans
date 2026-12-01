@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Repair dependent-move landing gaps
-goal: Fix occurrence-safe stayed reports, inverse mirrors, and canonical slots, then
-  close bob-cli-sd.4.1 and parent phase bob-cli-sd.4.
+goal:
+  Fix occurrence-safe stayed reports, inverse mirrors, and canonical slots, then close
+  bob-cli-sd.4.1 and parent phase bob-cli-sd.4.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-sd.4.1.land
 proposed_with: codex/gpt-6-astra
@@ -14,6 +15,11 @@ status: done
   [202611/shared_dependent_move_planner.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/shared_dependent_move_planner.md)
 - **BEAD:**
   [bob-cli-sd.4.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-sd/bob-cli-sd.4.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-sd.4.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-sd.4.1.land.md)
+- **COMMITS:**
+  - [713503d](https://github.com/bobs-org/bob-cli/commit/713503d335a3a17f161231276220ab8f67e288e9)
+    — fix(dependent-moves): repair stayed reports, inverse mirrors, and canonical indent
 
 # Repair dependent-move reporting and mirrors, then finish the nested landing
 
