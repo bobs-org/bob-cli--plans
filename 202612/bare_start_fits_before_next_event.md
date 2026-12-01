@@ -1,45 +1,42 @@
 ---
 tier: epic
 title: A start you did not size fits before the next event
-goal: "A bare `=` (any Pomodoro start whose length was not typed) ends at the next open
-  Event Task instead of running into it, and every client says so with a calm notice
-  naming the cut and the `=5` escape, across bob-cli, Bob Mac Capture, and Obsidian
-  `se<X>` + Tab.
+goal: 'A bare `=` (any Pomodoro start whose length was not typed) ends at the next
+  open Event Task instead of running into it, and every client says so with a calm
+  notice naming the cut and the `=5` escape, across bob-cli, Bob Mac Capture, and
+  Obsidian `se<X>` + Tab.
 
-  "
+  '
 phases:
-  - id: cli-default-fit
-    title: Default-fit rule, JSON contract, vectors, and docs in bob-cli
-    depends_on: []
-    size: medium
-    description:
-      "cli-default-fit: implement the default-fit rule at every start site, add
-      pomodoro_start.default_fit and the pomodoro_fits_before_event warning and human
-      line, extend the shared meet_event_run vectors, retarget existing tests to counted
-      lengths, and update capture docs and CLI help."
-  - id: mac-fit-banner
-    title: Calm fit banner and deduplicated warnings in Bob Mac Capture
-    depends_on:
-      - cli-default-fit
-    size: medium
-    description:
-      "mac-fit-banner: decode default_fit, present it as a teal arrow.right.to.line
-      banner with a Full 25m chip, extend status and notification copy, and stop the
-      start card from printing warnings twice or under their own banners."
-  - id: obsidian-se-fit
-    title: Mirror the default fit in Obsidian se<X> + Tab
-    depends_on:
-      - cli-default-fit
-    size: medium
-    description:
-      "obsidian-se-fit: copy the new shared vectors, fit empty-length se triggers before
-      the next event with a pomodoro_fits_before_event Notice, keep the lineup clock on
-      the fitted span, and update the ledger-tools docs."
+- id: cli-default-fit
+  title: Default-fit rule, JSON contract, vectors, and docs in bob-cli
+  depends_on: []
+  size: medium
+  description: 'cli-default-fit: implement the default-fit rule at every start site,
+    add pomodoro_start.default_fit and the pomodoro_fits_before_event warning and
+    human line, extend the shared meet_event_run vectors, retarget existing tests
+    to counted lengths, and update capture docs and CLI help.'
+- id: mac-fit-banner
+  title: Calm fit banner and deduplicated warnings in Bob Mac Capture
+  depends_on:
+  - cli-default-fit
+  size: medium
+  description: 'mac-fit-banner: decode default_fit, present it as a teal arrow.right.to.line
+    banner with a Full 25m chip, extend status and notification copy, and stop the
+    start card from printing warnings twice or under their own banners.'
+- id: obsidian-se-fit
+  title: Mirror the default fit in Obsidian se<X> + Tab
+  depends_on:
+  - cli-default-fit
+  size: medium
+  description: 'obsidian-se-fit: copy the new shared vectors, fit empty-length se
+    triggers before the next event with a pomodoro_fits_before_event Notice, keep
+    the lineup clock on the fitted span, and update the ledger-tools docs.'
 decisions:
   record_decision:
     ask: Should the bob-cli phase add a decisions-web record for the default-fit rule?
     memory:
-      - decisions:bare-start-fits-before-next-event
+    - decisions:bare-start-fits-before-next-event
     default: false
     answer: true
 proposed_by: bbugyi200.athena.1ii
@@ -48,10 +45,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-01 09:55:52
 status: wip
+bead_id: bob-cli-sm
 ---
 
-- **PROMPT:**
-  [prompts/202612/bare_start_fits_before_next_event.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/bare_start_fits_before_next_event.md)
+- **PROMPT:** [prompts/202612/bare_start_fits_before_next_event.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/bare_start_fits_before_next_event.md)
+- **BEAD:** [bob-cli-sm](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-sm/README.md)
 
 # A start you did not size fits before the next event
 
