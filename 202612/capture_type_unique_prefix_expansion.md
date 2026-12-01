@@ -1,121 +1,111 @@
 ---
 tier: epic
 title: Unique-prefix task-type expansion in the capture panel
-goal: "In the capture panel, typing the shortest unique prefix of a configured task type
-  after `#`, `=`, or `x=` expands it in place (`#f` → `#fix `, `=f` → `=fix`, `x=f` →
-  `x=fix`). One Backspace undoes the expansion and reopens the menu. When a `types:`
-  vocabulary is configured, Pomodoro names can only be minted from that vocabulary, in
-  bob-cli and in the Obsidian pickers alike.
+goal: 'In the capture panel, typing the shortest unique prefix of a configured task
+  type after `#`, `=`, or `x=` expands it in place (`#f` → `#fix `, `=f` → `=fix`,
+  `x=f` → `x=fix`). One Backspace undoes the expansion and reopens the menu. When
+  a `types:` vocabulary is configured, Pomodoro names can only be minted from that
+  vocabulary, in bob-cli and in the Obsidian pickers alike.
 
-  "
+  '
 decisions:
   quoted_names:
-    ask:
-      Should a quoted literal (`=#"SNACK"`) refuse to mint a non-type Pomodoro name too?
+    ask: Should a quoted literal (`=#"SNACK"`) refuse to mint a non-type Pomodoro
+      name too?
     choices:
-      close:
-        Quoted literals refuse like `=snack`; adding the type under `types:` is the one
-        way in
-      keep:
-        Quoted literals stay the explicit, never-offered escape hatch for minting any
-        name
+      close: Quoted literals refuse like `=snack`; adding the type under `types:`
+        is the one way in
+      keep: Quoted literals stay the explicit, never-offered escape hatch for minting
+        any name
     default: close
     why: Matches "ready to migrate"; reopening a name costs one config line
     answer: close
   exact_commit:
-    ask:
-      Should named Pomodoro selection become whole-slug only, retiring the prefix
+    ask: Should named Pomodoro selection become whole-slug only, retiring the prefix
       fallback?
     default: false
     why: Prefix selection only picks existing sessions, which closure keeps type-named
     answer: false
   return_grace:
-    ask:
-      Should a Return within ~350 ms of an expansion act like Tab instead of submitting?
+    ask: Should a Return within ~350 ms of an expansion act like Tab instead of submitting?
     default: true
-    why:
-      Keeps the old accept-then-submit reflex from submitting early or leaking a Return
+    why: Keeps the old accept-then-submit reflex from submitting early or leaking
+      a Return
     answer: true
   memory_closure_record:
-    ask:
-      Add a decision record stating Pomodoro names are minted only from configured
+    ask: Add a decision record stating Pomodoro names are minted only from configured
       types?
     memory:
-      - decisions:pomodoro-names-are-configured-types
+    - decisions:pomodoro-names-are-configured-types
     default: false
     answer: true
   memory_expansion_record:
-    ask:
-      Add a decision record for unique-prefix type expansion (bob computes, Mac
+    ask: Add a decision record for unique-prefix type expansion (bob computes, Mac
       applies)?
     memory:
-      - decisions:capture-expands-unique-type-prefixes
+    - decisions:capture-expands-unique-type-prefixes
     default: false
     answer: true
 phases:
-  - id: name-closure
-    title: Close Pomodoro-name minting to the configured vocabulary
-    depends_on: []
-    size: medium
-    description:
-      "name-closure: in bob-cli, add one shared gate so that, when `types:` is valid,
-      user-authored writes refuse to mint or rename to a Pomodoro name whose components
-      are not all configured types. It drops non-type create and Recent rows from
-      completion, updates the shared vectors, docs, and CLI help, and ships as
-      `feat(capture)!`."
-  - id: wire-auto-apply
-    title: Additive auto_apply and accelerator on capture-complete
-    depends_on:
-      - name-closure
-    size: medium
-    description:
-      "wire-auto-apply: in bob-cli, emit an additive `auto_apply` object (index, peel,
-      overtype) on task_type, pomodoro_start_name, and pomodoro_past_name responses when
-      the query is a unique prefix of one configured type, guarded by blockers and a
-      re-parse check. It adds a per-row `accelerator`, docs, and the worked-example
-      tests."
-  - id: plugin-closure
-    title: Obsidian Pomodoro pickers stop offering non-type names
-    depends_on:
-      - name-closure
-    size: medium
-    description:
-      "plugin-closure: in bob-plugins, add a Ledger Tools vocabulary-name predicate. Use
-      it to remove non-type new, split, rename, Recent, and ⇧↵ create paths from the
-      block-id-prompt and bob-navigation-hotkeys pickers when a vocabulary is
-      configured. Then sync the shared vectors, run tests, and deploy with `bob plugins
-      sync`."
-  - id: mac-apply-peel
-    title: Mac applies auto_apply, peels on Backspace, and guards Return
-    depends_on:
-      - wire-auto-apply
-    size: medium
-    description:
-      "mac-apply-peel: in bob-mac-capture, decode `auto_apply` and `accelerator`. Apply
-      the expansion only after a single typed character, when draft, caret, and
-      generation match, as its own undo group. Arm a one-shot Backspace peel that
-      reopens completion, keep ⌘Z literal, hold Return until the in-flight expansion
-      resolves, and gate on exact-SHA macOS CI."
-  - id: mac-arm-keys
-    title: Mac armed-expansion keys and accelerator underlines
-    depends_on:
-      - mac-apply-peel
-    size: medium
-    description:
-      "mac-arm-keys: in bob-mac-capture, add keys to the armed expansion. Tab inserts
-      the type lead or is consumed. A Return grace window applies. Remaining name
-      letters are absorbed on `=`/`x=` only, and one redundant Space on `#`. Underline
-      each menu row's accelerator, update the docs, and gate on exact-SHA macOS CI."
+- id: name-closure
+  title: Close Pomodoro-name minting to the configured vocabulary
+  depends_on: []
+  size: medium
+  description: 'name-closure: in bob-cli, add one shared gate so that, when `types:`
+    is valid, user-authored writes refuse to mint or rename to a Pomodoro name whose
+    components are not all configured types. It drops non-type create and Recent rows
+    from completion, updates the shared vectors, docs, and CLI help, and ships as
+    `feat(capture)!`.'
+- id: wire-auto-apply
+  title: Additive auto_apply and accelerator on capture-complete
+  depends_on:
+  - name-closure
+  size: medium
+  description: 'wire-auto-apply: in bob-cli, emit an additive `auto_apply` object
+    (index, peel, overtype) on task_type, pomodoro_start_name, and pomodoro_past_name
+    responses when the query is a unique prefix of one configured type, guarded by
+    blockers and a re-parse check. It adds a per-row `accelerator`, docs, and the
+    worked-example tests.'
+- id: plugin-closure
+  title: Obsidian Pomodoro pickers stop offering non-type names
+  depends_on:
+  - name-closure
+  size: medium
+  description: 'plugin-closure: in bob-plugins, add a Ledger Tools vocabulary-name
+    predicate. Use it to remove non-type new, split, rename, Recent, and ⇧↵ create
+    paths from the block-id-prompt and bob-navigation-hotkeys pickers when a vocabulary
+    is configured. Then sync the shared vectors, run tests, and deploy with `bob plugins
+    sync`.'
+- id: mac-apply-peel
+  title: Mac applies auto_apply, peels on Backspace, and guards Return
+  depends_on:
+  - wire-auto-apply
+  size: medium
+  description: 'mac-apply-peel: in bob-mac-capture, decode `auto_apply` and `accelerator`.
+    Apply the expansion only after a single typed character, when draft, caret, and
+    generation match, as its own undo group. Arm a one-shot Backspace peel that reopens
+    completion, keep ⌘Z literal, hold Return until the in-flight expansion resolves,
+    and gate on exact-SHA macOS CI.'
+- id: mac-arm-keys
+  title: Mac armed-expansion keys and accelerator underlines
+  depends_on:
+  - mac-apply-peel
+  size: medium
+  description: 'mac-arm-keys: in bob-mac-capture, add keys to the armed expansion.
+    Tab inserts the type lead or is consumed. A Return grace window applies. Remaining
+    name letters are absorbed on `=`/`x=` only, and one redundant Space on `#`. Underline
+    each menu row''s accelerator, update the docs, and gate on exact-SHA macOS CI.'
 proposed_by: bbugyi200.athena.1io
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-01 14:58:12
 status: wip
+bead_id: bob-cli-su
 ---
 
-- **PROMPT:**
-  [prompts/202612/capture_type_unique_prefix_expansion.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_type_unique_prefix_expansion.md)
+- **PROMPT:** [prompts/202612/capture_type_unique_prefix_expansion.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_type_unique_prefix_expansion.md)
+- **BEAD:** [bob-cli-su](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-su/README.md)
 
 # Plan: Unique-prefix task-type expansion in the capture panel
 
