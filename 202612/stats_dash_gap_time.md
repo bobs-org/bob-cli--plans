@@ -1,9 +1,8 @@
 ---
 tier: tale
 title: Complete Stats Dash Gap Time
-goal:
-  Show coverage, span bars, and actionable Gap time panels in Stats Dash and safely opt
-  Bryan's overview in.
+goal: Show coverage, span bars, and actionable Gap time panels in Stats Dash and safely
+  opt Bryan's overview in.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-s8.9
 proposed_with: codex/gpt-6-astra
@@ -15,11 +14,6 @@ status: done
   [202611/gap_time.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/gap_time.md)
 - **BEAD:**
   [bob-cli-s8.9](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s8/bob-cli-s8.9.md)
-- **AGENTS:**
-  - [bbugyi200.apollo.bob-cli-s8.9](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-s8.9.md)
-- **COMMITS:**
-  - [010db0c](https://github.com/bobs-org/bob-cli/commit/010db0c797d9615428c95537cf3fa50104d51ceb)
-    — docs(stats): document Gap Time span family in Obsidian Stats
 
 # Complete Stats Dash Gap Time for bob-cli-s8.9
 
