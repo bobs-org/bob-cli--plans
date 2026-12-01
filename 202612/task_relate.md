@@ -1,42 +1,38 @@
 ---
 tier: epic
 title: Ship bob task relate through capture's shared relation planner
-goal:
-  Complete bob-cli-sd.6 with a transactional task relate command whose note bytes and
-  relation JSON match equivalent capture gestures.
+goal: Complete bob-cli-sd.6 with a transactional task relate command whose note bytes
+  and relation JSON match equivalent capture gestures.
 phases:
-  - id: bridge
-    title: Expose capture relation batch planning and guarded write inputs
-    size: medium
-    depends_on: []
-    description:
-      "bridge: add a narrow crate-internal adapter around capture's existing whole-batch
-      relation and pull-in planning. Return the existing serialized relation rows,
-      ordered staged files, and original read guards; bridge them to the shared task
-      writer without changing planned bytes. Prove capture parity and stale-input
-      refusal with focused tests. Do not register the public command yet."
-  - id: command
-    title: Ship the transactional relate CLI, completion, and documentation
-    size: medium
-    depends_on:
-      - bridge
-    description:
-      "command: use the bridge in bob task relate with TaskCommandShell, bounded
-      re-planning, guarded writes, one scoped commit, sync/offline modes,
-      capture-compatible offers and errors, human and schema-v1 JSON output,
-      alphabetical registration, completion, generated docs, and command-level parity
-      and lifecycle tests."
+- id: bridge
+  title: Expose capture relation batch planning and guarded write inputs
+  size: medium
+  depends_on: []
+  description: 'bridge: add a narrow crate-internal adapter around capture''s existing
+    whole-batch relation and pull-in planning. Return the existing serialized relation
+    rows, ordered staged files, and original read guards; bridge them to the shared
+    task writer without changing planned bytes. Prove capture parity and stale-input
+    refusal with focused tests. Do not register the public command yet.'
+- id: command
+  title: Ship the transactional relate CLI, completion, and documentation
+  size: medium
+  depends_on:
+  - bridge
+  description: 'command: use the bridge in bob task relate with TaskCommandShell,
+    bounded re-planning, guarded writes, one scoped commit, sync/offline modes, capture-compatible
+    offers and errors, human and schema-v1 JSON output, alphabetical registration,
+    completion, generated docs, and command-level parity and lifecycle tests.'
 proposed_by: bbugyi200.athena.bob-cli-sd.6
 proposed_with: codex/gpt-6-astra
 parent_bead: bob-cli-sd.6
 create_time: 2026-12-01 11:39:45
 status: wip
+bead_id: bob-cli-sd.6.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/task_relate.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/task_relate.md)
-- **PARENT:**
-  [202611/closing_labels_move_dependents.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/closing_labels_move_dependents.md)
+- **PROMPT:** [prompts/202612/task_relate.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/task_relate.md)
+- **PARENT:** [202611/closing_labels_move_dependents.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/closing_labels_move_dependents.md)
+- **BEAD:** [bob-cli-sd.6.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-sd/bob-cli-sd.6.1.md)
 
 # Ship bob task relate
 
