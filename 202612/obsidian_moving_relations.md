@@ -1,54 +1,49 @@
 ---
 tier: epic
 title: Delegate Obsidian moving relation closes to bob
-goal:
-  Complete bob-cli-sd.9 with matching configuration, truthful consequences, guarded
+goal: Complete bob-cli-sd.9 with matching configuration, truthful consequences, guarded
   task-relate delegation, Undo, and review-walk behavior.
 phases:
-  - id: policy
-    title: Parse moving closing-label policies in both plugin consumers
-    size: medium
-    depends_on: []
-    description:
-      "policy: implement long-form label parsing and vector parity in navigation and
-      cycler, with a fail-closed guard until moving-close delegation is installed."
-  - id: bridge
-    title: Supply the task-relate bridge and disk-based Undo snapshots
-    size: medium
-    depends_on:
-      - policy
-    description:
-      "bridge: add ledger api.taskRelate v1, capability detection, planned write paths
-      for complete Undo coverage, and disk post-image reads shared with merge."
-  - id: preview
-    title: Show moving-close consequences and confirmation state
-    size: medium
-    depends_on:
-      - bridge
-    description:
-      "preview: add synchronous dependent estimates, label metadata, authoritative
-      report presentation, capability refusals, and consequence-bound confirmation
-      state."
-  - id: commit
-    title: Complete moving-label delegation and integration coverage
-    size: medium
-    depends_on:
-      - preview
-    description:
-      "commit: connect explicit relation gestures to ID prompts, preview/reconfirmation,
-      successor picks, apply, complete guarded Undo, and one review settle; document and
-      deploy the finished integration."
+- id: policy
+  title: Parse moving closing-label policies in both plugin consumers
+  size: medium
+  depends_on: []
+  description: 'policy: implement long-form label parsing and vector parity in navigation
+    and cycler, with a fail-closed guard until moving-close delegation is installed.'
+- id: bridge
+  title: Supply the task-relate bridge and disk-based Undo snapshots
+  size: medium
+  depends_on:
+  - policy
+  description: 'bridge: add ledger api.taskRelate v1, capability detection, planned
+    write paths for complete Undo coverage, and disk post-image reads shared with
+    merge.'
+- id: preview
+  title: Show moving-close consequences and confirmation state
+  size: medium
+  depends_on:
+  - bridge
+  description: 'preview: add synchronous dependent estimates, label metadata, authoritative
+    report presentation, capability refusals, and consequence-bound confirmation state.'
+- id: commit
+  title: Complete moving-label delegation and integration coverage
+  size: medium
+  depends_on:
+  - preview
+  description: 'commit: connect explicit relation gestures to ID prompts, preview/reconfirmation,
+    successor picks, apply, complete guarded Undo, and one review settle; document
+    and deploy the finished integration.'
 proposed_by: bbugyi200.athena.bob-cli-sd.9
 proposed_with: codex/gpt-6-astra
 parent_bead: bob-cli-sd.9
 create_time: 2026-12-01 16:41:09
 status: wip
+bead_id: bob-cli-sd.9.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/obsidian_moving_relations.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/obsidian_moving_relations.md)
-- **PARENT:**
-  [202611/closing_labels_move_dependents.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/closing_labels_move_dependents.md)
+- **PROMPT:** [prompts/202612/obsidian_moving_relations.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/obsidian_moving_relations.md)
+- **PARENT:** [202611/closing_labels_move_dependents.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/closing_labels_move_dependents.md)
+- **BEAD:** [bob-cli-sd.9.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-sd/bob-cli-sd.9.1.md)
 
 # Complete the Obsidian portion of moving closing labels
 
