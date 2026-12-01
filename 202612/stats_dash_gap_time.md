@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Complete Stats Dash Gap Time
-goal:
-  Show coverage, span bars, and actionable Gap time panels in Stats Dash and safely opt
-  Bryan's overview in.
+goal: Show coverage, span bars, and actionable Gap time panels in Stats Dash and safely
+  opt Bryan's overview in.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-s8.9
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-s8.9
-create_time: 2026-12-01 02:28:21
-status: wip
+status: done
 ---
 
 - **PARENT:**
