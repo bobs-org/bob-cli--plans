@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish the Obsidian profiler and land its epic
-goal:
-  Produce faithful plugin-attributed gesture baselines and effective CPU gates, then
-  close bob-cli-s9.13.1 and parent phase bob-cli-s9.13.
+goal: Produce faithful plugin-attributed gesture baselines and effective CPU gates,
+  then close bob-cli-s9.13.1 and parent phase bob-cli-s9.13.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-s9.13.1.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-s9.13.1
-create_time: 2026-12-01 02:29:14
-status: wip
+status: done
 ---
 
 - **PARENT:**
