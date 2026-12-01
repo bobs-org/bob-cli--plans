@@ -1,108 +1,97 @@
 ---
 tier: epic
-title: "Task anatomy marks: only note bullets wear the dot"
-goal: "Inside every task block, Obsidian's default bullet dot appears only on note
-  bullets. Every other sub-bullet (managed link lines, Gmail wires, log headers, and log
-  rows) wears a quiet mark from the same stroke family as the req diamond and the drawer
-  tray, so a task's anatomy reads at a glance. One bob-cli classifier decides each row's
-  role, and every plugin reader is pinned to it by shared vectors. The marks are
-  display-only, reversible, and fast. Bryan's two requested memory strands record the
-  result.
+title: 'Task anatomy marks: only note bullets wear the dot'
+goal: 'Inside every task block, Obsidian''s default bullet dot appears only on note
+  bullets. Every other sub-bullet (managed link lines, Gmail wires, log headers, and
+  log rows) wears a quiet mark from the same stroke family as the req diamond and
+  the drawer tray, so a task''s anatomy reads at a glance. One bob-cli classifier
+  decides each row''s role, and every plugin reader is pinned to it by shared vectors.
+  The marks are display-only, reversible, and fast. Bryan''s two requested memory
+  strands record the result.
 
-  "
+  '
 phases:
-  - id: classifier-gaps
-    title: Rust classifier knows REOPEN LOG and Gmail wire bullets
-    depends_on: []
-    size: medium
-    description:
-      "classifier-gaps: fix bob-cli-rt and bob-cli-sn in Rust. REOPEN LOG becomes a
-      managed log and direct link-only mail bullets become a wire child kind that scoop,
-      tidy, and merge never move. Includes RL/RW vectors and contract docs."
-  - id: classifier-twins
-    title: Plugin twins learn REOPEN LOG and wire bullets
-    depends_on:
-      - classifier-gaps
-    size: medium
-    description:
-      "classifier-twins: carry the classifier-gaps rules into every bob-plugins
-      task-block reader twin, copy the updated vectors byte for byte, sync, and close
-      bob-cli-rt and bob-cli-sn."
-  - id: anatomy-contract
-    title: Task anatomy role model, TA vectors, and contract page
-    depends_on:
-      - classifier-gaps
-    size: medium
-    description:
-      "anatomy-contract: add the pure Rust task_anatomy role model, the authoritative
-      tests/fixtures/task_anatomy vectors, and docs/task-anatomy.md (roles, zones, note
-      homes, marker grammar, guarantees), with pointers from the existing task docs."
-  - id: anatomy-forest
-    title: Ledger-tools anatomy forest pinned to the TA vectors
-    depends_on:
-      - classifier-twins
-      - anatomy-contract
-    size: medium
-    description:
-      "anatomy-forest: add a cached, pure taskAnatomyForest to bob-ledger-tools, built
-      from its own twins, that reproduces every TA vector. Copy the vectors byte for
-      byte and guard that copy."
-  - id: log-marks
-    title: Anatomy marks infrastructure and log marks
-    depends_on:
-      - anatomy-forest
-    size: medium
-    description:
-      "log-marks: add the Toggle task anatomy marks gate, Live Preview and Reading view
-      row attributes for every non-note role, the log-header glyphs with at-rest emoji
-      suppression and folded counts, and the log-row timeline tick. Includes the
-      look-e2e, plugin docs, and sync."
-  - id: link-marks
-    title: Link-line and wire marks plus the relation wrap fix
-    depends_on:
-      - log-marks
-    size: medium
-    description:
-      "link-marks: draw per-kind link and wire glyphs and drop the chip widgets' label
-      emoji under the gate. Fix the orphan-dot relation wrap in both toggle states.
-      Prove the screenshot task end to end and publish before/after screenshots as
-      artifacts."
-  - id: memory
-    title: Publish the note bullet glossary term and task anatomy decision
-    depends_on:
-      - link-marks
-    size: small
-    description:
-      "memory: publish glossary:note-bullet and decisions:task-block-anatomy from the
-      drafts below, with landing-commit evidence. Regenerate instructions and the docs
-      glossary, and record the Mac parity follow-up."
+- id: classifier-gaps
+  title: Rust classifier knows REOPEN LOG and Gmail wire bullets
+  depends_on: []
+  size: medium
+  description: 'classifier-gaps: fix bob-cli-rt and bob-cli-sn in Rust. REOPEN LOG
+    becomes a managed log and direct link-only mail bullets become a wire child kind
+    that scoop, tidy, and merge never move. Includes RL/RW vectors and contract docs.'
+- id: classifier-twins
+  title: Plugin twins learn REOPEN LOG and wire bullets
+  depends_on:
+  - classifier-gaps
+  size: medium
+  description: 'classifier-twins: carry the classifier-gaps rules into every bob-plugins
+    task-block reader twin, copy the updated vectors byte for byte, sync, and close
+    bob-cli-rt and bob-cli-sn.'
+- id: anatomy-contract
+  title: Task anatomy role model, TA vectors, and contract page
+  depends_on:
+  - classifier-gaps
+  size: medium
+  description: 'anatomy-contract: add the pure Rust task_anatomy role model, the authoritative
+    tests/fixtures/task_anatomy vectors, and docs/task-anatomy.md (roles, zones, note
+    homes, marker grammar, guarantees), with pointers from the existing task docs.'
+- id: anatomy-forest
+  title: Ledger-tools anatomy forest pinned to the TA vectors
+  depends_on:
+  - classifier-twins
+  - anatomy-contract
+  size: medium
+  description: 'anatomy-forest: add a cached, pure taskAnatomyForest to bob-ledger-tools,
+    built from its own twins, that reproduces every TA vector. Copy the vectors byte
+    for byte and guard that copy.'
+- id: log-marks
+  title: Anatomy marks infrastructure and log marks
+  depends_on:
+  - anatomy-forest
+  size: medium
+  description: 'log-marks: add the Toggle task anatomy marks gate, Live Preview and
+    Reading view row attributes for every non-note role, the log-header glyphs with
+    at-rest emoji suppression and folded counts, and the log-row timeline tick. Includes
+    the look-e2e, plugin docs, and sync.'
+- id: link-marks
+  title: Link-line and wire marks plus the relation wrap fix
+  depends_on:
+  - log-marks
+  size: medium
+  description: 'link-marks: draw per-kind link and wire glyphs and drop the chip widgets''
+    label emoji under the gate. Fix the orphan-dot relation wrap in both toggle states.
+    Prove the screenshot task end to end and publish before/after screenshots as artifacts.'
+- id: memory
+  title: Publish the note bullet glossary term and task anatomy decision
+  depends_on:
+  - link-marks
+  size: small
+  description: 'memory: publish glossary:note-bullet and decisions:task-block-anatomy
+    from the drafts below, with landing-commit evidence. Regenerate instructions and
+    the docs glossary, and record the Mac parity follow-up.'
 decisions:
   memory_note_bullet:
     ask: Publish the new glossary:note-bullet strand drafted in this plan?
     memory:
-      - glossary:note-bullet
+    - glossary:note-bullet
     default: true
-    requested:
-      As a part of this change we should add an excellent new glossary term for "note
-      bullet".
+    requested: As a part of this change we should add an excellent new glossary term
+      for "note bullet".
     answer: true
   memory_anatomy_decision:
     ask: Publish the new decisions:task-block-anatomy record drafted in this plan?
     memory:
-      - decisions:task-block-anatomy
+    - decisions:task-block-anatomy
     default: true
-    requested:
-      We should also add a new decisions memory strand that describes a task's expected
-      "anatomy". This decisions memory strand should include the most important
+    requested: We should also add a new decisions memory strand that describes a task's
+      expected "anatomy". This decisions memory strand should include the most important
       decisions we have ever made (not just this particular change) related to a task's
       "anatomy".
     answer: true
   memory_task_drawer:
-    ask:
-      Also teach glossary:task-drawer that its entries are note bullets and REOPEN LOG
-      is never a drawer?
+    ask: Also teach glossary:task-drawer that its entries are note bullets and REOPEN
+      LOG is never a drawer?
     memory:
-      - glossary:task-drawer
+    - glossary:task-drawer
     default: false
     answer: true
 proposed_by: bbugyi200.apollo.research.71.linker.w0
@@ -111,10 +100,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-01 11:51:24
 status: wip
+bead_id: bob-cli-sq
 ---
 
-- **PROMPT:**
-  [prompts/202612/task_anatomy_marks.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/task_anatomy_marks.md)
+- **PROMPT:** [prompts/202612/task_anatomy_marks.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/task_anatomy_marks.md)
+- **BEAD:** [bob-cli-sq](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-sq/README.md)
 
 # Plan: Task anatomy marks — only note bullets wear the dot
 
