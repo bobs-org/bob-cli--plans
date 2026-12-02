@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Repair moving relation transactions and finish the Obsidian landing
-goal: Correct successor offers, confirmation, and Undo, then close bob-cli-sd.9.1
-  and parent phase bob-cli-sd.9 after verification and deployment.
+goal:
+  Correct successor offers, confirmation, and Undo, then close bob-cli-sd.9.1 and parent
+  phase bob-cli-sd.9 after verification and deployment.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-sd.9.1.land
 proposed_with: codex/gpt-6-astra
@@ -14,6 +15,11 @@ status: done
   [202612/obsidian_moving_relations.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/obsidian_moving_relations.md)
 - **BEAD:**
   [bob-cli-sd.9.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-sd/bob-cli-sd.9.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-sd.9.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-sd.9.1.land.md)
+- **COMMITS:**
+  - [9d563c9](https://github.com/bobs-org/bob-cli--plans/commit/9d563c9085699540205988c6251f7c9fd6a2ac10)
+    — docs(plans): mark the Obsidian moving relations epic done
 
 # Repair moving-relation transaction boundaries and finish the landing
 
