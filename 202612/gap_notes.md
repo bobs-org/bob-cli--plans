@@ -1,18 +1,19 @@
 ---
 tier: epic
 title: Gap Notes — say what filled each gap
-goal: "Every gap in a day's Gap Time can carry a short Gap Note pinned to a clock minute
-  in the daily note's `## Gaps` section. Bob asks for one, with USED BEFORE completion,
-  right after a start, tail record, or late close settles a gap of 15 minutes or more.
-  Every surface that draws individual gaps marks noted ones with a quiet hollow ring,
-  and `bob gaps`, the ribbons, and the Stats Dash read and write notes for any day. No
-  measure changes: span, tracked time, Gap Time, coverage, and Worked are identical with
-  or without notes.
+goal: 'Every gap in a day''s Gap Time can carry a short Gap Note pinned to a clock
+  minute in the daily note''s `## Gaps` section. Bob asks for one, with USED BEFORE
+  completion, right after a start, tail record, or late close settles a gap of 15
+  minutes or more. Every surface that draws individual gaps marks noted ones with
+  a quiet hollow ring, and `bob gaps`, the ribbons, and the Stats Dash read and write
+  notes for any day. No measure changes: span, tracked time, Gap Time, coverage, and
+  Worked are identical with or without notes.
 
-  "
+  '
 decisions:
   obsidian_start_prompt:
-    ask: After an Obsidian start snippet settles a gap, how should Bob ask for its note?
+    ask: After an Obsidian start snippet settles a gap, how should Bob ask for its
+      note?
     choices:
       card: The note card opens right after the snippet expands; Esc returns the caret
       notice: A quiet notice offers the card; Alt+G opens it, and typing continues
@@ -20,158 +21,143 @@ decisions:
     why: Bryan's own ^gap-notes task asks for the prompt when starting a Pomodoro
     answer: card
   gap_insight:
-    ask:
-      Add "Where the gaps went" phrase totals to bob gaps -r, bob stats, and the Stats
-      Dash?
+    ask: Add "Where the gaps went" phrase totals to bob gaps -r, bob stats, and the
+      Stats Dash?
     default: true
     why: Totals by phrase are what turn the notes into a diagnosis of Gap Time
     answer: true
   glossary_gap_note:
     ask: Add the new glossary strand glossary:gap-note (the "Gap Note" term)?
     memory:
-      - glossary:gap-note
+    - glossary:gap-note
     default: true
-    requested:
-      As a part of this change we should add an excellent new glossary term for "gap
-      note".
+    requested: As a part of this change we should add an excellent new glossary term
+      for "gap note".
     answer: true
   glossary_gap_time:
-    ask:
-      Correct glossary:gap-time so it no longer implies the vault holds no rows about
-      gaps?
+    ask: Correct glossary:gap-time so it no longer implies the vault holds no rows
+      about gaps?
     memory:
-      - glossary:gap-time
+    - glossary:gap-time
     default: true
-    corrects:
-      These are computed from the ledger at read time and never written as gap rows or
-      counters.
+    corrects: These are computed from the ledger at read time and never written as
+      gap rows or counters.
     answer: true
   decision_record:
     ask: Record the design as decisions:gap-notes-are-pin-keyed-annotations?
     memory:
-      - decisions:gap-notes-are-pin-keyed-annotations
+    - decisions:gap-notes-are-pin-keyed-annotations
     default: false
     answer: true
 phases:
-  - id: grammar
-    title: Gaps section grammar, writer, vectors, and config
-    depends_on: []
-    size: medium
-    description:
-      "grammar: add `src/native/gap_notes/` with the `## Gaps` parser and row writer,
-      shared vectors, the `gaps.note_prompt` config key, and the vault-format contract."
-  - id: join
-    title: Read-time join and day_span notes
-    depends_on:
-      - grammar
-    size: medium
-    description:
-      "join: join note pins to the day_span engine's gaps at read time, publish notes
-      additively in every day_span producer, and draw the terminal ring."
-  - id: recall
-    title: Log Recall gap kind
-    depends_on:
-      - grammar
-    size: small
-    description:
-      "recall: add the `gap` Log Recall kind sourced from `## Gaps` rows, with vectors
-      and docs."
-  - id: cli
-    title: bob gaps list and note
-    depends_on:
-      - join
-    size: medium
-    description:
-      "cli: add the `bob gaps` group with `list` and `note`, the refusals, TEXT
-      completion, and, if accepted, the Where-the-gaps-went totals."
-  - id: offers
-    title: Offer engine and bob gaps offer
-    depends_on:
-      - cli
-    size: small
-    description:
-      "offers: add the pure offer engine (settled back-gap and late-close tail rules)
-      and the `bob gaps offer` client protocol command."
-  - id: capture
-    title: Capture offers, -g, hint, and covered warnings
-    depends_on:
-      - offers
-    size: medium
-    description:
-      "capture: attach `gap_note` offers to successful captures, add `-g/--gap-note`,
-      the terminal hint, `gap_note_covered` warnings, and the picker suffix."
-  - id: obsidian_card
-    title: Obsidian gap note card and writer twin
-    depends_on:
-      - offers
-      - recall
-    size: medium
-    description:
-      "obsidian_card: add the gap Log Recall kind, the `## Gaps` JS writer twin with
-      vector copies, `GapNoteModal`, and `api.gapNotes` in bob-plugins."
-  - id: obsidian_prompts
-    title: Obsidian post-gesture prompts
-    depends_on:
-      - obsidian_card
-    size: small
-    description:
-      "obsidian_prompts: ask after Ctrl+Enter closes and start snippets via `bob gaps
-      offer`, with dismissal memory and older-bob detection."
-  - id: obsidian_marks
-    title: Obsidian ribbon rings, tooltips, and Stats Dash notes
-    depends_on:
-      - obsidian_prompts
-    size: medium
-    description:
-      "obsidian_marks: draw rings and noted tooltips on Day Strip and week ribbons, add
-      note actions, and show notes in the Stats Dash gap family."
-  - id: obsidian_section
-    title: Obsidian Gaps section paint and ghost rows
-    depends_on:
-      - obsidian_marks
-    size: medium
-    description:
-      "obsidian_section: paint `## Gaps` rows with rings, extent pills, a heading
-      summary, muted covered rows, and clickable ghost rows."
-  - id: mac_ribbon
-    title: Mac idle ribbon rings
-    depends_on:
-      - join
-    size: small
-    description:
-      "mac_ribbon: decode gap segment notes in Bob Mac Capture and draw the hollow ring
-      and noted count on the idle day ribbon."
-  - id: mac_card
-    title: Mac post-write gap note card
-    depends_on:
-      - capture
-      - recall
-      - mac_ribbon
-    size: medium
-    description:
-      "mac_card: keep the capture panel open after a write that carries an offer and
-      show the card with USED BEFORE recall and fill-instead."
-  - id: seal
-    title: Glossary, decision record, and docs seal
-    depends_on:
-      - capture
-      - recall
-      - obsidian_section
-      - mac_card
-    size: small
-    description:
-      "seal: write the accepted memory changes and run the cross-repo docs checks
-      against the shipped behavior."
+- id: grammar
+  title: Gaps section grammar, writer, vectors, and config
+  depends_on: []
+  size: medium
+  description: 'grammar: add `src/native/gap_notes/` with the `## Gaps` parser and
+    row writer, shared vectors, the `gaps.note_prompt` config key, and the vault-format
+    contract.'
+- id: join
+  title: Read-time join and day_span notes
+  depends_on:
+  - grammar
+  size: medium
+  description: 'join: join note pins to the day_span engine''s gaps at read time,
+    publish notes additively in every day_span producer, and draw the terminal ring.'
+- id: recall
+  title: Log Recall gap kind
+  depends_on:
+  - grammar
+  size: small
+  description: 'recall: add the `gap` Log Recall kind sourced from `## Gaps` rows,
+    with vectors and docs.'
+- id: cli
+  title: bob gaps list and note
+  depends_on:
+  - join
+  size: medium
+  description: 'cli: add the `bob gaps` group with `list` and `note`, the refusals,
+    TEXT completion, and, if accepted, the Where-the-gaps-went totals.'
+- id: offers
+  title: Offer engine and bob gaps offer
+  depends_on:
+  - cli
+  size: small
+  description: 'offers: add the pure offer engine (settled back-gap and late-close
+    tail rules) and the `bob gaps offer` client protocol command.'
+- id: capture
+  title: Capture offers, -g, hint, and covered warnings
+  depends_on:
+  - offers
+  size: medium
+  description: 'capture: attach `gap_note` offers to successful captures, add `-g/--gap-note`,
+    the terminal hint, `gap_note_covered` warnings, and the picker suffix.'
+- id: obsidian_card
+  title: Obsidian gap note card and writer twin
+  depends_on:
+  - offers
+  - recall
+  size: medium
+  description: 'obsidian_card: add the gap Log Recall kind, the `## Gaps` JS writer
+    twin with vector copies, `GapNoteModal`, and `api.gapNotes` in bob-plugins.'
+- id: obsidian_prompts
+  title: Obsidian post-gesture prompts
+  depends_on:
+  - obsidian_card
+  size: small
+  description: 'obsidian_prompts: ask after Ctrl+Enter closes and start snippets via
+    `bob gaps offer`, with dismissal memory and older-bob detection.'
+- id: obsidian_marks
+  title: Obsidian ribbon rings, tooltips, and Stats Dash notes
+  depends_on:
+  - obsidian_prompts
+  size: medium
+  description: 'obsidian_marks: draw rings and noted tooltips on Day Strip and week
+    ribbons, add note actions, and show notes in the Stats Dash gap family.'
+- id: obsidian_section
+  title: Obsidian Gaps section paint and ghost rows
+  depends_on:
+  - obsidian_marks
+  size: medium
+  description: 'obsidian_section: paint `## Gaps` rows with rings, extent pills, a
+    heading summary, muted covered rows, and clickable ghost rows.'
+- id: mac_ribbon
+  title: Mac idle ribbon rings
+  depends_on:
+  - join
+  size: small
+  description: 'mac_ribbon: decode gap segment notes in Bob Mac Capture and draw the
+    hollow ring and noted count on the idle day ribbon.'
+- id: mac_card
+  title: Mac post-write gap note card
+  depends_on:
+  - capture
+  - recall
+  - mac_ribbon
+  size: medium
+  description: 'mac_card: keep the capture panel open after a write that carries an
+    offer and show the card with USED BEFORE recall and fill-instead.'
+- id: seal
+  title: Glossary, decision record, and docs seal
+  depends_on:
+  - capture
+  - recall
+  - obsidian_section
+  - mac_card
+  size: small
+  description: 'seal: write the accepted memory changes and run the cross-repo docs
+    checks against the shipped behavior.'
 proposed_by: bbugyi200.athena.1j6
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-02 13:32:15
 status: wip
+bead_id: bob-cli-t2
 ---
 
-- **PROMPT:**
-  [prompts/202612/gap_notes.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/gap_notes.md)
+- **PROMPT:** [prompts/202612/gap_notes.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/gap_notes.md)
+- **BEAD:** [bob-cli-t2](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-t2/README.md)
 
 # Plan: Gap Notes
 
