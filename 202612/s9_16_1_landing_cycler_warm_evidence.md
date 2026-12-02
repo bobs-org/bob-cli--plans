@@ -1,19 +1,16 @@
 ---
 tier: tale
 size: medium
-title:
-  Finish dependency-gesture landing - cycler cold fallback, honest warm-read evidence,
-  and closeout
-goal:
-  The cycler cold fallback no longer re-scans through the warm reader, the synthetic
-  benchmark proves candidate-proportional warm reads for navigation and cycler with real
-  invalidation events, and epic bob-cli-s9.16.1 and its parent phase bob-cli-s9.16 are
-  closed.
+title: Finish dependency-gesture landing - cycler cold fallback, honest warm-read
+  evidence, and closeout
+goal: The cycler cold fallback no longer re-scans through the warm reader, the synthetic
+  benchmark proves candidate-proportional warm reads for navigation and cycler with
+  real invalidation events, and epic bob-cli-s9.16.1 and its parent phase bob-cli-s9.16
+  are closed.
 proposed_by: bbugyi200.athena.bob-cli-s9.16.1.land
 proposed_with: claude/opus
 bead: bob-cli-s9.16.1
-create_time: 2026-12-02 00:03:37
-status: wip
+status: done
 ---
 
 - **PARENT:**
