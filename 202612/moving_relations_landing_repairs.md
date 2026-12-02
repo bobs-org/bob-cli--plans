@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Repair moving relation transactions and finish the Obsidian landing
-goal:
-  Correct successor offers, confirmation, and Undo, then close bob-cli-sd.9.1 and parent
-  phase bob-cli-sd.9 after verification and deployment.
+goal: Correct successor offers, confirmation, and Undo, then close bob-cli-sd.9.1
+  and parent phase bob-cli-sd.9 after verification and deployment.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-sd.9.1.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-sd.9.1
-create_time: 2026-12-01 20:29:01
-status: wip
+status: done
 ---
 
 - **PARENT:**
