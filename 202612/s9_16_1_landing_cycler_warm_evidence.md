@@ -1,12 +1,14 @@
 ---
 tier: tale
 size: medium
-title: Finish dependency-gesture landing - cycler cold fallback, honest warm-read
-  evidence, and closeout
-goal: The cycler cold fallback no longer re-scans through the warm reader, the synthetic
-  benchmark proves candidate-proportional warm reads for navigation and cycler with
-  real invalidation events, and epic bob-cli-s9.16.1 and its parent phase bob-cli-s9.16
-  are closed.
+title:
+  Finish dependency-gesture landing - cycler cold fallback, honest warm-read evidence,
+  and closeout
+goal:
+  The cycler cold fallback no longer re-scans through the warm reader, the synthetic
+  benchmark proves candidate-proportional warm reads for navigation and cycler with real
+  invalidation events, and epic bob-cli-s9.16.1 and its parent phase bob-cli-s9.16 are
+  closed.
 proposed_by: bbugyi200.athena.bob-cli-s9.16.1.land
 proposed_with: claude/opus
 bead: bob-cli-s9.16.1
@@ -17,6 +19,11 @@ status: done
   [202612/dependency_gestures_incremental_freshness.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/dependency_gestures_incremental_freshness.md)
 - **BEAD:**
   [bob-cli-s9.16.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s9/bob-cli-s9.16.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-s9.16.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-s9.16.1.land.md)
+- **COMMITS:**
+  - [7af8173](https://github.com/bobs-org/bob-plugins/commit/7af8173983bd7920f33e4f014d76b8cf8e0962ca)
+    — fix(cycler): preserve warm discovery after superseded scans
 
 # Finish the bob-cli-s9.16.1 landing
 
