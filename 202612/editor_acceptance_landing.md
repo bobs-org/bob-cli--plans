@@ -1,8 +1,10 @@
 ---
 tier: tale
 title: Finish editor acceptance and close its epic
-goal: Copy chips stay current after edits, real-Obsidian acceptance and deployed-build
-  verification are complete, and bob-cli-s9.15.1.8.1 plus its parent phase close normally.
+goal:
+  Copy chips stay current after edits, real-Obsidian acceptance and deployed-build
+  verification are complete, and bob-cli-s9.15.1.8.1 plus its parent phase close
+  normally.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-s9.15.1.8.1.land
 proposed_with: codex/gpt-6-astra
@@ -14,6 +16,11 @@ status: done
   [202612/editor_acceptance_real_app.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/editor_acceptance_real_app.md)
 - **BEAD:**
   [bob-cli-s9.15.1.8.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s9/bob-cli-s9.15.1.8.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-s9.15.1.8.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-s9.15.1.8.1.land.md)
+- **COMMITS:**
+  - [d226213](https://github.com/bobs-org/bob-plugins/commit/d22621323c9387b6e7aedb4a4545a327c2c113f9)
+    — fix(editor-acceptance): guard chip reuse and strengthen viewport probe
 
 # Finish the editor acceptance landing
 
