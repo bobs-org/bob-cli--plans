@@ -1,14 +1,12 @@
 ---
 tier: tale
 size: medium
-title:
-  Finish landing bob-cli-s9.14.1 (plan-block repaint, focus catch-up, real midnight
+title: Finish landing bob-cli-s9.14.1 (plan-block repaint, focus catch-up, real midnight
   regression, closeout)
-goal:
-  Freshness-driven live refreshes repaint plan blocks again, focusing a current window
-  no longer runs a full minute tick, the midnight catch-up regression drives the real
-  subscribers, and epic bob-cli-s9.14.1 and its parent phase bob-cli-s9.14 are closed
-  with verified notes.
+goal: Freshness-driven live refreshes repaint plan blocks again, focusing a current
+  window no longer runs a full minute tick, the midnight catch-up regression drives
+  the real subscribers, and epic bob-cli-s9.14.1 and its parent phase bob-cli-s9.14
+  are closed with verified notes.
 proposed_by: bbugyi200.athena.bob-cli-s9.14.1.land
 proposed_with: claude/opus
 bead: bob-cli-s9.14.1
@@ -19,11 +17,6 @@ status: done
   [202612/plugin_background.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/plugin_background.md)
 - **BEAD:**
   [bob-cli-s9.14.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s9/bob-cli-s9.14.1.md)
-- **AGENTS:**
-  - [bbugyi200.athena.bob-cli-s9.14.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-s9.14.1.land.md)
-- **COMMITS:**
-  - [cc25d83](https://github.com/bobs-org/bob-plugins/commit/cc25d8315cdd22ea48503fb2da26bdff72603f37)
-    — fix(bob-ledger-tools): repaint plan blocks and catch up midnight ticks
 
 # Finish landing epic bob-cli-s9.14.1
 
