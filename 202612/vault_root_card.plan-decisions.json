@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "glossary_updates",
+      "kind": "toggle",
+      "ask": "Add glossary:root-card and fix the period-note, property-card, and cabinet strands it touches?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:root-card",
+          "glossary:period-note",
+          "glossary:property-card",
+          "glossary:cabinet"
+        ]
+      },
+      "requested": "We should add an excellent new glossary term for \"root card\" as a part of this change.",
+      "provenance": "asked",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:root-card",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/glossary/root-card.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "glossary:period-note",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Period Note",
+            "Intention",
+            "Root Parent",
+            "Pomodoro",
+            "Task Link",
+            "Task Relation",
+            "Capture",
+            "Task Freshness",
+            "Task Successor",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Snoozed Task",
+            "Walker Footer",
+            "Task Type",
+            "Keep Streak",
+            "Note Bullet",
+            "Area Note",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Task Drawer",
+            "Task Requirement",
+            "Gap Time",
+            "Copy Chip",
+            "Off-Clock Pomodoro",
+            "Event Task"
+          ]
+        },
+        {
+          "selector": "glossary:property-card",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Property Card",
+            "Notebook",
+            "Prose Card",
+            "Ref Card",
+            "Bank Card",
+            "Cabinet",
+            "Keep Streak",
+            "Note Bullet",
+            "Pomodoro",
+            "Task Type",
+            "Area Note",
+            "Project Note",
+            "Root Parent",
+            "Capture",
+            "Copy Chip",
+            "Prose Note",
+            "Task Drawer",
+            "Ref Panel",
+            "Album Card",
+            "Task Requirement",
+            "Task Link",
+            "Record Note",
+            "Task Relation",
+            "Album Note",
+            "Task Freshness",
+            "Task Successor",
+            "Snoozed Task",
+            "Walker Footer",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro",
+            "Event Task"
+          ]
+        },
+        {
+          "selector": "glossary:cabinet",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Cabinet",
+            "Copy Chip",
+            "Notebook",
+            "Prose Card",
+            "Album Card",
+            "Task Type",
+            "Keep Streak",
+            "Note Bullet",
+            "Pomodoro",
+            "Area Note",
+            "Project Note",
+            "Root Parent",
+            "Capture",
+            "Prose Note",
+            "Album Note",
+            "Task Link",
+            "Task Drawer",
+            "Task Requirement",
+            "Record Note",
+            "Task Relation",
+            "Task Freshness",
+            "Task Successor",
+            "Snoozed Task",
+            "Walker Footer",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro",
+            "Event Task"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vault_root_record",
+      "kind": "toggle",
+      "ask": "Record the new decision decisions:vault-root-is-path-canonical?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:vault-root-is-path-canonical"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:vault-root-is-path-canonical",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/vault-root-is-path-canonical.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
