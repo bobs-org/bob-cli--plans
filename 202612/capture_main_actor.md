@@ -1,60 +1,55 @@
 ---
 tier: epic
 title: Narrow CapturePanelModel's keystroke work
-goal:
-  CapturePanelModel updates only the views that consume each keystroke result, keeps
-  exact cached draft text, and prepares completion and picker presentations away from
-  the main actor without changing capture behavior.
+goal: CapturePanelModel updates only the views that consume each keystroke result,
+  keeps exact cached draft text, and prepares completion and picker presentations
+  away from the main actor without changing capture behavior.
 phases:
-  - id: editor_state
-    title: Isolate editor and parse observation and cache the draft text
-    size: medium
-    depends_on: []
-    description:
-      "editor_state: move editor text, selection, and parse presentation into a scoped
-      observable owner; migrate its view consumers and cache plainDraft at text-change
-      boundaries. Preserve native editing and parse freshness, and add publication and
-      cache guards."
-  - id: preview_state
-    title: Isolate preview observation without weakening freshness
-    size: medium
-    depends_on:
-      - editor_state
-    description:
-      "preview_state: move preview presentation and its held-output state into a scoped
-      observable owner, migrate preview and footer consumers, and preserve the approved
-      dim cue, current-draft authorization, and explicit-preview behavior."
-  - id: completion_state
-    title: Isolate completion and picker observation
-    size: medium
-    depends_on:
-      - preview_state
-    description:
-      "completion_state: move inline completion and picker presentation into a scoped
-      observable owner; migrate picker, menu, focus, and sizing consumers and finish the
-      shell observation boundary so hot child changes do not broadcast through
-      CapturePanelModel."
-  - id: presentation_worker
-    title: Prepare completion and picker presentations away from the main actor
-    size: medium
-    depends_on:
-      - completion_state
-    description:
-      "presentation_worker: extract pure response shaping and picker index preparation
-      into a bounded worker, apply finished values under analysis and picker-session
-      revision guards, and verify stale-work rejection, row parity, and the final
-      observation boundaries."
+- id: editor_state
+  title: Isolate editor and parse observation and cache the draft text
+  size: medium
+  depends_on: []
+  description: 'editor_state: move editor text, selection, and parse presentation
+    into a scoped observable owner; migrate its view consumers and cache plainDraft
+    at text-change boundaries. Preserve native editing and parse freshness, and add
+    publication and cache guards.'
+- id: preview_state
+  title: Isolate preview observation without weakening freshness
+  size: medium
+  depends_on:
+  - editor_state
+  description: 'preview_state: move preview presentation and its held-output state
+    into a scoped observable owner, migrate preview and footer consumers, and preserve
+    the approved dim cue, current-draft authorization, and explicit-preview behavior.'
+- id: completion_state
+  title: Isolate completion and picker observation
+  size: medium
+  depends_on:
+  - preview_state
+  description: 'completion_state: move inline completion and picker presentation into
+    a scoped observable owner; migrate picker, menu, focus, and sizing consumers and
+    finish the shell observation boundary so hot child changes do not broadcast through
+    CapturePanelModel.'
+- id: presentation_worker
+  title: Prepare completion and picker presentations away from the main actor
+  size: medium
+  depends_on:
+  - completion_state
+  description: 'presentation_worker: extract pure response shaping and picker index
+    preparation into a bounded worker, apply finished values under analysis and picker-session
+    revision guards, and verify stale-work rejection, row parity, and the final observation
+    boundaries.'
 proposed_by: bbugyi200.athena.bob-cli-t1.11
 proposed_with: codex/gpt-6-astra
 parent_bead: bob-cli-t1.11
 create_time: 2026-12-02 14:06:03
 status: wip
+bead_id: bob-cli-t1.11.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/capture_main_actor.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_main_actor.md)
-- **PARENT:**
-  [202612/capture_panel_latency.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/capture_panel_latency.md)
+- **PROMPT:** [prompts/202612/capture_main_actor.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_main_actor.md)
+- **PARENT:** [202612/capture_panel_latency.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/capture_panel_latency.md)
+- **BEAD:** [bob-cli-t1.11.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-t1/bob-cli-t1.11.1.md)
 
 # Narrow CapturePanelModel's keystroke work
 
