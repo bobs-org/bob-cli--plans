@@ -1,13 +1,14 @@
 ---
 tier: tale
 size: medium
-title: Finish landing bob-cli-su — repair name-closure tests and refusal copy, then
-  close the epic
-goal: '`just check` is green again on bob-cli master. The name-closure refusal echoes
+title:
+  Finish landing bob-cli-su — repair name-closure tests and refusal copy, then close the
+  epic
+goal: "`just check` is green again on bob-cli master. The name-closure refusal echoes
   what the user typed and suggests a spelling that actually mints the suggested type.
   Epic bob-cli-su is closed and its plan file is marked done.
 
-  '
+  "
 proposed_by: bbugyi200.athena.bob-cli-su.land
 proposed_with: claude/opus
 bead: bob-cli-su
@@ -18,6 +19,11 @@ status: done
   [202612/capture_type_unique_prefix_expansion.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/capture_type_unique_prefix_expansion.md)
 - **BEAD:**
   [bob-cli-su](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-su/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-su.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-su.land.md)
+- **COMMITS:**
+  - [fa1e38e](https://github.com/bobs-org/bob-cli--plans/commit/fa1e38eadbd8159fc432f1bf86f51e8e4600255d)
+    — chore(plans): mark capture_type_unique_prefix_expansion done
 
 # Plan: Finish landing bob-cli-su
 
