@@ -1,57 +1,52 @@
 ---
 tier: epic
 title: Finish editor acceptance in real Obsidian
-goal:
-  The bounded editor work of bob-cli-s9.15.1 is proven correct in real Obsidian,
-  measured against a matched pre-epic baseline on one frozen input, published as
-  sanitized artifacts, and deployed with verified builds, so phase bob-cli-s9.15.1.8 can
-  close.
+goal: The bounded editor work of bob-cli-s9.15.1 is proven correct in real Obsidian,
+  measured against a matched pre-epic baseline on one frozen input, published as sanitized
+  artifacts, and deployed with verified builds, so phase bob-cli-s9.15.1.8 can close.
 phases:
-  - id: viewport-probe
-    title: Real-Obsidian viewport and selection probe
-    size: medium
-    depends_on: []
-    description:
-      "viewport-probe: author and run a focused real-Obsidian runner that proves
-      incremental editor decorations stay correct across scrolling, folds, edits above
-      the viewport, undo/redo, Source mode, multiple selections, file switches, plugin
-      reload, and metadata/time-only refresh."
-  - id: surface-acceptance
-    title: Run changed-surface real-Obsidian runners
-    size: medium
-    depends_on: []
-    description:
-      "surface-acceptance: run the existing real-Obsidian mark, card, and chip runners
-      for every renderer family bob-cli-s9.15.1 changed, triage each failure against the
-      clean base, and fix in-scope regressions."
-  - id: real-app-matrix
-    title: Matched real-app gesture comparison and publication
-    size: medium
-    depends_on:
-      - viewport-probe
-      - surface-acceptance
-    description:
-      "real-app-matrix: extend the repeat driver to a matched baseline-versus-final
-      gesture comparison, run the focused probe and the matched three-scenario matrices
-      under the monitor, publish sanitized reports, and attempt the Mac best-effort."
-  - id: deploy-closeout
-    title: Deploy, smoke, and reconcile acceptance evidence
-    size: small
-    depends_on:
-      - real-app-matrix
-    description:
-      "deploy-closeout: verify deployed builds, run the focused real-Obsidian smoke,
-      reconcile validation and editor-performance docs with final coverage and results,
-      rerun package gates, and write the acceptance summary."
+- id: viewport-probe
+  title: Real-Obsidian viewport and selection probe
+  size: medium
+  depends_on: []
+  description: 'viewport-probe: author and run a focused real-Obsidian runner that
+    proves incremental editor decorations stay correct across scrolling, folds, edits
+    above the viewport, undo/redo, Source mode, multiple selections, file switches,
+    plugin reload, and metadata/time-only refresh.'
+- id: surface-acceptance
+  title: Run changed-surface real-Obsidian runners
+  size: medium
+  depends_on: []
+  description: 'surface-acceptance: run the existing real-Obsidian mark, card, and
+    chip runners for every renderer family bob-cli-s9.15.1 changed, triage each failure
+    against the clean base, and fix in-scope regressions.'
+- id: real-app-matrix
+  title: Matched real-app gesture comparison and publication
+  size: medium
+  depends_on:
+  - viewport-probe
+  - surface-acceptance
+  description: 'real-app-matrix: extend the repeat driver to a matched baseline-versus-final
+    gesture comparison, run the focused probe and the matched three-scenario matrices
+    under the monitor, publish sanitized reports, and attempt the Mac best-effort.'
+- id: deploy-closeout
+  title: Deploy, smoke, and reconcile acceptance evidence
+  size: small
+  depends_on:
+  - real-app-matrix
+  description: 'deploy-closeout: verify deployed builds, run the focused real-Obsidian
+    smoke, reconcile validation and editor-performance docs with final coverage and
+    results, rerun package gates, and write the acceptance summary.'
 proposed_by: bbugyi200.athena.bob-cli-s9.15.1.8
 proposed_with: claude/opus
 parent_bead: bob-cli-s9.15.1.8
 create_time: 2026-12-02 06:51:24
 status: wip
+bead_id: bob-cli-s9.15.1.8.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/editor_acceptance_real_app.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/editor_acceptance_real_app.md)
+- **PROMPT:** [prompts/202612/editor_acceptance_real_app.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/editor_acceptance_real_app.md)
+- **BEAD:** [bob-cli-s9.15.1.8.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s9/bob-cli-s9.15.1.8.1.md)
 
 # Plan: Finish editor acceptance in real Obsidian
 
