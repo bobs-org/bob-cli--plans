@@ -1,50 +1,47 @@
 ---
 tier: epic
 title: Keep just install-all working when bob-mac-capture master goes red
-goal: "bob-mac-capture master is green again on exact-SHA macOS CI, so its install gates
-  run, and just install-all never spends a build on a bob-mac-capture SHA whose CI Build
-  already failed.
+goal: 'bob-mac-capture master is green again on exact-SHA macOS CI, so its install
+  gates run, and just install-all never spends a build on a bob-mac-capture SHA whose
+  CI Build already failed.
 
-  "
+  '
 phases:
-  - id: mac_green
-    title: Return bob-mac-capture master's exact-SHA macOS CI to green
-    depends_on: []
-    size: medium
-    description:
-      "mac_green: fix the t1.10 leftover Test failures on bob-mac-capture master
-      (close-pending footer verb, past-segment refresh, hold cue, relation rename) so
-      Test, Bundle, and install steps run green."
-  - id: install_ci_gate
-    title: install-all consults bob-mac-capture's exact-SHA CI before building
-    depends_on: []
-    size: medium
-    description:
-      "install_ci_gate: scripts/install_all looks up the pulled bob-mac-capture SHA's
-      macOS CI Build verdict with bounded gh calls, acts on a red verdict, hints on
-      local-only failures, and adds tests and docs."
+- id: mac_green
+  title: Return bob-mac-capture master's exact-SHA macOS CI to green
+  depends_on: []
+  size: medium
+  description: 'mac_green: fix the t1.10 leftover Test failures on bob-mac-capture
+    master (close-pending footer verb, past-segment refresh, hold cue, relation rename)
+    so Test, Bundle, and install steps run green.'
+- id: install_ci_gate
+  title: install-all consults bob-mac-capture's exact-SHA CI before building
+  depends_on: []
+  size: medium
+  description: 'install_ci_gate: scripts/install_all looks up the pulled bob-mac-capture
+    SHA''s macOS CI Build verdict with bounded gh calls, acts on a red verdict, hints
+    on local-only failures, and adds tests and docs.'
 decisions:
   red_build:
-    ask:
-      Should install-all skip building a bob-mac-capture SHA whose exact-SHA macOS CI
-      Build already failed?
+    ask: Should install-all skip building a bob-mac-capture SHA whose exact-SHA macOS
+      CI Build already failed?
     choices:
       skip: Skips the build, keeps the installed app, warns with the CI run URL
       build: Builds anyway as today; the failure row adds the CI verdict
     default: skip
-    why:
-      A red CI Build means the Mac compile fails too; skipping saves minutes and a
-      compiler dump
+    why: A red CI Build means the Mac compile fails too; skipping saves minutes and
+      a compiler dump
     answer: skip
 proposed_by: bbugyi200.athena.1ja
 proposed_with: claude/opus
 decided_by: auto
 create_time: 2026-12-02 18:08:59
 status: wip
+bead_id: bob-cli-te
 ---
 
-- **PROMPT:**
-  [prompts/202612/mac_capture_red_master_install.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/mac_capture_red_master_install.md)
+- **PROMPT:** [prompts/202612/mac_capture_red_master_install.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/mac_capture_red_master_install.md)
+- **BEAD:** [bob-cli-te](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-te/README.md)
 
 # Keep `just install-all` working when bob-mac-capture master goes red
 
