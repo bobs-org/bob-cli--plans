@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "lone_escape_goto",
+      "kind": "choice",
+      "ask": "Should a lone escaped token such as `\\#fix` open Go To like any other one-token `\\` draft?",
+      "why": "One predicate; the picker never drops mid-query; one-word escaped captures are rare",
+      "choices": [
+        {
+          "key": "goto",
+          "label": "Mirror the `/` rule: lone `\\#fix` opens Go To; add a second word to capture it"
+        },
+        {
+          "key": "escape",
+          "label": "Escaped sigils after `\\` (`#%&*~<>`) stay captures; Go To queries cannot start with them"
+        }
+      ],
+      "default": "goto",
+      "effective_default": "goto",
+      "requested_verified": false
+    },
+    {
+      "id": "memory_glossary",
+      "kind": "toggle",
+      "ask": "Correct the capture, capture-alias, and capture-panel glossary strands for the new sigils?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:capture-alias",
+          "glossary:capture-panel",
+          "glossary:capture"
+        ]
+      },
+      "corrects": "It also works without capturing: Go To (`/` tasks, `//` notes) and event note mode",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:capture-alias",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capture Alias",
+            "Capture",
+            "Work Log",
+            "Task Link",
+            "Task Type",
+            "Pomodoro",
+            "Keep Streak",
+            "Task Relation",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Task Freshness",
+            "Task Successor",
+            "Note Bullet",
+            "Area Note",
+            "Root Parent",
+            "Snoozed Task",
+            "Walker Footer",
+            "Task Drawer",
+            "Task Requirement",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Copy Chip",
+            "Gap Time",
+            "Off-Clock Pomodoro",
+            "Event Task"
+          ]
+        },
+        {
+          "selector": "glossary:capture-panel",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capture Panel",
+            "Capture",
+            "Copy Chip",
+            "Pomodoro",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Task Link",
+            "Task Type",
+            "Keep Streak",
+            "Note Bullet",
+            "Area Note",
+            "Root Parent",
+            "Task Relation",
+            "Task Drawer",
+            "Task Requirement",
+            "Task Freshness",
+            "Task Successor",
+            "Snoozed Task",
+            "Walker Footer",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro",
+            "Event Task"
+          ]
+        },
+        {
+          "selector": "glossary:capture",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capture",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Pomodoro",
+            "Task Type",
+            "Keep Streak",
+            "Note Bullet",
+            "Area Note",
+            "Root Parent",
+            "Task Link",
+            "Task Drawer",
+            "Task Requirement",
+            "Task Relation",
+            "Task Freshness",
+            "Copy Chip",
+            "Task Successor",
+            "Snoozed Task",
+            "Walker Footer",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro",
+            "Event Task"
+          ]
+        }
+      ]
+    }
+  ]
+}
