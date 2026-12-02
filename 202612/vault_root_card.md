@@ -1,115 +1,106 @@
 ---
 tier: epic
-title: "Vault root: org.md becomes root.md, with a Root Card"
-goal: "The Bob vault's parent tree ends at root.md: a modern, untyped, parentless,
+title: 'Vault root: org.md becomes root.md, with a Root Card'
+goal: 'The Bob vault''s parent tree ends at root.md: a modern, untyped, parentless,
   taskless hub identified by its path. Its new Root Card maps the vault (life, time,
-  branches) calmly, reliably, and beautifully. org.md, every live link to it, and the
-  converter path that could recreate it are gone. The Areas re-root has its own plan,
-  waiting on Bryan's approval.
+  branches) calmly, reliably, and beautifully. org.md, every live link to it, and
+  the converter path that could recreate it are gone. The Areas re-root has its own
+  plan, waiting on Bryan''s approval.
 
-  "
+  '
 decisions:
   glossary_updates:
-    ask:
-      Add glossary:root-card and fix the period-note, property-card, and cabinet strands
-      it touches?
+    ask: Add glossary:root-card and fix the period-note, property-card, and cabinet
+      strands it touches?
     memory:
-      - glossary:root-card
-      - glossary:period-note
-      - glossary:property-card
-      - glossary:cabinet
-    requested:
-      We should add an excellent new glossary term for "root card" as a part of this
-      change.
+    - glossary:root-card
+    - glossary:period-note
+    - glossary:property-card
+    - glossary:cabinet
+    requested: We should add an excellent new glossary term for "root card" as a part
+      of this change.
     default: true
     answer: true
   vault_root_record:
     ask: Record the new decision decisions:vault-root-is-path-canonical?
     memory:
-      - decisions:vault-root-is-path-canonical
+    - decisions:vault-root-is-path-canonical
     default: false
     answer: true
 phases:
-  - id: cli-root
-    title: bob-cli learns the vault root
-    depends_on: []
-    size: medium
-    description:
-      "cli-root: one vault-root identity module; period notes expect [[root]]
-      (temporarily also [[org]]); props NoteKind::Root with stray-key diagnostics; the
-      @root capture refusal; docs and tests."
-  - id: card-core
-    title: Root Card species, title block, LIFE and TIME rows
-    depends_on: []
-    size: medium
-    description:
-      "card-core: register the path-canonical root species and its ringed medallion
-      tile, then paint the title block, dek, lint chip, and LIFE and TIME rows behind
-      the family's fail-open gate."
-  - id: nav-root
-    title: Open vault root, and Ctrl+- at the root
-    depends_on: []
-    size: small
-    description:
-      "nav-root: add the Open vault root command on Ctrl+Alt+-, and make Ctrl+- on
-      root.md report that you are already at the vault root."
-  - id: card-cabinets
-    title: Branches cabinet and Areas absorption on the root
-    depends_on:
-      - card-core
-    size: medium
-    description:
-      "card-cabinets: add the derived Branches cabinet with the exactly-once rule, let
-      the Areas cabinet absorb a catalog stored on root.md, and register root and
-      branches in the cabinet defaults."
-  - id: vault-root
-    title: Migrate the live vault from org.md to root.md
-    depends_on:
-      - cli-root
-    size: small
-    description:
-      "vault-root: rename and rewrite the root note, move the zorg hubs under
-      legacy_org, re-parent the root's children, retarget templates and links, delete
-      the empty stray note, and remove org.zo from the converter manifest."
-  - id: card-proof
-    title: Real-app acceptance and visual review
-    depends_on:
-      - cli-root
-      - nav-root
-      - card-cabinets
-    size: medium
-    description:
-      "card-proof: test the Root Card and root navigation in an isolated Obsidian with a
-      disposable vault, inspect the light and dark screenshots, and fix drift until the
-      result is GO."
-  - id: finish
-    title: Docs sweep, memory, and skew cleanup
-    depends_on:
-      - vault-root
-      - card-proof
-    size: medium
-    description:
-      "finish: sweep the docs in both repos, write the accepted memory changes, drop the
-      temporary [[org]] acceptance once a release allows it, and record follow-ups."
-  - id: reroot
-    title: Plan the Areas re-root for Bryan's approval
-    depends_on:
-      - finish
-    size: xlarge
-    description:
-      "reroot: author and propose a plan that re-parents the six top-level areas to
-      root.md and moves the Areas catalog onto the Root Card; implement only what Bryan
-      approves."
+- id: cli-root
+  title: bob-cli learns the vault root
+  depends_on: []
+  size: medium
+  description: 'cli-root: one vault-root identity module; period notes expect [[root]]
+    (temporarily also [[org]]); props NoteKind::Root with stray-key diagnostics; the
+    @root capture refusal; docs and tests.'
+- id: card-core
+  title: Root Card species, title block, LIFE and TIME rows
+  depends_on: []
+  size: medium
+  description: 'card-core: register the path-canonical root species and its ringed
+    medallion tile, then paint the title block, dek, lint chip, and LIFE and TIME
+    rows behind the family''s fail-open gate.'
+- id: nav-root
+  title: Open vault root, and Ctrl+- at the root
+  depends_on: []
+  size: small
+  description: 'nav-root: add the Open vault root command on Ctrl+Alt+-, and make
+    Ctrl+- on root.md report that you are already at the vault root.'
+- id: card-cabinets
+  title: Branches cabinet and Areas absorption on the root
+  depends_on:
+  - card-core
+  size: medium
+  description: 'card-cabinets: add the derived Branches cabinet with the exactly-once
+    rule, let the Areas cabinet absorb a catalog stored on root.md, and register root
+    and branches in the cabinet defaults.'
+- id: vault-root
+  title: Migrate the live vault from org.md to root.md
+  depends_on:
+  - cli-root
+  size: small
+  description: 'vault-root: rename and rewrite the root note, move the zorg hubs under
+    legacy_org, re-parent the root''s children, retarget templates and links, delete
+    the empty stray note, and remove org.zo from the converter manifest.'
+- id: card-proof
+  title: Real-app acceptance and visual review
+  depends_on:
+  - cli-root
+  - nav-root
+  - card-cabinets
+  size: medium
+  description: 'card-proof: test the Root Card and root navigation in an isolated
+    Obsidian with a disposable vault, inspect the light and dark screenshots, and
+    fix drift until the result is GO.'
+- id: finish
+  title: Docs sweep, memory, and skew cleanup
+  depends_on:
+  - vault-root
+  - card-proof
+  size: medium
+  description: 'finish: sweep the docs in both repos, write the accepted memory changes,
+    drop the temporary [[org]] acceptance once a release allows it, and record follow-ups.'
+- id: reroot
+  title: Plan the Areas re-root for Bryan's approval
+  depends_on:
+  - finish
+  size: xlarge
+  description: 'reroot: author and propose a plan that re-parents the six top-level
+    areas to root.md and moves the Areas catalog onto the Root Card; implement only
+    what Bryan approves.'
 proposed_by: bbugyi200.athena.1j9
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-02 17:06:32
 status: wip
+bead_id: bob-cli-t6
 ---
 
-- **PROMPT:**
-  [prompts/202612/vault_root_card.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/vault_root_card.md)
+- **PROMPT:** [prompts/202612/vault_root_card.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/vault_root_card.md)
+- **BEAD:** [bob-cli-t6](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-t6/README.md)
 
 # Plan: Vault root — org.md becomes root.md, with a Root Card
 
