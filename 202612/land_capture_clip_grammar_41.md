@@ -2,8 +2,10 @@
 tier: tale
 size: medium
 title: Land grammar 41 line-owned clips (bob-cli-sr.5.1)
-goal: Fix the notebook child-line %c duplication the cutover left behind, finish the
-  grammar-41 help and docs, then close epic bob-cli-sr.5.1 and its parent phase bob-cli-sr.5.
+goal:
+  Fix the notebook child-line %c duplication the cutover left behind, finish the
+  grammar-41 help and docs, then close epic bob-cli-sr.5.1 and its parent phase
+  bob-cli-sr.5.
 proposed_by: bbugyi200.apollo.bob-cli-sr.5.1.land
 proposed_with: claude/opus
 bead: bob-cli-sr.5.1
@@ -14,6 +16,13 @@ status: done
   [202612/capture_clip_grammar_41.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/capture_clip_grammar_41.md)
 - **BEAD:**
   [bob-cli-sr.5.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-sr/bob-cli-sr.5.1.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-sr.5.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-sr.5.1.land.md)
+- **COMMITS:**
+  - [aa8c801](https://github.com/bobs-org/bob-cli/commit/aa8c801a5e8692cbf6168501c53b982ad5b00a91)
+    — fix(capture): stop notebook child-line %c duplicating onto the parent
+  - [c9a7d72](https://github.com/bobs-org/bob-cli/commit/c9a7d72cec3e10302476debf6db04ac11c1d275d)
+    — docs(capture): finish grammar-41 clip help and docs
 
 # Land grammar 41: line-owned `%c` (bob-cli-sr.5.1)
 
