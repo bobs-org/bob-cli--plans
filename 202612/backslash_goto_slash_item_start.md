@@ -8,61 +8,55 @@ goal: 'A whole-draft `\` opens Go To (`\\` opens Go To Notes), a `/` at an empty
   '
 decisions:
   lone_escape_goto:
-    ask:
-      Should a lone escaped token such as `\#fix` open Go To like any other one-token
+    ask: Should a lone escaped token such as `\#fix` open Go To like any other one-token
       `\` draft?
     choices:
-      goto:
-        'Mirror the `/` rule: lone `\#fix` opens Go To; add a second word to capture it'
-      escape:
-        Escaped sigils after `\` (`#%&*~<>`) stay captures; Go To queries cannot start
-        with them
+      goto: 'Mirror the `/` rule: lone `\#fix` opens Go To; add a second word to capture
+        it'
+      escape: Escaped sigils after `\` (`#%&*~<>`) stay captures; Go To queries cannot
+        start with them
     default: goto
-    why:
-      One predicate; the picker never drops mid-query; one-word escaped captures are
-      rare
+    why: One predicate; the picker never drops mid-query; one-word escaped captures
+      are rare
     answer: goto
   memory_glossary:
-    ask:
-      Correct the capture, capture-alias, and capture-panel glossary strands for the new
-      sigils?
+    ask: Correct the capture, capture-alias, and capture-panel glossary strands for
+      the new sigils?
     memory:
-      - glossary:capture-alias
-      - glossary:capture-panel
-      - glossary:capture
+    - glossary:capture-alias
+    - glossary:capture-panel
+    - glossary:capture
     default: true
-    corrects:
-      "It also works without capturing: Go To (`/` tasks, `//` notes) and event note
-      mode"
+    corrects: 'It also works without capturing: Go To (`/` tasks, `//` notes) and
+      event note mode'
     answer: true
 phases:
-  - id: bob_grammar
-    title: 'bob-cli: Go To on `\` and `\\`, item-start `/` types `#`'
-    size: medium
-    depends_on: []
-    description:
-      'bob_grammar: move the Go To claims, picker descriptor, and grammar revision to
-      `\`/`\\`; move the item-start `#` alias and tip to `/`; update help, docs, tests,
-      and the three glossary strands.'
-  - id: mac_capture
-    title: "Mac Capture: follow Bob's Go To sigils and the item-start `/` alias"
-    size: medium
-    depends_on:
-      - bob_grammar
-    description:
-      "mac_capture: read Go To sigils and continuation keys from bob, arm the item-start
-      restore from bob's stamp key, regenerate fixtures, rework tests and docs, and pass
-      macOS CI."
+- id: bob_grammar
+  title: 'bob-cli: Go To on `\` and `\\`, item-start `/` types `#`'
+  size: medium
+  depends_on: []
+  description: 'bob_grammar: move the Go To claims, picker descriptor, and grammar
+    revision to `\`/`\\`; move the item-start `#` alias and tip to `/`; update help,
+    docs, tests, and the three glossary strands.'
+- id: mac_capture
+  title: 'Mac Capture: follow Bob''s Go To sigils and the item-start `/` alias'
+  size: medium
+  depends_on:
+  - bob_grammar
+  description: 'mac_capture: read Go To sigils and continuation keys from bob, arm
+    the item-start restore from bob''s stamp key, regenerate fixtures, rework tests
+    and docs, and pass macOS CI.'
 proposed_by: bbugyi200.apollo.h2
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-02 07:34:05
 status: wip
+bead_id: bob-cli-sz
 ---
 
-- **PROMPT:**
-  [prompts/202612/backslash_goto_slash_item_start.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/backslash_goto_slash_item_start.md)
+- **PROMPT:** [prompts/202612/backslash_goto_slash_item_start.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/backslash_goto_slash_item_start.md)
+- **BEAD:** [bob-cli-sz](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-sz/README.md)
 
 # Move capture Go To from `/` to `\`, and the item-start `#` alias from `\` to `/`
 
