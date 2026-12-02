@@ -1,19 +1,16 @@
 ---
 tier: tale
 size: medium
-title:
-  Finish landing bob-cli-s9.14.1 (plan-block repaint, focus catch-up, real midnight
+title: Finish landing bob-cli-s9.14.1 (plan-block repaint, focus catch-up, real midnight
   regression, closeout)
-goal:
-  Freshness-driven live refreshes repaint plan blocks again, focusing a current window
-  no longer runs a full minute tick, the midnight catch-up regression drives the real
-  subscribers, and epic bob-cli-s9.14.1 and its parent phase bob-cli-s9.14 are closed
-  with verified notes.
+goal: Freshness-driven live refreshes repaint plan blocks again, focusing a current
+  window no longer runs a full minute tick, the midnight catch-up regression drives
+  the real subscribers, and epic bob-cli-s9.14.1 and its parent phase bob-cli-s9.14
+  are closed with verified notes.
 proposed_by: bbugyi200.athena.bob-cli-s9.14.1.land
 proposed_with: claude/opus
 bead: bob-cli-s9.14.1
-create_time: 2026-12-02 04:29:27
-status: wip
+status: done
 ---
 
 - **PARENT:**
