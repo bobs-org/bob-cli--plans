@@ -2,8 +2,10 @@
 tier: tale
 size: medium
 title: Land grammar 41 line-owned clips (bob-cli-sr.5.1)
-goal: Fix the notebook child-line %c duplication the cutover left behind, finish the
-  grammar-41 help and docs, then close epic bob-cli-sr.5.1 and its parent phase bob-cli-sr.5.
+goal:
+  Fix the notebook child-line %c duplication the cutover left behind, finish the
+  grammar-41 help and docs, then close epic bob-cli-sr.5.1 and its parent phase
+  bob-cli-sr.5.
 proposed_by: bbugyi200.apollo.bob-cli-sr.5.1.land
 proposed_with: claude/opus
 bead: bob-cli-sr.5.1
@@ -14,6 +16,11 @@ status: done
   [202612/capture_clip_grammar_41.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/capture_clip_grammar_41.md)
 - **BEAD:**
   [bob-cli-sr.5.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-sr/bob-cli-sr.5.1.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-sr.5.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-sr.5.1.land.md)
+- **COMMITS:**
+  - [4d31557](https://github.com/bobs-org/bob-cli--plans/commit/4d31557a0e48fa11a05cc8b9e7a68d4469c52ef1)
+    — chore: mark capture_clip_grammar_41 plan done
 
 # Land grammar 41: line-owned `%c` (bob-cli-sr.5.1)
 
