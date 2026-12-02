@@ -1,16 +1,13 @@
 ---
 tier: tale
 title: Finish editor acceptance and close its epic
-goal:
-  Copy chips stay current after edits, real-Obsidian acceptance and deployed-build
-  verification are complete, and bob-cli-s9.15.1.8.1 plus its parent phase close
-  normally.
+goal: Copy chips stay current after edits, real-Obsidian acceptance and deployed-build
+  verification are complete, and bob-cli-s9.15.1.8.1 plus its parent phase close normally.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-s9.15.1.8.1.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-s9.15.1.8.1
-create_time: 2026-12-02 17:54:16
-status: wip
+status: done
 ---
 
 - **PARENT:**
