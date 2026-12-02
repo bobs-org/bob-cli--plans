@@ -1,13 +1,20 @@
 ---
 tier: tale
 title: Remove the orphaned vault_cache/mod.rs that breaks the build
-goal: master compiles again so `just install` succeeds, with no change to the live
-  vault cache.
+goal:
+  master compiles again so `just install` succeeds, with no change to the live vault
+  cache.
 size: small
 proposed_by: bbugyi200.athena.1jb
 proposed_with: claude/opus
 status: done
 ---
+
+- **AGENTS:**
+  - [bbugyi200.athena.1jb](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.1jb.md)
+- **COMMITS:**
+  - [b8cdc3c](https://github.com/bobs-org/bob-cli/commit/b8cdc3c9eb006b43e167c08d30c1f8a664516e6b)
+    — fix(native): remove orphaned vault_cache/mod.rs that broke the build
 
 # Fix `just install`: remove the orphaned `src/native/vault_cache/mod.rs`
 
