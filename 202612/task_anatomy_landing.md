@@ -1,26 +1,22 @@
 ---
 tier: tale
 size: medium
-title:
-  "Finish landing task anatomy: REOPEN/wire twin drift, Schedule-only pull-forward, and
-  the bob-cli-sq closeout"
-goal:
-  "Close the gaps that epic bob-cli-sq left: pull-forward stops writing into a REOPEN
-  LOG (by fixing bob-cli-ry), the bob-plugins split, promotion, and ledger req readers
-  learn REOPEN LOG and Gmail wires as their Rust authorities already do, shared split
-  and req vectors pin both, and the epic is closed."
+title: 'Finish landing task anatomy: REOPEN/wire twin drift, Schedule-only pull-forward,
+  and the bob-cli-sq closeout'
+goal: 'Close the gaps that epic bob-cli-sq left: pull-forward stops writing into a
+  REOPEN LOG (by fixing bob-cli-ry), the bob-plugins split, promotion, and ledger
+  req readers learn REOPEN LOG and Gmail wires as their Rust authorities already do,
+  shared split and req vectors pin both, and the epic is closed.'
 decisions:
   pull_forward_scope:
     ask: How far should the pull-forward log lookup fix go?
     choices:
-      schedule_only:
-        Only a Schedule Log gets the entry (fixes bob-cli-ry; it closes here)
-      exclude_reopen:
-        Only REOPEN LOG stops matching; Work/Rotten stay wrong and bob-cli-ry stays open
+      schedule_only: Only a Schedule Log gets the entry (fixes bob-cli-ry; it closes
+        here)
+      exclude_reopen: Only REOPEN LOG stops matching; Work/Rotten stay wrong and bob-cli-ry
+        stays open
     default: schedule_only
-    why:
-      Same two call sites; docs and the block-id-prompt twin already promise
-      Schedule-only
+    why: Same two call sites; docs and the block-id-prompt twin already promise Schedule-only
     answer: schedule_only
 proposed_by: bbugyi200.apollo.bob-cli-sq.land
 proposed_with: claude/opus
@@ -33,11 +29,6 @@ status: done
   [202612/task_anatomy_marks.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/task_anatomy_marks.md)
 - **BEAD:**
   [bob-cli-sq](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-sq/README.md)
-- **AGENTS:**
-  - [bbugyi200.apollo.bob-cli-sq.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-sq.land.md)
-- **COMMITS:**
-  - [2cceb14](https://github.com/bobs-org/bob-plugins/commit/2cceb14b608e1c575b60706fde1663eba8b008da)
-    — fix(nav): treat REOPEN LOG and Gmail wires as managed split lines
 
 # Plan: Finish landing task anatomy (bob-cli-sq)
 
