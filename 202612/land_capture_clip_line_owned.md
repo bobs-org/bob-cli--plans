@@ -1,20 +1,17 @@
 ---
 tier: tale
 size: medium
-title:
-  "Land line-owned %c (bob-cli-sr): one sentence per refusal, true targets, exact
-  previews"
-goal:
-  Finish the line-owned `%c` work the bob-cli-sr landing audit found unfinished. Every
-  refused `%c` row shows one coded sentence on all four surfaces. Every `clips[].target`
+title: 'Land line-owned %c (bob-cli-sr): one sentence per refusal, true targets, exact
+  previews'
+goal: Finish the line-owned `%c` work the bob-cli-sr landing audit found unfinished.
+  Every refused `%c` row shows one coded sentence on all four surfaces. Every `clips[].target`
   matches the `%` menu's destination. Project bold-section clips land at the section's
-  edge. Pomodoro close/past human output prints Work Log clip rows. The Mac
-  capture-previews page is back under its word budget. Then close epic bob-cli-sr.
+  edge. Pomodoro close/past human output prints Work Log clip rows. The Mac capture-previews
+  page is back under its word budget. Then close epic bob-cli-sr.
 bead: bob-cli-sr
 proposed_by: bbugyi200.apollo.bob-cli-sr.land
 proposed_with: claude/opus
-create_time: 2026-12-02 15:44:10
-status: wip
+status: done
 ---
 
 - **PARENT:**
