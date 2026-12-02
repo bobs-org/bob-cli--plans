@@ -1,19 +1,17 @@
 ---
 tier: tale
 size: medium
-title:
-  Finish landing bob-cli-su — repair name-closure tests and refusal copy, then close the
-  epic
-goal: "`just check` is green again on bob-cli master. The name-closure refusal echoes
+title: Finish landing bob-cli-su — repair name-closure tests and refusal copy, then
+  close the epic
+goal: '`just check` is green again on bob-cli master. The name-closure refusal echoes
   what the user typed and suggests a spelling that actually mints the suggested type.
   Epic bob-cli-su is closed and its plan file is marked done.
 
-  "
+  '
 proposed_by: bbugyi200.athena.bob-cli-su.land
 proposed_with: claude/opus
 bead: bob-cli-su
-create_time: 2026-12-01 22:55:50
-status: wip
+status: done
 ---
 
 - **PARENT:**
