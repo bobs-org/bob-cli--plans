@@ -1,33 +1,28 @@
 ---
 tier: tale
 size: medium
-title:
-  "Finish landing task anatomy: REOPEN/wire twin drift, Schedule-only pull-forward, and
-  the bob-cli-sq closeout"
-goal:
-  "Close the gaps that epic bob-cli-sq left: pull-forward stops writing into a REOPEN
-  LOG (by fixing bob-cli-ry), the bob-plugins split, promotion, and ledger req readers
-  learn REOPEN LOG and Gmail wires as their Rust authorities already do, shared split
-  and req vectors pin both, and the epic is closed."
+title: 'Finish landing task anatomy: REOPEN/wire twin drift, Schedule-only pull-forward,
+  and the bob-cli-sq closeout'
+goal: 'Close the gaps that epic bob-cli-sq left: pull-forward stops writing into a
+  REOPEN LOG (by fixing bob-cli-ry), the bob-plugins split, promotion, and ledger
+  req readers learn REOPEN LOG and Gmail wires as their Rust authorities already do,
+  shared split and req vectors pin both, and the epic is closed.'
 decisions:
   pull_forward_scope:
     ask: How far should the pull-forward log lookup fix go?
     choices:
-      schedule_only:
-        Only a Schedule Log gets the entry (fixes bob-cli-ry; it closes here)
-      exclude_reopen:
-        Only REOPEN LOG stops matching; Work/Rotten stay wrong and bob-cli-ry stays open
+      schedule_only: Only a Schedule Log gets the entry (fixes bob-cli-ry; it closes
+        here)
+      exclude_reopen: Only REOPEN LOG stops matching; Work/Rotten stay wrong and bob-cli-ry
+        stays open
     default: schedule_only
-    why:
-      Same two call sites; docs and the block-id-prompt twin already promise
-      Schedule-only
+    why: Same two call sites; docs and the block-id-prompt twin already promise Schedule-only
     answer: schedule_only
 proposed_by: bbugyi200.apollo.bob-cli-sq.land
 proposed_with: claude/opus
 bead: bob-cli-sq
 decided_by: auto
-create_time: 2026-12-01 18:42:41
-status: wip
+status: done
 ---
 
 - **PARENT:**
