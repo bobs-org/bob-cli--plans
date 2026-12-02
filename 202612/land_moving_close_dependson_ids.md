@@ -2,9 +2,10 @@
 tier: tale
 size: medium
 title: Moved dependents keep their targets' real ids, then land bob-cli-sd
-goal: Make every dependent-move rewrite rebuild `[dependsOn::]` exactly as reconcile
-  R1/R4 would, so a moving close leaves `bob task reconcile --dry-run` with nothing
-  to do, then close epic bob-cli-sd.
+goal:
+  Make every dependent-move rewrite rebuild `[dependsOn::]` exactly as reconcile R1/R4
+  would, so a moving close leaves `bob task reconcile --dry-run` with nothing to do,
+  then close epic bob-cli-sd.
 proposed_by: bbugyi200.athena.bob-cli-sd.land
 proposed_with: claude/opus
 bead: bob-cli-sd
@@ -15,6 +16,11 @@ status: done
   [202611/closing_labels_move_dependents.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/closing_labels_move_dependents.md)
 - **BEAD:**
   [bob-cli-sd](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-sd/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-sd.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-sd.land.md)
+- **COMMITS:**
+  - [bad43dc](https://github.com/bobs-org/bob-cli--plans/commit/bad43dc23d561f2cb7409588a3ba7441dcd137ae)
+    — docs(plans): mark closing-labels-move-dependents epic done
 
 # Moved dependents keep their targets' real ids, then land bob-cli-sd
 
