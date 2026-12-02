@@ -1,14 +1,12 @@
 ---
 tier: tale
 title: Remove the orphaned vault_cache/mod.rs that breaks the build
-goal:
-  master compiles again so `just install` succeeds, with no change to the live vault
-  cache.
+goal: master compiles again so `just install` succeeds, with no change to the live
+  vault cache.
 size: small
 proposed_by: bbugyi200.athena.1jb
 proposed_with: claude/opus
-create_time: 2026-12-02 18:17:34
-status: wip
+status: done
 ---
 
 # Fix `just install`: remove the orphaned `src/native/vault_cache/mod.rs`
