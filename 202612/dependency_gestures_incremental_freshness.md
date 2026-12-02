@@ -57,7 +57,7 @@ proposed_by: bbugyi200.athena.bob-cli-s9.16
 proposed_with: codex/gpt-6-astra
 parent_bead: bob-cli-s9.16
 create_time: 2026-12-01 16:45:24
-status: wip
+status: done
 bead_id: bob-cli-s9.16.1
 ---
 
