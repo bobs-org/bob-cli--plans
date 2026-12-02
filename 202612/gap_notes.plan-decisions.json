@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "obsidian_start_prompt",
+      "kind": "choice",
+      "ask": "After an Obsidian start snippet settles a gap, how should Bob ask for its note?",
+      "why": "Bryan's own ^gap-notes task asks for the prompt when starting a Pomodoro",
+      "choices": [
+        {
+          "key": "card",
+          "label": "The note card opens right after the snippet expands; Esc returns the caret"
+        },
+        {
+          "key": "notice",
+          "label": "A quiet notice offers the card; Alt+G opens it, and typing continues"
+        }
+      ],
+      "default": "card",
+      "effective_default": "card",
+      "requested_verified": false
+    },
+    {
+      "id": "gap_insight",
+      "kind": "toggle",
+      "ask": "Add \"Where the gaps went\" phrase totals to bob gaps -r, bob stats, and the Stats Dash?",
+      "why": "Totals by phrase are what turn the notes into a diagnosis of Gap Time",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "glossary_gap_note",
+      "kind": "toggle",
+      "ask": "Add the new glossary strand glossary:gap-note (the \"Gap Note\" term)?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:gap-note"
+        ]
+      },
+      "requested": "As a part of this change we should add an excellent new glossary term for \"gap note\".",
+      "provenance": "asked",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:gap-note",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/glossary/gap-note.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "glossary_gap_time",
+      "kind": "toggle",
+      "ask": "Correct glossary:gap-time so it no longer implies the vault holds no rows about gaps?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:gap-time"
+        ]
+      },
+      "corrects": "These are computed from the ledger at read time and never written as gap rows or counters.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:gap-time",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Gap Time",
+            "Pomodoro",
+            "Off-Clock Pomodoro",
+            "Task Link",
+            "Keep Streak",
+            "Task Type",
+            "Event Task",
+            "Task Relation",
+            "Capture",
+            "Task Freshness",
+            "Task Successor",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Snoozed Task",
+            "Walker Footer",
+            "Note Bullet",
+            "Area Note",
+            "Root Parent",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Task Drawer",
+            "Task Requirement",
+            "Copy Chip"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision_record",
+      "kind": "toggle",
+      "ask": "Record the design as decisions:gap-notes-are-pin-keyed-annotations?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:gap-notes-are-pin-keyed-annotations"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:gap-notes-are-pin-keyed-annotations",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/gap-notes-are-pin-keyed-annotations.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
