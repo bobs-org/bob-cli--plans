@@ -2,15 +2,13 @@
 tier: tale
 size: medium
 title: Moved dependents keep their targets' real ids, then land bob-cli-sd
-goal:
-  Make every dependent-move rewrite rebuild `[dependsOn::]` exactly as reconcile R1/R4
-  would, so a moving close leaves `bob task reconcile --dry-run` with nothing to do,
-  then close epic bob-cli-sd.
+goal: Make every dependent-move rewrite rebuild `[dependsOn::]` exactly as reconcile
+  R1/R4 would, so a moving close leaves `bob task reconcile --dry-run` with nothing
+  to do, then close epic bob-cli-sd.
 proposed_by: bbugyi200.athena.bob-cli-sd.land
 proposed_with: claude/opus
 bead: bob-cli-sd
-create_time: 2026-12-02 06:40:18
-status: wip
+status: done
 ---
 
 - **PARENT:**
