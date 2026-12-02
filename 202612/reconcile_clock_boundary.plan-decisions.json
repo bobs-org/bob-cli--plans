@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "tick_waits",
+      "kind": "toggle",
+      "ask": "Report a tasks run that exhausted retries on a transient reconcile reason as a tick wait?",
+      "why": "Matches refs/projects contention waits; the two-hour stall escalation still alerts.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
