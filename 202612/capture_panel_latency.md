@@ -1,210 +1,194 @@
 ---
 tier: epic
 title: Make the capture panel's keystroke lanes fast and keep them fast
-goal:
-  Typing in Bob Mac Capture paints completion rows and settles previews within measured
-  Mac p95 budgets. bob stops rebuilding vault-wide facts and running quadratic scans on
-  every keystroke, commits stop deleting caches, and the panel holds the last good
-  answer instead of blanking or killing slow lanes. A benchmark, CI counter guards, and
-  one decisions record keep it that way.
+goal: Typing in Bob Mac Capture paints completion rows and settles previews within
+  measured Mac p95 budgets. bob stops rebuilding vault-wide facts and running quadratic
+  scans on every keystroke, commits stop deleting caches, and the panel holds the
+  last good answer instead of blanking or killing slow lanes. A benchmark, CI counter
+  guards, and one decisions record keep it that way.
 decisions:
   updating_cue:
     ask: How should a held card or picker show that a newer answer is still computing?
     choices:
-      dim:
-        Held card dims with a header progress glyph; staleness is obvious, slow lanes
-        pulse
-      bar:
-        Thin bar under the editor, card stays full strength; calmer but easier to
-        misread
+      dim: Held card dims with a header progress glyph; staleness is obvious, slow
+        lanes pulse
+      bar: Thin bar under the editor, card stays full strength; calmer but easier
+        to misread
     default: dim
-    why:
-      The research wants an explicit updating state so an old plan never reads as
-      current
+    why: The research wants an explicit updating state so an old plan never reads
+      as current
     answer: dim
   latency_record:
-    ask:
-      Should accept write the capture-keystrokes-have-latency-budgets decision record?
+    ask: Should accept write the capture-keystrokes-have-latency-budgets decision
+      record?
     memory:
-      - decisions
-      - decisions:capture-keystrokes-have-latency-budgets
-    requested:
-      As a part of this change, we should add an excellent decision memory that helps
-      make sure that future agents keep performance in mind when working on the capture
-      panel.
+    - decisions
+    - decisions:capture-keystrokes-have-latency-budgets
+    requested: As a part of this change, we should add an excellent decision memory
+      that helps make sure that future agents keep performance in mind when working
+      on the capture panel.
     default: true
     answer: true
 phases:
-  - id: bench
-    title: Capture lane benchmark, baseline, and performance runbook
-    depends_on: []
-    size: medium
-    description:
-      "bench: add a stdlib-Python capture-lane benchmark (fixed drafts per lane;
-      p50/p95, peak RSS, and payload bytes; A/B across binaries; read-only on the vault;
-      runs on athena and on the Mac over SSH). Record the athena and Mac baselines as
-      artifacts, and start docs/develop/capture-performance.md with the provisional
-      budgets."
-  - id: mac-signposts
-    title: Mac keystroke signposts and the capture-perf-report script
-    depends_on: []
-    size: small
-    description:
-      "mac-signposts: in bob-mac-capture, add the missing signpost spans (completion per
-      context, token-start refetch, applyParse UI, picker index, keystroke-to-paint,
-      preview settled, first parse after submit). Check in Scripts/capture-perf-report,
-      which turns `log show` output into p50/p95 per span, and record the existing-span
-      baseline from the Mac."
-  - id: mentions
-    title: Linearize the mention scan and scope mention mirrors to the edit
-    depends_on:
-      - bench
-    size: medium
-    description:
-      "mentions: compute per-file derivations once in task_relations/mentions.rs
-      (comment spans, target block-ID counts, malformed Depends-On owners) and fences
-      once per note in dependency_graph. Scan only written notes as mention sources, and
-      skip mention mirrors when the edit provably cannot change a mention pair. Prove it
-      with byte-identical goldens, reconcile parity, and N-vs-4N scaling guards."
-  - id: caches
-    title: Patch, never delete, the drawer and relation-label caches
-    depends_on:
-      - bench
-    size: medium
-    description:
-      "caches: replace whole-file cache deletion on capture commit and relation rename
-      with patch-or-mark-stale of the touched paths. Load the drawer catalog in
-      capture-parse only for drafts that can use it. Make TTL sweeps reread only changed
-      files and write only on change, and hoist the theme catalog loads out of the
-      split-candidate row loop. Counter guards cover plain and post-commit parses."
-  - id: preview
-    title: One shared request context for capture --dry-run
-    depends_on:
-      - mentions
-      - caches
-    size: medium
-    description:
-      "preview: make one capture --dry-run share a single theme Catalog (key-narrowed
-      where possible), one Tasks-plugin settings read, one note catalog, and one
-      link-resolver index across plan_budget's before and after CloseVaults, without
-      changing the planner or skipping plan_budget. Counter guards pin the load counts."
-  - id: task-facts
-    title: Cached dependency-task facts and opt-in open-first task payloads
-    depends_on:
-      - mentions
-    size: medium
-    description:
-      "task-facts: back capture_dependency_tasks::discover (&, ~, *, !, ((, closed Go
-      To) with a per-note vault_cache namespace that capture-complete populates and bob
-      __complete only reads, resolving bob-cli-sl. Build dependency_graph from those
-      facts, skip done/ on open-only lanes, and add an opt-in open-first payload with a
-      closed-history request, leaving the default bytes unchanged."
-  - id: link-lanes
-    title: Lean task-bearing target scans for +, :, /, @, and [[
-    depends_on:
-      - task-facts
-    size: medium
-    description:
-      "link-lanes: give capture_link_tasks::discover and route completion a lean target
-      scan that never opens record or notebook notes and takes bodies from the warm
-      snapshot instead of rereading them. Move the [[ NoteIndex onto a vault_cache
-      namespace. Warm/cold/bypass byte-identity tests and zero-open counters guard it."
-  - id: related
-    title: capture-related back under its 50 ms gate with counter guards
-    depends_on:
-      - link-lanes
-    size: medium
-    description:
-      "related: make capture-related reuse the lean task-bearing scan, skip the corpus
-      for record-only drafts, and bring the archive pair census under the shared vault
-      cache (the bob-cli-jg remedy). Replace its flaky wall-clock test gates with
-      counter guards (the bob-cli-bo remedy)."
-  - id: mac-lanes
-    title: Latest-wins lanes, zero-debounce alias handoff, one completion per gesture
-    depends_on:
-      - mac-signposts
-    size: medium
-    description:
-      "mac-lanes: in bob-mac-capture, run lanes latest-wins (no SIGTERM merely because a
-      newer draft exists) and split background completion work off the keystroke lane.
-      Hand sigil-alias rewrites to analysis with zero debounce, fetch the token-start
-      pool once instead of refetching at the ten sites, and queue a fast Return behind
-      the current parse instead of dropping it."
-  - id: mac-hold
-    title: Hold the last good card and rows; never spinner-blank per keystroke
-    depends_on:
-      - mac-lanes
-    size: medium
-    description:
-      "mac-hold: stop scheduleAnalysis from blanking the preview before the debounce.
-      Keep the last good card and rows visible in an explicit updating state (styled per
-      updating_cue) until the current draft's answer lands, never clear outputs on
-      caret-only moves, and keep every stale-preview submit guard intact."
-  - id: mac-main-actor
-    title: Narrow the main-actor keystroke surface in CapturePanelModel
-    depends_on:
-      - mac-hold
-    size: large
-    description:
-      "mac-main-actor: split the hot keystroke state (parse spans, completion and
-      picker, preview) out of the 94-property CapturePanelModel into scoped observable
-      sub-models so a keystroke stops invalidating every observed view. Move picker
-      indexing and completion handling off the main actor behind generation guards."
-  - id: mac-background
-    title: Hidden-lazy refs refresh, staggered post-submit refreshes, cheaper panel show
-    depends_on:
-      - mac-signposts
-    size: small
-    description:
-      "mac-background: make RefsLibrary and the note-goto watcher mark dirty while
-      hidden and refresh on show, as the walk marks do. Stagger the post-submit
-      refreshes, and skip the forced setFrame(display: true) on show when the content
-      metrics are unchanged."
-  - id: mac-snapshots
-    title: App-memory snapshots for open-task pickers and type menus
-    depends_on:
-      - mac-main-actor
-      - mac-background
-      - task-facts
-    size: medium
-    description:
-      "mac-snapshots: extend the CaptureTargetsCache/NoteGotoSnapshotStore pattern to
-      the open-task picker pools (+, :, /) and the empty-query # and = catalogs, so
-      pickers open from memory and bob stays authoritative. Opt into bob's open-first
-      &/~/(( payloads with lazy closed history and an older-bob fallback."
-  - id: accept
-    title: Mac acceptance, session gate verdict, and the latency decision record
-    depends_on:
-      - bench
-      - mac-signposts
-      - mentions
-      - caches
-      - preview
-      - task-facts
-      - link-lanes
-      - related
-      - mac-lanes
-      - mac-hold
-      - mac-main-actor
-      - mac-background
-      - mac-snapshots
-    size: medium
-    description:
-      "accept: rerun the benchmark and the signpost report on the Mac against the
-      baselines, freeze the budgets in the runbook, and give the warm-session gate a
-      verdict as a proposed follow-up. Per latency_record, write the
-      capture-keystrokes-have-latency-budgets decisions record with the measured
-      evidence, and regenerate the docs decisions page."
+- id: bench
+  title: Capture lane benchmark, baseline, and performance runbook
+  depends_on: []
+  size: medium
+  description: 'bench: add a stdlib-Python capture-lane benchmark (fixed drafts per
+    lane; p50/p95, peak RSS, and payload bytes; A/B across binaries; read-only on
+    the vault; runs on athena and on the Mac over SSH). Record the athena and Mac
+    baselines as artifacts, and start docs/develop/capture-performance.md with the
+    provisional budgets.'
+- id: mac-signposts
+  title: Mac keystroke signposts and the capture-perf-report script
+  depends_on: []
+  size: small
+  description: 'mac-signposts: in bob-mac-capture, add the missing signpost spans
+    (completion per context, token-start refetch, applyParse UI, picker index, keystroke-to-paint,
+    preview settled, first parse after submit). Check in Scripts/capture-perf-report,
+    which turns `log show` output into p50/p95 per span, and record the existing-span
+    baseline from the Mac.'
+- id: mentions
+  title: Linearize the mention scan and scope mention mirrors to the edit
+  depends_on:
+  - bench
+  size: medium
+  description: 'mentions: compute per-file derivations once in task_relations/mentions.rs
+    (comment spans, target block-ID counts, malformed Depends-On owners) and fences
+    once per note in dependency_graph. Scan only written notes as mention sources,
+    and skip mention mirrors when the edit provably cannot change a mention pair.
+    Prove it with byte-identical goldens, reconcile parity, and N-vs-4N scaling guards.'
+- id: caches
+  title: Patch, never delete, the drawer and relation-label caches
+  depends_on:
+  - bench
+  size: medium
+  description: 'caches: replace whole-file cache deletion on capture commit and relation
+    rename with patch-or-mark-stale of the touched paths. Load the drawer catalog
+    in capture-parse only for drafts that can use it. Make TTL sweeps reread only
+    changed files and write only on change, and hoist the theme catalog loads out
+    of the split-candidate row loop. Counter guards cover plain and post-commit parses.'
+- id: preview
+  title: One shared request context for capture --dry-run
+  depends_on:
+  - mentions
+  - caches
+  size: medium
+  description: 'preview: make one capture --dry-run share a single theme Catalog (key-narrowed
+    where possible), one Tasks-plugin settings read, one note catalog, and one link-resolver
+    index across plan_budget''s before and after CloseVaults, without changing the
+    planner or skipping plan_budget. Counter guards pin the load counts.'
+- id: task-facts
+  title: Cached dependency-task facts and opt-in open-first task payloads
+  depends_on:
+  - mentions
+  size: medium
+  description: 'task-facts: back capture_dependency_tasks::discover (&, ~, *, !, ((,
+    closed Go To) with a per-note vault_cache namespace that capture-complete populates
+    and bob __complete only reads, resolving bob-cli-sl. Build dependency_graph from
+    those facts, skip done/ on open-only lanes, and add an opt-in open-first payload
+    with a closed-history request, leaving the default bytes unchanged.'
+- id: link-lanes
+  title: Lean task-bearing target scans for +, :, /, @, and [[
+  depends_on:
+  - task-facts
+  size: medium
+  description: 'link-lanes: give capture_link_tasks::discover and route completion
+    a lean target scan that never opens record or notebook notes and takes bodies
+    from the warm snapshot instead of rereading them. Move the [[ NoteIndex onto a
+    vault_cache namespace. Warm/cold/bypass byte-identity tests and zero-open counters
+    guard it.'
+- id: related
+  title: capture-related back under its 50 ms gate with counter guards
+  depends_on:
+  - link-lanes
+  size: medium
+  description: 'related: make capture-related reuse the lean task-bearing scan, skip
+    the corpus for record-only drafts, and bring the archive pair census under the
+    shared vault cache (the bob-cli-jg remedy). Replace its flaky wall-clock test
+    gates with counter guards (the bob-cli-bo remedy).'
+- id: mac-lanes
+  title: Latest-wins lanes, zero-debounce alias handoff, one completion per gesture
+  depends_on:
+  - mac-signposts
+  size: medium
+  description: 'mac-lanes: in bob-mac-capture, run lanes latest-wins (no SIGTERM merely
+    because a newer draft exists) and split background completion work off the keystroke
+    lane. Hand sigil-alias rewrites to analysis with zero debounce, fetch the token-start
+    pool once instead of refetching at the ten sites, and queue a fast Return behind
+    the current parse instead of dropping it.'
+- id: mac-hold
+  title: Hold the last good card and rows; never spinner-blank per keystroke
+  depends_on:
+  - mac-lanes
+  size: medium
+  description: 'mac-hold: stop scheduleAnalysis from blanking the preview before the
+    debounce. Keep the last good card and rows visible in an explicit updating state
+    (styled per updating_cue) until the current draft''s answer lands, never clear
+    outputs on caret-only moves, and keep every stale-preview submit guard intact.'
+- id: mac-main-actor
+  title: Narrow the main-actor keystroke surface in CapturePanelModel
+  depends_on:
+  - mac-hold
+  size: large
+  description: 'mac-main-actor: split the hot keystroke state (parse spans, completion
+    and picker, preview) out of the 94-property CapturePanelModel into scoped observable
+    sub-models so a keystroke stops invalidating every observed view. Move picker
+    indexing and completion handling off the main actor behind generation guards.'
+- id: mac-background
+  title: Hidden-lazy refs refresh, staggered post-submit refreshes, cheaper panel
+    show
+  depends_on:
+  - mac-signposts
+  size: small
+  description: 'mac-background: make RefsLibrary and the note-goto watcher mark dirty
+    while hidden and refresh on show, as the walk marks do. Stagger the post-submit
+    refreshes, and skip the forced setFrame(display: true) on show when the content
+    metrics are unchanged.'
+- id: mac-snapshots
+  title: App-memory snapshots for open-task pickers and type menus
+  depends_on:
+  - mac-main-actor
+  - mac-background
+  - task-facts
+  size: medium
+  description: 'mac-snapshots: extend the CaptureTargetsCache/NoteGotoSnapshotStore
+    pattern to the open-task picker pools (+, :, /) and the empty-query # and = catalogs,
+    so pickers open from memory and bob stays authoritative. Opt into bob''s open-first
+    &/~/(( payloads with lazy closed history and an older-bob fallback.'
+- id: accept
+  title: Mac acceptance, session gate verdict, and the latency decision record
+  depends_on:
+  - bench
+  - mac-signposts
+  - mentions
+  - caches
+  - preview
+  - task-facts
+  - link-lanes
+  - related
+  - mac-lanes
+  - mac-hold
+  - mac-main-actor
+  - mac-background
+  - mac-snapshots
+  size: medium
+  description: 'accept: rerun the benchmark and the signpost report on the Mac against
+    the baselines, freeze the budgets in the runbook, and give the warm-session gate
+    a verdict as a proposed follow-up. Per latency_record, write the capture-keystrokes-have-latency-budgets
+    decisions record with the measured evidence, and regenerate the docs decisions
+    page.'
 proposed_by: bbugyi200.athena.1j0
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-02 09:13:11
 status: wip
+bead_id: bob-cli-t1
 ---
 
-- **PROMPT:**
-  [prompts/202612/capture_panel_latency.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_panel_latency.md)
+- **PROMPT:** [prompts/202612/capture_panel_latency.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_panel_latency.md)
+- **BEAD:** [bob-cli-t1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-t1/README.md)
 
 # Plan: Make the capture panel's keystroke lanes fast and keep them fast
 
