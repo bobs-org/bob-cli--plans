@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "agents_ci_rule",
+      "kind": "toggle",
+      "ask": "Should bob-mac-capture's AGENTS.md say that an offline Mac never waives the macOS CI gate?",
+      "why": "The current offline-Mac sentence is how t1.11.1.2 justified closing without CI",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
