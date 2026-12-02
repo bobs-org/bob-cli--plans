@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "work_log_backslash",
+      "kind": "choice",
+      "ask": "Should a typed `\\` in Work Log text alias to `%` where the grammar-41 directive menu opens (drop the c4ae66b4 guard)?",
+      "why": "Grammar 41 opens the `%` menu on Work Log entries for `%c`; the guard chased a stale test",
+      "choices": [
+        {
+          "key": "alias",
+          "label": "Drop the guard: `x foo \\` becomes `x foo %`; revert c4ae66b4's three stays-literal sentences"
+        },
+        {
+          "key": "literal",
+          "label": "Keep the guard; move the Work Log test rows back to literal and regenerate the CLI reference"
+        }
+      ],
+      "default": "alias",
+      "effective_default": "alias",
+      "requested_verified": false
+    },
+    {
+      "id": "memory_capture_alias_glossary",
+      "kind": "toggle",
+      "ask": "Under the alias branch, drop the now-false Work Log sentence from glossary:capture-alias?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:capture-alias"
+        ]
+      },
+      "corrects": "A backslash typed in Work Log text stays literal.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:capture-alias",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capture Alias",
+            "Capture",
+            "Work Log",
+            "Task Link",
+            "Task Type",
+            "Pomodoro",
+            "Keep Streak",
+            "Task Relation",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Task Freshness",
+            "Task Successor",
+            "Note Bullet",
+            "Area Note",
+            "Root Parent",
+            "Snoozed Task",
+            "Walker Footer",
+            "Task Drawer",
+            "Task Requirement",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Copy Chip",
+            "Gap Time",
+            "Off-Clock Pomodoro",
+            "Event Task"
+          ]
+        }
+      ]
+    }
+  ]
+}
