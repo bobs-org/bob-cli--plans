@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "red_build",
+      "kind": "choice",
+      "ask": "Should install-all skip building a bob-mac-capture SHA whose exact-SHA macOS CI Build already failed?",
+      "why": "A red CI Build means the Mac compile fails too; skipping saves minutes and a compiler dump",
+      "choices": [
+        {
+          "key": "skip",
+          "label": "Skips the build, keeps the installed app, warns with the CI run URL"
+        },
+        {
+          "key": "build",
+          "label": "Builds anyway as today; the failure row adds the CI verdict"
+        }
+      ],
+      "default": "skip",
+      "effective_default": "skip",
+      "requested_verified": false
+    }
+  ]
+}
