@@ -54,7 +54,7 @@ proposed_by: bbugyi200.apollo.bob-cli-sr.5
 proposed_with: codex/gpt-6-astra
 parent_bead: bob-cli-sr.5
 create_time: 2026-12-01 14:36:16
-status: wip
+status: done
 bead_id: bob-cli-sr.5.1
 ---
 
