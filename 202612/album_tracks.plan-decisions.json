@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "glossary_strand",
+      "kind": "toggle",
+      "ask": "Add a new `glossary:album-track` strand (Album Track, aka track, track file, Track Card) in the acceptance phase?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "glossary:album-track"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "glossary:album-track",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/glossary/album-track.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "decision_record",
+      "kind": "toggle",
+      "ask": "Record the stored-projection architecture as a new `decisions:album-tracks-are-stored-projections` strand?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:album-tracks-are-stored-projections"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:album-tracks-are-stored-projections",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/album-tracks-are-stored-projections.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "glossary_corrections",
+      "kind": "toggle",
+      "ask": "Correct the Property Card and Cabinet glossary strands to list the Track Card and its cabinets?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:property-card",
+          "glossary:cabinet"
+        ]
+      },
+      "corrects": "The shared family of title-slot album, record, day, period, [[area-card]], [[project-card]], [[bank-card]], [[root-card]], [[notebook-card]], [[prose-card]], and [[ref-card]] views,",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:property-card",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Property Card",
+            "Notebook",
+            "Prose Card",
+            "Ref Card",
+            "Bank Card",
+            "Root Card",
+            "Cabinet",
+            "Keep Streak",
+            "Note Bullet",
+            "Pomodoro",
+            "Task Type",
+            "Area Note",
+            "Project Note",
+            "Root Parent",
+            "Capture",
+            "Copy Chip",
+            "Prose Note",
+            "Task Drawer",
+            "Ref Panel",
+            "Period Note",
+            "Album Card",
+            "Task Requirement",
+            "Task Link",
+            "Record Note",
+            "Task Relation",
+            "Intention",
+            "Album Note",
+            "Task Freshness",
+            "Task Successor",
+            "Snoozed Task",
+            "Walker Footer",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro",
+            "Event Task"
+          ]
+        },
+        {
+          "selector": "glossary:cabinet",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Cabinet",
+            "Copy Chip",
+            "Notebook",
+            "Prose Card",
+            "Root Card",
+            "Album Card",
+            "Task Type",
+            "Keep Streak",
+            "Note Bullet",
+            "Pomodoro",
+            "Area Note",
+            "Project Note",
+            "Root Parent",
+            "Capture",
+            "Prose Note",
+            "Period Note",
+            "Album Note",
+            "Task Link",
+            "Task Drawer",
+            "Task Requirement",
+            "Record Note",
+            "Intention",
+            "Task Relation",
+            "Task Freshness",
+            "Task Successor",
+            "Snoozed Task",
+            "Walker Footer",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro",
+            "Event Task"
+          ]
+        }
+      ]
+    }
+  ]
+}
