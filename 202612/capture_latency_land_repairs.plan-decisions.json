@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "latency_record_evidence",
+      "kind": "toggle",
+      "ask": "Should mac-accept correct the latency decision record's evidence (SHA typo, owed-Mac sentence)?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:capture-keystrokes-have-latency-budgets"
+        ]
+      },
+      "corrects": "Open: Mac post-change re-run and the in-app signpost report (Mac unreachable during accept) \u2014 owed, tracked on bead `bob-cli-t1.14`.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:capture-keystrokes-have-latency-budgets",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capture Keystrokes Have Latency Budgets"
+          ]
+        }
+      ]
+    }
+  ]
+}
