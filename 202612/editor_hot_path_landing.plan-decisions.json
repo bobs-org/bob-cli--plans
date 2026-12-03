@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "runtime",
+      "kind": "choice",
+      "ask": "Should the editor CPU ceilings be calibrated to hold on both athena Node runtimes?",
+      "why": "Agents reach either runtime today; one honest ceiling avoids a runtime-only test block",
+      "choices": [
+        {
+          "key": "both",
+          "label": "One ceiling from the slower of Node 22.14.0 and 20.19.2; same gate in every shell"
+        },
+        {
+          "key": "pin22",
+          "label": "Pin Node 22 via .nvmrc/engines; preflight refuses other majors; calibrate on 22 only"
+        }
+      ],
+      "default": "both",
+      "effective_default": "both",
+      "requested_verified": false
+    }
+  ]
+}
