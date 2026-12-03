@@ -1,56 +1,52 @@
 ---
 tier: epic
 title: Gap Notes follow their stretch
-goal: "A Gap Note's time always reads where its stretch starts. When x= or any Bob write
-  records part of a noted gap, the note moves to the rest of its stretch. bob gaps check
-  reports every note that is off its gap, and bob task reconcile (the bob tick tasks
-  step) corrects the ones the ledger proves.
+goal: 'A Gap Note''s time always reads where its stretch starts. When x= or any Bob
+  write records part of a noted gap, the note moves to the rest of its stretch. bob
+  gaps check reports every note that is off its gap, and bob task reconcile (the bob
+  tick tasks step) corrects the ones the ledger proves.
 
-  "
+  '
 phases:
-  - id: follow-core
-    title: Follow engine, pin mover, vectors, capture, contract docs, and memory
-    size: medium
-    depends_on: []
-    description:
-      "follow-core: pure follow engine (exact write rule plus proven ledger rule),
-      write::move_pin, a Rust-only follow vector fixture, capture staging with additive
-      gap_note.moved JSON and a human line, the Gap Notes contract docs, and the memory
-      decisions."
-  - id: gaps-check
-    title: bob gaps check, bob gaps note -m, and list hints
-    size: medium
-    depends_on:
-      - follow-core
-    description:
-      "gaps-check: a read-only lint over a day or a Stats range with error/warning
-      findings, exact fix commands, and exit 1 on errors; a -m/--move-to option on bob
-      gaps note; proven-move hints in bob gaps list."
-  - id: reconcile-follow
-    title: Reconcile follows and repairs today's Gap Notes
-    size: medium
-    depends_on:
-      - follow-core
-    description:
-      "reconcile-follow: a follow pass after type agreement in bob task reconcile that
-      applies write-basis and ledger-basis moves to today's ledger under the existing
-      guarded write, reports gap_notes_moved, and counts them in the bob tick tasks
-      summary."
+- id: follow-core
+  title: Follow engine, pin mover, vectors, capture, contract docs, and memory
+  size: medium
+  depends_on: []
+  description: 'follow-core: pure follow engine (exact write rule plus proven ledger
+    rule), write::move_pin, a Rust-only follow vector fixture, capture staging with
+    additive gap_note.moved JSON and a human line, the Gap Notes contract docs, and
+    the memory decisions.'
+- id: gaps-check
+  title: bob gaps check, bob gaps note -m, and list hints
+  size: medium
+  depends_on:
+  - follow-core
+  description: 'gaps-check: a read-only lint over a day or a Stats range with error/warning
+    findings, exact fix commands, and exit 1 on errors; a -m/--move-to option on bob
+    gaps note; proven-move hints in bob gaps list.'
+- id: reconcile-follow
+  title: Reconcile follows and repairs today's Gap Notes
+  size: medium
+  depends_on:
+  - follow-core
+  description: 'reconcile-follow: a follow pass after type agreement in bob task reconcile
+    that applies write-basis and ledger-basis moves to today''s ledger under the existing
+    guarded write, reports gap_notes_moved, and counts them in the bob tick tasks
+    summary.'
 decisions:
   memory_follow_record:
-    ask:
-      Supersede the covered-pin clause with a new
-      decisions:gap-notes-follow-their-stretch record?
+    ask: Supersede the covered-pin clause with a new decisions:gap-notes-follow-their-stretch
+      record?
     memory:
-      - decisions:gap-notes-are-pin-keyed-annotations
-      - decisions:gap-notes-follow-their-stretch
+    - decisions:gap-notes-are-pin-keyed-annotations
+    - decisions:gap-notes-follow-their-stretch
     default: true
     corrects: Covered pins stay where they are and remain visible as covered.
     answer: true
   memory_glossary_gap_note:
     ask: Rewrite the covered-pin sentence in the glossary:gap-note strand?
     memory:
-      - glossary:gap-note
+    - glossary:gap-note
     default: true
     corrects: A pin that a later session covers is kept, shown muted, and never moved.
     answer: true
@@ -60,10 +56,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-03 13:35:01
 status: wip
+bead_id: bob-cli-tv
 ---
 
-- **PROMPT:**
-  [prompts/202612/gap_notes_follow_their_stretch.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/gap_notes_follow_their_stretch.md)
+- **PROMPT:** [prompts/202612/gap_notes_follow_their_stretch.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/gap_notes_follow_their_stretch.md)
+- **BEAD:** [bob-cli-tv](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-tv/README.md)
 
 # Gap Notes Follow Their Stretch
 
