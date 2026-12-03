@@ -1,70 +1,62 @@
 ---
 tier: epic
 title: Stamped record notes
-goal: "Every first-level `## Notes` bullet in a `dated_notes: true` album reads
-  `*YYYY-MM-DD HH:MM* — body`. New notes carry the minute they were written, every
-  existing note in the vault carries a `00:00` stamp, the stamp renders in italics
-  everywhere Bryan reads a record, and the vault keeps itself in that shape.
+goal: 'Every first-level `## Notes` bullet in a `dated_notes: true` album reads `*YYYY-MM-DD
+  HH:MM* — body`. New notes carry the minute they were written, every existing note
+  in the vault carries a `00:00` stamp, the stamp renders in italics everywhere Bryan
+  reads a record, and the vault keeps itself in that shape.
 
-  "
+  '
 phases:
-  - id: stamp-writer
-    title: Minute stamps in the record-note writers
-    depends_on: []
-    size: medium
-    description:
-      "stamp-writer: replace the `YYYY-MM-DD: ` prefix with the italic `*STAMP* — ` lead
-      in `bob records new|update` and capture, accept date-colon backdates, share one
-      clock read per gesture, and update tests and docs."
-  - id: tidy-restamp
-    title: bob records tidy restamps date-colon notes
-    depends_on:
-      - stamp-writer
-    size: medium
-    description:
-      "tidy-restamp: teach tidy (and therefore nightly) to rewrite legacy date-colon `##
-      Notes` bullets in dated albums to the canonical lead, with additive JSON and human
-      reporting, verification, tests, and docs."
-  - id: vault-restamp
-    title: One-time vault migration
-    depends_on:
-      - tidy-restamp
-    size: small
-    description:
-      "vault-restamp: run the new tidy against ~/bob for the date-colon bullets, convert
-      the legacy Zettel and undated bullets with a one-off script, verify, and publish
-      through vault-sync."
-  - id: mac-stamp-preview
-    title: Italic stamps in Mac Capture record previews
-    depends_on:
-      - stamp-writer
-    size: small
-    description:
-      "mac-stamp-preview: render the canonical stamp lead as an italic, secondary-tone
-      stamp in the record-note preview body and update diff lines of bob-mac-capture
-      instead of literal asterisks."
+- id: stamp-writer
+  title: Minute stamps in the record-note writers
+  depends_on: []
+  size: medium
+  description: 'stamp-writer: replace the `YYYY-MM-DD: ` prefix with the italic `*STAMP*
+    — ` lead in `bob records new|update` and capture, accept date-colon backdates,
+    share one clock read per gesture, and update tests and docs.'
+- id: tidy-restamp
+  title: bob records tidy restamps date-colon notes
+  depends_on:
+  - stamp-writer
+  size: medium
+  description: 'tidy-restamp: teach tidy (and therefore nightly) to rewrite legacy
+    date-colon `## Notes` bullets in dated albums to the canonical lead, with additive
+    JSON and human reporting, verification, tests, and docs.'
+- id: vault-restamp
+  title: One-time vault migration
+  depends_on:
+  - tidy-restamp
+  size: small
+  description: 'vault-restamp: run the new tidy against ~/bob for the date-colon bullets,
+    convert the legacy Zettel and undated bullets with a one-off script, verify, and
+    publish through vault-sync.'
+- id: mac-stamp-preview
+  title: Italic stamps in Mac Capture record previews
+  depends_on:
+  - stamp-writer
+  size: small
+  description: 'mac-stamp-preview: render the canonical stamp lead as an italic, secondary-tone
+    stamp in the record-note preview body and update diff lines of bob-mac-capture
+    instead of literal asterisks.'
 decisions:
   zettel_header:
-    ask:
-      When the 49 legacy Zettel note bullets in eat/ get stamps, what happens to their
-      `YYMMDD#SEQ LID::N` header?
+    ask: When the 49 legacy Zettel note bullets in eat/ get stamps, what happens to
+      their `YYMMDD#SEQ LID::N` header?
     choices:
-      drop:
-        Clean `*2024-06-03 00:00* — Great burger! ^z-…`; block ID and vault git keep the
-        header
-      keep:
-        Lossless `*2024-06-03 00:00* — 240627 240603#1G LID::5 Great burger! ^z-…`;
+      drop: Clean `*2024-06-03 00:00* — Great burger! ^z-…`; block ID and vault git
+        keep the header
+      keep: Lossless `*2024-06-03 00:00* — 240627 240603#1G LID::5 Great burger! ^z-…`;
         noise stays
     default: drop
-    why:
-      The stamp carries the date and the ^z block ID repeats the Zettel ID, so the
-      header is noise.
+    why: The stamp carries the date and the ^z block ID repeats the Zettel ID, so
+      the header is noise.
     answer: drop
   decision_record:
-    ask:
-      Should we add a `record-notes-are-stamped-at-write` record to the decisions web?
+    ask: Should we add a `record-notes-are-stamped-at-write` record to the decisions
+      web?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: false
 proposed_by: bbugyi200.athena.1jo
@@ -73,10 +65,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-03 13:31:59
 status: wip
+bead_id: bob-cli-tu
 ---
 
-- **PROMPT:**
-  [prompts/202612/stamped_record_notes.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/stamped_record_notes.md)
+- **PROMPT:** [prompts/202612/stamped_record_notes.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/stamped_record_notes.md)
+- **BEAD:** [bob-cli-tu](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-tu/README.md)
 
 # Plan: Stamped record notes
 
