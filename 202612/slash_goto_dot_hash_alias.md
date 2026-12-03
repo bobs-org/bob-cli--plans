@@ -1,64 +1,60 @@
 ---
 tier: epic
 title: Return capture Go To to slash and make dot the item-start hash alias
-goal: "A whole-draft `/` opens Go To Tasks and `//` opens Go To Notes again, a `.` at an
-  empty item start types `#` and opens the task-type menu instead of `@`, Bob Mac
-  Capture gives that alias its usual escapes, and the superseded backslash Go To epic
-  bob-cli-sz is closed with its follow-ups triaged.
+goal: 'A whole-draft `/` opens Go To Tasks and `//` opens Go To Notes again, a `.`
+  at an empty item start types `#` and opens the task-type menu instead of `@`, Bob
+  Mac Capture gives that alias its usual escapes, and the superseded backslash Go
+  To epic bob-cli-sz is closed with its follow-ups triaged.
 
-  "
+  '
 decisions:
   memory_glossary:
-    ask:
-      Correct the capture-alias, capture-panel, and capture glossary strands for `/` Go
-      To and the item-start `.` alias?
+    ask: Correct the capture-alias, capture-panel, and capture glossary strands for
+      `/` Go To and the item-start `.` alias?
     memory:
-      - glossary:capture-alias
-      - glossary:capture-panel
-      - glossary:capture
+    - glossary:capture-alias
+    - glossary:capture-panel
+    - glossary:capture
     default: true
-    corrects:
-      whole draft, a single `\` opens Go To Tasks, and a second one opens Go To Notes.
+    corrects: whole draft, a single `\` opens Go To Tasks, and a second one opens
+      Go To Notes.
     answer: true
   memory_decision_record:
-    ask:
-      Add a decisions record that Go To owns `/` and `//` and that `.` is the item-start
+    ask: Add a decisions record that Go To owns `/` and `//` and that `.` is the item-start
       `#` alias?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: false
 phases:
-  - id: bob_grammar
-    title:
-      "bob-cli: Go To back on `/` and `//`, item-start `.` types `#`, close epic
-      bob-cli-sz"
-    depends_on: []
-    size: medium
-    description:
-      "bob_grammar: restore grammar-41 Go To claims and descriptors, route the
-      item-start `#` alias through `.` and retire the item-start `@`, update tips, help,
-      docs, search smoke, bench draft, tests, and glossary memory, then close
-      bob-cli-sz.2 and bob-cli-sz as superseded."
-  - id: mac_capture
-    title: "Mac Capture: item-start `.` opens the type menu with its escapes"
-    depends_on:
-      - bob_grammar
-    size: medium
-    description:
-      "mac_capture: arm the item-start restore from bob's echoed alias key, keep the
-      fast `..` literal after `#`, regenerate fixtures, rework alias tests and mounted
-      docs, and land through macOS CI."
+- id: bob_grammar
+  title: 'bob-cli: Go To back on `/` and `//`, item-start `.` types `#`, close epic
+    bob-cli-sz'
+  depends_on: []
+  size: medium
+  description: 'bob_grammar: restore grammar-41 Go To claims and descriptors, route
+    the item-start `#` alias through `.` and retire the item-start `@`, update tips,
+    help, docs, search smoke, bench draft, tests, and glossary memory, then close
+    bob-cli-sz.2 and bob-cli-sz as superseded.'
+- id: mac_capture
+  title: 'Mac Capture: item-start `.` opens the type menu with its escapes'
+  depends_on:
+  - bob_grammar
+  size: medium
+  description: 'mac_capture: arm the item-start restore from bob''s echoed alias key,
+    keep the fast `..` literal after `#`, regenerate fixtures, rework alias tests
+    and mounted docs, and land through macOS CI.'
 proposed_by: bbugyi200.athena.1jd
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-03 06:42:48
 status: wip
+bead_id: bob-cli-tk
 ---
 
-- **PROMPT:**
-  [prompts/202612/slash_goto_dot_hash_alias.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/slash_goto_dot_hash_alias.md)
+- **PROMPT:** [prompts/202612/slash_goto_dot_hash_alias.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/slash_goto_dot_hash_alias.md)
+- **BEAD:** [bob-cli-tk](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-tk/README.md)
 
 # Return capture Go To to `/` and make `.` the item-start `#` alias
 
