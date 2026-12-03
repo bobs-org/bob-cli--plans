@@ -1,12 +1,13 @@
 ---
 tier: tale
 size: medium
-title: Finish landing Gap Notes — register bob gaps everywhere and pay back its docs
-  words
-goal: 'Fix the four test failures and four reference-page word-budget overages that
-  the Gap Notes epic (bob-cli-t2) left behind, then close bob-cli-t2. Behavior does
-  not change: only command-catalog and completion registration, test expectations,
-  help snapshots, and condensed reference prose.'
+title:
+  Finish landing Gap Notes — register bob gaps everywhere and pay back its docs words
+goal:
+  "Fix the four test failures and four reference-page word-budget overages that the Gap
+  Notes epic (bob-cli-t2) left behind, then close bob-cli-t2. Behavior does not change:
+  only command-catalog and completion registration, test expectations, help snapshots,
+  and condensed reference prose."
 proposed_by: bbugyi200.athena.bob-cli-t2.land
 proposed_with: claude/opus
 bead: bob-cli-t2
@@ -17,6 +18,11 @@ status: done
   [202612/gap_notes.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/gap_notes.md)
 - **BEAD:**
   [bob-cli-t2](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-t2/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-t2.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-t2.land.md)
+- **COMMITS:**
+  - [d962ee6](https://github.com/bobs-org/bob-cli/commit/d962ee6a3ba5a3c04141e2f75a0cca6e3296221d)
+    — feat(gaps): land Gap Notes registration and condense reference prose
 
 # Finish landing Gap Notes (bob-cli-t2)
 
