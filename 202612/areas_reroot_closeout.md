@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Repair the Areas re-root CLI fixtures and finish its landing
-goal:
-  The areas CLI integration tests honor root.md, the navigation reference meets its
-  budget, and bob-cli-t6.8.1 plus parent phase bob-cli-t6.8 close normally.
+goal: The areas CLI integration tests honor root.md, the navigation reference meets
+  its budget, and bob-cli-t6.8.1 plus parent phase bob-cli-t6.8 close normally.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-t6.8.1.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-t6.8.1
-create_time: 2026-12-03 06:21:01
-status: wip
+status: done
 ---
 
 - **PARENT:**
