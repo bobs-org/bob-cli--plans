@@ -55,7 +55,7 @@ proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-03 13:35:01
-status: wip
+status: done
 bead_id: bob-cli-tv
 ---
 
