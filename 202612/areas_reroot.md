@@ -62,7 +62,7 @@ proposed_with: claude/opus
 parent_bead: bob-cli-t6.8
 decided_by: auto
 create_time: 2026-12-02 20:20:51
-status: wip
+status: done
 bead_id: bob-cli-t6.8.1
 ---
 
