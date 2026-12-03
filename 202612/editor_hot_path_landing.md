@@ -2,32 +2,27 @@
 tier: tale
 size: medium
 title: Finish the editor hot-path landing
-goal:
-  Bob editor typing is no more expensive than before epic bob-cli-s9.15.1, its CPU gates
-  hold on every athena Node runtime and time the full historical composition, a fresh
-  checkout names npm ci, and the epic and its parent phase close.
+goal: Bob editor typing is no more expensive than before epic bob-cli-s9.15.1, its
+  CPU gates hold on every athena Node runtime and time the full historical composition,
+  a fresh checkout names npm ci, and the epic and its parent phase close.
 decisions:
   runtime:
-    ask:
-      Should the editor CPU ceilings be calibrated to hold on both athena Node runtimes?
+    ask: Should the editor CPU ceilings be calibrated to hold on both athena Node
+      runtimes?
     choices:
-      both:
-        One ceiling from the slower of Node 22.14.0 and 20.19.2; same gate in every
-        shell
-      pin22:
-        Pin Node 22 via .nvmrc/engines; preflight refuses other majors; calibrate on 22
-        only
+      both: One ceiling from the slower of Node 22.14.0 and 20.19.2; same gate in
+        every shell
+      pin22: Pin Node 22 via .nvmrc/engines; preflight refuses other majors; calibrate
+        on 22 only
     default: both
-    why:
-      Agents reach either runtime today; one honest ceiling avoids a runtime-only test
-      block
+    why: Agents reach either runtime today; one honest ceiling avoids a runtime-only
+      test block
     answer: both
 proposed_by: bbugyi200.athena.bob-cli-s9.15.1.land
 proposed_with: claude/opus
 bead: bob-cli-s9.15.1
 decided_by: auto
-create_time: 2026-12-03 15:29:50
-status: wip
+status: done
 ---
 
 - **PARENT:**
