@@ -1,69 +1,61 @@
 ---
 tier: epic
-title:
-  Finish the capture-latency epic — repair its regressions and take the Mac acceptance
-goal:
-  Every regression the capture-latency epic (bob-cli-t1) introduced is fixed. bob-cli's
-  clippy gate and lib tests no longer fail on t1 code, and the request caches stop
-  leaking outside a capture batch. bob-mac-capture master builds and passes CI with the
-  snapshot-store tests t1.13 owed, and a cancelled parse can no longer wedge its lane.
-  The Mac p95 acceptance that t1.14 skipped is measured and recorded.
+title: Finish the capture-latency epic — repair its regressions and take the Mac acceptance
+goal: Every regression the capture-latency epic (bob-cli-t1) introduced is fixed.
+  bob-cli's clippy gate and lib tests no longer fail on t1 code, and the request caches
+  stop leaking outside a capture batch. bob-mac-capture master builds and passes CI
+  with the snapshot-store tests t1.13 owed, and a cancelled parse can no longer wedge
+  its lane. The Mac p95 acceptance that t1.14 skipped is measured and recorded.
 parent_bead: bob-cli-t1
 decisions:
   latency_record_evidence:
-    ask:
-      Should mac-accept correct the latency decision record's evidence (SHA typo,
+    ask: Should mac-accept correct the latency decision record's evidence (SHA typo,
       owed-Mac sentence)?
     memory:
-      - decisions:capture-keystrokes-have-latency-budgets
-    corrects:
-      "Open: Mac post-change re-run and the in-app signpost report (Mac unreachable
-      during accept) — owed, tracked on bead `bob-cli-t1.14`."
+    - decisions:capture-keystrokes-have-latency-budgets
+    corrects: 'Open: Mac post-change re-run and the in-app signpost report (Mac unreachable
+      during accept) — owed, tracked on bead `bob-cli-t1.14`.'
     default: true
     answer: true
 phases:
-  - id: bob-repair
-    title: Fix t1's clippy sites, cache-sweep regressions, and the request-cache leak
-    depends_on: []
-    size: medium
-    description:
-      "bob-repair: in bob-cli, fix the five clippy-gate errors t1.4/t1.6 introduced, the
-      two cache-sweep tests t1.4 broke, and the per-thread request caches t1.5 added.
-      Those caches outlive the capture batch and break prose extract/inline. Keep every
-      t1 counter guard and byte-identity test green."
-  - id: mac-repair
-    title:
-      Make bob-mac-capture master build, finish t1.13's tests, and stop the lane-turn
-      leak
-    depends_on: []
-    size: medium
-    description:
-      "mac-repair: in bob-mac-capture, fix the t1.13 build break at
-      CapturePanelModel.swift:13671, audit t1.13 against its plan and add its owed
-      tests. Release the lane turn when a request is cancelled right after it gets its
-      turn (the t1.9 hang), then get exact-SHA macOS CI green."
-  - id: mac-accept
-    title: Measure the Mac acceptance and record it in the runbook and decision record
-    depends_on:
-      - bob-repair
-      - mac-repair
-    size: medium
-    description:
-      "mac-accept: run bench_capture on the Mac against the landed bob-cli master. Ask
-      Bryan to install the exact-SHA app and type the scripted drafts, then run
-      capture-perf-report. Record the Mac p95s in capture-performance.md and correct the
-      latency decision record's evidence."
+- id: bob-repair
+  title: Fix t1's clippy sites, cache-sweep regressions, and the request-cache leak
+  depends_on: []
+  size: medium
+  description: 'bob-repair: in bob-cli, fix the five clippy-gate errors t1.4/t1.6
+    introduced, the two cache-sweep tests t1.4 broke, and the per-thread request caches
+    t1.5 added. Those caches outlive the capture batch and break prose extract/inline.
+    Keep every t1 counter guard and byte-identity test green.'
+- id: mac-repair
+  title: Make bob-mac-capture master build, finish t1.13's tests, and stop the lane-turn
+    leak
+  depends_on: []
+  size: medium
+  description: 'mac-repair: in bob-mac-capture, fix the t1.13 build break at CapturePanelModel.swift:13671,
+    audit t1.13 against its plan and add its owed tests. Release the lane turn when
+    a request is cancelled right after it gets its turn (the t1.9 hang), then get
+    exact-SHA macOS CI green.'
+- id: mac-accept
+  title: Measure the Mac acceptance and record it in the runbook and decision record
+  depends_on:
+  - bob-repair
+  - mac-repair
+  size: medium
+  description: 'mac-accept: run bench_capture on the Mac against the landed bob-cli
+    master. Ask Bryan to install the exact-SHA app and type the scripted drafts, then
+    run capture-perf-report. Record the Mac p95s in capture-performance.md and correct
+    the latency decision record''s evidence.'
 proposed_by: bbugyi200.athena.bob-cli-t1.land
 proposed_with: claude/opus
 decided_by: auto
 create_time: 2026-12-03 03:54:26
 status: wip
+bead_id: bob-cli-t1.15
 ---
 
-- **PROMPT:**
-  [prompts/202612/capture_latency_land_repairs.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_latency_land_repairs.md)
-- **PARENT:**
-  [202612/capture_panel_latency.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/capture_panel_latency.md)
+- **PROMPT:** [prompts/202612/capture_latency_land_repairs.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_latency_land_repairs.md)
+- **PARENT:** [202612/capture_panel_latency.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/capture_panel_latency.md)
+- **BEAD:** [bob-cli-t1.15](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-t1/bob-cli-t1.15.md)
 
 # Plan: Finish the capture-latency epic — repair its regressions and take the Mac acceptance
 
