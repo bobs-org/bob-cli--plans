@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "unreadable_offer",
+      "kind": "choice",
+      "ask": "Should the capture notification flag a gap_note this Mac build can't decode, not drop it silently?",
+      "why": "Today's bug looked like no offer; one notice line surfaces the next drift on day one",
+      "choices": [
+        {
+          "key": "notify",
+          "label": "Append bob's offer hint (or a can't-read line) to the capture notification"
+        },
+        {
+          "key": "silent",
+          "label": "Drop an undecodable gap_note silently; only the vendored-vector CI test guards drift"
+        }
+      ],
+      "default": "notify",
+      "effective_default": "notify",
+      "requested_verified": false
+    }
+  ]
+}
