@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "eat_order",
+      "kind": "choice",
+      "ask": "Should the final phase group eat by cuisine (`index_group_by` = `category`) so it reads as a dining guide?",
+      "why": "Research \u00a79.1 recommends it; one data key fixes both views with no code fork",
+      "choices": [
+        {
+          "key": "category",
+          "label": "eat's index and edition both group by cuisine; one property change made through bob"
+        },
+        {
+          "key": "status",
+          "label": "eat keeps grouping by To try / Liked in both its index and its edition"
+        }
+      ],
+      "default": "category",
+      "effective_default": "category",
+      "requested_verified": false
+    },
+    {
+      "id": "decision_record",
+      "kind": "toggle",
+      "ask": "Record the album-edition architecture as a new decisions strand?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:album-editions-compile-every-record"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:album-editions-compile-every-record",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/album-editions-compile-every-record.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
