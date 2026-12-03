@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "memory_follow_record",
+      "kind": "toggle",
+      "ask": "Supersede the covered-pin clause with a new decisions:gap-notes-follow-their-stretch record?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:gap-notes-are-pin-keyed-annotations",
+          "decisions:gap-notes-follow-their-stretch"
+        ]
+      },
+      "corrects": "Covered pins stay where they are and remain visible as covered.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:gap-notes-are-pin-keyed-annotations",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Gap Notes Are Pin Keyed Annotations"
+          ]
+        },
+        {
+          "selector": "decisions:gap-notes-follow-their-stretch",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/gap-notes-follow-their-stretch.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "memory_glossary_gap_note",
+      "kind": "toggle",
+      "ask": "Rewrite the covered-pin sentence in the glossary:gap-note strand?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:gap-note"
+        ]
+      },
+      "corrects": "A pin that a later session covers is kept, shown muted, and never moved.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:gap-note",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Gap Note",
+            "Gap Time",
+            "Pomodoro",
+            "Off-Clock Pomodoro",
+            "Task Link",
+            "Keep Streak",
+            "Task Type",
+            "Event Task",
+            "Task Relation",
+            "Capture",
+            "Task Freshness",
+            "Task Successor",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Snoozed Task",
+            "Walker Footer",
+            "Note Bullet",
+            "Area Note",
+            "Root Parent",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Task Drawer",
+            "Task Requirement",
+            "Copy Chip"
+          ]
+        }
+      ]
+    }
+  ]
+}
