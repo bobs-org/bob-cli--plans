@@ -2,21 +2,25 @@
 tier: tale
 size: medium
 title: Finish the editor hot-path landing
-goal: Bob editor typing is no more expensive than before epic bob-cli-s9.15.1, its
-  CPU gates hold on every athena Node runtime and time the full historical composition,
-  a fresh checkout names npm ci, and the epic and its parent phase close.
+goal:
+  Bob editor typing is no more expensive than before epic bob-cli-s9.15.1, its CPU gates
+  hold on every athena Node runtime and time the full historical composition, a fresh
+  checkout names npm ci, and the epic and its parent phase close.
 decisions:
   runtime:
-    ask: Should the editor CPU ceilings be calibrated to hold on both athena Node
-      runtimes?
+    ask:
+      Should the editor CPU ceilings be calibrated to hold on both athena Node runtimes?
     choices:
-      both: One ceiling from the slower of Node 22.14.0 and 20.19.2; same gate in
-        every shell
-      pin22: Pin Node 22 via .nvmrc/engines; preflight refuses other majors; calibrate
-        on 22 only
+      both:
+        One ceiling from the slower of Node 22.14.0 and 20.19.2; same gate in every
+        shell
+      pin22:
+        Pin Node 22 via .nvmrc/engines; preflight refuses other majors; calibrate on 22
+        only
     default: both
-    why: Agents reach either runtime today; one honest ceiling avoids a runtime-only
-      test block
+    why:
+      Agents reach either runtime today; one honest ceiling avoids a runtime-only test
+      block
     answer: both
 proposed_by: bbugyi200.athena.bob-cli-s9.15.1.land
 proposed_with: claude/opus
@@ -29,6 +33,11 @@ status: done
   [202612/plugin_editor_hot_path.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/plugin_editor_hot_path.md)
 - **BEAD:**
   [bob-cli-s9.15.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s9/bob-cli-s9.15.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-s9.15.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-s9.15.1.land.md)
+- **COMMITS:**
+  - [86b12ac](https://github.com/bobs-org/bob-plugins/commit/86b12ac3eef5112842200d68a1b4a90f058f057a)
+    — perf(editor): optimize daily editor update hot paths
 
 # Plan: Finish the editor hot-path landing
 
