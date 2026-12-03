@@ -1,60 +1,57 @@
 ---
 tier: epic
 title: Callouts print as tinted, iconed, page-breakable boxes in ref PDFs
-goal: "Obsidian and GitHub callouts (`> [!type] Title`) print in every Markdown-born
-  `bob ref create` PDF — generic Markdown, `-M` plain notes, and vault-note snapshots —
-  as one consistent, beautiful box style that breaks cleanly across pages, keeps all
-  content, and needs no new TeX packages on athena or the Mac.
+goal: 'Obsidian and GitHub callouts (`> [!type] Title`) print in every Markdown-born
+  `bob ref create` PDF — generic Markdown, `-M` plain notes, and vault-note snapshots
+  — as one consistent, beautiful box style that breaks cleanly across pages, keeps
+  all content, and needs no new TeX packages on athena or the Mac.
 
-  "
+  '
 decisions:
   alert_semantics:
     ask: Which convention should color `important` and `caution` callouts?
     choices:
-      github:
-        important prints purple, caution red; GitHub's five-step severity ladder
+      github: important prints purple, caution red; GitHub's five-step severity ladder
         survives
-      obsidian:
-        important prints teal like tip, caution amber like warning; matches Obsidian
+      obsidian: important prints teal like tip, caution amber like warning; matches
+        Obsidian
     default: github
     why: Agent-written refs use GitHub alerts, where the five names mean five severities
     answer: github
   decision_record:
-    ask:
-      Add a decisions-web record for this callout design (framed boxes, no new TeX
-      packages)?
+    ask: Add a decisions-web record for this callout design (framed boxes, no new
+      TeX packages)?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: false
 phases:
-  - id: engine
-    title: Shared callout engine on the generic Markdown route
-    depends_on: []
-    size: medium
-    description:
-      "engine: add the callouts module (Lua filter, TeX header, header-line separation),
-      wire it into the generic and `-M` render paths and the saved-source catalog pass,
-      with tests, gallery review, and docs."
-  - id: snapshot
-    title: Vault-note snapshots adopt the shared callout renderer
-    depends_on:
-      - engine
-    size: medium
-    description:
-      "snapshot: fix the snapshot callout header parser, serialize titles with their
-      inline formatting, route snapshot callouts through the shared renderer, and retire
-      the unbreakable minipage box."
+- id: engine
+  title: Shared callout engine on the generic Markdown route
+  depends_on: []
+  size: medium
+  description: 'engine: add the callouts module (Lua filter, TeX header, header-line
+    separation), wire it into the generic and `-M` render paths and the saved-source
+    catalog pass, with tests, gallery review, and docs.'
+- id: snapshot
+  title: Vault-note snapshots adopt the shared callout renderer
+  depends_on:
+  - engine
+  size: medium
+  description: 'snapshot: fix the snapshot callout header parser, serialize titles
+    with their inline formatting, route snapshot callouts through the shared renderer,
+    and retire the unbreakable minipage box.'
 proposed_by: bbugyi200.athena.1jj
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-03 11:32:01
 status: wip
+bead_id: bob-cli-tt
 ---
 
-- **PROMPT:**
-  [prompts/202612/pdf_callouts.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/pdf_callouts.md)
+- **PROMPT:** [prompts/202612/pdf_callouts.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/pdf_callouts.md)
+- **BEAD:** [bob-cli-tt](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-tt/README.md)
 
 # Plan: Callouts print as tinted, iconed, page-breakable boxes in ref PDFs
 
