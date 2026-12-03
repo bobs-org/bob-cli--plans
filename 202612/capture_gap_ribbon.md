@@ -1,77 +1,70 @@
 ---
 tier: epic
 title: Capture panel Gap Time ribbon redesign with the start-now gap cost
-goal: "The idle capture panel's day ribbon renders cleanly at every width and in both
-  appearances. It makes today's total Gap Time its clearest number. While a gap is open,
-  it shows exactly how much Gap Time a bare `=` started right now would add. Bob
-  computes that number with the start writer's own rules.
+goal: 'The idle capture panel''s day ribbon renders cleanly at every width and in
+  both appearances. It makes today''s total Gap Time its clearest number. While a
+  gap is open, it shows exactly how much Gap Time a bare `=` started right now would
+  add. Bob computes that number with the start writer''s own rules.
 
-  "
+  '
 phases:
-  - id: bob-start-now
-    title: bob emits day_span.start_now
-    depends_on: []
-    size: medium
-    description:
-      "bob-start-now: add the additive, today-only, open-gap-only `day_span.start_now`
-      step table to `capture-pomodoros --tasks`. Compute it from the bare-`=` writer's
-      own start resolution and the Gap Time engine. Prove it with a `BOB_NOW` end-to-end
-      test against a real `bob capture '='`. Document the contract and copy deck in
-      docs/gap-time.md."
-  - id: mac-ribbon
-    title: Redraw the day ribbon and fix Calendar rail labels
-    depends_on: []
-    size: medium
-    description:
-      "mac-ribbon: in bob-mac-capture, replace the bead-on-thread ribbon with the
-      channel design. This adds a seamed session fill, in-channel gap labels, rings that
-      yield to labels, an accent open tail, a now marker, an hour axis, and the `Gaps`
-      hero line. A pure, tested CaptureCore planner and a shared timeline label layout
-      drive it. If chosen, the same helper fixes the Calendar rail labels. Review the CI
-      render PNGs before closing."
-  - id: mac-start-now
-    title: Paint the start-now projection
-    depends_on:
-      - bob-start-now
-      - mac-ribbon
-    size: medium
-    description:
-      "mac-start-now: decode `day_span.start_now` tolerantly and select the step by the
-      live wall minute. Paint `= now +27m → 2h 02m` with a ViewThatFits ladder, and
-      extend the compact, help, and accessibility text. Keep the older-bob fallback.
-      Generate the fixture from real bob output and review the CI render PNGs."
-  - id: record-design
-    title: Shared Gap Time docs and the decision record
-    depends_on:
-      - bob-start-now
-      - mac-ribbon
-      - mac-start-now
-    size: small
-    description:
-      "record-design: update the Mac column and Capture panel section of
-      docs/gap-time.md. If chosen, record the new decision strand and mark
-      idle-capture-shows-day-ribbon superseded in part."
+- id: bob-start-now
+  title: bob emits day_span.start_now
+  depends_on: []
+  size: medium
+  description: 'bob-start-now: add the additive, today-only, open-gap-only `day_span.start_now`
+    step table to `capture-pomodoros --tasks`. Compute it from the bare-`=` writer''s
+    own start resolution and the Gap Time engine. Prove it with a `BOB_NOW` end-to-end
+    test against a real `bob capture ''=''`. Document the contract and copy deck in
+    docs/gap-time.md.'
+- id: mac-ribbon
+  title: Redraw the day ribbon and fix Calendar rail labels
+  depends_on: []
+  size: medium
+  description: 'mac-ribbon: in bob-mac-capture, replace the bead-on-thread ribbon
+    with the channel design. This adds a seamed session fill, in-channel gap labels,
+    rings that yield to labels, an accent open tail, a now marker, an hour axis, and
+    the `Gaps` hero line. A pure, tested CaptureCore planner and a shared timeline
+    label layout drive it. If chosen, the same helper fixes the Calendar rail labels.
+    Review the CI render PNGs before closing.'
+- id: mac-start-now
+  title: Paint the start-now projection
+  depends_on:
+  - bob-start-now
+  - mac-ribbon
+  size: medium
+  description: 'mac-start-now: decode `day_span.start_now` tolerantly and select the
+    step by the live wall minute. Paint `= now +27m → 2h 02m` with a ViewThatFits
+    ladder, and extend the compact, help, and accessibility text. Keep the older-bob
+    fallback. Generate the fixture from real bob output and review the CI render PNGs.'
+- id: record-design
+  title: Shared Gap Time docs and the decision record
+  depends_on:
+  - bob-start-now
+  - mac-ribbon
+  - mac-start-now
+  size: small
+  description: 'record-design: update the Mac column and Capture panel section of
+    docs/gap-time.md. If chosen, record the new decision strand and mark idle-capture-shows-day-ribbon
+    superseded in part.'
 decisions:
   calendar_rail:
-    ask:
-      Also fix the Calendar rail's clipped edge hour labels and the free-time label that
-      overlaps them?
+    ask: Also fix the Calendar rail's clipped edge hour labels and the free-time label
+      that overlaps them?
     default: true
-    why:
-      It is the same bug class and helper, a few lines once the shared label layout
+    why: It is the same bug class and helper, a few lines once the shared label layout
       exists
     answer: true
   decision_record:
-    ask:
-      Record a new decision for this ribbon and mark idle-capture-shows-day-ribbon
+    ask: Record a new decision for this ribbon and mark idle-capture-shows-day-ribbon
       superseded in part?
     memory:
-      - decisions:idle-capture-shows-day-ribbon
-      - decisions:start-now-shows-the-gap-it-brackets
-      - decisions
+    - decisions:idle-capture-shows-day-ribbon
+    - decisions:start-now-shows-the-gap-it-brackets
+    - decisions
     default: true
-    corrects:
-      one day ribbon beneath its title with session beads, bare gap thread, the now
+    corrects: one day ribbon beneath its title with session beads, bare gap thread,
+      the now
     answer: true
 proposed_by: bbugyi200.athena.1jh
 proposed_with: claude/opus
@@ -79,10 +72,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-03 09:45:45
 status: wip
+bead_id: bob-cli-tr
 ---
 
-- **PROMPT:**
-  [prompts/202612/capture_gap_ribbon.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_gap_ribbon.md)
+- **PROMPT:** [prompts/202612/capture_gap_ribbon.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_gap_ribbon.md)
+- **BEAD:** [bob-cli-tr](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-tr/README.md)
 
 # Capture panel Gap Time ribbon: legible, reliable, and the cost of starting now
 
