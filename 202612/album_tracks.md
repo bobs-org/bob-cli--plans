@@ -1,157 +1,143 @@
 ---
 tier: epic
-title: "Album tracks: read one slice of an album as one beautiful page"
-goal: "Every declared value of an album's Choices fields gets a bob-owned, read-only
+title: 'Album tracks: read one slice of an album as one beautiful page'
+goal: 'Every declared value of an album''s Choices fields gets a bob-owned, read-only
   Markdown page at `<album>/tracks/<field>/<value>.md` that holds every matching record
   (fields, featured claim, chrome-stripped body with headings one level deeper) under
   its own H2. `bob albums sync` is the only writer; capture and `bob records` never
-  touch tracks; a hand-edited track is reported and never overwritten. In Obsidian a
-  Track Card frames the page, and tracks are reachable from the Album Card, Record Card
-  chips, the Schema cabinet, and the `]n` / `]N` walk.
+  touch tracks; a hand-edited track is reported and never overwritten. In Obsidian
+  a Track Card frames the page, and tracks are reachable from the Album Card, Record
+  Card chips, the Schema cabinet, and the `]n` / `]N` walk.
 
-  "
+  '
 decisions:
   glossary_strand:
-    ask:
-      Add a new `glossary:album-track` strand (Album Track, aka track, track file, Track
-      Card) in the acceptance phase?
+    ask: Add a new `glossary:album-track` strand (Album Track, aka track, track file,
+      Track Card) in the acceptance phase?
     memory:
-      - glossary:album-track
+    - glossary:album-track
     default: false
     answer: true
   decision_record:
-    ask:
-      Record the stored-projection architecture as a new
-      `decisions:album-tracks-are-stored-projections` strand?
+    ask: Record the stored-projection architecture as a new `decisions:album-tracks-are-stored-projections`
+      strand?
     memory:
-      - decisions:album-tracks-are-stored-projections
+    - decisions:album-tracks-are-stored-projections
     default: false
     answer: true
   glossary_corrections:
-    ask:
-      Correct the Property Card and Cabinet glossary strands to list the Track Card and
-      its cabinets?
+    ask: Correct the Property Card and Cabinet glossary strands to list the Track
+      Card and its cabinets?
     memory:
-      - glossary:property-card
-      - glossary:cabinet
-    corrects:
-      The shared family of title-slot album, record, day, period, [[area-card]],
+    - glossary:property-card
+    - glossary:cabinet
+    corrects: The shared family of title-slot album, record, day, period, [[area-card]],
       [[project-card]], [[bank-card]], [[root-card]], [[notebook-card]], [[prose-card]],
       and [[ref-card]] views,
     default: true
     answer: true
 phases:
-  - id: plugin_guards
-    title: "Plugin guards: tracks are never members, records, or accidental notes"
-    size: small
-    depends_on: []
-    description:
-      "plugin_guards: in bob-plugins, keep `<album>/tracks/` files out of the album
-      watcher and auto-sync, teach both record classifiers and the card species
-      precedence the `track` kind, make a missing-track link sync instead of creating a
-      note, and insert track links by exact path. Lands before any bob build writes
-      tracks."
-  - id: track_model
-    title:
-      "Track model: shared projection, `tracks:` key, membership, and path identity"
-    size: medium
-    depends_on: []
-    description:
-      "track_model: move the engine-neutral record projection out of the note-snapshot
-      album edition into `albums::projection`, parse the album's optional `tracks:` key,
-      validate choice keys as path-safe, reserve the `tracks` stem and `track` noun, and
-      add the pure overlapping-membership projector, walk-order filter, and track path
-      predicate. No file I/O."
-  - id: txn_removals
-    title: Guarded deletes in the host-catalog transaction
-    size: small
-    depends_on: []
-    description:
-      "txn_removals: teach `host_catalog::txn` exact-preimage file removals that roll
-      back by restoring bytes, prune directories they empty, and commit the deletions in
-      the same scoped commit, without changing any existing caller's behaviour."
-  - id: track_render
-    title: "Track render: the Markdown emitter, digest, and state classifier"
-    size: medium
-    depends_on:
-      - track_model
-    description:
-      "track_render: render one track's exact bytes (frontmatter, walk ring line,
-      `[!track]` callout, one H2 per record with meta line, featured callout, and
-      demoted chrome-free body, trailer digest), classify an existing file as current,
-      missing, stale, edited, or orphan, and pin it all with golden and property tests."
-  - id: track_isolation
-    title: "Track isolation: tracks stay out of every other bob reader and writer"
-    size: medium
-    depends_on:
-      - track_model
-    description:
-      "track_isolation: keep track files out of bare-name link resolution, task, stats,
-      plan, done, prose, ref, and freshness scans and vault-wide writers; stop `records
-      show` reporting them; teach capture's `@album/tracks/...` refusal; add a `track`
-      kind to Go To Notes and the props contract; write track links by exact path; guard
-      capture lanes with a zero-track-read counter."
-  - id: track_sync
-    title: "`bob albums sync` writes tracks; list and check report them"
-    size: medium
-    depends_on:
-      - plugin_guards
-      - txn_removals
-      - track_render
-      - track_isolation
-    description:
-      'track_sync: plan track creates, updates, and deletes from the sync snapshot with
-      full-byte member guards, verify them after the write, report per-album `tracks`
-      objects, findings, and the `album_tracks_v1` capability in list and check, tag
-      `kind: "track"` changes with actions, and document the behaviour and JSON.'
-  - id: track_card
-    title: "Track Card: the property card, members cabinet, rail, and record styling"
-    size: medium
-    depends_on:
-      - track_sync
-    description:
-      "track_card: add the `track` property-card species (tile, kicker, title, tally
-      dek, state pill), absorb the `[!track]` callout at render time, add a Records
-      cabinet of the page's members, paint the walk rail with a `track` navGroups route
-      for `]N`, and style record sections with scoped CSS."
-  - id: track_card_ux
-    title: "Track UX: open the record, edit guard, stale-on-open refresh, Restore"
-    size: medium
-    depends_on:
-      - track_card
-    description:
-      "track_card_ux: add the open-record-at-this-section command, the first-edit
-      notice, the single-flight refresh when a stale or missing track is opened, and the
-      confirmed Restore for a track edited by hand."
-  - id: track_entry_points
-    title: "Entry points: Tracks cabinet, record chips, schema chips, index headings"
-    size: medium
-    depends_on:
-      - track_card_ux
-    description:
-      "track_entry_points: add the Album Card Tracks cabinet, turn Record Card choice
-      chips and Schema cabinet choice chips into track links that land on the record's
-      section, and give Records cabinet group headings a quiet track link."
-  - id: acceptance
-    title: "Acceptance: live backfill, day-one narrowing, real Obsidian, memory"
-    size: medium
-    depends_on:
-      - track_entry_points
-    description:
-      "acceptance: add the `track.md` type note and day-one `tracks:` narrowing,
-      backfill the live vault in one commit, prove idempotence, budgets, and the
-      Obsidian experience end to end, apply the accepted memory decisions, and hand
-      Bryan the one Excluded-files gesture."
+- id: plugin_guards
+  title: 'Plugin guards: tracks are never members, records, or accidental notes'
+  size: small
+  depends_on: []
+  description: 'plugin_guards: in bob-plugins, keep `<album>/tracks/` files out of
+    the album watcher and auto-sync, teach both record classifiers and the card species
+    precedence the `track` kind, make a missing-track link sync instead of creating
+    a note, and insert track links by exact path. Lands before any bob build writes
+    tracks.'
+- id: track_model
+  title: 'Track model: shared projection, `tracks:` key, membership, and path identity'
+  size: medium
+  depends_on: []
+  description: 'track_model: move the engine-neutral record projection out of the
+    note-snapshot album edition into `albums::projection`, parse the album''s optional
+    `tracks:` key, validate choice keys as path-safe, reserve the `tracks` stem and
+    `track` noun, and add the pure overlapping-membership projector, walk-order filter,
+    and track path predicate. No file I/O.'
+- id: txn_removals
+  title: Guarded deletes in the host-catalog transaction
+  size: small
+  depends_on: []
+  description: 'txn_removals: teach `host_catalog::txn` exact-preimage file removals
+    that roll back by restoring bytes, prune directories they empty, and commit the
+    deletions in the same scoped commit, without changing any existing caller''s behaviour.'
+- id: track_render
+  title: 'Track render: the Markdown emitter, digest, and state classifier'
+  size: medium
+  depends_on:
+  - track_model
+  description: 'track_render: render one track''s exact bytes (frontmatter, walk ring
+    line, `[!track]` callout, one H2 per record with meta line, featured callout,
+    and demoted chrome-free body, trailer digest), classify an existing file as current,
+    missing, stale, edited, or orphan, and pin it all with golden and property tests.'
+- id: track_isolation
+  title: 'Track isolation: tracks stay out of every other bob reader and writer'
+  size: medium
+  depends_on:
+  - track_model
+  description: 'track_isolation: keep track files out of bare-name link resolution,
+    task, stats, plan, done, prose, ref, and freshness scans and vault-wide writers;
+    stop `records show` reporting them; teach capture''s `@album/tracks/...` refusal;
+    add a `track` kind to Go To Notes and the props contract; write track links by
+    exact path; guard capture lanes with a zero-track-read counter.'
+- id: track_sync
+  title: '`bob albums sync` writes tracks; list and check report them'
+  size: medium
+  depends_on:
+  - plugin_guards
+  - txn_removals
+  - track_render
+  - track_isolation
+  description: 'track_sync: plan track creates, updates, and deletes from the sync
+    snapshot with full-byte member guards, verify them after the write, report per-album
+    `tracks` objects, findings, and the `album_tracks_v1` capability in list and check,
+    tag `kind: "track"` changes with actions, and document the behaviour and JSON.'
+- id: track_card
+  title: 'Track Card: the property card, members cabinet, rail, and record styling'
+  size: medium
+  depends_on:
+  - track_sync
+  description: 'track_card: add the `track` property-card species (tile, kicker, title,
+    tally dek, state pill), absorb the `[!track]` callout at render time, add a Records
+    cabinet of the page''s members, paint the walk rail with a `track` navGroups route
+    for `]N`, and style record sections with scoped CSS.'
+- id: track_card_ux
+  title: 'Track UX: open the record, edit guard, stale-on-open refresh, Restore'
+  size: medium
+  depends_on:
+  - track_card
+  description: 'track_card_ux: add the open-record-at-this-section command, the first-edit
+    notice, the single-flight refresh when a stale or missing track is opened, and
+    the confirmed Restore for a track edited by hand.'
+- id: track_entry_points
+  title: 'Entry points: Tracks cabinet, record chips, schema chips, index headings'
+  size: medium
+  depends_on:
+  - track_card_ux
+  description: 'track_entry_points: add the Album Card Tracks cabinet, turn Record
+    Card choice chips and Schema cabinet choice chips into track links that land on
+    the record''s section, and give Records cabinet group headings a quiet track link.'
+- id: acceptance
+  title: 'Acceptance: live backfill, day-one narrowing, real Obsidian, memory'
+  size: medium
+  depends_on:
+  - track_entry_points
+  description: 'acceptance: add the `track.md` type note and day-one `tracks:` narrowing,
+    backfill the live vault in one commit, prove idempotence, budgets, and the Obsidian
+    experience end to end, apply the accepted memory decisions, and hand Bryan the
+    one Excluded-files gesture.'
 proposed_by: bbugyi200.apollo.research.7g.final.w0
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-03 16:29:52
 status: wip
+bead_id: bob-cli-tz
 ---
 
-- **PROMPT:**
-  [prompts/202612/album_tracks.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/album_tracks.md)
+- **PROMPT:** [prompts/202612/album_tracks.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/album_tracks.md)
+- **BEAD:** [bob-cli-tz](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-tz/README.md)
 
 # Album tracks: read one slice of an album as one beautiful page
 
