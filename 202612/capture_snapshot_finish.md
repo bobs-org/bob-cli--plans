@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Finish capture snapshot invalidation and land the latency repairs
-goal: Completion snapshots preserve in-flight invalidations, acceptance claims match
-  the evidence, and bob-cli-t1.15 plus its ready parent plan are closed normally.
+goal:
+  Completion snapshots preserve in-flight invalidations, acceptance claims match the
+  evidence, and bob-cli-t1.15 plus its ready parent plan are closed normally.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-t1.15.land
 proposed_with: codex/gpt-6-astra
@@ -14,6 +15,11 @@ status: done
   [202612/capture_latency_land_repairs.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/capture_latency_land_repairs.md)
 - **BEAD:**
   [bob-cli-t1.15](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-t1/bob-cli-t1.15.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-t1.15.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-t1.15.land.md)
+- **COMMITS:**
+  - [4b026e5](https://github.com/bobs-org/bob-cli--plans/commit/4b026e54451631a5fa9ee4430a1f2d398ac551cd)
+    — chore(plans): mark capture-latency repair and panel epics done
 
 # Finish capture snapshot invalidation and land the latency repairs
 
