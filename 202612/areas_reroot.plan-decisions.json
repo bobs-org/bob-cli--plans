@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "areas_root_record",
+      "kind": "toggle",
+      "ask": "Record decisions:areas-hang-from-the-vault-root and mark the theme-hue record as partly superseded by it?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:areas-hang-from-the-vault-root",
+          "decisions:theme-hue-is-config-pin-exempt-area-hash"
+        ]
+      },
+      "corrects": "a key equal to a top-level area note's stem (parent `[[area]]`) wears that area's resolved hue",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:areas-hang-from-the-vault-root",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/areas-hang-from-the-vault-root.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:theme-hue-is-config-pin-exempt-area-hash",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Theme Hue Is Config Then Pin Then Exempt Then Unconfigured Then Area Then Hash"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glossary_updates",
+      "kind": "toggle",
+      "ask": "Fix glossary:area-note for the [[root]] parent and note the live Areas cabinet in glossary:root-card?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:area-note",
+          "glossary:root-card"
+        ]
+      },
+      "corrects": "Its `parent` names the area it sits under (`\"[[area]]\"` for a top-level area)",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:area-note",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Area Note",
+            "Project Note",
+            "Capture",
+            "Task Type",
+            "Notebook",
+            "Record Note",
+            "Pomodoro",
+            "Task Link",
+            "Keep Streak",
+            "Note Bullet",
+            "Root Parent",
+            "Task Relation",
+            "Task Drawer",
+            "Task Requirement",
+            "Task Freshness",
+            "Task Successor",
+            "Copy Chip",
+            "Snoozed Task",
+            "Walker Footer",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro",
+            "Event Task"
+          ]
+        },
+        {
+          "selector": "glossary:root-card",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Root Card",
+            "Copy Chip",
+            "Period Note",
+            "Cabinet",
+            "Task Type",
+            "Intention",
+            "Root Parent",
+            "Notebook",
+            "Prose Card",
+            "Album Card",
+            "Pomodoro",
+            "Task Link",
+            "Keep Streak",
+            "Note Bullet",
+            "Area Note",
+            "Project Note",
+            "Capture",
+            "Prose Note",
+            "Album Note",
+            "Task Relation",
+            "Task Drawer",
+            "Task Requirement",
+            "Record Note",
+            "Task Freshness",
+            "Task Successor",
+            "Snoozed Task",
+            "Walker Footer",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro",
+            "Event Task"
+          ]
+        }
+      ]
+    }
+  ]
+}
