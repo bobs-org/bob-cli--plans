@@ -1,61 +1,58 @@
 ---
 tier: epic
 title: Prove editor parity and finish real-Obsidian acceptance
-goal:
-  Incremental editor decorations match a full rebuild across all viewport-probe
+goal: Incremental editor decorations match a full rebuild across all viewport-probe
   scenarios in real Obsidian. The four card runners have valid verdicts. A matched
-  baseline-versus-final gesture matrix is published. Deployed builds are verified. The
-  interrupted landing of bob-cli-s9.15.1.8.1 can then close it and its parent phase.
+  baseline-versus-final gesture matrix is published. Deployed builds are verified.
+  The interrupted landing of bob-cli-s9.15.1.8.1 can then close it and its parent
+  phase.
 parent_bead: bob-cli-s9.15.1.8.1
 phases:
-  - id: viewport-parity
-    title: Resolve viewport-probe rebuild mismatches
-    size: medium
-    depends_on: []
-    description:
-      "viewport-parity: make the real-Obsidian viewport probe report which field
-      differs, classify its seven incremental-versus-rebuild mismatches, fix genuine
-      renderer staleness in the owning renderer with focused tests, fix proven probe
-      artifacts without weakening the comparison, and finish with a passing real-app
-      run."
-  - id: surface-verdicts
-    title: Valid card-runner verdicts and chip reruns
-    size: medium
-    depends_on: []
-    description:
-      "surface-verdicts: run card-foot, record-card, intention-card, and
-      frontmatter-takeover with a validated Bob binary and short TMPDIR. Rerun the
-      copy/command chip real-app suites on the stale-DOM guard build. Triage each
-      persistent failure against the pre-epic baseline and post-start drift. Fix
-      regressions caused by the editor epic."
-  - id: matched-matrix
-    title: Matched baseline-versus-final gesture matrix
-    size: medium
-    depends_on:
-      - viewport-parity
-      - surface-verdicts
-    description:
-      "matched-matrix: on the clean final plugin tree, run the focused all-enabled probe
-      and then the matched three-scenario baseline-versus-final gesture matrix in an
-      uncontended host slot. Validate identities and provenance. Publish all six
-      sanitized reports."
-  - id: deploy-evidence
-    title: Deploy, smoke, reconcile docs, and summarize acceptance
-    size: small
-    depends_on:
-      - matched-matrix
-    description:
-      "deploy-evidence: sync and hash-verify every editor-epic bundle, run the
-      deployed-vault smoke, reconcile the editor-performance inventory and validation
-      docs, rerun the package gates, and write the corrected acceptance summary."
+- id: viewport-parity
+  title: Resolve viewport-probe rebuild mismatches
+  size: medium
+  depends_on: []
+  description: 'viewport-parity: make the real-Obsidian viewport probe report which
+    field differs, classify its seven incremental-versus-rebuild mismatches, fix genuine
+    renderer staleness in the owning renderer with focused tests, fix proven probe
+    artifacts without weakening the comparison, and finish with a passing real-app
+    run.'
+- id: surface-verdicts
+  title: Valid card-runner verdicts and chip reruns
+  size: medium
+  depends_on: []
+  description: 'surface-verdicts: run card-foot, record-card, intention-card, and
+    frontmatter-takeover with a validated Bob binary and short TMPDIR. Rerun the copy/command
+    chip real-app suites on the stale-DOM guard build. Triage each persistent failure
+    against the pre-epic baseline and post-start drift. Fix regressions caused by
+    the editor epic.'
+- id: matched-matrix
+  title: Matched baseline-versus-final gesture matrix
+  size: medium
+  depends_on:
+  - viewport-parity
+  - surface-verdicts
+  description: 'matched-matrix: on the clean final plugin tree, run the focused all-enabled
+    probe and then the matched three-scenario baseline-versus-final gesture matrix
+    in an uncontended host slot. Validate identities and provenance. Publish all six
+    sanitized reports.'
+- id: deploy-evidence
+  title: Deploy, smoke, reconcile docs, and summarize acceptance
+  size: small
+  depends_on:
+  - matched-matrix
+  description: 'deploy-evidence: sync and hash-verify every editor-epic bundle, run
+    the deployed-vault smoke, reconcile the editor-performance inventory and validation
+    docs, rerun the package gates, and write the corrected acceptance summary.'
 proposed_by: bbugyi200.athena.bob-cli-s9.15.1.8.1.land
 proposed_with: claude/opus
 create_time: 2026-12-03 06:55:42
 status: wip
+bead_id: bob-cli-s9.15.1.8.1.5
 ---
 
-- **PROMPT:**
-  [prompts/202612/editor_acceptance_parity_finish.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/editor_acceptance_parity_finish.md)
+- **PROMPT:** [prompts/202612/editor_acceptance_parity_finish.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/editor_acceptance_parity_finish.md)
+- **BEAD:** [bob-cli-s9.15.1.8.1.5](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s9/bob-cli-s9.15.1.8.1.5.md)
 
 # Plan: Prove editor parity and finish real-Obsidian acceptance
 
