@@ -1,23 +1,21 @@
 ---
 tier: epic
-title:
-  "Album editions: `bob ref create` compiles every record into one beautiful reading PDF"
-goal: "`bob ref create <album>` files one dated reference edition whose PDF prints every
-  record of the album (masthead, contents, grouped record cards with all fields and
-  authored bodies) in the album's own index order. The create fails closed instead of
-  shipping a short or clipped PDF. Along the way, every note snapshot stops silently
+title: 'Album editions: `bob ref create` compiles every record into one beautiful
+  reading PDF'
+goal: '`bob ref create <album>` files one dated reference edition whose PDF prints
+  every record of the album (masthead, contents, grouped record cards with all fields
+  and authored bodies) in the album''s own index order. The create fails closed instead
+  of shipping a short or clipped PDF. Along the way, every note snapshot stops silently
   clipping tall callouts and embeds.
 
-  "
+  '
 decisions:
   eat_order:
-    ask:
-      Should the final phase group eat by cuisine (`index_group_by` = `category`) so it
-      reads as a dining guide?
+    ask: Should the final phase group eat by cuisine (`index_group_by` = `category`)
+      so it reads as a dining guide?
     choices:
-      category:
-        eat's index and edition both group by cuisine; one property change made through
-        bob
+      category: eat's index and edition both group by cuisine; one property change
+        made through bob
       status: eat keeps grouping by To try / Liked in both its index and its edition
     default: category
     why: Research §9.1 recommends it; one data key fixes both views with no code fork
@@ -25,78 +23,73 @@ decisions:
   decision_record:
     ask: Record the album-edition architecture as a new decisions strand?
     memory:
-      - decisions:album-editions-compile-every-record
+    - decisions:album-editions-compile-every-record
     default: false
     answer: false
 phases:
-  - id: snapshot_fixes
-    title: "Snapshot engine: breakable boxes, escapes, clip tripwire, clean footer"
-    size: medium
-    depends_on: []
-    description:
-      "snapshot_fixes: make BobCallout and BobEmbed break across pages (framed), honor
-      CommonMark backslash escapes, make a clipped page box a render error, print
-      bob-bank fences as live queries, and remove PUA hyphens from footer text."
-  - id: album_model
-    title: "Album edition model: membership, grouping, typed fields, chrome removal"
-    size: medium
-    depends_on: []
-    description:
-      "album_model: an engine-neutral AlbumEdition built from one read of the album and
-      each member. It reuses the albums and records code for registry, folder, grouping
-      and fields. It also covers featured prose, card density, the intro and body
-      extents, and the composite digest, and it fails closed."
-  - id: album_print
-    title: "Print profile: album edition typography in note.lua and note.tex"
-    size: medium
-    depends_on:
-      - snapshot_fixes
-    description:
-      "album_print: render the album projected-Markdown contract in note.lua and
-      note.tex: masthead, two-column contents with page numbers, group openers, full
-      cards, compact and bare rows, featured prose, micro-kickers, and bookmarks. Proven
-      by a hand-authored contract fixture."
-  - id: album_projection
-    title: "Album edition projection: classify, build the view, serialize the contract"
-    size: medium
-    depends_on:
-      - album_model
-      - album_print
-    description:
-      "album_projection: add NoteKind::Album and NoteKind::Record, build the
-      SnapshotView from AlbumEdition, project record bodies with record identity and
-      same-album jumps, serialize exactly the contract, and record goldens for album and
-      record editions."
-  - id: album_create
-    title: "Create integration: coverage check, dry run, -S groups, summary, docs, gate"
-    size: medium
-    depends_on:
-      - album_projection
-    description:
-      "album_create: wire album editions through create and overwrite. Adds a
-      post-render coverage check, dry-run album lines, -S group selection, -C legacy
-      Source restore, summary stamping, help, docs, and a corpus gate that renders every
-      album."
-  - id: zettel_edition
-    title:
-      "Acceptance: render every live album and regenerate the SASE Blog Zettel edition"
-    size: small
-    depends_on:
-      - album_create
-    description:
-      "zettel_edition: make sure this host runs the shipped bob. Gate and eyeball every
-      live album in scratch, apply eat_order, then regenerate the sase_blog_zettel
-      edition through the normal lifecycle and report the Mac checklist."
+- id: snapshot_fixes
+  title: 'Snapshot engine: breakable boxes, escapes, clip tripwire, clean footer'
+  size: medium
+  depends_on: []
+  description: 'snapshot_fixes: make BobCallout and BobEmbed break across pages (framed),
+    honor CommonMark backslash escapes, make a clipped page box a render error, print
+    bob-bank fences as live queries, and remove PUA hyphens from footer text.'
+- id: album_model
+  title: 'Album edition model: membership, grouping, typed fields, chrome removal'
+  size: medium
+  depends_on: []
+  description: 'album_model: an engine-neutral AlbumEdition built from one read of
+    the album and each member. It reuses the albums and records code for registry,
+    folder, grouping and fields. It also covers featured prose, card density, the
+    intro and body extents, and the composite digest, and it fails closed.'
+- id: album_print
+  title: 'Print profile: album edition typography in note.lua and note.tex'
+  size: medium
+  depends_on:
+  - snapshot_fixes
+  description: 'album_print: render the album projected-Markdown contract in note.lua
+    and note.tex: masthead, two-column contents with page numbers, group openers,
+    full cards, compact and bare rows, featured prose, micro-kickers, and bookmarks.
+    Proven by a hand-authored contract fixture.'
+- id: album_projection
+  title: 'Album edition projection: classify, build the view, serialize the contract'
+  size: medium
+  depends_on:
+  - album_model
+  - album_print
+  description: 'album_projection: add NoteKind::Album and NoteKind::Record, build
+    the SnapshotView from AlbumEdition, project record bodies with record identity
+    and same-album jumps, serialize exactly the contract, and record goldens for album
+    and record editions.'
+- id: album_create
+  title: 'Create integration: coverage check, dry run, -S groups, summary, docs, gate'
+  size: medium
+  depends_on:
+  - album_projection
+  description: 'album_create: wire album editions through create and overwrite. Adds
+    a post-render coverage check, dry-run album lines, -S group selection, -C legacy
+    Source restore, summary stamping, help, docs, and a corpus gate that renders every
+    album.'
+- id: zettel_edition
+  title: 'Acceptance: render every live album and regenerate the SASE Blog Zettel
+    edition'
+  size: small
+  depends_on:
+  - album_create
+  description: 'zettel_edition: make sure this host runs the shipped bob. Gate and
+    eyeball every live album in scratch, apply eat_order, then regenerate the sase_blog_zettel
+    edition through the normal lifecycle and report the Mac checklist.'
 proposed_by: bbugyi200.athena.1ji
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-03 10:56:50
 status: wip
+bead_id: bob-cli-ts
 ---
 
-- **PROMPT:**
-  [prompts/202612/album_reading_editions.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/album_reading_editions.md)
+- **PROMPT:** [prompts/202612/album_reading_editions.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/album_reading_editions.md)
+- **BEAD:** [bob-cli-ts](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-ts/README.md)
 
 # Album editions: every record, beautifully, in one reading PDF
 
