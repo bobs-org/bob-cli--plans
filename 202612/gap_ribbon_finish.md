@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish the start-now ribbon and land bob-cli-tr
-goal:
-  The ribbon agrees with bare starts at the current wall minute, honors its cost and
-  layout contracts, and bob-cli-tr is verified and closed.
+goal: The ribbon agrees with bare starts at the current wall minute, honors its cost
+  and layout contracts, and bob-cli-tr is verified and closed.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-tr.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-tr
-create_time: 2026-12-03 14:20:02
-status: wip
+status: done
 ---
 
 - **PARENT:**
