@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish capture snapshot invalidation and land the latency repairs
-goal:
-  Completion snapshots preserve in-flight invalidations, acceptance claims match the
-  evidence, and bob-cli-t1.15 plus its ready parent plan are closed normally.
+goal: Completion snapshots preserve in-flight invalidations, acceptance claims match
+  the evidence, and bob-cli-t1.15 plus its ready parent plan are closed normally.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-t1.15.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-t1.15
-create_time: 2026-12-03 09:08:13
-status: wip
+status: done
 ---
 
 - **PARENT:**
