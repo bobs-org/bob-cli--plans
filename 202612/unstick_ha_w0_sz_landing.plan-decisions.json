@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "mac_ci_rule",
+      "kind": "toggle",
+      "ask": "Add to Mac AGENTS.md that a green macos-ci-check stays valid across a conflict-free rebase?",
+      "why": "ha.w0 has hit this loop twice, and nothing in AGENTS.md stops the next agent from repeating it",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
