@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish callout semantics and land bob-cli-tt
-goal:
-  Callouts preserve quote semantics and document structure, render and attachment
+goal: Callouts preserve quote semantics and document structure, render and attachment
   catalogs agree, and bob-cli-tt is verified and closed.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-tt.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-tt
-create_time: 2026-12-03 13:46:41
-status: wip
+status: done
 ---
 
 - **PARENT:**
