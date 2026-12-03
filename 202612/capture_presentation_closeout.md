@@ -2,10 +2,9 @@
 tier: tale
 size: medium
 title: Finish capture presentation isolation and held-row behavior
-goal:
-  Complete bob-cli-t1.11.1 by preserving held picker rows, preparing pure completion
-  presentations off main, scoping the concurrent Gap Note UI, restoring truthful
-  disabled labels, and closing the epic and its parent phase.
+goal: Complete bob-cli-t1.11.1 by preserving held picker rows, preparing pure completion
+  presentations off main, scoping the concurrent Gap Note UI, restoring truthful disabled
+  labels, and closing the epic and its parent phase.
 proposed_by: bbugyi200.athena.bob-cli-t1.11.1.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-t1.11.1
@@ -16,11 +15,6 @@ status: done
   [202612/capture_main_actor.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/capture_main_actor.md)
 - **BEAD:**
   [bob-cli-t1.11.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-t1/bob-cli-t1.11.1.md)
-- **AGENTS:**
-  - [bbugyi200.athena.bob-cli-t1.11.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-t1.11.1.land.md)
-- **COMMITS:**
-  - [cf4425f](https://github.com/bobs-org/bob-cli/commit/cf4425fb106d696d1f26e2590de203e014845306)
-    — docs(capture): register picker-hold, gap-note, and pending-preview guards
 
 # Finish capture presentation isolation and held-row behavior
 
