@@ -1,8 +1,7 @@
 ---
 tier: tale
 title: Finish callout semantics and land bob-cli-tt
-goal:
-  Callouts preserve quote semantics and document structure, render and attachment
+goal: Callouts preserve quote semantics and document structure, render and attachment
   catalogs agree, and bob-cli-tt is verified and closed.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-tt.land
@@ -15,11 +14,6 @@ status: done
   [202612/pdf_callouts.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/pdf_callouts.md)
 - **BEAD:**
   [bob-cli-tt](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-tt/README.md)
-- **AGENTS:**
-  - [bbugyi200.athena.bob-cli-tt.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-tt.land.md)
-- **COMMITS:**
-  - [768d741](https://github.com/bobs-org/bob-cli/commit/768d7412962c2e29a2cdf04c804d5d480a79a357)
-    — feat(ref): normalize callout headings, separate plain quotes, align catalogs
 
 # Finish callout semantics and land bob-cli-tt
 
