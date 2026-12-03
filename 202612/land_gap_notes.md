@@ -1,18 +1,16 @@
 ---
 tier: tale
 size: medium
-title:
-  Finish landing Gap Notes — register bob gaps everywhere and pay back its docs words
-goal:
-  "Fix the four test failures and four reference-page word-budget overages that the Gap
-  Notes epic (bob-cli-t2) left behind, then close bob-cli-t2. Behavior does not change:
-  only command-catalog and completion registration, test expectations, help snapshots,
-  and condensed reference prose."
+title: Finish landing Gap Notes — register bob gaps everywhere and pay back its docs
+  words
+goal: 'Fix the four test failures and four reference-page word-budget overages that
+  the Gap Notes epic (bob-cli-t2) left behind, then close bob-cli-t2. Behavior does
+  not change: only command-catalog and completion registration, test expectations,
+  help snapshots, and condensed reference prose.'
 proposed_by: bbugyi200.athena.bob-cli-t2.land
 proposed_with: claude/opus
 bead: bob-cli-t2
-create_time: 2026-12-03 03:05:33
-status: wip
+status: done
 ---
 
 - **PARENT:**
