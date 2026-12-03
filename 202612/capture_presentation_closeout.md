@@ -2,15 +2,13 @@
 tier: tale
 size: medium
 title: Finish capture presentation isolation and held-row behavior
-goal:
-  Complete bob-cli-t1.11.1 by preserving held picker rows, preparing pure completion
-  presentations off main, scoping the concurrent Gap Note UI, restoring truthful
-  disabled labels, and closing the epic and its parent phase.
+goal: Complete bob-cli-t1.11.1 by preserving held picker rows, preparing pure completion
+  presentations off main, scoping the concurrent Gap Note UI, restoring truthful disabled
+  labels, and closing the epic and its parent phase.
 proposed_by: bbugyi200.athena.bob-cli-t1.11.1.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-t1.11.1
-create_time: 2026-12-02 23:12:52
-status: wip
+status: done
 ---
 
 - **PARENT:**
