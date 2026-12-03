@@ -1,9 +1,8 @@
 ---
 tier: tale
 title: Repair the Areas re-root CLI fixtures and finish its landing
-goal:
-  The areas CLI integration tests honor root.md, the navigation reference meets its
-  budget, and bob-cli-t6.8.1 plus parent phase bob-cli-t6.8 close normally.
+goal: The areas CLI integration tests honor root.md, the navigation reference meets
+  its budget, and bob-cli-t6.8.1 plus parent phase bob-cli-t6.8 close normally.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-t6.8.1.land
 proposed_with: codex/gpt-6-astra
@@ -15,11 +14,6 @@ status: done
   [202612/areas_reroot.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/areas_reroot.md)
 - **BEAD:**
   [bob-cli-t6.8.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-t6/bob-cli-t6.8.1.md)
-- **AGENTS:**
-  - [bbugyi200.athena.bob-cli-t6.8.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-t6.8.1.land.md)
-- **COMMITS:**
-  - [e8c5aa7](https://github.com/bobs-org/bob-cli/commit/e8c5aa74eaff0d893f3283f0b0f3e5dd3fa91a31)
-    — test(areas): re-root CLI fixture expectations
 
 # Finish and close the Areas re-root
 
