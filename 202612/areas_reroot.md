@@ -1,6 +1,6 @@
 ---
 tier: epic
-title: "Areas re-root: the six top-level areas hang from root.md"
+title: 'Areas re-root: the six top-level areas hang from root.md'
 goal: 'The six top-level areas (body, cash, dev, gtd, job, love) take parent "[[root]]".
   root.md, found by its exact path, becomes the area-graph sentinel and hosts the
   bob-owned ## Areas catalog. The Root Card''s Areas cabinet goes live, and area.md
@@ -10,72 +10,65 @@ goal: 'The six top-level areas (body, cash, dev, gtd, job, love) take parent "[[
   '
 decisions:
   areas_root_record:
-    ask:
-      Record decisions:areas-hang-from-the-vault-root and mark the theme-hue record as
-      partly superseded by it?
+    ask: Record decisions:areas-hang-from-the-vault-root and mark the theme-hue record
+      as partly superseded by it?
     memory:
-      - decisions:areas-hang-from-the-vault-root
-      - decisions:theme-hue-is-config-pin-exempt-area-hash
-    corrects:
-      a key equal to a top-level area note's stem (parent `[[area]]`) wears that area's
-      resolved hue
+    - decisions:areas-hang-from-the-vault-root
+    - decisions:theme-hue-is-config-pin-exempt-area-hash
+    corrects: a key equal to a top-level area note's stem (parent `[[area]]`) wears
+      that area's resolved hue
     default: true
     answer: true
   glossary_updates:
-    ask:
-      Fix glossary:area-note for the [[root]] parent and note the live Areas cabinet in
-      glossary:root-card?
+    ask: Fix glossary:area-note for the [[root]] parent and note the live Areas cabinet
+      in glossary:root-card?
     memory:
-      - glossary:area-note
-      - glossary:root-card
-    corrects:
-      Its `parent` names the area it sits under (`"[[area]]"` for a top-level area)
+    - glossary:area-note
+    - glossary:root-card
+    corrects: Its `parent` names the area it sits under (`"[[area]]"` for a top-level
+      area)
     default: true
     answer: true
 phases:
-  - id: cli-sentinel
-    title: bob-cli roots the area graph at root.md
-    depends_on: []
-    size: medium
-    description:
-      "cli-sentinel: make exact root.md the area-graph sentinel and catalog host, accept
-      legacy [[area]] top-level parents for one train with a soft
-      area_parent_legacy_root finding, move the theme-hue top-level rule, keep the vault
-      root out of breadcrumbs, add the areas-vault-root host probe, and update docs and
-      tests (a ! commit)."
-  - id: plugins-reroot
-    title: Plugins and config follow the re-rooted tree
-    depends_on: []
-    size: medium
-    description:
-      'plugins-reroot: give top-level areas a real up stop to root.md under a "Top
-      level" ring, keep the vault root out of crumbs, move the areas-report fallback and
-      the JS area-hue map to the vault root, prove the live Areas cabinet on the Root
-      Card in isolated Obsidian, add the bob-areas-vault-root-v1 marker, and open root
-      Areas by default in Bryan''s chezmoi config.'
-  - id: vault-reroot
-    title: Gate on hosts, re-parent the six areas, and record the decision
-    depends_on:
-      - cli-sentinel
-      - plugins-reroot
-    size: medium
-    description:
-      "vault-reroot: wait until bob-host-currency shows every host current, then rewrite
-      the six parents in one pass, remove the orphaned catalog from area.md, update
-      root.md's paragraph, run bob areas sync, verify against baselines, write the
-      accepted memory changes, and record follow-ups."
+- id: cli-sentinel
+  title: bob-cli roots the area graph at root.md
+  depends_on: []
+  size: medium
+  description: 'cli-sentinel: make exact root.md the area-graph sentinel and catalog
+    host, accept legacy [[area]] top-level parents for one train with a soft area_parent_legacy_root
+    finding, move the theme-hue top-level rule, keep the vault root out of breadcrumbs,
+    add the areas-vault-root host probe, and update docs and tests (a ! commit).'
+- id: plugins-reroot
+  title: Plugins and config follow the re-rooted tree
+  depends_on: []
+  size: medium
+  description: 'plugins-reroot: give top-level areas a real up stop to root.md under
+    a "Top level" ring, keep the vault root out of crumbs, move the areas-report fallback
+    and the JS area-hue map to the vault root, prove the live Areas cabinet on the
+    Root Card in isolated Obsidian, add the bob-areas-vault-root-v1 marker, and open
+    root Areas by default in Bryan''s chezmoi config.'
+- id: vault-reroot
+  title: Gate on hosts, re-parent the six areas, and record the decision
+  depends_on:
+  - cli-sentinel
+  - plugins-reroot
+  size: medium
+  description: 'vault-reroot: wait until bob-host-currency shows every host current,
+    then rewrite the six parents in one pass, remove the orphaned catalog from area.md,
+    update root.md''s paragraph, run bob areas sync, verify against baselines, write
+    the accepted memory changes, and record follow-ups.'
 proposed_by: bbugyi200.athena.bob-cli-t6.8
 proposed_with: claude/opus
 parent_bead: bob-cli-t6.8
 decided_by: auto
 create_time: 2026-12-02 20:20:51
 status: wip
+bead_id: bob-cli-t6.8.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/areas_reroot.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/areas_reroot.md)
-- **PARENT:**
-  [202612/vault_root_card.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/vault_root_card.md)
+- **PROMPT:** [prompts/202612/areas_reroot.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/areas_reroot.md)
+- **PARENT:** [202612/vault_root_card.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/vault_root_card.md)
+- **BEAD:** [bob-cli-t6.8.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-t6/bob-cli-t6.8.1.md)
 
 # Plan: Areas re-root — the six top-level areas hang from `root.md`
 
