@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "prepend_guard",
+      "kind": "choice",
+      "ask": "Should item-start `.` also type `@` in front of existing spaced text (`. Buy milk` -> `@ Buy milk`), as grammar 41 did?",
+      "why": "Symmetric, already implemented and tested, and four of five researchers chose it.",
+      "choices": [
+        {
+          "key": "strict",
+          "label": "Both keys keep the empty-line guard; `. Buy milk` stays literal"
+        },
+        {
+          "key": "prepend",
+          "label": "`. Buy milk` becomes `@ Buy milk` unless routed; `\\` stays empty-line-only"
+        }
+      ],
+      "default": "strict",
+      "effective_default": "strict",
+      "requested_verified": false
+    },
+    {
+      "id": "tip_reset",
+      "kind": "choice",
+      "ask": "Should Mac Capture reset the learning state of the two moved lessons so tips for their new keys show right away?",
+      "why": "Fluency keyed only by lesson id hides the tip exactly when the item-start `#` key moves.",
+      "choices": [
+        {
+          "key": "reset",
+          "label": "Reset both moved lessons once when Bob proves a new key; small Swift ledger change"
+        },
+        {
+          "key": "natural",
+          "label": "No ledger change; a fluent lesson's new-key tip waits for several Shift-typed misses"
+        }
+      ],
+      "default": "reset",
+      "effective_default": "reset",
+      "requested_verified": false
+    },
+    {
+      "id": "memory_glossary",
+      "kind": "toggle",
+      "ask": "Update glossary:capture-alias so its item-start bullets and escapes describe `.` \u2192 `@` and `\\` \u2192 `#`?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:capture-alias"
+        ]
+      },
+      "corrects": "`\\` \u2192 `@` at an empty item start wherever a bare `@` opens route completion",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:capture-alias",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capture Alias",
+            "Capture",
+            "Work Log",
+            "Task Link",
+            "Task Type",
+            "Pomodoro",
+            "Notebook",
+            "Keep Streak",
+            "Task Relation",
+            "Project Note",
+            "Record Note",
+            "Note Bullet",
+            "Area Note",
+            "Root Parent",
+            "Task Freshness",
+            "Task Successor",
+            "Task Drawer",
+            "Task Requirement",
+            "Snoozed Task",
+            "Walker Footer",
+            "Copy Chip",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro",
+            "Event Task"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memory_decision_record",
+      "kind": "toggle",
+      "ask": "Add decision record capture-item-start-aliases-follow-their-keys to pin the item-start key contract?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:capture-item-start-aliases-follow-their-keys"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:capture-item-start-aliases-follow-their-keys",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/capture-item-start-aliases-follow-their-keys.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
