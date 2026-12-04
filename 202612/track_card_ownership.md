@@ -1,52 +1,48 @@
 ---
 tier: epic
 title: Make Track Card mounts and header ownership reliable
-goal:
-  Complete bob-cli-uc.2 with one locally identified Track Card in both desktop views,
-  verified source-backed frontmatter and header ownership, and passing real-Obsidian
+goal: Complete bob-cli-uc.2 with one locally identified Track Card in both desktop
+  views, verified source-backed frontmatter and header ownership, and passing real-Obsidian
   acceptance without changing stored track bytes.
 phases:
-  - id: harness-and-split
-    title: Split the Track Card host and establish the real Obsidian harness
-    size: medium
-    depends_on: []
-    description:
-      "harness-and-split: preserve behavior while splitting the 999-line Track Card host
-      into ordered source fragments, then replace the staged-only e2e runner with an
-      isolated real-bob, real-Obsidian runtime and passing baseline probes. Keep
-      baseline evidence distinct from the ownership acceptance added by subsequent
-      phases."
-  - id: local-mounts
-    title: Mount local-first Track Cards in Live Preview and Reading
-    size: medium
-    depends_on:
-      - harness-and-split
-    description:
-      "local-mounts: make report data optional, adopt the title slot in both views with
-      a track recognizer and real source text, add the editor fallback widget, repair
-      source-cache lifecycle and host defects, and extend the real harness with
-      cold-cache and frontmatter ownership probes in both view orders."
-  - id: header-ownership
-    title: Absorb only verified track headers and prove the complete ownership contract
-    size: medium
-    depends_on:
-      - local-mounts
-    description:
-      "header-ownership: use one track-specific source recognizer for both stored header
-      formats and both rendering paths, tie claims to live mounts and current source,
-      prove fail-open behavior and navigation in the real harness, and complete the
-      ownership documentation and deployment evidence for bob-cli-uc.2."
+- id: harness-and-split
+  title: Split the Track Card host and establish the real Obsidian harness
+  size: medium
+  depends_on: []
+  description: 'harness-and-split: preserve behavior while splitting the 999-line
+    Track Card host into ordered source fragments, then replace the staged-only e2e
+    runner with an isolated real-bob, real-Obsidian runtime and passing baseline probes.
+    Keep baseline evidence distinct from the ownership acceptance added by subsequent
+    phases.'
+- id: local-mounts
+  title: Mount local-first Track Cards in Live Preview and Reading
+  size: medium
+  depends_on:
+  - harness-and-split
+  description: 'local-mounts: make report data optional, adopt the title slot in both
+    views with a track recognizer and real source text, add the editor fallback widget,
+    repair source-cache lifecycle and host defects, and extend the real harness with
+    cold-cache and frontmatter ownership probes in both view orders.'
+- id: header-ownership
+  title: Absorb only verified track headers and prove the complete ownership contract
+  size: medium
+  depends_on:
+  - local-mounts
+  description: 'header-ownership: use one track-specific source recognizer for both
+    stored header formats and both rendering paths, tie claims to live mounts and
+    current source, prove fail-open behavior and navigation in the real harness, and
+    complete the ownership documentation and deployment evidence for bob-cli-uc.2.'
 proposed_by: bbugyi200.athena.bob-cli-uc.2
 proposed_with: codex/gpt-6-astra
 parent_bead: bob-cli-uc.2
 create_time: 2026-12-04 06:24:07
 status: wip
+bead_id: bob-cli-uc.2.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/track_card_ownership.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/track_card_ownership.md)
-- **PARENT:**
-  [202612/track_card.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/track_card.md)
+- **PROMPT:** [prompts/202612/track_card_ownership.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/track_card_ownership.md)
+- **PARENT:** [202612/track_card.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/track_card.md)
+- **BEAD:** [bob-cli-uc.2.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-uc/bob-cli-uc.2.1.md)
 
 # Make the shipped Track Card own its page reliably
 
