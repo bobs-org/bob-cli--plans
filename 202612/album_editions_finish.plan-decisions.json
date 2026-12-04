@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "scratch_render",
+      "kind": "choice",
+      "ask": "Should `-o` render a scratch PDF of an already-captured vault note itself?",
+      "why": "Unblocks acceptance without touching the create identity contract",
+      "choices": [
+        {
+          "key": "gate",
+          "label": "The CLI keeps its refusal; only the corpus gate retries under a next-day BOB_NOW"
+        },
+        {
+          "key": "cli",
+          "label": "`-o` on a captured note renders a scratch PDF and installs nothing; help, docs, tests change"
+        }
+      ],
+      "default": "gate",
+      "effective_default": "gate",
+      "requested_verified": false
+    }
+  ]
+}
