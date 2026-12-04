@@ -1,13 +1,15 @@
 ---
 tier: tale
 size: medium
-title: 'Land album tracks: fix the Track Card gaps, prove it in real Obsidian, close
-  bob-cli-tz'
-goal: 'Every bob-plugins behaviour the album-tracks epic plan required works in real
-  Obsidian: Ctrl+Shift+P on a track opens its Schema Card, record sections and the
-  album hue render in both views, chips land on the right section, and a real-Obsidian
-  e2e proves the Track Card and its entry points. Then epic bob-cli-tz is closed and
-  its plan marked done.'
+title:
+  "Land album tracks: fix the Track Card gaps, prove it in real Obsidian, close
+  bob-cli-tz"
+goal:
+  "Every bob-plugins behaviour the album-tracks epic plan required works in real
+  Obsidian: Ctrl+Shift+P on a track opens its Schema Card, record sections and the album
+  hue render in both views, chips land on the right section, and a real-Obsidian e2e
+  proves the Track Card and its entry points. Then epic bob-cli-tz is closed and its
+  plan marked done."
 proposed_by: bbugyi200.apollo.bob-cli-tz.land
 proposed_with: claude/opus
 bead: bob-cli-tz
@@ -18,6 +20,11 @@ status: done
   [202612/album_tracks.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/album_tracks.md)
 - **BEAD:**
   [bob-cli-tz](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-tz/README.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-tz.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-tz.land.md)
+- **COMMITS:**
+  - [eee0bcb](https://github.com/bobs-org/bob-cli--plans/commit/eee0bcb74dd1b0116c8b40bb1d93acefd3c5a0af)
+    — chore(plans): mark album tracks epic plan done
 
 # Land album tracks: fix the Track Card gaps, prove it in real Obsidian, close bob-cli-tz
 
