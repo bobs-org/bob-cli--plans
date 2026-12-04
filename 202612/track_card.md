@@ -1,90 +1,83 @@
 ---
 tier: epic
-title: "Track Card: make the shipped card own the track page, then make it beautiful"
-goal: 'Opening any album track in desktop Obsidian shows exactly one Track Card in place
-  of native Properties, the inline title, the stored walk line, and the stored
-  `[!track]` callout, in Live Preview and Reading view, with a cold or warm report. The
-  card answers what collection this is, what is here, where to go next, and where
-  changes belong. Source mode and every card-less reader still see clean stored bytes, a
-  real-Obsidian e2e proves all of it, and "Track Card" is its own glossary term instead
-  of an alias of Album Track.
+title: 'Track Card: make the shipped card own the track page, then make it beautiful'
+goal: 'Opening any album track in desktop Obsidian shows exactly one Track Card in
+  place of native Properties, the inline title, the stored walk line, and the stored
+  `[!track]` callout, in Live Preview and Reading view, with a cold or warm report.
+  The card answers what collection this is, what is here, where to go next, and where
+  changes belong. Source mode and every card-less reader still see clean stored bytes,
+  a real-Obsidian e2e proves all of it, and "Track Card" is its own glossary term
+  instead of an alias of Album Track.
 
   '
 phases:
-  - id: track-bytes
-    title: Honest stored header and additive track report fields (bob-cli)
-    depends_on: []
-    size: medium
-    description:
-      "track-bytes: put the tally alone on the stored `[!track]` title line, move the
-      membership sentence into the callout body, add `latest` and `breakdown` to each
-      `tracks.items[]` report entry, keep TRACK_VERSION 1 so old pages classify stale
-      and regenerate, and update goldens and docs/records.md."
-  - id: own-the-page
-    title: Mount the shipped Track Card reliably in both views (bob-plugins)
-    depends_on: []
-    size: large
-    description:
-      "own-the-page: fix the Live Preview and Reading hosts so the card adopts the title
-      slot and owns frontmatter with real source text, absorb the stored walk line and
-      `[!track]` callout through a track-specific shape check that accepts both byte
-      shapes, make identity local-first with the report as a patch, fix the host-level
-      defects, split the 999-line host fragment, and replace the stub e2e with a real
-      xvfb Obsidian harness."
-  - id: card-head
-    title: Header polish, truthful state, and actions (bob-plugins)
-    depends_on:
-      - track-bytes
-      - own-the-page
-    size: medium
-    description:
-      "card-head: build the divider tile, kicker, title, and data-driven dek chips with
-      snapshot-coherence rules; add one provenance slot (quiet Generated cue or a
-      truthful state pill wired to the sync flight); replace the broken header `↗
-      Record` action with `＋ <noun>` and `⊞ Schema`; add the empty-track teaching
-      strip."
-  - id: card-floor
-    title: Cabinets, rail, and body styling (bob-plugins)
-    depends_on:
-      - card-head
-    size: medium
-    description:
-      "card-floor: make the Records cabinet closed by default with occurrence-exact row
-      mapping, fix the cursor-relative open-record command, add the Tracks cabinet to
-      the Track Card, give the read-only Properties cabinet a truthful stamp and locked
-      `+` editor, refine the rail, and fix the body CSS for record sections and featured
-      quotes."
-  - id: acceptance
-    title: Acceptance matrix, docs, and the glossary split
-    depends_on:
-      - card-floor
-    size: medium
-    description:
-      "acceptance: run the full real-Obsidian matrix over the representative track set
-      in both themes, attach screenshots, finish the plugin and bob-cli docs, deploy
-      with `bob plugins sync`, and apply the approved glossary and decision memory
-      changes."
+- id: track-bytes
+  title: Honest stored header and additive track report fields (bob-cli)
+  depends_on: []
+  size: medium
+  description: 'track-bytes: put the tally alone on the stored `[!track]` title line,
+    move the membership sentence into the callout body, add `latest` and `breakdown`
+    to each `tracks.items[]` report entry, keep TRACK_VERSION 1 so old pages classify
+    stale and regenerate, and update goldens and docs/records.md.'
+- id: own-the-page
+  title: Mount the shipped Track Card reliably in both views (bob-plugins)
+  depends_on: []
+  size: large
+  description: 'own-the-page: fix the Live Preview and Reading hosts so the card adopts
+    the title slot and owns frontmatter with real source text, absorb the stored walk
+    line and `[!track]` callout through a track-specific shape check that accepts
+    both byte shapes, make identity local-first with the report as a patch, fix the
+    host-level defects, split the 999-line host fragment, and replace the stub e2e
+    with a real xvfb Obsidian harness.'
+- id: card-head
+  title: Header polish, truthful state, and actions (bob-plugins)
+  depends_on:
+  - track-bytes
+  - own-the-page
+  size: medium
+  description: 'card-head: build the divider tile, kicker, title, and data-driven
+    dek chips with snapshot-coherence rules; add one provenance slot (quiet Generated
+    cue or a truthful state pill wired to the sync flight); replace the broken header
+    `↗ Record` action with `＋ <noun>` and `⊞ Schema`; add the empty-track teaching
+    strip.'
+- id: card-floor
+  title: Cabinets, rail, and body styling (bob-plugins)
+  depends_on:
+  - card-head
+  size: medium
+  description: 'card-floor: make the Records cabinet closed by default with occurrence-exact
+    row mapping, fix the cursor-relative open-record command, add the Tracks cabinet
+    to the Track Card, give the read-only Properties cabinet a truthful stamp and
+    locked `+` editor, refine the rail, and fix the body CSS for record sections and
+    featured quotes.'
+- id: acceptance
+  title: Acceptance matrix, docs, and the glossary split
+  depends_on:
+  - card-floor
+  size: medium
+  description: 'acceptance: run the full real-Obsidian matrix over the representative
+    track set in both themes, attach screenshots, finish the plugin and bob-cli docs,
+    deploy with `bob plugins sync`, and apply the approved glossary and decision memory
+    changes.'
 decisions:
   glossary_track_card:
-    ask:
-      Add a `track-card` glossary strand and retarget `album-track`, `property-card`,
+    ask: Add a `track-card` glossary strand and retarget `album-track`, `property-card`,
       and `cabinet` to it?
     memory:
-      - glossary:track-card
-      - glossary:album-track
-      - glossary:property-card
-      - glossary:cabinet
+    - glossary:track-card
+    - glossary:album-track
+    - glossary:property-card
+    - glossary:cabinet
     default: true
-    requested:
-      I want to start rendering a new "track card" (this glossary term should be
-      re-defined--it should not be an alias for album track) at the top of album tracks.
+    requested: I want to start rendering a new "track card" (this glossary term should
+      be re-defined--it should not be an alias for album track) at the top of album
+      tracks.
     answer: true
   decision_track_header:
-    ask:
-      Record a new decision that the Track Card absorbs the stored track header only
-      while it is mounted and shape-matched?
+    ask: Record a new decision that the Track Card absorbs the stored track header
+      only while it is mounted and shape-matched?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: false
 proposed_by: bbugyi200.athena.1ju
@@ -93,10 +86,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-04 06:15:13
 status: wip
+bead_id: bob-cli-uc
 ---
 
-- **PROMPT:**
-  [prompts/202612/track_card.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/track_card.md)
+- **PROMPT:** [prompts/202612/track_card.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/track_card.md)
+- **BEAD:** [bob-cli-uc](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-uc/README.md)
 
 # Track Card: make the shipped card own the track page, then make it beautiful
 
