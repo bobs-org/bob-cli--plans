@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "decision_record",
+      "kind": "toggle",
+      "ask": "Add a decision record saying closed Pomodoros stay in start-time order?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:closed-pomodoros-stay-chronological"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:closed-pomodoros-stay-chronological",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/closed-pomodoros-stay-chronological.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
