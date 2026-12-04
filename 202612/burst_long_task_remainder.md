@@ -1,64 +1,61 @@
 ---
 tier: epic
 title: Remove the burst coordinator's idle Long Tasks at their measured source
-goal: "The background profile shows no idle Long Tasks from burst-coordinator lanes, and
-  its Long Task count matches a coordinator-disabled control in the same run, so
-  bob-cli-s9.19.3 can close.
+goal: 'The background profile shows no idle Long Tasks from burst-coordinator lanes,
+  and its Long Task count matches a coordinator-disabled control in the same run,
+  so bob-cli-s9.19.3 can close.
 
-  "
+  '
 decisions:
   acceptance:
-    ask:
-      Judge the burst work against a same-run coordinator-off control instead of the old
-      count of 9?
+    ask: Judge the burst work against a same-run coordinator-off control instead of
+      the old count of 9?
     choices:
-      matched_control:
-        Passes with no lane Long Tasks and a count within 2 of the same-run control
-      historical_band:
-        Keeps the 7-11 band; indexing Long Tasks may keep bob-cli-s9.19.3 open
+      matched_control: Passes with no lane Long Tasks and a count within 2 of the
+        same-run control
+      historical_band: Keeps the 7-11 band; indexing Long Tasks may keep bob-cli-s9.19.3
+        open
     default: matched_control
     why: The fixture changed, and the coordinator-off build measured 9 and 32 on it
     answer: matched_control
 phases:
-  - id: freshness-snapshot
-    title: Keep the freshness per-note cache incremental for undated Tasks dates
-    depends_on: []
-    size: small
-    description:
-      "freshness-snapshot: in bob-plugins, make freshnessSnapshotDateField represent a
-      Tasks 8.x TasksDate wrapper with a null moment, so freshnessBuildMemo stops
-      clearing its per-note cache and re-evaluating every task on each Tasks cache
-      update, with unit tests and a deploy."
-  - id: lane-trace
-    title: Attribute idle Long Tasks to burst lanes in the Obsidian profiler
-    depends_on: []
-    size: medium
-    description:
-      "lane-trace: in bob-plugins, add an opt-in --lane-trace to obsidian-perf.cjs and
-      run-obsidian-perf-repeat.cjs that times every burst-coordinator lane run from
-      outside the plugin, and reports idle Long Tasks, Long Tasks that overlap a lane
-      run, and per-lane totals in the sanitized reports, with tests."
-  - id: burst-acceptance
-    title: Matched control profile and closeout evidence for bob-cli-s9.19.3
-    depends_on:
-      - freshness-snapshot
-      - lane-trace
-    size: medium
-    description:
-      "burst-acceptance: in bob-plugins, run the matched 5+5 lane-traced background
-      profile of the deployed build against a scratch coordinator-disabled control,
-      rerun the gesture check, register sanitized reports on bob-cli-s9.19.3, and record
-      the result table there."
+- id: freshness-snapshot
+  title: Keep the freshness per-note cache incremental for undated Tasks dates
+  depends_on: []
+  size: small
+  description: 'freshness-snapshot: in bob-plugins, make freshnessSnapshotDateField
+    represent a Tasks 8.x TasksDate wrapper with a null moment, so freshnessBuildMemo
+    stops clearing its per-note cache and re-evaluating every task on each Tasks cache
+    update, with unit tests and a deploy.'
+- id: lane-trace
+  title: Attribute idle Long Tasks to burst lanes in the Obsidian profiler
+  depends_on: []
+  size: medium
+  description: 'lane-trace: in bob-plugins, add an opt-in --lane-trace to obsidian-perf.cjs
+    and run-obsidian-perf-repeat.cjs that times every burst-coordinator lane run from
+    outside the plugin, and reports idle Long Tasks, Long Tasks that overlap a lane
+    run, and per-lane totals in the sanitized reports, with tests.'
+- id: burst-acceptance
+  title: Matched control profile and closeout evidence for bob-cli-s9.19.3
+  depends_on:
+  - freshness-snapshot
+  - lane-trace
+  size: medium
+  description: 'burst-acceptance: in bob-plugins, run the matched 5+5 lane-traced
+    background profile of the deployed build against a scratch coordinator-disabled
+    control, rerun the gesture check, register sanitized reports on bob-cli-s9.19.3,
+    and record the result table there.'
 proposed_by: bbugyi200.athena.bob-cli-s9.19.3
 proposed_with: claude/opus
 parent_bead: bob-cli-s9.19.3
 decided_by: auto
 create_time: 2026-12-04 12:33:11
 status: wip
+bead_id: bob-cli-s9.19.3.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/burst_long_task_remainder.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/burst_long_task_remainder.md)
+- **PROMPT:** [prompts/202612/burst_long_task_remainder.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/burst_long_task_remainder.md)
+- **BEAD:** [bob-cli-s9.19.3.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s9/bob-cli-s9.19.3.1.md)
 
 # Plan: Remove the burst coordinator's idle Long Tasks at their measured source
 
