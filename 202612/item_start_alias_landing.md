@@ -2,14 +2,12 @@
 tier: tale
 size: medium
 title: Finish the item-start alias acceptance evidence and close bob-cli-uf
-goal:
-  Correct the remaining compatibility prose, verify persisted tip resets and p95
+goal: Correct the remaining compatibility prose, verify persisted tip resets and p95
   latency, and close bob-cli-uf with its plan marked done.
 proposed_by: bbugyi200.athena.bob-cli-uf.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-uf
-create_time: 2026-12-04 14:56:14
-status: wip
+status: done
 ---
 
 - **PARENT:**
