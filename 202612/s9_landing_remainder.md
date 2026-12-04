@@ -1,97 +1,90 @@
 ---
 tier: epic
-title:
-  Land the MacBook latency epic by fixing its regressions and integrating later work
-goal: "Bob stats and periods are no slower than before the latency epic, the burst
+title: Land the MacBook latency epic by fixing its regressions and integrating later
+  work
+goal: 'Bob stats and periods are no slower than before the latency epic, the burst
   refresh coordinator no longer merges refresh lanes into long tasks, the editor CPU
   gate passes on apollo, github.com SSH multiplexing stays on the Mac, and code that
   landed during the epic uses its cache-write admission, tick time boundaries, burst
   refresh lanes, and editor CPU gate.
 
-  "
+  '
 decisions:
   github_mux:
-    ask:
-      Should github.com SSH multiplexing apply only on the Mac (github-bob stays
+    ask: Should github.com SSH multiplexing apply only on the Mac (github-bob stays
       multiplexed everywhere)?
     choices:
-      mac_only:
-        Only the Mac multiplexes github.com; agent hosts lose the session-limit stderr
-        noise
-      keep_all:
-        Every host keeps multiplexing github.com and its stderr noise under parallel git
+      mac_only: Only the Mac multiplexes github.com; agent hosts lose the session-limit
+        stderr noise
+      keep_all: Every host keeps multiplexing github.com and its stderr noise under
+        parallel git
     default: mac_only
     why: It was added for the Mac's vault remote; elsewhere it only adds noise
     answer: mac_only
 phases:
-  - id: stats-scan
-    title: Restore the parallel stats scan and retire the stats-facts namespace
-    depends_on: []
-    size: medium
-    description:
-      "stats-scan: in bob-cli, route StatsIndex::read back to the parallel read_with
-      scan, retire the stats-facts vault-cache namespace and its docs, keep stats and
-      periods output byte-identical, and prove warm and cold stats/periods are no slower
-      than the pre-epic base with bench_scans."
-  - id: cli-integration
-    title: Cache-write admission for Log Recall and a tick boundary for Gap Note follow
-    depends_on: []
-    size: medium
-    description:
-      "cli-integration: in bob-cli, make the Log Recall cache persist only under
-      ob::try_admit_cache_write so gap-phrase completion never writes, cover the Gap
-      Note completion slots in the read-only completion test, and give reconcile's Gap
-      Note follow a tick next_boundary for future open timed rows."
-  - id: burst-slicing
-    title: Time-slice the burst refresh coordinator's flush
-    depends_on: []
-    size: medium
-    description:
-      "burst-slicing: in bob-plugins, make the bob-ledger-tools burst coordinator run
-      queued refresh lanes one per macrotask instead of in one synchronous flush, with
-      fake-timer tests, a deploy, and a matched real-Obsidian background profile showing
-      idle Long Tasks back near the pre-coordinator level."
-  - id: card-refresh
-    title:
-      Route card-host and Branches refreshes through relevance filters and burst lanes
-    depends_on:
-      - burst-slicing
-    size: medium
-    description:
-      "card-refresh: in bob-plugins, stop the Track Card, Root Card, shared
-      property-card host, and Branches cabinet from refreshing every open editor on
-      every vault write: filter by relevant paths, drop unfiltered resolved listeners,
-      and schedule through burst-coordinator lanes."
-  - id: editor-gate
-    title: Recalibrate the editor CPU gate and bring the Gaps-section painter under it
-    depends_on:
-      - card-refresh
-    size: medium
-    description:
-      "editor-gate: in bob-plugins, recalibrate the expanded editor CPU ceilings over
-      athena and apollo runs, add the Gaps-section editor extension to the gate with a
-      memoized parse, and make the gate fail when a registered editor extension is
-      neither measured nor explicitly exempt."
-  - id: ssh-scope
-    title: Scope github.com SSH multiplexing per the github_mux decision
-    depends_on: []
-    size: small
-    description:
-      "ssh-scope: in chezmoi, apply the github_mux decision to the managed github.conf
-      include, keeping keepalives and connect timeouts on both host aliases, update its
-      tests, apply on athena, and verify with ssh -G."
+- id: stats-scan
+  title: Restore the parallel stats scan and retire the stats-facts namespace
+  depends_on: []
+  size: medium
+  description: 'stats-scan: in bob-cli, route StatsIndex::read back to the parallel
+    read_with scan, retire the stats-facts vault-cache namespace and its docs, keep
+    stats and periods output byte-identical, and prove warm and cold stats/periods
+    are no slower than the pre-epic base with bench_scans.'
+- id: cli-integration
+  title: Cache-write admission for Log Recall and a tick boundary for Gap Note follow
+  depends_on: []
+  size: medium
+  description: 'cli-integration: in bob-cli, make the Log Recall cache persist only
+    under ob::try_admit_cache_write so gap-phrase completion never writes, cover the
+    Gap Note completion slots in the read-only completion test, and give reconcile''s
+    Gap Note follow a tick next_boundary for future open timed rows.'
+- id: burst-slicing
+  title: Time-slice the burst refresh coordinator's flush
+  depends_on: []
+  size: medium
+  description: 'burst-slicing: in bob-plugins, make the bob-ledger-tools burst coordinator
+    run queued refresh lanes one per macrotask instead of in one synchronous flush,
+    with fake-timer tests, a deploy, and a matched real-Obsidian background profile
+    showing idle Long Tasks back near the pre-coordinator level.'
+- id: card-refresh
+  title: Route card-host and Branches refreshes through relevance filters and burst
+    lanes
+  depends_on:
+  - burst-slicing
+  size: medium
+  description: 'card-refresh: in bob-plugins, stop the Track Card, Root Card, shared
+    property-card host, and Branches cabinet from refreshing every open editor on
+    every vault write: filter by relevant paths, drop unfiltered resolved listeners,
+    and schedule through burst-coordinator lanes.'
+- id: editor-gate
+  title: Recalibrate the editor CPU gate and bring the Gaps-section painter under
+    it
+  depends_on:
+  - card-refresh
+  size: medium
+  description: 'editor-gate: in bob-plugins, recalibrate the expanded editor CPU ceilings
+    over athena and apollo runs, add the Gaps-section editor extension to the gate
+    with a memoized parse, and make the gate fail when a registered editor extension
+    is neither measured nor explicitly exempt.'
+- id: ssh-scope
+  title: Scope github.com SSH multiplexing per the github_mux decision
+  depends_on: []
+  size: small
+  description: 'ssh-scope: in chezmoi, apply the github_mux decision to the managed
+    github.conf include, keeping keepalives and connect timeouts on both host aliases,
+    update its tests, apply on athena, and verify with ssh -G.'
 proposed_by: bbugyi200.athena.bob-cli-s9.land
 proposed_with: claude/opus
 parent_bead: bob-cli-s9
 decided_by: auto
 create_time: 2026-12-04 04:01:42
 status: wip
+bead_id: bob-cli-s9.19
 ---
 
-- **PROMPT:**
-  [prompts/202612/s9_landing_remainder.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/s9_landing_remainder.md)
-- **PARENT:**
-  [202611/bob_obsidian_mac_latency.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/bob_obsidian_mac_latency.md)
+- **PROMPT:** [prompts/202612/s9_landing_remainder.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/s9_landing_remainder.md)
+- **PARENT:** [202611/bob_obsidian_mac_latency.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202611/bob_obsidian_mac_latency.md)
+- **BEAD:** [bob-cli-s9.19](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s9/bob-cli-s9.19.md)
 
 # Plan: Land the MacBook latency epic by fixing its regressions and integrating later work
 
