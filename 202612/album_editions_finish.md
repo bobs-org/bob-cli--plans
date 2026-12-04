@@ -1,21 +1,23 @@
 ---
 tier: tale
 size: medium
-title: 'Finish album editions: fix the acceptance defects, pass live acceptance, close
-  bob-cli-ts'
-goal: 'Every live album edition prints correctly: record source arrows open Obsidian,
-  linked field values read as links, no legacy intro chrome, no orphaned headings,
-  and sensible row density. The album corpus gate passes on the live vault, eat groups
-  by category, the SASE Blog Zettel edition is regenerated, and epic bob-cli-ts is
-  closed.'
+title:
+  "Finish album editions: fix the acceptance defects, pass live acceptance, close
+  bob-cli-ts"
+goal:
+  "Every live album edition prints correctly: record source arrows open Obsidian, linked
+  field values read as links, no legacy intro chrome, no orphaned headings, and sensible
+  row density. The album corpus gate passes on the live vault, eat groups by category,
+  the SASE Blog Zettel edition is regenerated, and epic bob-cli-ts is closed."
 decisions:
   scratch_render:
     ask: Should `-o` render a scratch PDF of an already-captured vault note itself?
     choices:
-      gate: The CLI keeps its refusal; only the corpus gate retries under a next-day
-        BOB_NOW
-      cli: '`-o` on a captured note renders a scratch PDF and installs nothing; help,
-        docs, tests change'
+      gate:
+        The CLI keeps its refusal; only the corpus gate retries under a next-day BOB_NOW
+      cli:
+        "`-o` on a captured note renders a scratch PDF and installs nothing; help, docs,
+        tests change"
     default: gate
     why: Unblocks acceptance without touching the create identity contract
     answer: gate
@@ -30,6 +32,11 @@ status: done
   [202612/album_reading_editions.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/album_reading_editions.md)
 - **BEAD:**
   [bob-cli-ts](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-ts/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-ts.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-ts.land.md)
+- **COMMITS:**
+  - [7f6937e](https://github.com/bobs-org/bob-cli--plans/commit/7f6937ed8ee6e2f494cfc0ba646875e7436645f4)
+    — docs(plans): mark album reading editions done
 
 # Finish album editions and land bob-cli-ts
 
