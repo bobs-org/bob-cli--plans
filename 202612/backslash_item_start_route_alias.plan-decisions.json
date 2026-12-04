@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "scope",
+      "kind": "choice",
+      "ask": "Where should an unshifted `\\` type `@`?",
+      "why": "Matches the item-start `.` alias, and one draft can edit several record notes",
+      "choices": [
+        {
+          "key": "item",
+          "label": "At every empty capture-item start, like the item-start `.` \u2192 `#` alias"
+        },
+        {
+          "key": "draft",
+          "label": "Only at the draft's first item; `\\` at later blank-line items stays literal"
+        }
+      ],
+      "default": "item",
+      "effective_default": "item",
+      "requested_verified": false
+    },
+    {
+      "id": "memory_glossary",
+      "kind": "toggle",
+      "ask": "Update the Capture Alias glossary strand with the item-start `\\` \u2192 `@` alias and its escapes?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:capture-alias"
+        ]
+      },
+      "corrects": "Never at an item start, glued to a word, or after another `\\`.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:capture-alias",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capture Alias",
+            "Capture",
+            "Work Log",
+            "Task Link",
+            "Task Type",
+            "Pomodoro",
+            "Notebook",
+            "Keep Streak",
+            "Task Relation",
+            "Project Note",
+            "Record Note",
+            "Note Bullet",
+            "Area Note",
+            "Root Parent",
+            "Task Freshness",
+            "Task Successor",
+            "Task Drawer",
+            "Task Requirement",
+            "Snoozed Task",
+            "Walker Footer",
+            "Copy Chip",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro",
+            "Event Task"
+          ]
+        }
+      ]
+    }
+  ]
+}
