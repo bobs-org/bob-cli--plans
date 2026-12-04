@@ -2,7 +2,8 @@
 tier: tale
 size: medium
 title: Finish the item-start alias acceptance evidence and close bob-cli-uf
-goal: Correct the remaining compatibility prose, verify persisted tip resets and p95
+goal:
+  Correct the remaining compatibility prose, verify persisted tip resets and p95
   latency, and close bob-cli-uf with its plan marked done.
 proposed_by: bbugyi200.athena.bob-cli-uf.land
 proposed_with: codex/gpt-6-astra
@@ -14,6 +15,11 @@ status: done
   [202612/item_start_alias_restore.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/item_start_alias_restore.md)
 - **BEAD:**
   [bob-cli-uf](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-uf/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-uf.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-uf.land.md)
+- **COMMITS:**
+  - [b5578e7](https://github.com/bobs-org/bob-mac-capture/commit/b5578e7fef9a53b0392ff00cadfb3e38575cf075)
+    — test(mac-capture): persist moved-lesson reset and name alias eras
 
 # Finish the item-start alias landing
 
