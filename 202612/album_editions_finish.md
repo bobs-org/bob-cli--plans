@@ -1,23 +1,21 @@
 ---
 tier: tale
 size: medium
-title:
-  "Finish album editions: fix the acceptance defects, pass live acceptance, close
-  bob-cli-ts"
-goal:
-  "Every live album edition prints correctly: record source arrows open Obsidian, linked
-  field values read as links, no legacy intro chrome, no orphaned headings, and sensible
-  row density. The album corpus gate passes on the live vault, eat groups by category,
-  the SASE Blog Zettel edition is regenerated, and epic bob-cli-ts is closed."
+title: 'Finish album editions: fix the acceptance defects, pass live acceptance, close
+  bob-cli-ts'
+goal: 'Every live album edition prints correctly: record source arrows open Obsidian,
+  linked field values read as links, no legacy intro chrome, no orphaned headings,
+  and sensible row density. The album corpus gate passes on the live vault, eat groups
+  by category, the SASE Blog Zettel edition is regenerated, and epic bob-cli-ts is
+  closed.'
 decisions:
   scratch_render:
     ask: Should `-o` render a scratch PDF of an already-captured vault note itself?
     choices:
-      gate:
-        The CLI keeps its refusal; only the corpus gate retries under a next-day BOB_NOW
-      cli:
-        "`-o` on a captured note renders a scratch PDF and installs nothing; help, docs,
-        tests change"
+      gate: The CLI keeps its refusal; only the corpus gate retries under a next-day
+        BOB_NOW
+      cli: '`-o` on a captured note renders a scratch PDF and installs nothing; help,
+        docs, tests change'
     default: gate
     why: Unblocks acceptance without touching the create identity contract
     answer: gate
@@ -25,8 +23,7 @@ proposed_by: bbugyi200.athena.bob-cli-ts.land
 proposed_with: claude/opus
 bead: bob-cli-ts
 decided_by: auto
-create_time: 2026-12-03 19:09:47
-status: wip
+status: done
 ---
 
 - **PARENT:**
