@@ -1,73 +1,61 @@
 ---
 tier: epic
 title: 'Restore . → @ and \ → # at an empty capture-item start'
-goal:
-  At an empty capture-item start, `.` types `@` and `\` types `#` again, while `/` and
-  `//` stay whole-draft Go To and every mid-line alias is unchanged, in bob-cli and in
-  Bob Mac Capture's docs, tests, and escapes.
+goal: At an empty capture-item start, `.` types `@` and `\` types `#` again, while
+  `/` and `//` stay whole-draft Go To and every mid-line alias is unchanged, in bob-cli
+  and in Bob Mac Capture's docs, tests, and escapes.
 phases:
-  - id: bob
-    title: 'bob-cli: item-start . types @ and \ types #'
-    depends_on: []
-    size: medium
-    description:
-      'bob: swap the item-start dispatch so `.` reaches route_item_start and `\` reaches
-      hash_item_start, flip the tip candidates, help, docs, and the tests pinning the
-      crossed mapping, and bench the capture-rewrite lane.'
-  - id: mac
-    title: "Mac Capture: make the restored item-start aliases the default"
-    depends_on:
-      - bob
-    size: medium
-    description:
-      "mac: flip fake-bob, fixtures, tests, comments, and mounted docs to the restored
-      default while keeping grammar-43 compatibility, add Ctrl+[ to the modifier-alias
-      opener restore, and apply the tip_reset ledger branch."
+- id: bob
+  title: 'bob-cli: item-start . types @ and \ types #'
+  depends_on: []
+  size: medium
+  description: 'bob: swap the item-start dispatch so `.` reaches route_item_start
+    and `\` reaches hash_item_start, flip the tip candidates, help, docs, and the
+    tests pinning the crossed mapping, and bench the capture-rewrite lane.'
+- id: mac
+  title: 'Mac Capture: make the restored item-start aliases the default'
+  depends_on:
+  - bob
+  size: medium
+  description: 'mac: flip fake-bob, fixtures, tests, comments, and mounted docs to
+    the restored default while keeping grammar-43 compatibility, add Ctrl+[ to the
+    modifier-alias opener restore, and apply the tip_reset ledger branch.'
 decisions:
   prepend_guard:
-    ask:
-      Should item-start `.` also type `@` in front of existing spaced text (`. Buy milk`
-      -> `@ Buy milk`), as grammar 41 did?
+    ask: Should item-start `.` also type `@` in front of existing spaced text (`.
+      Buy milk` -> `@ Buy milk`), as grammar 41 did?
     choices:
       strict: Both keys keep the empty-line guard; `. Buy milk` stays literal
-      prepend:
-        '`. Buy milk` becomes `@ Buy milk` unless routed; `\` stays empty-line-only'
+      prepend: '`. Buy milk` becomes `@ Buy milk` unless routed; `\` stays empty-line-only'
     default: strict
-    why:
-      Symmetric, already implemented and tested, and four of five researchers chose it.
+    why: Symmetric, already implemented and tested, and four of five researchers chose
+      it.
     answer: strict
   tip_reset:
-    ask:
-      Should Mac Capture reset the learning state of the two moved lessons so tips for
-      their new keys show right away?
+    ask: Should Mac Capture reset the learning state of the two moved lessons so tips
+      for their new keys show right away?
     choices:
-      reset:
-        Reset both moved lessons once when Bob proves a new key; small Swift ledger
-        change
-      natural:
-        No ledger change; a fluent lesson's new-key tip waits for several Shift-typed
+      reset: Reset both moved lessons once when Bob proves a new key; small Swift
+        ledger change
+      natural: No ledger change; a fluent lesson's new-key tip waits for several Shift-typed
         misses
     default: reset
-    why:
-      Fluency keyed only by lesson id hides the tip exactly when the item-start `#` key
-      moves.
+    why: Fluency keyed only by lesson id hides the tip exactly when the item-start
+      `#` key moves.
     answer: reset
   memory_glossary:
-    ask:
-      Update glossary:capture-alias so its item-start bullets and escapes describe `.` →
-      `@` and `\` → `#`?
+    ask: Update glossary:capture-alias so its item-start bullets and escapes describe
+      `.` → `@` and `\` → `#`?
     memory:
-      - glossary:capture-alias
+    - glossary:capture-alias
     default: true
-    corrects:
-      '`\` → `@` at an empty item start wherever a bare `@` opens route completion'
+    corrects: '`\` → `@` at an empty item start wherever a bare `@` opens route completion'
     answer: true
   memory_decision_record:
-    ask:
-      Add decision record capture-item-start-aliases-follow-their-keys to pin the
+    ask: Add decision record capture-item-start-aliases-follow-their-keys to pin the
       item-start key contract?
     memory:
-      - decisions:capture-item-start-aliases-follow-their-keys
+    - decisions:capture-item-start-aliases-follow-their-keys
     default: false
     answer: false
 proposed_by: bbugyi200.athena.research.68.final.w0
@@ -76,10 +64,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-04 12:46:02
 status: wip
+bead_id: bob-cli-uf
 ---
 
-- **PROMPT:**
-  [prompts/202612/item_start_alias_restore.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/item_start_alias_restore.md)
+- **PROMPT:** [prompts/202612/item_start_alias_restore.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/item_start_alias_restore.md)
+- **BEAD:** [bob-cli-uf](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-uf/README.md)
 
 # Restore `.` → `@` and `\` → `#` at an empty capture-item start
 
