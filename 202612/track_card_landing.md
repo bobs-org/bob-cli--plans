@@ -1,8 +1,10 @@
 ---
 tier: tale
 size: medium
-title: 'Track Card landing: fix the verified head and floor defects, then close bob-cli-uc'
-goal: The Track Card truthfully meets every Head and Floor rule of plan:202612/track_card.md
+title:
+  "Track Card landing: fix the verified head and floor defects, then close bob-cli-uc"
+goal:
+  The Track Card truthfully meets every Head and Floor rule of plan:202612/track_card.md
   (full new-shape tally, local noun, unwrapped kicker, outcome announcements, operable
   narrow rail, one provenance message, trailer hidden only while owned), real-Obsidian
   suites pass, and epic bob-cli-uc is closed with its plan marked done.
@@ -16,6 +18,11 @@ status: done
   [202612/track_card.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/track_card.md)
 - **BEAD:**
   [bob-cli-uc](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-uc/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-uc.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-uc.land.md)
+- **COMMITS:**
+  - [cbbf8a3](https://github.com/bobs-org/bob-plugins/commit/cbbf8a3939144c9d44a63a53497e69db7205ceb8)
+    — feat(track-card): implement approved landing plan
 
 # Track Card landing: fix the verified defects, then close bob-cli-uc
 
