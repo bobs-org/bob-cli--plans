@@ -1,20 +1,17 @@
 ---
 tier: tale
 size: medium
-title:
-  "Land album tracks: fix the Track Card gaps, prove it in real Obsidian, close
-  bob-cli-tz"
-goal:
-  "Every bob-plugins behaviour the album-tracks epic plan required works in real
-  Obsidian: Ctrl+Shift+P on a track opens its Schema Card, record sections and the album
-  hue render in both views, chips land on the right section, and a real-Obsidian e2e
-  proves the Track Card and its entry points. Then epic bob-cli-tz is closed and its
-  plan marked done."
+title: 'Land album tracks: fix the Track Card gaps, prove it in real Obsidian, close
+  bob-cli-tz'
+goal: 'Every bob-plugins behaviour the album-tracks epic plan required works in real
+  Obsidian: Ctrl+Shift+P on a track opens its Schema Card, record sections and the
+  album hue render in both views, chips land on the right section, and a real-Obsidian
+  e2e proves the Track Card and its entry points. Then epic bob-cli-tz is closed and
+  its plan marked done.'
 proposed_by: bbugyi200.apollo.bob-cli-tz.land
 proposed_with: claude/opus
 bead: bob-cli-tz
-create_time: 2026-12-04 01:58:56
-status: wip
+status: done
 ---
 
 - **PARENT:**
