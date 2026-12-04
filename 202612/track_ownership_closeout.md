@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Correct the Track Card ownership reference and finish the nested landing
-goal: The ownership reference matches both fallback paths, and bob-cli-uc.2.1 plus
-  its parent phase bob-cli-uc.2 close with verified evidence.
+goal:
+  The ownership reference matches both fallback paths, and bob-cli-uc.2.1 plus its
+  parent phase bob-cli-uc.2 close with verified evidence.
 size: small
 proposed_by: bbugyi200.athena.bob-cli-uc.2.1.land
 proposed_with: codex/gpt-6-astra
@@ -14,6 +15,11 @@ status: done
   [202612/track_card_ownership.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/track_card_ownership.md)
 - **BEAD:**
   [bob-cli-uc.2.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-uc/bob-cli-uc.2.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-uc.2.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-uc.2.1.land.md)
+- **COMMITS:**
+  - [701e128](https://github.com/bobs-org/bob-plugins/commit/701e128668a1598b3b760c2902f265dfa23e85dd)
+    — docs(track-card): title-slot-only ownership with both fallback paths failing open
 
 # Correct the Track Card ownership reference and finish the nested landing
 
