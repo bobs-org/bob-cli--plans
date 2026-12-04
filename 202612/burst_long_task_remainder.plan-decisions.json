@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "acceptance",
+      "kind": "choice",
+      "ask": "Judge the burst work against a same-run coordinator-off control instead of the old count of 9?",
+      "why": "The fixture changed, and the coordinator-off build measured 9 and 32 on it",
+      "choices": [
+        {
+          "key": "matched_control",
+          "label": "Passes with no lane Long Tasks and a count within 2 of the same-run control"
+        },
+        {
+          "key": "historical_band",
+          "label": "Keeps the 7-11 band; indexing Long Tasks may keep bob-cli-s9.19.3 open"
+        }
+      ],
+      "default": "matched_control",
+      "effective_default": "matched_control",
+      "requested_verified": false
+    }
+  ]
+}
