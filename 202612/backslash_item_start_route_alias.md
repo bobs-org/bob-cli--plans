@@ -2,8 +2,8 @@
 tier: epic
 title: Type @ from an item-start backslash
 goal: 'In Bob Mac Capture, an unshifted `\` typed at an empty capture-item start becomes
-  `@` and opens route completion, so `\eat/` starts a record route. A second `\` or Undo
-  puts the literal backslash back, and a typed `@` there teaches `\`.
+  `@` and opens route completion, so `\eat/` starts a record route. A second `\` or
+  Undo puts the literal backslash back, and a typed `@` there teaches `\`.
 
   '
 decisions:
@@ -16,42 +16,40 @@ decisions:
     why: Matches the item-start `.` alias, and one draft can edit several record notes
     answer: item
   memory_glossary:
-    ask:
-      Update the Capture Alias glossary strand with the item-start `\` → `@` alias and
-      its escapes?
+    ask: Update the Capture Alias glossary strand with the item-start `\` → `@` alias
+      and its escapes?
     memory:
-      - glossary:capture-alias
+    - glossary:capture-alias
     default: true
     corrects: Never at an item start, glued to a word, or after another `\`.
     answer: true
 phases:
-  - id: bob_alias
-    title: "bob-cli: item-start backslash types @"
-    depends_on: []
-    size: medium
-    description:
-      'bob_alias: add the `\` → `@` rewrite at an empty item start with alias id
-      `route_item_start` and its tip, then update help, docs, the glossary strand, and
-      tests, bench the rewrite lane, and land on bob-cli.'
-  - id: mac_escape
-    title: "Mac Capture: double-backslash escape and docs for the @ alias"
-    depends_on:
-      - bob_alias
-    size: small
-    description:
-      'mac_escape: widen the same-key literal arm and the fast probe so a second `\`
-      after `\` → `@` restores `\`, refresh the fixtures, tests, and mounted docs, and
-      land after macOS CI.'
+- id: bob_alias
+  title: 'bob-cli: item-start backslash types @'
+  depends_on: []
+  size: medium
+  description: 'bob_alias: add the `\` → `@` rewrite at an empty item start with alias
+    id `route_item_start` and its tip, then update help, docs, the glossary strand,
+    and tests, bench the rewrite lane, and land on bob-cli.'
+- id: mac_escape
+  title: 'Mac Capture: double-backslash escape and docs for the @ alias'
+  depends_on:
+  - bob_alias
+  size: small
+  description: 'mac_escape: widen the same-key literal arm and the fast probe so a
+    second `\` after `\` → `@` restores `\`, refresh the fixtures, tests, and mounted
+    docs, and land after macOS CI.'
 proposed_by: bbugyi200.athena.1jz
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-04 09:34:19
 status: wip
+bead_id: bob-cli-ud
 ---
 
-- **PROMPT:**
-  [prompts/202612/backslash_item_start_route_alias.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/backslash_item_start_route_alias.md)
+- **PROMPT:** [prompts/202612/backslash_item_start_route_alias.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/backslash_item_start_route_alias.md)
+- **BEAD:** [bob-cli-ud](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-ud/README.md)
 
 # Type `@` from an item-start backslash
 
