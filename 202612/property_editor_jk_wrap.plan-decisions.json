@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "range_wraps",
+      "kind": "choice",
+      "ask": "Should j/k also wrap while a visual (V) or Shift+\u2191/\u2193 range is being extended?",
+      "why": "Vim visual mode never wraps; a wrapped range would silently re-mark the other half",
+      "choices": [
+        {
+          "key": "clamp",
+          "label": "Range moves stop at the first and last row, so a range never jumps from the bottom to the top"
+        },
+        {
+          "key": "wrap",
+          "label": "Range moves wrap too, and the marked range snaps to anchor-through-first-row after the wrap"
+        }
+      ],
+      "default": "clamp",
+      "effective_default": "clamp",
+      "requested_verified": false
+    }
+  ]
+}
