@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Correct the Track Card ownership reference and finish the nested landing
-goal:
-  The ownership reference matches both fallback paths, and bob-cli-uc.2.1 plus its
-  parent phase bob-cli-uc.2 close with verified evidence.
+goal: The ownership reference matches both fallback paths, and bob-cli-uc.2.1 plus
+  its parent phase bob-cli-uc.2 close with verified evidence.
 size: small
 proposed_by: bbugyi200.athena.bob-cli-uc.2.1.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-uc.2.1
-create_time: 2026-12-04 09:48:07
-status: wip
+status: done
 ---
 
 - **PARENT:**
