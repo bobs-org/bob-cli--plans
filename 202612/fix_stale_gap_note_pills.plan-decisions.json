@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "revalidate",
+      "kind": "choice",
+      "ask": "When the Gaps section is on screen but the Day Strip is not, should the section refresh the shared stats cache?",
+      "why": "The strip sits at the top of the note and Gaps at the bottom; they are rarely on screen together",
+      "choices": [
+        {
+          "key": "self_refresh",
+          "label": "Visible Gaps rows join the strip's debounced refresh; pills catch up seconds after an edit"
+        },
+        {
+          "key": "strip_only",
+          "label": "Stay spawn-free; stale rows stay plain until the Day Strip next refreshes"
+        }
+      ],
+      "default": "self_refresh",
+      "effective_default": "self_refresh",
+      "requested_verified": false
+    },
+    {
+      "id": "stale_scope",
+      "kind": "choice",
+      "ask": "When the note's Gaps pins no longer match bob's cached join, should only the affected gaps lose their pills?",
+      "why": "One new note changes the geometry of only the gap it lands in",
+      "choices": [
+        {
+          "key": "gap",
+          "label": "Only gaps whose pins changed go plain; other rows keep their pills while you type"
+        },
+        {
+          "key": "section",
+          "label": "Every pill, ghost row, and the summary hide until fresh data; the section flickers per new note"
+        }
+      ],
+      "default": "gap",
+      "effective_default": "gap",
+      "requested_verified": false
+    }
+  ]
+}
