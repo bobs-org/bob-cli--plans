@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "slop_heading",
+      "kind": "choice",
+      "ask": "How should the manuscript's 3.1 \"AI Slop\" heading map onto the album's section choices?",
+      "why": "every other contents heading maps to exactly one choice, and this keeps the manuscript's heading",
+      "choices": [
+        {
+          "key": "add_choice",
+          "label": "Add a \ud83d\uddd1\ufe0f slop section choice after not_ready; move ai_slop + fighting_slop into it"
+        },
+        {
+          "key": "fold",
+          "label": "Delete the 3.1 heading and file its two zettel links under section 3; the album is unchanged"
+        },
+        {
+          "key": "keep",
+          "label": "Leave 3.1 as a sub-heading that shares the not_ready choice; nothing changes for it"
+        }
+      ],
+      "default": "add_choice",
+      "effective_default": "add_choice",
+      "requested_verified": false
+    }
+  ]
+}
