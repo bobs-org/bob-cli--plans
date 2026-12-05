@@ -1,148 +1,138 @@
 ---
 tier: epic
-title: "Described album choices: the meaning beside every name"
-goal: "Every album choice carries one short, plain-text description that says what
+title: 'Described album choices: the meaning beside every name'
+goal: 'Every album choice carries one short, plain-text description that says what
   qualifies and where its boundary with its neighbours lies. New choices are born
-  described; legacy gaps warn without ever holding an album. The description appears on
-  the choice's stored track page and Track Card, and beside the choice in every menu
-  that offers it: the Record Card `=` picker, the Schema Card, the Bob Mac Capture
-  Record Card, and zsh completion. All 82 live choices in the vault are backfilled with
-  reviewed copy. The work runs beside `bob-cli-uj` without changing its plan, and waits
-  for an in-flight uj phase only where both touch the same surface.
+  described; legacy gaps warn without ever holding an album. The description appears
+  on the choice''s stored track page and Track Card, and beside the choice in every
+  menu that offers it: the Record Card `=` picker, the Schema Card, the Bob Mac Capture
+  Record Card, and zsh completion. All 82 live choices in the vault are backfilled
+  with reviewed copy. The work runs beside `bob-cli-uj` without changing its plan,
+  and waits for an in-flight uj phase only where both touch the same surface.
 
-  "
+  '
 decisions:
   tv_watched:
     ask: How should TV ✅ Watched be defined in the backfilled copy?
     choices:
-      run:
-        The run we set out to watch is done (one season counts); Watching means partway
-      series:
-        Every season released so far is done; a caught-up show waiting on more stays
-        Watching
+      run: The run we set out to watch is done (one season counts); Watching means
+        partway
+      series: Every season released so far is done; a caught-up show waiting on more
+        stays Watching
     default: run
     why: Matches how we actually stop shows; Dropped already covers abandoning one
     answer: run
   decision_record:
     ask: Record the contract as a new decisions:album-choices-carry-descriptions strand?
     memory:
-      - decisions:album-choices-carry-descriptions
+    - decisions:album-choices-carry-descriptions
     default: false
     answer: true
   glossary_strands:
     ask: Teach glossary:album-note and glossary:track-card about choice descriptions?
     memory:
-      - glossary:album-note
-      - glossary:track-card
+    - glossary:album-note
+    - glossary:track-card
     default: false
     answer: true
 phases:
-  - id: contract
-    title:
-      "bob-cli contract: parse, warn, fingerprint, report, and advertise descriptions"
-    depends_on: []
-    size: medium
-    description:
-      "contract: parse choice and field `description`, add the three warning families,
-      keep undescribed fingerprints byte-stable, add JSON keys and the
-      `album_choice_descriptions_v1` capability, document the writing guide, and record
-      the coordination edges and notes on bob-cli-uj."
-  - id: update_ops
-    title: "`bob albums update` reads and writes descriptions, byte-safe and undoable"
-    depends_on:
-      - contract
-    size: medium
-    description:
-      "update_ops: accept `description` on choice.add, field.add choices, choice.set,
-      and field.set; patch YAML spans in place; fix parent-clear compaction; make every
-      inverse restore descriptions exactly."
-  - id: completion_payloads
-    title: Capture completion and zsh menus carry descriptions
-    depends_on:
-      - contract
-    size: small
-    description:
-      "completion_payloads: add `description`, `depth`, and `record.field_description`
-      to capture-complete record-value rows, the zsh description column, and
-      before/after bench numbers."
-  - id: plugin_data
-    title: "Plugin data layer: normalizers and report models keep descriptions"
-    depends_on:
-      - contract
-    size: small
-    description:
-      "plugin_data: carry choice and field descriptions through every bob-plugins
-      normalizer and report model, plus one shared lookup helper that later card phases
-      call."
-  - id: stored_pages
-    title: Stored track pages, chapters, and editions open with the definition
-    depends_on:
-      - contract
-    size: medium
-    description:
-      "stored_pages: after bob-cli-uj.4 and bob-cli-uj.6 close, project `summary:` into
-      track frontmatter, add the italic callout lede, add chapter-section and
-      edition-group ledes, and keep undescribed pages byte-identical."
-  - id: mac_choice_list
-    title: "Bob Mac Capture: the Record Card's vertical choice list"
-    depends_on:
-      - completion_payloads
-    size: medium
-    description:
-      "mac_choice_list: replace the Record Card's horizontal choice strip with a
-      two-line, depth-indented vertical list that shows each description and breadcrumb,
-      and put descriptions on the fallback row's wrapping line."
-  - id: track_card
-    title: "Track Card: the definition under the headword"
-    depends_on:
-      - plugin_data
-      - stored_pages
-    size: medium
-    description:
-      "track_card: after bob-cli-uj.9 and bob-cli-uj.10 close, paint the description as
-      the Track Card subtitle, accept the stored lede and `summary:`, style
-      chapter-section ledes, show the add-description ghost, and add render-time
-      tooltips to the cabinet, rail, and `[!records]` headings."
-  - id: record_picker
-    title: "Record Card `=` picker: two-line choice rows and the field rule"
-    depends_on:
-      - plugin_data
-    size: small
-    description:
-      "record_picker: after bob-cli-uj.11 closes, render two-line choice rows with the
-      field rule above them in the Record Card picker, and add description tooltips to
-      the record sheet's choice chips."
-  - id: schema_editor
-    title: Schema Card authoring, then bob requires a description on new choices
-    depends_on:
-      - plugin_data
-      - update_ops
-    size: medium
-    description:
-      "schema_editor: after bob-cli-uj.11 closes, add the Description and How-to-choose
-      inputs, the Nearby context, the undescribed marks, and the attention chip; deploy
-      them; then land the `!` bob-cli commit that refuses undescribed new choices."
-  - id: backfill
-    title: Backfill the vault's 82 choices and accept every surface
-    depends_on:
-      - update_ops
-      - stored_pages
-      - track_card
-    size: medium
-    description:
-      "backfill: once every host runs the described build, re-enumerate the live schema,
-      apply the approved copy one guarded envelope per album, sync once, prove no
-      warnings remain and nothing else changed, and hand off."
+- id: contract
+  title: 'bob-cli contract: parse, warn, fingerprint, report, and advertise descriptions'
+  depends_on: []
+  size: medium
+  description: 'contract: parse choice and field `description`, add the three warning
+    families, keep undescribed fingerprints byte-stable, add JSON keys and the `album_choice_descriptions_v1`
+    capability, document the writing guide, and record the coordination edges and
+    notes on bob-cli-uj.'
+- id: update_ops
+  title: '`bob albums update` reads and writes descriptions, byte-safe and undoable'
+  depends_on:
+  - contract
+  size: medium
+  description: 'update_ops: accept `description` on choice.add, field.add choices,
+    choice.set, and field.set; patch YAML spans in place; fix parent-clear compaction;
+    make every inverse restore descriptions exactly.'
+- id: completion_payloads
+  title: Capture completion and zsh menus carry descriptions
+  depends_on:
+  - contract
+  size: small
+  description: 'completion_payloads: add `description`, `depth`, and `record.field_description`
+    to capture-complete record-value rows, the zsh description column, and before/after
+    bench numbers.'
+- id: plugin_data
+  title: 'Plugin data layer: normalizers and report models keep descriptions'
+  depends_on:
+  - contract
+  size: small
+  description: 'plugin_data: carry choice and field descriptions through every bob-plugins
+    normalizer and report model, plus one shared lookup helper that later card phases
+    call.'
+- id: stored_pages
+  title: Stored track pages, chapters, and editions open with the definition
+  depends_on:
+  - contract
+  size: medium
+  description: 'stored_pages: after bob-cli-uj.4 and bob-cli-uj.6 close, project `summary:`
+    into track frontmatter, add the italic callout lede, add chapter-section and edition-group
+    ledes, and keep undescribed pages byte-identical.'
+- id: mac_choice_list
+  title: 'Bob Mac Capture: the Record Card''s vertical choice list'
+  depends_on:
+  - completion_payloads
+  size: medium
+  description: 'mac_choice_list: replace the Record Card''s horizontal choice strip
+    with a two-line, depth-indented vertical list that shows each description and
+    breadcrumb, and put descriptions on the fallback row''s wrapping line.'
+- id: track_card
+  title: 'Track Card: the definition under the headword'
+  depends_on:
+  - plugin_data
+  - stored_pages
+  size: medium
+  description: 'track_card: after bob-cli-uj.9 and bob-cli-uj.10 close, paint the
+    description as the Track Card subtitle, accept the stored lede and `summary:`,
+    style chapter-section ledes, show the add-description ghost, and add render-time
+    tooltips to the cabinet, rail, and `[!records]` headings.'
+- id: record_picker
+  title: 'Record Card `=` picker: two-line choice rows and the field rule'
+  depends_on:
+  - plugin_data
+  size: small
+  description: 'record_picker: after bob-cli-uj.11 closes, render two-line choice
+    rows with the field rule above them in the Record Card picker, and add description
+    tooltips to the record sheet''s choice chips.'
+- id: schema_editor
+  title: Schema Card authoring, then bob requires a description on new choices
+  depends_on:
+  - plugin_data
+  - update_ops
+  size: medium
+  description: 'schema_editor: after bob-cli-uj.11 closes, add the Description and
+    How-to-choose inputs, the Nearby context, the undescribed marks, and the attention
+    chip; deploy them; then land the `!` bob-cli commit that refuses undescribed new
+    choices.'
+- id: backfill
+  title: Backfill the vault's 82 choices and accept every surface
+  depends_on:
+  - update_ops
+  - stored_pages
+  - track_card
+  size: medium
+  description: 'backfill: once every host runs the described build, re-enumerate the
+    live schema, apply the approved copy one guarded envelope per album, sync once,
+    prove no warnings remain and nothing else changed, and hand off.'
 proposed_by: bbugyi200.apollo.research.7y.final.w0
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-05 12:34:51
 status: wip
+bead_id: bob-cli-uk
 ---
 
-- **PROMPT:**
-  [prompts/202612/album_choice_descriptions.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/album_choice_descriptions.md)
+- **PROMPT:** [prompts/202612/album_choice_descriptions.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/album_choice_descriptions.md)
+- **BEAD:** [bob-cli-uk](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-uk/README.md)
 
 # Described album choices: the meaning beside every name
 
