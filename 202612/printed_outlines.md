@@ -1,105 +1,98 @@
 ---
 tier: epic
-title: "Printed outlines: album, track, and record PDFs that read like the album"
-goal: "`bob ref create` prints an album's choice outline as the book's structure and its
-  descriptions as the book's voice. Album editions nest sections with depth-aware
-  typography, an indented Contents with one-line abstracts, and a Key that defines every
-  described chip. `-S` selects whole subtrees. Track pages print as track editions: the
-  chapter typeset from source records, with the choice description as its dek. Record
-  editions print again, and their kicker names the record's place in the outline.
-  Undescribed flat editions keep today's projected bytes.
+title: 'Printed outlines: album, track, and record PDFs that read like the album'
+goal: '`bob ref create` prints an album''s choice outline as the book''s structure
+  and its descriptions as the book''s voice. Album editions nest sections with depth-aware
+  typography, an indented Contents with one-line abstracts, and a Key that defines
+  every described chip. `-S` selects whole subtrees. Track pages print as track editions:
+  the chapter typeset from source records, with the choice description as its dek.
+  Record editions print again, and their kicker names the record''s place in the outline.
+  Undescribed flat editions keep today''s projected bytes.
 
-  "
+  '
 decisions:
   contents_abstracts:
-    ask:
-      How should an album, track, or record edition's Contents treat a described
+    ask: How should an album, track, or record edition's Contents treat a described
       section?
     choices:
-      abstracts:
-        A muted one-line description under each title; about one line per section
+      abstracts: A muted one-line description under each title; about one line per
+        section
       titles: Titles only, as today; definitions print only at each section opener
     default: abstracts
     why: Paper has no hover, so the Contents becomes a reading map
     answer: abstracts
   decision_record:
-    ask:
-      Record the printing architecture as a new `decisions:editions-print-from-sources`
+    ask: Record the printing architecture as a new `decisions:editions-print-from-sources`
       strand?
     memory:
-      - decisions:editions-print-from-sources
+    - decisions:editions-print-from-sources
     default: false
     answer: false
 phases:
-  - id: record_anchor
-    title: "Record editions print again: emit the record's own destination"
-    size: small
-    depends_on: []
-    description:
-      "record_anchor: every `bob ref create <album>/<record>` refuses today with `album
-      edition lost 1 records (rec-…)`, because a record edition never prints its `rec-*`
-      anchor while the coverage check expects it. Emit the anchor, keep the fail-closed
-      check, and add the real-pandoc test that would have caught it."
-  - id: nested_print
-    title:
-      "Nested print: depth-aware openers, records, Contents, bookmarks, kickers, and
-      subtree `-S`"
-    size: medium
-    depends_on:
-      - record_anchor
-    description:
-      "nested_print: make album editions print the outline correctly at every depth.
-      Classify headings by class, never by level; give each group depth its own opener;
-      keep records identical at every depth (hairlines and row/full switching included);
-      indent Contents by depth; raise the bookmark depth; rewrite kickers as sibling
-      position plus inclusive count; make `-S` keep whole subtrees with ancestor
-      context. Add breadcrumbs to nested-choice chips, empty-group lines, and the record
-      edition kicker."
-  - id: described_print
-    title: "Described print: styled ledes, Contents abstracts and rule, and the Key"
-    size: medium
-    depends_on:
-      - nested_print
-    description:
-      "described_print: give group ledes their own quiet style, print the group field's
-      rule above Contents and each described section's abstract inside it (per
-      contents_abstracts), and add the Key, which defines every described chip a reader
-      will meet. Album and record editions only. Undescribed editions keep today's
-      projected bytes."
-  - id: track_editions
-    title:
-      "Track editions: `bob ref create <track>` prints the chapter from source records"
-    size: medium
-    depends_on:
-      - described_print
-    description:
-      "track_editions: route album track pages to a new Track edition kind built by the
-      album edition engine from the same pure planner `bob albums sync` uses. It gets a
-      TRACK masthead with the description as dek and the stored tally as meta, own
-      records first, then subtracks as nested sections. Add album-qualified names and
-      alias titles, teaching refusals, dry-run lines, docs, and help. The commit carries
-      `!` because the default name changes."
-  - id: print_acceptance
-    title: "Acceptance: real renders on a scratch vault, visual review, and hand-off"
-    size: small
-    depends_on:
-      - track_editions
-    description:
-      "print_acceptance: render album, track (parent, leaf, other field), and record
-      editions, flat and nested and described, on a scratch copy of the vault. Review
-      every page image, the bookmarks, and the budgets. Run the live-vault dry runs,
-      attach the page images as artifacts, apply the accepted memory decision, and hand
-      off."
+- id: record_anchor
+  title: 'Record editions print again: emit the record''s own destination'
+  size: small
+  depends_on: []
+  description: 'record_anchor: every `bob ref create <album>/<record>` refuses today
+    with `album edition lost 1 records (rec-…)`, because a record edition never prints
+    its `rec-*` anchor while the coverage check expects it. Emit the anchor, keep
+    the fail-closed check, and add the real-pandoc test that would have caught it.'
+- id: nested_print
+  title: 'Nested print: depth-aware openers, records, Contents, bookmarks, kickers,
+    and subtree `-S`'
+  size: medium
+  depends_on:
+  - record_anchor
+  description: 'nested_print: make album editions print the outline correctly at every
+    depth. Classify headings by class, never by level; give each group depth its own
+    opener; keep records identical at every depth (hairlines and row/full switching
+    included); indent Contents by depth; raise the bookmark depth; rewrite kickers
+    as sibling position plus inclusive count; make `-S` keep whole subtrees with ancestor
+    context. Add breadcrumbs to nested-choice chips, empty-group lines, and the record
+    edition kicker.'
+- id: described_print
+  title: 'Described print: styled ledes, Contents abstracts and rule, and the Key'
+  size: medium
+  depends_on:
+  - nested_print
+  description: 'described_print: give group ledes their own quiet style, print the
+    group field''s rule above Contents and each described section''s abstract inside
+    it (per contents_abstracts), and add the Key, which defines every described chip
+    a reader will meet. Album and record editions only. Undescribed editions keep
+    today''s projected bytes.'
+- id: track_editions
+  title: 'Track editions: `bob ref create <track>` prints the chapter from source
+    records'
+  size: medium
+  depends_on:
+  - described_print
+  description: 'track_editions: route album track pages to a new Track edition kind
+    built by the album edition engine from the same pure planner `bob albums sync`
+    uses. It gets a TRACK masthead with the description as dek and the stored tally
+    as meta, own records first, then subtracks as nested sections. Add album-qualified
+    names and alias titles, teaching refusals, dry-run lines, docs, and help. The
+    commit carries `!` because the default name changes.'
+- id: print_acceptance
+  title: 'Acceptance: real renders on a scratch vault, visual review, and hand-off'
+  size: small
+  depends_on:
+  - track_editions
+  description: 'print_acceptance: render album, track (parent, leaf, other field),
+    and record editions, flat and nested and described, on a scratch copy of the vault.
+    Review every page image, the bookmarks, and the budgets. Run the live-vault dry
+    runs, attach the page images as artifacts, apply the accepted memory decision,
+    and hand off.'
 proposed_by: bbugyi200.apollo.hu
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-05 18:29:32
 status: wip
+bead_id: bob-cli-up
 ---
 
-- **PROMPT:**
-  [prompts/202612/printed_outlines.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/printed_outlines.md)
+- **PROMPT:** [prompts/202612/printed_outlines.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/printed_outlines.md)
+- **BEAD:** [bob-cli-up](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-up/README.md)
 
 # Printed outlines: album, track, and record PDFs that read like the album
 
