@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "contents_abstracts",
+      "kind": "choice",
+      "ask": "How should an album, track, or record edition's Contents treat a described section?",
+      "why": "Paper has no hover, so the Contents becomes a reading map",
+      "choices": [
+        {
+          "key": "abstracts",
+          "label": "A muted one-line description under each title; about one line per section"
+        },
+        {
+          "key": "titles",
+          "label": "Titles only, as today; definitions print only at each section opener"
+        }
+      ],
+      "default": "abstracts",
+      "effective_default": "abstracts",
+      "requested_verified": false
+    },
+    {
+      "id": "decision_record",
+      "kind": "toggle",
+      "ask": "Record the printing architecture as a new `decisions:editions-print-from-sources` strand?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:editions-print-from-sources"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:editions-print-from-sources",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/editions-print-from-sources.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
