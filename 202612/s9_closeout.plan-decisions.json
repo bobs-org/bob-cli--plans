@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "burst_bar",
+      "kind": "choice",
+      "ask": "Should bob-cli-s9.19.3 close only when all four same-run control targets pass?",
+      "why": "It is the bar already set, and the non-lane gap has no proven non-coordinator cause",
+      "choices": [
+        {
+          "key": "matched_control",
+          "label": "All four targets must pass; s9 stays open until the non-lane Long Task gap is gone"
+        },
+        {
+          "key": "lane_free",
+          "label": "Lanes must cause no Long Tasks; attributed non-lane excess becomes tasks and s9 can close"
+        }
+      ],
+      "default": "matched_control",
+      "effective_default": "matched_control",
+      "requested_verified": false
+    }
+  ]
+}
