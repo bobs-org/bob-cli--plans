@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "idle_window",
+      "kind": "choice",
+      "ask": "Should the matched 5+5 use an idle window long enough for both builds to finish cold indexing inside it?",
+      "why": "Both builds then count the same index work; 70 s penalizes the faster build",
+      "choices": [
+        {
+          "key": "index_complete",
+          "label": "A 120 s window that both builds finish indexing in; all four targets still apply"
+        },
+        {
+          "key": "fixed_70s",
+          "label": "Faster indexing pulls the control's cut-off tail into the count; s9 likely stays blocked"
+        }
+      ],
+      "default": "index_complete",
+      "effective_default": "index_complete",
+      "requested_verified": false
+    }
+  ]
+}
