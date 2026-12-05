@@ -1,216 +1,195 @@
 ---
 tier: epic
-title: "Album subtracks: a choice outline whose tracks read as chapters"
-goal: "Any choice of a single-value Choices field can name another choice of the same
-  field as its `parent` (`key: {label, parent}`), recursively. Records keep their flat
-  key. `bob albums sync` writes each subtrack at
-  `<album>/tracks/<field>/<ancestors…>/<key>.md` and renders every parent track as a
-  chapter: its own records, then each subtrack as a section one heading level deeper.
-  `[n`/`]n` walk sibling subtracks and `↑` climbs one level. An invalid outline holds
-  only that field's tracks. The outline then reaches the record walk, the `[!records]`
-  index, PDF editions, capture completion, and every Obsidian card. The pilot nests
-  `sase_blog_zettel`'s abstraction sections under 🧱 What is SASE?.
+title: 'Album subtracks: a choice outline whose tracks read as chapters'
+goal: 'Any choice of a single-value Choices field can name another choice of the same
+  field as its `parent` (`key: {label, parent}`), recursively. Records keep their
+  flat key. `bob albums sync` writes each subtrack at `<album>/tracks/<field>/<ancestors…>/<key>.md`
+  and renders every parent track as a chapter: its own records, then each subtrack
+  as a section one heading level deeper. `[n`/`]n` walk sibling subtracks and `↑`
+  climbs one level. An invalid outline holds only that field''s tracks. The outline
+  then reaches the record walk, the `[!records]` index, PDF editions, capture completion,
+  and every Obsidian card. The pilot nests `sase_blog_zettel`''s abstraction sections
+  under 🧱 What is SASE?.
 
-  "
+  '
 decisions:
   slop_nesting:
-    ask:
-      Should the pilot also nest `slop` (🗑️ Defining "AI Slop") under `not_ready` (🛑
-      Why SASE is still NOT ready?)?
+    ask: Should the pilot also nest `slop` (🗑️ Defining "AI Slop") under `not_ready`
+      (🛑 Why SASE is still NOT ready?)?
     choices:
-      nest:
-        Ten parent lines; not_ready.md becomes a two-part chapter and slop.md moves into
-        not_ready/
+      nest: Ten parent lines; not_ready.md becomes a two-part chapter and slop.md
+        moves into not_ready/
       flat: Nine parent lines; slop stays a root track beside not_ready
     default: nest
-    why:
-      Three of the five research reports flagged it, and the slop zettels argue the
-      not-ready claim.
+    why: Three of the five research reports flagged it, and the slop zettels argue
+      the not-ready claim.
     answer: nest
   glossary_subtrack:
-    ask:
-      Add the `glossary:album-subtrack` strand your task asks for (Album Subtrack, aka
-      subtrack) in the pilot phase?
+    ask: Add the `glossary:album-subtrack` strand your task asks for (Album Subtrack,
+      aka subtrack) in the pilot phase?
     memory:
-      - glossary:album-subtrack
+    - glossary:album-subtrack
     default: false
     answer: true
   glossary_corrections:
-    ask:
-      Correct the Album Track, Track Card, and Record Note glossary strands for nesting
-      and outline order?
+    ask: Correct the Album Track, Track Card, and Record Note glossary strands for
+      nesting and outline order?
     memory:
-      - glossary:album-track
-      - glossary:track-card
-      - glossary:record-note
-    corrects: "`[n` / `]n` step between choices of the same field"
+    - glossary:album-track
+    - glossary:track-card
+    - glossary:record-note
+    corrects: '`[n` / `]n` step between choices of the same field'
     default: true
     answer: true
   decision_record:
-    ask:
-      Record the subtrack architecture as a new
-      `decisions:album-subtracks-nest-by-choice-parent` strand?
+    ask: Record the subtrack architecture as a new `decisions:album-subtracks-nest-by-choice-parent`
+      strand?
     memory:
-      - decisions:album-subtracks-nest-by-choice-parent
+    - decisions:album-subtracks-nest-by-choice-parent
     default: false
     answer: true
 phases:
-  - id: choice_outline
-    title:
-      "Choice outline: parse `{label, parent}`, derive one canonical tree, hold bad
-      outlines"
-    size: medium
-    depends_on: []
-    description:
-      "choice_outline: in bob-cli, accept the mapping-form choice `key: {label, parent}`
-      in the shared schema parser, add the `ChoiceOutline` helper (iterative pre-order
-      DFS, ancestors, depth, children, every invalid case), emit
-      `album_choice_parent_invalid` and hold that field's tracks without deleting
-      anything, extend track-key path safety, keep flat fingerprints byte-stable, and
-      expose `parent` in schema JSON."
-  - id: outline_updates
-    title: "Outline-safe `bob albums update`: preserve, refuse, and reparent"
-    size: medium
-    depends_on:
-      - choice_outline
-    description:
-      "outline_updates: make every `bob albums update` choice op and the span writer
-      carry mapping-form choices intact (today `choice.add` and `choice.move` silently
-      drop them). Refuse removing a choice that has children, and refuse turning an
-      outlined field into a list. Add `parent` to `choice.add` and `choice.set`, with
-      cycle and descendant exclusion and compaction back to the string form. Return a
-      dry-run `tracks` consequence that names the moved and rewritten pages."
-  - id: subtrack_pages
-    title: "Subtrack pages: nested paths, sibling rings, inclusive membership, JSON"
-    size: medium
-    depends_on:
-      - choice_outline
-    description:
-      "subtrack_pages: write each subtrack at
-      `<album>/tracks/<field>/<ancestors…>/<key>.md` with a parent-track `parent:`,
-      `track_parent:`, and an ancestor alias. Give each page a sibling-ring walk line
-      whose `↑` names the parent. Make membership and counts inclusive while keeping a
-      direct count. Move reparented pages in the same transaction (directories they
-      empty are pruned). Add the additive `tracks` JSON fields and the
-      `album_subtracks_v1` capability. Prove flat albums are byte-identical."
-  - id: chapter_pages
-    title: "Chapter pages: a parent track reads its whole subtree"
-    size: medium
-    depends_on:
-      - subtrack_pages
-    description:
-      "chapter_pages: render every parent track as a chapter. Its own records come
-      first, then each subtrack as a `↓ <Field>` section with its records one heading
-      level deeper, recursively, clamped at H6, and assembled from source records only.
-      Write the parent callout tally and membership sentence, the empty-section stubs,
-      and the all-empty teaching state. Pin the order and render invariants, document
-      Album subtracks in `docs/records.md`, and measure the sync budget."
-  - id: outline_order
-    title: "Outline order: record walk and `[!records]` index follow the tree"
-    size: medium
-    depends_on:
-      - choice_outline
-    description:
-      "outline_order: make `walk_by` group records in outline pre-order, and make
-      `index_group_by` render a nested `[!records]` index (inclusive heading counts, own
-      records before child groups, empty subtrees omitted). Held outlines fall back to
-      today's flat declared order. Track members and `bob records show` group stops
-      follow the new order."
-  - id: edition_chapters
-    title: "Edition chapters: album PDFs nest outline groups"
-    size: small
-    depends_on:
-      - outline_order
-    description:
-      "edition_chapters: album and record PDF editions follow the nested index tree.
-      Each outline group becomes a heading one level deeper than its parent group, with
-      nested bookmarks and unique anchors, and flat albums render byte-identical
-      editions."
-  - id: capture_breadcrumbs
-    title: "Capture breadcrumbs: record-value completions show where a choice lives"
-    size: small
-    depends_on:
-      - choice_outline
-    description:
-      "capture_breadcrumbs: in bob-cli, order Choices record-value completions in
-      outline pre-order and add an additive `detail` such as `in 🧱 What is SASE?` for
-      nested choices, benched against the capture latency budget. In bob-mac-capture,
-      render that detail as the row's secondary text. Capture grammar is unchanged."
-  - id: card_paths
-    title: "Plugin paths: every track parser, ring, and heading reader learns nesting"
-    size: medium
-    depends_on:
-      - subtrack_pages
-    description:
-      "card_paths: in bob-plugins, generalize the 4-segment track path parsers to any
-      depth (card model, header region, album data, nav groups, link guard, schema
-      fallback). Make `track_parent` a managed key and accept a parent-track `↑` hub.
-      Build rings from siblings, normalize mapping-form choices wherever plugins read
-      album YAML, and classify track-page headings by meta-link target (record vs
-      section) in the Records cabinet, open-track-record, body styling, and Record Card
-      anchors."
-  - id: card_outline
-    title:
-      "Track Card outline: crumbs, chapter contents, choice tree, real-Obsidian e2e"
-    size: medium
-    depends_on:
-      - card_paths
-      - chapter_pages
-    description:
-      "card_outline: make the Track Card show the outline. Add clickable ancestor crumbs
-      in the kicker, a sub-tab offset on the divider tile, the `here · in subtracks`
-      dek, and a Records cabinet that nests sections. Add a Tracks cabinet choice tree
-      with branch disclosure, a rail whose `↑` is the parent track, and quiet section
-      styling in the body. Add a nested fixture to the real-Obsidian track e2e (light
-      and dark, zero vault mutation)."
-  - id: index_card_outline
-    title: "Album Card outline: nested `[!records]` groups fold and link at every level"
-    size: small
-    depends_on:
-      - card_outline
-      - outline_order
-    description:
-      "index_card_outline: teach the Album Card `[!records]` recognizer and the Records
-      cabinet to parse nested outline group rows at any indent. Every group level folds
-      and wears the hover `↗` to its (sub)track, found by its label path, not by label
-      alone."
-  - id: choice_pickers
-    title:
-      "Choice pickers: Record Card breadcrumb and tree picker, Schema Card parent picker"
-    size: medium
-    depends_on:
-      - index_card_outline
-      - outline_updates
-    description:
-      "choice_pickers: give Record Card choice chips the breadcrumb and the nested track
-      link, and give the `=` choice picker an indented pre-order tree. The Schema Card
-      shows choices nested and adds a Parent picker (self and descendants excluded) with
-      a bob-previewed reparent confirmation that names the old and new breadcrumb and
-      the pages moved and rewritten."
-  - id: pilot
-    title: "Pilot: nest the SASE blog's abstraction sections, accept, and record memory"
-    size: small
-    depends_on:
-      - chapter_pages
-      - outline_updates
-      - edition_chapters
-      - capture_breadcrumbs
-      - choice_pickers
-    description:
-      "pilot: after every host reports `album_subtracks_v1`, nest the SASE blog's
-      abstraction sections under `what` through `bob albums update`, sync once, read the
-      chapter, and check index, walk, cards, PDF dry run, and budgets on the live vault.
-      Then apply the accepted memory decisions."
+- id: choice_outline
+  title: 'Choice outline: parse `{label, parent}`, derive one canonical tree, hold
+    bad outlines'
+  size: medium
+  depends_on: []
+  description: 'choice_outline: in bob-cli, accept the mapping-form choice `key: {label,
+    parent}` in the shared schema parser, add the `ChoiceOutline` helper (iterative
+    pre-order DFS, ancestors, depth, children, every invalid case), emit `album_choice_parent_invalid`
+    and hold that field''s tracks without deleting anything, extend track-key path
+    safety, keep flat fingerprints byte-stable, and expose `parent` in schema JSON.'
+- id: outline_updates
+  title: 'Outline-safe `bob albums update`: preserve, refuse, and reparent'
+  size: medium
+  depends_on:
+  - choice_outline
+  description: 'outline_updates: make every `bob albums update` choice op and the
+    span writer carry mapping-form choices intact (today `choice.add` and `choice.move`
+    silently drop them). Refuse removing a choice that has children, and refuse turning
+    an outlined field into a list. Add `parent` to `choice.add` and `choice.set`,
+    with cycle and descendant exclusion and compaction back to the string form. Return
+    a dry-run `tracks` consequence that names the moved and rewritten pages.'
+- id: subtrack_pages
+  title: 'Subtrack pages: nested paths, sibling rings, inclusive membership, JSON'
+  size: medium
+  depends_on:
+  - choice_outline
+  description: 'subtrack_pages: write each subtrack at `<album>/tracks/<field>/<ancestors…>/<key>.md`
+    with a parent-track `parent:`, `track_parent:`, and an ancestor alias. Give each
+    page a sibling-ring walk line whose `↑` names the parent. Make membership and
+    counts inclusive while keeping a direct count. Move reparented pages in the same
+    transaction (directories they empty are pruned). Add the additive `tracks` JSON
+    fields and the `album_subtracks_v1` capability. Prove flat albums are byte-identical.'
+- id: chapter_pages
+  title: 'Chapter pages: a parent track reads its whole subtree'
+  size: medium
+  depends_on:
+  - subtrack_pages
+  description: 'chapter_pages: render every parent track as a chapter. Its own records
+    come first, then each subtrack as a `↓ <Field>` section with its records one heading
+    level deeper, recursively, clamped at H6, and assembled from source records only.
+    Write the parent callout tally and membership sentence, the empty-section stubs,
+    and the all-empty teaching state. Pin the order and render invariants, document
+    Album subtracks in `docs/records.md`, and measure the sync budget.'
+- id: outline_order
+  title: 'Outline order: record walk and `[!records]` index follow the tree'
+  size: medium
+  depends_on:
+  - choice_outline
+  description: 'outline_order: make `walk_by` group records in outline pre-order,
+    and make `index_group_by` render a nested `[!records]` index (inclusive heading
+    counts, own records before child groups, empty subtrees omitted). Held outlines
+    fall back to today''s flat declared order. Track members and `bob records show`
+    group stops follow the new order.'
+- id: edition_chapters
+  title: 'Edition chapters: album PDFs nest outline groups'
+  size: small
+  depends_on:
+  - outline_order
+  description: 'edition_chapters: album and record PDF editions follow the nested
+    index tree. Each outline group becomes a heading one level deeper than its parent
+    group, with nested bookmarks and unique anchors, and flat albums render byte-identical
+    editions.'
+- id: capture_breadcrumbs
+  title: 'Capture breadcrumbs: record-value completions show where a choice lives'
+  size: small
+  depends_on:
+  - choice_outline
+  description: 'capture_breadcrumbs: in bob-cli, order Choices record-value completions
+    in outline pre-order and add an additive `detail` such as `in 🧱 What is SASE?`
+    for nested choices, benched against the capture latency budget. In bob-mac-capture,
+    render that detail as the row''s secondary text. Capture grammar is unchanged.'
+- id: card_paths
+  title: 'Plugin paths: every track parser, ring, and heading reader learns nesting'
+  size: medium
+  depends_on:
+  - subtrack_pages
+  description: 'card_paths: in bob-plugins, generalize the 4-segment track path parsers
+    to any depth (card model, header region, album data, nav groups, link guard, schema
+    fallback). Make `track_parent` a managed key and accept a parent-track `↑` hub.
+    Build rings from siblings, normalize mapping-form choices wherever plugins read
+    album YAML, and classify track-page headings by meta-link target (record vs section)
+    in the Records cabinet, open-track-record, body styling, and Record Card anchors.'
+- id: card_outline
+  title: 'Track Card outline: crumbs, chapter contents, choice tree, real-Obsidian
+    e2e'
+  size: medium
+  depends_on:
+  - card_paths
+  - chapter_pages
+  description: 'card_outline: make the Track Card show the outline. Add clickable
+    ancestor crumbs in the kicker, a sub-tab offset on the divider tile, the `here
+    · in subtracks` dek, and a Records cabinet that nests sections. Add a Tracks cabinet
+    choice tree with branch disclosure, a rail whose `↑` is the parent track, and
+    quiet section styling in the body. Add a nested fixture to the real-Obsidian track
+    e2e (light and dark, zero vault mutation).'
+- id: index_card_outline
+  title: 'Album Card outline: nested `[!records]` groups fold and link at every level'
+  size: small
+  depends_on:
+  - card_outline
+  - outline_order
+  description: 'index_card_outline: teach the Album Card `[!records]` recognizer and
+    the Records cabinet to parse nested outline group rows at any indent. Every group
+    level folds and wears the hover `↗` to its (sub)track, found by its label path,
+    not by label alone.'
+- id: choice_pickers
+  title: 'Choice pickers: Record Card breadcrumb and tree picker, Schema Card parent
+    picker'
+  size: medium
+  depends_on:
+  - index_card_outline
+  - outline_updates
+  description: 'choice_pickers: give Record Card choice chips the breadcrumb and the
+    nested track link, and give the `=` choice picker an indented pre-order tree.
+    The Schema Card shows choices nested and adds a Parent picker (self and descendants
+    excluded) with a bob-previewed reparent confirmation that names the old and new
+    breadcrumb and the pages moved and rewritten.'
+- id: pilot
+  title: 'Pilot: nest the SASE blog''s abstraction sections, accept, and record memory'
+  size: small
+  depends_on:
+  - chapter_pages
+  - outline_updates
+  - edition_chapters
+  - capture_breadcrumbs
+  - choice_pickers
+  description: 'pilot: after every host reports `album_subtracks_v1`, nest the SASE
+    blog''s abstraction sections under `what` through `bob albums update`, sync once,
+    read the chapter, and check index, walk, cards, PDF dry run, and budgets on the
+    live vault. Then apply the accepted memory decisions.'
 proposed_by: bbugyi200.apollo.research.7r.final.w0
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-05 07:53:51
 status: wip
+bead_id: bob-cli-uj
 ---
 
-- **PROMPT:**
-  [prompts/202612/album_subtracks.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/album_subtracks.md)
+- **PROMPT:** [prompts/202612/album_subtracks.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/album_subtracks.md)
+- **BEAD:** [bob-cli-uj](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-uj/README.md)
 
 # Album subtracks: a choice outline whose tracks read as chapters
 
