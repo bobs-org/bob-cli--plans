@@ -1,14 +1,12 @@
 ---
 tier: tale
 size: small
-title:
-  "Land bob-cli-uj: parent chapter Track Cards absorb their header, nested real-Obsidian
-  acceptance passes, close the epic"
-goal:
-  Every parent chapter Track Card (populated, all-in-subtracks, and all-empty) absorbs
-  its bob-written walk line and `[!track]` callout. The nested real-Obsidian Track Card
-  acceptance passes in light and dark on athena. Epic bob-cli-uj is then closed and its
-  plan marked done.
+title: 'Land bob-cli-uj: parent chapter Track Cards absorb their header, nested real-Obsidian
+  acceptance passes, close the epic'
+goal: Every parent chapter Track Card (populated, all-in-subtracks, and all-empty)
+  absorbs its bob-written walk line and `[!track]` callout. The nested real-Obsidian
+  Track Card acceptance passes in light and dark on athena. Epic bob-cli-uj is then
+  closed and its plan marked done.
 proposed_by: bbugyi200.apollo.bob-cli-uj.land
 proposed_with: claude/opus
 bead: bob-cli-uj
@@ -19,11 +17,6 @@ status: done
   [202612/album_subtracks.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/album_subtracks.md)
 - **BEAD:**
   [bob-cli-uj](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-uj/README.md)
-- **AGENTS:**
-  - [bbugyi200.apollo.bob-cli-uj.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-uj.land.md)
-- **COMMITS:**
-  - [e687ed8](https://github.com/bobs-org/bob-plugins/commit/e687ed8d547e841a496bdc4bf58f8b18269fd764)
-    — fix(track-card): recognize nested parent chapter headers
 
 # Land bob-cli-uj: parent chapter Track Cards absorb their stored header
 
