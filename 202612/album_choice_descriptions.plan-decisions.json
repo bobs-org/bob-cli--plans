@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "tv_watched",
+      "kind": "choice",
+      "ask": "How should TV \u2705 Watched be defined in the backfilled copy?",
+      "why": "Matches how we actually stop shows; Dropped already covers abandoning one",
+      "choices": [
+        {
+          "key": "run",
+          "label": "The run we set out to watch is done (one season counts); Watching means partway"
+        },
+        {
+          "key": "series",
+          "label": "Every season released so far is done; a caught-up show waiting on more stays Watching"
+        }
+      ],
+      "default": "run",
+      "effective_default": "run",
+      "requested_verified": false
+    },
+    {
+      "id": "decision_record",
+      "kind": "toggle",
+      "ask": "Record the contract as a new decisions:album-choices-carry-descriptions strand?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:album-choices-carry-descriptions"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:album-choices-carry-descriptions",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/album-choices-carry-descriptions.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "glossary_strands",
+      "kind": "toggle",
+      "ask": "Teach glossary:album-note and glossary:track-card about choice descriptions?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "glossary:album-note",
+          "glossary:track-card"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "glossary:album-note",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Album Note",
+            "Capture",
+            "Notebook",
+            "Task Type",
+            "Root Parent",
+            "Record Note",
+            "Project Note",
+            "Pomodoro",
+            "Keep Streak",
+            "Note Bullet",
+            "Area Note",
+            "Task Link",
+            "Task Drawer",
+            "Task Requirement",
+            "Task Relation",
+            "Task Freshness",
+            "Copy Chip",
+            "Task Successor",
+            "Snoozed Task",
+            "Walker Footer",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro",
+            "Event Task"
+          ]
+        },
+        {
+          "selector": "glossary:track-card",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Track Card",
+            "Album Track",
+            "Cabinet",
+            "Capture",
+            "Album Card",
+            "Record Note",
+            "Pomodoro",
+            "Copy Chip",
+            "Notebook",
+            "Prose Card",
+            "Root Card",
+            "Task Type",
+            "Project Note",
+            "Album Note",
+            "Task Link",
+            "Keep Streak",
+            "Note Bullet",
+            "Area Note",
+            "Root Parent",
+            "Prose Note",
+            "Period Note",
+            "Task Relation",
+            "Task Drawer",
+            "Task Requirement",
+            "Intention",
+            "Task Freshness",
+            "Task Successor",
+            "Snoozed Task",
+            "Walker Footer",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro",
+            "Event Task"
+          ]
+        }
+      ]
+    }
+  ]
+}
