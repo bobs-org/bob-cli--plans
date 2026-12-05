@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "slop_nesting",
+      "kind": "choice",
+      "ask": "Should the pilot also nest `slop` (\ud83d\uddd1\ufe0f Defining \"AI Slop\") under `not_ready` (\ud83d\uded1 Why SASE is still NOT ready?)?",
+      "why": "Three of the five research reports flagged it, and the slop zettels argue the not-ready claim.",
+      "choices": [
+        {
+          "key": "nest",
+          "label": "Ten parent lines; not_ready.md becomes a two-part chapter and slop.md moves into not_ready/"
+        },
+        {
+          "key": "flat",
+          "label": "Nine parent lines; slop stays a root track beside not_ready"
+        }
+      ],
+      "default": "nest",
+      "effective_default": "nest",
+      "requested_verified": false
+    },
+    {
+      "id": "glossary_subtrack",
+      "kind": "toggle",
+      "ask": "Add the `glossary:album-subtrack` strand your task asks for (Album Subtrack, aka subtrack) in the pilot phase?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "glossary:album-subtrack"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "glossary:album-subtrack",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/glossary/album-subtrack.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "glossary_corrections",
+      "kind": "toggle",
+      "ask": "Correct the Album Track, Track Card, and Record Note glossary strands for nesting and outline order?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:album-track",
+          "glossary:track-card",
+          "glossary:record-note"
+        ]
+      },
+      "corrects": "`[n` / `]n` step between choices of the same field",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:album-track",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Album Track",
+            "Capture",
+            "Record Note",
+            "Pomodoro",
+            "Project Note",
+            "Notebook",
+            "Task Link",
+            "Task Type",
+            "Keep Streak",
+            "Note Bullet",
+            "Area Note",
+            "Root Parent",
+            "Task Relation",
+            "Task Drawer",
+            "Task Requirement",
+            "Task Freshness",
+            "Task Successor",
+            "Copy Chip",
+            "Snoozed Task",
+            "Walker Footer",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro",
+            "Event Task"
+          ]
+        },
+        {
+          "selector": "glossary:track-card",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Track Card",
+            "Album Track",
+            "Cabinet",
+            "Capture",
+            "Album Card",
+            "Record Note",
+            "Pomodoro",
+            "Copy Chip",
+            "Notebook",
+            "Prose Card",
+            "Root Card",
+            "Task Type",
+            "Project Note",
+            "Album Note",
+            "Task Link",
+            "Keep Streak",
+            "Note Bullet",
+            "Area Note",
+            "Root Parent",
+            "Prose Note",
+            "Period Note",
+            "Task Relation",
+            "Task Drawer",
+            "Task Requirement",
+            "Intention",
+            "Task Freshness",
+            "Task Successor",
+            "Snoozed Task",
+            "Walker Footer",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro",
+            "Event Task"
+          ]
+        },
+        {
+          "selector": "glossary:record-note",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Record Note",
+            "Capture",
+            "Notebook",
+            "Project Note",
+            "Pomodoro",
+            "Keep Streak",
+            "Note Bullet",
+            "Task Type",
+            "Area Note",
+            "Root Parent",
+            "Task Link",
+            "Task Drawer",
+            "Task Requirement",
+            "Task Relation",
+            "Task Freshness",
+            "Copy Chip",
+            "Task Successor",
+            "Snoozed Task",
+            "Walker Footer",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro",
+            "Event Task"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision_record",
+      "kind": "toggle",
+      "ask": "Record the subtrack architecture as a new `decisions:album-subtracks-nest-by-choice-parent` strand?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:album-subtracks-nest-by-choice-parent"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:album-subtracks-nest-by-choice-parent",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/album-subtracks-nest-by-choice-parent.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
