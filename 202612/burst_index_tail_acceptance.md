@@ -1,69 +1,64 @@
 ---
 tier: epic
-title:
-  Measure the cold-index tail fairly, restore cold-index coalescing, and pass burst
-  acceptance
-goal: "bob-ledger-tools's burst coordinator coalesces cold-index work again; a matched
-  5+5 lane-traced background profile in a window that both builds finish indexing inside
-  passes all four burst_bar targets; bob-cli-s9.19.3.1 and bob-cli-s9.19.3 are closed so
-  the land agent can close bob-cli-s9.19.7.3.
+title: Measure the cold-index tail fairly, restore cold-index coalescing, and pass
+  burst acceptance
+goal: 'bob-ledger-tools''s burst coordinator coalesces cold-index work again; a matched
+  5+5 lane-traced background profile in a window that both builds finish indexing
+  inside passes all four burst_bar targets; bob-cli-s9.19.3.1 and bob-cli-s9.19.3
+  are closed so the land agent can close bob-cli-s9.19.7.3.
 
-  "
+  '
 parent_bead: bob-cli-s9.19.7.3
 decisions:
   idle_window:
-    ask:
-      Should the matched 5+5 use an idle window long enough for both builds to finish
-      cold indexing inside it?
+    ask: Should the matched 5+5 use an idle window long enough for both builds to
+      finish cold indexing inside it?
     choices:
-      index_complete:
-        A 120 s window that both builds finish indexing in; all four targets still apply
-      fixed_70s:
-        Faster indexing pulls the control's cut-off tail into the count; s9 likely stays
-        blocked
+      index_complete: A 120 s window that both builds finish indexing in; all four
+        targets still apply
+      fixed_70s: Faster indexing pulls the control's cut-off tail into the count;
+        s9 likely stays blocked
     default: index_complete
     why: Both builds then count the same index work; 70 s penalizes the faster build
     answer: index_complete
 phases:
-  - id: index-tail
-    title: Record cold-index milestones and test the truncated-tail reading at 120 s
-    depends_on: []
-    size: medium
-    description:
-      "index-tail: in bob-plugins, add idle-relative index milestones, a pre/post-index
-      Long Task split, and a matched --idle-ms option to the background profiler with
-      tests and docs, then run 2+2 paired diagnostics at 120 s for current master and an
-      activation-on variant against a coordinator-off control."
-  - id: cold-index-coalescing
-    title: Let cold indexing start bursts again and fix any coordinator-caused excess
-    depends_on:
-      - index-tail
-    size: medium
-    description:
-      "cold-index-coalescing: in bob-plugins bob-ledger-tools, revert the
-      activationAllowed gating (or apply the fixed_70s fix), fix every surviving
-      coordinator-caused bucket excess with tests, keep relation-index reads exact,
-      deploy, and post a passing 2+2 paired diagnostic at the decided window."
-  - id: matched-closeout
-    title:
-      Run the matched 5+5 and gesture check, register reports, and close the burst beads
-    depends_on:
-      - cold-index-coalescing
-    size: medium
-    description:
-      "matched-closeout: in bob-plugins, run the matched 5+5 lane-traced background
-      profile at the decided window plus the gesture re-check, register sanitized
-      reports on bob-cli-s9.19.3, and close bob-cli-s9.19.3.1 and bob-cli-s9.19.3 only
-      when all four burst_bar targets pass."
+- id: index-tail
+  title: Record cold-index milestones and test the truncated-tail reading at 120 s
+  depends_on: []
+  size: medium
+  description: 'index-tail: in bob-plugins, add idle-relative index milestones, a
+    pre/post-index Long Task split, and a matched --idle-ms option to the background
+    profiler with tests and docs, then run 2+2 paired diagnostics at 120 s for current
+    master and an activation-on variant against a coordinator-off control.'
+- id: cold-index-coalescing
+  title: Let cold indexing start bursts again and fix any coordinator-caused excess
+  depends_on:
+  - index-tail
+  size: medium
+  description: 'cold-index-coalescing: in bob-plugins bob-ledger-tools, revert the
+    activationAllowed gating (or apply the fixed_70s fix), fix every surviving coordinator-caused
+    bucket excess with tests, keep relation-index reads exact, deploy, and post a
+    passing 2+2 paired diagnostic at the decided window.'
+- id: matched-closeout
+  title: Run the matched 5+5 and gesture check, register reports, and close the burst
+    beads
+  depends_on:
+  - cold-index-coalescing
+  size: medium
+  description: 'matched-closeout: in bob-plugins, run the matched 5+5 lane-traced
+    background profile at the decided window plus the gesture re-check, register sanitized
+    reports on bob-cli-s9.19.3, and close bob-cli-s9.19.3.1 and bob-cli-s9.19.3 only
+    when all four burst_bar targets pass.'
 proposed_by: bbugyi200.athena.bob-cli-s9.19.7.3
 proposed_with: claude/opus
 decided_by: auto
 create_time: 2026-12-05 12:22:13
 status: wip
+bead_id: bob-cli-s9.19.7.3.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/burst_index_tail_acceptance.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/burst_index_tail_acceptance.md)
+- **PROMPT:** [prompts/202612/burst_index_tail_acceptance.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/burst_index_tail_acceptance.md)
+- **BEAD:** [bob-cli-s9.19.7.3.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s9/bob-cli-s9.19.7.3.1.md)
 
 # Plan: Measure the cold-index tail fairly, restore cold-index coalescing, and pass burst acceptance
 
