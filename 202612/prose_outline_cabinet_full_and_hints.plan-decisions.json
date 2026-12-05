@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "finding_hints",
+      "kind": "toggle",
+      "ask": "Should Findings rows with a line become Ctrl+L link-hint targets too?",
+      "why": "Findings share the Outline cabinet and its jump, so one rule covers the whole cabinet",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "memory_prose_card_glossary",
+      "kind": "toggle",
+      "ask": "Should the glossary:prose-card strand drop its \"bounded outline\" claim?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:prose-card"
+        ]
+      },
+      "corrects": "`--` or a `to write` chip opens a bounded outline whose rows jump to",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:prose-card",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Prose Card",
+            "Copy Chip",
+            "Prose Note",
+            "Cabinet",
+            "Task Type",
+            "Notebook",
+            "Album Track",
+            "Root Card",
+            "Album Card",
+            "Pomodoro",
+            "Task Link",
+            "Keep Streak",
+            "Note Bullet",
+            "Area Note",
+            "Project Note",
+            "Root Parent",
+            "Capture",
+            "Record Note",
+            "Period Note",
+            "Album Note",
+            "Task Relation",
+            "Task Drawer",
+            "Task Requirement",
+            "Intention",
+            "Task Freshness",
+            "Task Successor",
+            "Snoozed Task",
+            "Walker Footer",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro",
+            "Event Task"
+          ]
+        }
+      ]
+    }
+  ]
+}
