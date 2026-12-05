@@ -1,92 +1,86 @@
 ---
 tier: epic
 title: Finish the MacBook latency landing and close bob-cli-s9
-goal: "The burst coordinator's freshness lanes stop producing idle Long Tasks and its
-  matched background profile meets the chosen bar, the Track Card, Root Card, shared
-  property-card host, and Branches cabinet stop refreshing on unrelated vault writes,
-  the editor CPU gate passes on athena and apollo and measures the Gaps-section painter,
-  and bob-cli-s9.19.3, bob-cli-s9.19.3.1, bob-cli-s9.19.4, and bob-cli-s9.19.5 are
-  closed so the landing chain can close bob-cli-s9.19 and bob-cli-s9.
+goal: 'The burst coordinator''s freshness lanes stop producing idle Long Tasks and
+  its matched background profile meets the chosen bar, the Track Card, Root Card,
+  shared property-card host, and Branches cabinet stop refreshing on unrelated vault
+  writes, the editor CPU gate passes on athena and apollo and measures the Gaps-section
+  painter, and bob-cli-s9.19.3, bob-cli-s9.19.3.1, bob-cli-s9.19.4, and bob-cli-s9.19.5
+  are closed so the landing chain can close bob-cli-s9.19 and bob-cli-s9.
 
-  "
+  '
 parent_bead: bob-cli-s9.19
 decisions:
   burst_bar:
-    ask: Should bob-cli-s9.19.3 close only when all four same-run control targets pass?
+    ask: Should bob-cli-s9.19.3 close only when all four same-run control targets
+      pass?
     choices:
-      matched_control:
-        All four targets must pass; s9 stays open until the non-lane Long Task gap is
-        gone
-      lane_free:
-        Lanes must cause no Long Tasks; attributed non-lane excess becomes tasks and s9
-        can close
+      matched_control: All four targets must pass; s9 stays open until the non-lane
+        Long Task gap is gone
+      lane_free: Lanes must cause no Long Tasks; attributed non-lane excess becomes
+        tasks and s9 can close
     default: matched_control
-    why:
-      It is the bar already set, and the non-lane gap has no proven non-coordinator
+    why: It is the bar already set, and the non-lane gap has no proven non-coordinator
       cause
     answer: matched_control
 phases:
-  - id: lane-attribution
-    title:
-      Attribute every idle Long Task to a sanitized subsystem bucket in the profiler
-    depends_on: []
-    size: medium
-    description:
-      "lane-attribution: in bob-plugins, extend the Obsidian profiler's --lane-trace so
-      each idle-window Long Task gets a sanitized owner/function bucket from the CPU
-      samples inside its interval, and matched repeat comparisons report per-bucket
-      counts for both builds, with alignment and sanitization tests."
-  - id: freshness-slicing
-    title: Bound the freshness memo build so background lanes never run a long task
-    depends_on:
-      - lane-attribution
-    size: medium
-    description:
-      "freshness-slicing: in bob-plugins bob-ledger-tools, make the freshness-status-bar
-      and freshness-marks lanes build the freshness memo in bounded, lane-traced slices
-      with generation validation and atomic publication, keep synchronous
-      freshnessEnsureMemo callers exact, add parity and cancellation tests, and deploy."
-  - id: burst-acceptance
-    title: Remove the coordinator-caused Long Task excess and close bob-cli-s9.19.3
-    depends_on:
-      - freshness-slicing
-    size: medium
-    description:
-      "burst-acceptance: in bob-plugins, use paired attributed diagnostics to find and
-      fix the remaining coordinator-caused idle Long Tasks, run the matched 5+5
-      lane-traced background profile and gesture check, register sanitized reports, then
-      close bob-cli-s9.19.3.1 and bob-cli-s9.19.3 under the burst_bar decision."
-  - id: card-refresh
-    title:
-      Route card-host and Branches refreshes through relevance filters and burst lanes
-    depends_on:
-      - burst-acceptance
-    size: medium
-    description:
-      "card-refresh: in bob-plugins bob-ledger-tools, carry out bob-cli-s9.19.4: filter
-      the Track Card, Root Card, and Branches cabinet listeners to relevant paths, drop
-      unfiltered resolved listeners, schedule the shared property-card host and cabinet
-      rebuilds through burst lanes, test, deploy, measure, and close bob-cli-s9.19.4."
-  - id: editor-gate
-    title: Recalibrate the editor CPU gate and bring the Gaps-section painter under it
-    depends_on:
-      - card-refresh
-    size: medium
-    description:
-      "editor-gate: in bob-plugins, carry out bob-cli-s9.19.5: recalibrate the expanded
-      editor CPU ceilings over athena and apollo runs, measure and memoize the
-      Gaps-section painter, fail the gate on unmeasured registered editor extensions,
-      deploy, and close bob-cli-s9.19.5."
+- id: lane-attribution
+  title: Attribute every idle Long Task to a sanitized subsystem bucket in the profiler
+  depends_on: []
+  size: medium
+  description: 'lane-attribution: in bob-plugins, extend the Obsidian profiler''s
+    --lane-trace so each idle-window Long Task gets a sanitized owner/function bucket
+    from the CPU samples inside its interval, and matched repeat comparisons report
+    per-bucket counts for both builds, with alignment and sanitization tests.'
+- id: freshness-slicing
+  title: Bound the freshness memo build so background lanes never run a long task
+  depends_on:
+  - lane-attribution
+  size: medium
+  description: 'freshness-slicing: in bob-plugins bob-ledger-tools, make the freshness-status-bar
+    and freshness-marks lanes build the freshness memo in bounded, lane-traced slices
+    with generation validation and atomic publication, keep synchronous freshnessEnsureMemo
+    callers exact, add parity and cancellation tests, and deploy.'
+- id: burst-acceptance
+  title: Remove the coordinator-caused Long Task excess and close bob-cli-s9.19.3
+  depends_on:
+  - freshness-slicing
+  size: medium
+  description: 'burst-acceptance: in bob-plugins, use paired attributed diagnostics
+    to find and fix the remaining coordinator-caused idle Long Tasks, run the matched
+    5+5 lane-traced background profile and gesture check, register sanitized reports,
+    then close bob-cli-s9.19.3.1 and bob-cli-s9.19.3 under the burst_bar decision.'
+- id: card-refresh
+  title: Route card-host and Branches refreshes through relevance filters and burst
+    lanes
+  depends_on:
+  - burst-acceptance
+  size: medium
+  description: 'card-refresh: in bob-plugins bob-ledger-tools, carry out bob-cli-s9.19.4:
+    filter the Track Card, Root Card, and Branches cabinet listeners to relevant paths,
+    drop unfiltered resolved listeners, schedule the shared property-card host and
+    cabinet rebuilds through burst lanes, test, deploy, measure, and close bob-cli-s9.19.4.'
+- id: editor-gate
+  title: Recalibrate the editor CPU gate and bring the Gaps-section painter under
+    it
+  depends_on:
+  - card-refresh
+  size: medium
+  description: 'editor-gate: in bob-plugins, carry out bob-cli-s9.19.5: recalibrate
+    the expanded editor CPU ceilings over athena and apollo runs, measure and memoize
+    the Gaps-section painter, fail the gate on unmeasured registered editor extensions,
+    deploy, and close bob-cli-s9.19.5.'
 proposed_by: bbugyi200.athena.1k4
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-05 06:25:28
 status: wip
+bead_id: bob-cli-s9.19.7
 ---
 
-- **PROMPT:**
-  [prompts/202612/s9_closeout.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/s9_closeout.md)
+- **PROMPT:** [prompts/202612/s9_closeout.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/s9_closeout.md)
+- **BEAD:** [bob-cli-s9.19.7](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s9/bob-cli-s9.19.7.md)
 
 # Plan: Finish the MacBook latency landing and close bob-cli-s9
 
