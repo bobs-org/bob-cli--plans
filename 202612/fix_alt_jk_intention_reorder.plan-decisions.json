@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "property_editor",
+      "kind": "choice",
+      "ask": "Should the Property Editor's identical Alt+J/K move keys get the same macOS fix in this change?",
+      "why": "Same root cause, same plugin, same one-line fix; Bryan would hit it next",
+      "choices": [
+        {
+          "key": "fix",
+          "label": "Also fix Property Editor Alt+J/K source moves; one more resolver line pair and two test asserts"
+        },
+        {
+          "key": "skip",
+          "label": "Fix only the Intention Card editor; Property Editor Alt+J/K stays dead on macOS"
+        }
+      ],
+      "default": "fix",
+      "effective_default": "fix",
+      "requested_verified": false
+    }
+  ]
+}
