@@ -1,13 +1,15 @@
 ---
 tier: tale
 size: medium
-title: 'Land printed outlines: honor -M on invalid tracks, keep Key text inert, tighten
-  Key selection, then close bob-cli-up'
-goal: 'Epic bob-cli-up meets its own spec: `-M` prints a stored track page even when
-  its track edition is unavailable, Key and kicker user text stays inert in TeX, the
-  Key defines only fields printed cards show, the track dry run counts printed sections,
-  a test pins track-edition order to the stored page, the docs match, and the epic
-  is closed with its plan marked done.'
+title:
+  "Land printed outlines: honor -M on invalid tracks, keep Key text inert, tighten Key
+  selection, then close bob-cli-up"
+goal:
+  "Epic bob-cli-up meets its own spec: `-M` prints a stored track page even when its
+  track edition is unavailable, Key and kicker user text stays inert in TeX, the Key
+  defines only fields printed cards show, the track dry run counts printed sections, a
+  test pins track-edition order to the stored page, the docs match, and the epic is
+  closed with its plan marked done."
 proposed_by: bbugyi200.apollo.bob-cli-up.land
 proposed_with: claude/opus
 bead: bob-cli-up
@@ -18,6 +20,11 @@ status: done
   [202612/printed_outlines.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/printed_outlines.md)
 - **BEAD:**
   [bob-cli-up](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-up/README.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-up.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-up.land.md)
+- **COMMITS:**
+  - [6932500](https://github.com/bobs-org/bob-cli--plans/commit/69325003d02fbd62451b24d5e8181e7e21bec0bb)
+    — docs(plans): mark printed outlines epic and landing tale done
 
 # Land printed outlines (finish epic `bob-cli-up`)
 
