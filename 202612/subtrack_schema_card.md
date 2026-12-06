@@ -1,135 +1,126 @@
 ---
 tier: epic
 title: Subtrack authoring in the album Schema Card
-goal: "Bryan can create, nest, lift, reparent, reorder, and remove album subtracks from
-  the album Schema Card (`=`) by keyboard or pointer, every preview names exactly the
-  pages that will change, each gesture saves as one commit with an exact undo, and track
-  pages follow the outline on disk.
+goal: 'Bryan can create, nest, lift, reparent, reorder, and remove album subtracks
+  from the album Schema Card (`=`) by keyboard or pointer, every preview names exactly
+  the pages that will change, each gesture saves as one commit with an exact undo,
+  and track pages follow the outline on disk.
 
-  "
+  '
 decisions:
   memory_track_card:
-    ask:
-      Update glossary:track-card so `=` from a Track Card opens the Schema Card on that
-      track's own choice?
+    ask: Update glossary:track-card so `=` from a Track Card opens the Schema Card
+      on that track's own choice?
     memory:
-      - glossary:track-card
+    - glossary:track-card
     default: true
-    corrects: "`=` opens the album Schema Card at this track's field"
+    corrects: '`=` opens the album Schema Card at this track''s field'
     answer: true
   memory_sibling_record:
-    ask:
-      Mint decision record "Album editor reorders stay among siblings; structure changes
-      are explicit"?
+    ask: Mint decision record "Album editor reorders stay among siblings; structure
+      changes are explicit"?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: true
 phases:
-  - id: cli_truthful_tracks
-    title: Truthful tracks consequence and outline-aware walk replans in bob
-    depends_on: []
-    size: medium
-    description:
-      "cli_truthful_tracks: make bob's dry-run tracks consequence list exactly the pages
-      whose bytes change, skip untracked fields, replan grouped walks when outline
-      pre-order changes, document declared-order positions, and close bead bob-cli-v2."
-  - id: choice_tree_core
-    title: DOM-free choice tree, bob-semantics replay, and declared-order compiler
-    depends_on: []
-    size: medium
-    description:
-      "choice_tree_core: add a pure bob-ledger-tools module that models a Choices field
-      as a tree, replays bob's choice ops, compiles any target tree into a self-verified
-      declared-order envelope, and implements every structural gesture and
-      parent-candidate rule, with property tests."
-  - id: sibling_arrange
-    title: Sibling-scoped arrangement and declared-order writes in the Schema Card
-    depends_on:
-      - choice_tree_core
-    size: medium
-    description:
-      "sibling_arrange: route the Schema Card's reorders, drag, `c` adds, and `p`
-      reparents through the tree core so nested fields move among siblings only, save in
-      declared order with tidy-on-write, land reparents last, and gate parent gestures
-      on album_subtracks_v1."
-  - id: outline_visuals
-    title: Quiet outline painting for nested Choices fields
-    depends_on:
-      - sibling_arrange
-    size: medium
-    description:
-      "outline_visuals: paint nested fields as a hairline-rail outline with child
-      tallies, a tinted selected subtree, capped indentation, no overflow, a full
-      accessible tree, forced-colors support, and a reduced-motion-aware first-nest
-      animation, while flat fields keep the chip cloud."
-  - id: parent_picker
-    title: One rebuilt, keyboard-first Parent picker widget
-    depends_on:
-      - outline_visuals
-    size: medium
-    description:
-      "parent_picker: replace the broken Parent picker with a shared combobox widget
-      (live filter, arrow and Ctrl+N/P highlight, digit codes only on an empty filter,
-      depth-aware candidates) wired through explicit stage hooks, and make `p` a Move
-      stage that previews and saves in two Enters."
-  - id: subtrack_stages
-    title: Add subtrack and the Parent row in add and edit stages
-    depends_on:
-      - parent_picker
-    size: medium
-    description:
-      "subtrack_stages: ship `C` Add subtrack, the chip `＋` affordance, All-actions
-      rows, a Parent breadcrumb row with the embedded picker in add and edit stages,
-      Siblings and Under description context, tiered loud confirmation with truthful
-      creation and move copy, and fail-closed teaching."
-  - id: structure_gestures
-    title: Nest, lift, and remove-and-lift as pending structure edits
-    depends_on:
-      - subtrack_stages
-    size: medium
-    description:
-      "structure_gestures: add `>` nest and `<` lift as batchable pending arrangement
-      edits with delta badges and a pending bar that names nests, lifts, and moves, save
-      them through the loud two-Enter confirm, and turn parent removal into a teaching
-      stage with Lift and remove."
-  - id: depth_drag
-    title: Depth-aware pointer drag with an honest drop caret
-    depends_on:
-      - structure_gestures
-    size: medium
-    description:
-      "depth_drag: let a deliberate horizontal drag offset choose a new depth, with a
-      caret that names the destination parent, legal targets bounded by cycles and the
-      depth cap, and plain vertical drags still confined to siblings."
-  - id: track_follow_through
-    title: Track Card entry, post-apply track sync, and the Tracks cabinet ghost
-    depends_on:
-      - depth_drag
-    size: medium
-    description:
-      "track_follow_through: land Track Card `=` on the track's own choice, request the
-      album sync after outline-changing saves and undos with honest refresh states,
-      follow open track pages that moved, add a render-time `＋ subtrack` ghost to the
-      Tracks cabinet, and correct the Track Card glossary entry."
-  - id: acceptance
-    title: Real-Obsidian acceptance, docs coherence, and the usability check
-    depends_on:
-      - track_follow_through
-      - cli_truthful_tracks
-    size: medium
-    description:
-      "acceptance: run the full writer and UI e2e suites against a bob built from
-      master, walk every subtrack gesture in real Obsidian on a scratch vault with
-      light, dark, desktop, and 375 px screenshots, reconcile the docs, hand Bryan a
-      usability script, and mint the sibling-reorder decision record if accepted."
+- id: cli_truthful_tracks
+  title: Truthful tracks consequence and outline-aware walk replans in bob
+  depends_on: []
+  size: medium
+  description: 'cli_truthful_tracks: make bob''s dry-run tracks consequence list exactly
+    the pages whose bytes change, skip untracked fields, replan grouped walks when
+    outline pre-order changes, document declared-order positions, and close bead bob-cli-v2.'
+- id: choice_tree_core
+  title: DOM-free choice tree, bob-semantics replay, and declared-order compiler
+  depends_on: []
+  size: medium
+  description: 'choice_tree_core: add a pure bob-ledger-tools module that models a
+    Choices field as a tree, replays bob''s choice ops, compiles any target tree into
+    a self-verified declared-order envelope, and implements every structural gesture
+    and parent-candidate rule, with property tests.'
+- id: sibling_arrange
+  title: Sibling-scoped arrangement and declared-order writes in the Schema Card
+  depends_on:
+  - choice_tree_core
+  size: medium
+  description: 'sibling_arrange: route the Schema Card''s reorders, drag, `c` adds,
+    and `p` reparents through the tree core so nested fields move among siblings only,
+    save in declared order with tidy-on-write, land reparents last, and gate parent
+    gestures on album_subtracks_v1.'
+- id: outline_visuals
+  title: Quiet outline painting for nested Choices fields
+  depends_on:
+  - sibling_arrange
+  size: medium
+  description: 'outline_visuals: paint nested fields as a hairline-rail outline with
+    child tallies, a tinted selected subtree, capped indentation, no overflow, a full
+    accessible tree, forced-colors support, and a reduced-motion-aware first-nest
+    animation, while flat fields keep the chip cloud.'
+- id: parent_picker
+  title: One rebuilt, keyboard-first Parent picker widget
+  depends_on:
+  - outline_visuals
+  size: medium
+  description: 'parent_picker: replace the broken Parent picker with a shared combobox
+    widget (live filter, arrow and Ctrl+N/P highlight, digit codes only on an empty
+    filter, depth-aware candidates) wired through explicit stage hooks, and make `p`
+    a Move stage that previews and saves in two Enters.'
+- id: subtrack_stages
+  title: Add subtrack and the Parent row in add and edit stages
+  depends_on:
+  - parent_picker
+  size: medium
+  description: 'subtrack_stages: ship `C` Add subtrack, the chip `＋` affordance, All-actions
+    rows, a Parent breadcrumb row with the embedded picker in add and edit stages,
+    Siblings and Under description context, tiered loud confirmation with truthful
+    creation and move copy, and fail-closed teaching.'
+- id: structure_gestures
+  title: Nest, lift, and remove-and-lift as pending structure edits
+  depends_on:
+  - subtrack_stages
+  size: medium
+  description: 'structure_gestures: add `>` nest and `<` lift as batchable pending
+    arrangement edits with delta badges and a pending bar that names nests, lifts,
+    and moves, save them through the loud two-Enter confirm, and turn parent removal
+    into a teaching stage with Lift and remove.'
+- id: depth_drag
+  title: Depth-aware pointer drag with an honest drop caret
+  depends_on:
+  - structure_gestures
+  size: medium
+  description: 'depth_drag: let a deliberate horizontal drag offset choose a new depth,
+    with a caret that names the destination parent, legal targets bounded by cycles
+    and the depth cap, and plain vertical drags still confined to siblings.'
+- id: track_follow_through
+  title: Track Card entry, post-apply track sync, and the Tracks cabinet ghost
+  depends_on:
+  - depth_drag
+  size: medium
+  description: 'track_follow_through: land Track Card `=` on the track''s own choice,
+    request the album sync after outline-changing saves and undos with honest refresh
+    states, follow open track pages that moved, add a render-time `＋ subtrack` ghost
+    to the Tracks cabinet, and correct the Track Card glossary entry.'
+- id: acceptance
+  title: Real-Obsidian acceptance, docs coherence, and the usability check
+  depends_on:
+  - track_follow_through
+  - cli_truthful_tracks
+  size: medium
+  description: 'acceptance: run the full writer and UI e2e suites against a bob built
+    from master, walk every subtrack gesture in real Obsidian on a scratch vault with
+    light, dark, desktop, and 375 px screenshots, reconcile the docs, hand Bryan a
+    usability script, and mint the sibling-reorder decision record if accepted.'
 proposed_by: bbugyi200.athena.1kn
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-06 14:46:10
 status: wip
+bead_id: bob-cli-v5
 ---
+
+- **BEAD:** [bob-cli-v5](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-v5/README.md)
 
 # Plan: Subtrack authoring in the album Schema Card
 
