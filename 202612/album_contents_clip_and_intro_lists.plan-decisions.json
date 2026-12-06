@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "intro_lists",
+      "kind": "choice",
+      "ask": "Also fix album intros that merge Markdown list items (the folded bullet in the same PDF)?",
+      "why": "same command, same PDF, small and well-located root cause",
+      "choices": [
+        {
+          "key": "include",
+          "label": "Fix both bugs here; the sase_blog_zettel edition prints correctly end to end"
+        },
+        {
+          "key": "defer",
+          "label": "Fix only the clipped-page refusal; file the intro bug as a separate task bead"
+        }
+      ],
+      "default": "include",
+      "effective_default": "include",
+      "requested_verified": false
+    },
+    {
+      "id": "bulleted_intro_chrome",
+      "kind": "choice",
+      "ask": "Drop the generated intro chrome line from editions even when it is written as a list item?",
+      "why": "it is byte-for-byte bob's render_intro chrome; a list marker should not change that",
+      "choices": [
+        {
+          "key": "drop",
+          "label": "The bulleted chrome line is omitted, exactly like the unbulleted chrome line today"
+        },
+        {
+          "key": "keep",
+          "label": "Only the list structure is repaired; the bulleted chrome line still prints"
+        }
+      ],
+      "default": "drop",
+      "effective_default": "drop",
+      "requested_verified": false
+    }
+  ]
+}
