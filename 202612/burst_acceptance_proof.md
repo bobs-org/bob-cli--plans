@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Finish burst acceptance with explicit readiness and the actual candidate
-goal: Prove the complete-index window and actual-candidate gestures, then close bob-cli-s9.19.7.3.1
-  and its parent phase.
+goal:
+  Prove the complete-index window and actual-candidate gestures, then close
+  bob-cli-s9.19.7.3.1 and its parent phase.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-s9.19.7.3.1.land
 proposed_with: codex/gpt-6-astra
@@ -14,6 +15,11 @@ status: done
   [202612/burst_index_tail_acceptance.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/burst_index_tail_acceptance.md)
 - **BEAD:**
   [bob-cli-s9.19.7.3.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s9/bob-cli-s9.19.7.3.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-s9.19.7.3.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-s9.19.7.3.1.land.md)
+- **COMMITS:**
+  - [2c386ec](https://github.com/bobs-org/bob-plugins/commit/2c386ec21a5c93da6c3fe75723ee7b52e55bd622)
+    — fix(bob-plugins): prove index readiness and render gap ghosts
 
 # Finish burst acceptance with explicit readiness and the actual candidate
 
