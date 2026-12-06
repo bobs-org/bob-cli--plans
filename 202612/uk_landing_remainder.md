@@ -1,15 +1,13 @@
 ---
 tier: tale
 size: medium
-title:
-  "Finish landing bob-cli-uk: scrub invalid descriptions, name description edits, repair
-  two description-broken tests, close the epic"
-goal:
-  "Fix the four bob-cli-uk-caused defects the land agent found: invalid-description
+title: 'Finish landing bob-cli-uk: scrub invalid descriptions, name description edits,
+  repair two description-broken tests, close the epic'
+goal: 'Fix the four bob-cli-uk-caused defects the land agent found: invalid-description
   sentinels leak into capture-complete JSON and zsh, the choice.set summary hides
-  description edits, a uk.7 Track Card unit test has failed since its own commit, and
-  the real-Obsidian head-schema-at-field check is broken by the new warnings. Then close
-  the epic."
+  description edits, a uk.7 Track Card unit test has failed since its own commit,
+  and the real-Obsidian head-schema-at-field check is broken by the new warnings.
+  Then close the epic.'
 proposed_by: bbugyi200.apollo.bob-cli-uk.land
 proposed_with: claude/opus
 bead: bob-cli-uk
@@ -20,12 +18,6 @@ status: done
   [202612/album_choice_descriptions.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/album_choice_descriptions.md)
 - **BEAD:**
   [bob-cli-uk](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-uk/README.md)
-- **AGENTS:**
-  - [bbugyi200.apollo.bob-cli-uk.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-uk.land.md)
-- **COMMITS:**
-  - [e6eafe5](https://github.com/bobs-org/bob-cli/commit/e6eafe59b6f28d28587a6e43d3a2ccc7b46a9da7)
-    — fix(albums): scrub invalid description sentinels from completion and name
-    choice.set edits
 
 # Finish landing bob-cli-uk
 
