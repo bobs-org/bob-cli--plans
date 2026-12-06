@@ -1,110 +1,104 @@
 ---
 tier: epic
 title: sase.sh publish runway for the SASE essay
-goal: "Once Bryan finishes ~/bob/sase_blog_contents.md, publishing it is mechanical: one
-  fail-closed converter writes his exact words to sase.sh. The site has no July or May
-  ghost posts, no hard-coded slug couplings, and no publish-day landmines. Every other
-  channel is a pre-ordered human checklist with copy slots.
+goal: 'Once Bryan finishes ~/bob/sase_blog_contents.md, publishing it is mechanical:
+  one fail-closed converter writes his exact words to sase.sh. The site has no July
+  or May ghost posts, no hard-coded slug couplings, and no publish-day landmines.
+  Every other channel is a pre-ordered human checklist with copy slots.
 
-  "
+  '
 decisions:
   may_drafts:
     ask: Should the nine May draft posts be deleted along with the July post?
     choices:
       delete: Remove all nine May drafts too; git history keeps their text
-      keep: Keep them as draft:true files; the generic no-draft-leak check guards them
+      keep: Keep them as draft:true files; the generic no-draft-leak check guards
+        them
     default: delete
-    why:
-      Public, ghost-written, stale, and pinned by slug; the real backlog lives in the
-      vault
+    why: Public, ghost-written, stale, and pinned by slug; the real backlog lives
+      in the vault
     answer: delete
   polls:
-    ask:
-      Should the conclusion's polls use GitHub Discussions polls (enabling Discussions)?
+    ask: Should the conclusion's polls use GitHub Discussions polls (enabling Discussions)?
     choices:
-      discussions:
-        Enable Discussions on sase-org/sase; you create native polls before publish
+      discussions: Enable Discussions on sase-org/sase; you create native polls before
+        publish
       issues: Keep the planned type:poll issues; no repo-settings change
     default: discussions
     why: Native poll format and keeps poll traffic out of the issue tracker
     answer: issues
   launch_note:
-    ask:
-      Should an agent scaffold a sase_blog_launch project note with one Blocked task per
-      channel?
+    ask: Should an agent scaffold a sase_blog_launch project note with one Blocked
+      task per channel?
     default: true
     why: Day-ordered tasks with copy slots make launch week a walk, not improvisation
     answer: true
   memory_frozen_essays:
     ask: Should sase's docs_writing.md memory gain the frozen-published-essay rule?
     memory:
-      - docs_writing.md
+    - docs_writing.md
     default: false
     answer: true
 phases:
-  - id: retire-posts
-    title: Retire old posts and remove July-slug couplings
-    depends_on: []
-    size: medium
-    description:
-      "retire-posts: delete the July post (and the May drafts per decision), redirect
-      legacy URLs to /blog/, strip the launch-essay chapter from the PDF handbook
-      tooling, and make the deploy-artifact check derive the post set from frontmatter."
-  - id: blog-ready
-    title: Blog configuration and frozen-essay guards
-    depends_on:
-      - retire-posts
-    size: medium
-    description:
-      "blog-ready: enable footnotes, required excerpts, and an author byline; emit
-      per-post OG alt text and dimensions; scan blog posts for sase.sh URLs; exempt
-      published posts from current-terminology guards; and document the frozen-essay
-      rule."
-  - id: blog-import
-    title: Fail-closed vault-to-post converter and recipes
-    depends_on:
-      - blog-ready
-    size: medium
-    description:
-      "blog-import: add tools/blog_import, a deterministic converter with a word-token
-      invariant and hard gates; add the blog-preview and blog-publish recipes; add a CI
-      fixture check that builds a converted fixture post strictly."
-  - id: launch-tools
-    title: Post card, portable mirror, and live verification
-    depends_on:
-      - blog-import
-    size: medium
-    description:
-      "launch-tools: add a title-card mode to render_social_card used when the note has
-      no image, a portable absolute-URL Markdown variant in dist/, and the
-      blog-verify-live recipe."
-  - id: launch-readiness
-    title: Fire drill, live checks, and GitHub launch settings
-    depends_on:
-      - launch-tools
-    size: small
-    description:
-      "launch-readiness: verify the deployed site state, run a build-only preview
-      against the real vault note without editing it, apply GitHub topics and the polls
-      setting, settle analytics with Bryan, and report the remaining human steps."
-  - id: launch-note
-    title: Vault launch checklist project
-    depends_on: []
-    size: small
-    description:
-      "launch-note: when the decision is on, create the sase_blog_launch project note
-      through bob's writers, with day-ordered channel tasks that stay Blocked until the
-      v1 draft is done; otherwise close as a no-op."
+- id: retire-posts
+  title: Retire old posts and remove July-slug couplings
+  depends_on: []
+  size: medium
+  description: 'retire-posts: delete the July post (and the May drafts per decision),
+    redirect legacy URLs to /blog/, strip the launch-essay chapter from the PDF handbook
+    tooling, and make the deploy-artifact check derive the post set from frontmatter.'
+- id: blog-ready
+  title: Blog configuration and frozen-essay guards
+  depends_on:
+  - retire-posts
+  size: medium
+  description: 'blog-ready: enable footnotes, required excerpts, and an author byline;
+    emit per-post OG alt text and dimensions; scan blog posts for sase.sh URLs; exempt
+    published posts from current-terminology guards; and document the frozen-essay
+    rule.'
+- id: blog-import
+  title: Fail-closed vault-to-post converter and recipes
+  depends_on:
+  - blog-ready
+  size: medium
+  description: 'blog-import: add tools/blog_import, a deterministic converter with
+    a word-token invariant and hard gates; add the blog-preview and blog-publish recipes;
+    add a CI fixture check that builds a converted fixture post strictly.'
+- id: launch-tools
+  title: Post card, portable mirror, and live verification
+  depends_on:
+  - blog-import
+  size: medium
+  description: 'launch-tools: add a title-card mode to render_social_card used when
+    the note has no image, a portable absolute-URL Markdown variant in dist/, and
+    the blog-verify-live recipe.'
+- id: launch-readiness
+  title: Fire drill, live checks, and GitHub launch settings
+  depends_on:
+  - launch-tools
+  size: small
+  description: 'launch-readiness: verify the deployed site state, run a build-only
+    preview against the real vault note without editing it, apply GitHub topics and
+    the polls setting, settle analytics with Bryan, and report the remaining human
+    steps.'
+- id: launch-note
+  title: Vault launch checklist project
+  depends_on: []
+  size: small
+  description: 'launch-note: when the decision is on, create the sase_blog_launch
+    project note through bob''s writers, with day-ordered channel tasks that stay
+    Blocked until the v1 draft is done; otherwise close as a no-op.'
 proposed_by: bbugyi200.athena.1kp
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-06 17:07:52
 status: wip
+bead_id: bob-cli-vb
 ---
 
-- **PROMPT:**
-  [prompts/202612/sase_sh_publish_runway.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/sase_sh_publish_runway.md)
+- **PROMPT:** [prompts/202612/sase_sh_publish_runway.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/sase_sh_publish_runway.md)
+- **BEAD:** [bob-cli-vb](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-vb/README.md)
 
 # sase.sh publish runway for the SASE essay
 
