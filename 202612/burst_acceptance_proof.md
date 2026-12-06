@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish burst acceptance with explicit readiness and the actual candidate
-goal:
-  Prove the complete-index window and actual-candidate gestures, then close
-  bob-cli-s9.19.7.3.1 and its parent phase.
+goal: Prove the complete-index window and actual-candidate gestures, then close bob-cli-s9.19.7.3.1
+  and its parent phase.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-s9.19.7.3.1.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-s9.19.7.3.1
-create_time: 2026-12-06 12:42:43
-status: wip
+status: done
 ---
 
 - **PARENT:**
