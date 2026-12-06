@@ -11,7 +11,7 @@ proposed_by: bbugyi200.apollo.bob-cli-ur.land
 proposed_with: claude/opus
 bead: bob-cli-ur
 create_time: 2026-12-06 09:16:19
-status: wip
+status: done
 ---
 
 - **PARENT:**
