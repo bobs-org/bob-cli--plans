@@ -1,83 +1,76 @@
 ---
 tier: epic
-title: "Ship bob-cli's next release: green master, a race-proof train, and the report"
-goal: "bob-cli's next version (release-plz expects 0.7.0) ships through release.yml from
-  a green exact SHA, with tag, GitHub Release, and binaries verified. The train no
-  longer drops a green release when master moves during CI. A research report in the
-  research sidecar explains, with data-driven figures, why the train stalled and what
-  fixed it.
+title: 'Ship bob-cli''s next release: green master, a race-proof train, and the report'
+goal: 'bob-cli''s next version (release-plz expects 0.7.0) ships through release.yml
+  from a green exact SHA, with tag, GitHub Release, and binaries verified. The train
+  no longer drops a green release when master moves during CI. A research report in
+  the research sidecar explains, with data-driven figures, why the train stalled and
+  what fixed it.
 
-  "
+  '
 decisions:
   race_fix:
     ask: How should the train survive master moving during its ~75-minute CI gate?
     choices:
-      merge_back:
-        Merge the tagged bump commit into the moved master; a raced push no longer drops
-        a release
-      ff_only:
-        Keep fast-forward-only; ship by dispatching in quiet windows and retrying each
-        rejected push
+      merge_back: Merge the tagged bump commit into the moved master; a raced push
+        no longer drops a release
+      ff_only: Keep fast-forward-only; ship by dispatching in quiet windows and retrying
+        each rejected push
     default: merge_back
-    why:
-      Since 0.6.0, master moved during ~71% of 75-minute windows, so fast-forward-only
+    why: Since 0.6.0, master moved during ~71% of 75-minute windows, so fast-forward-only
       rarely ships
     answer: merge_back
   memory_release_decision:
-    ask:
-      Record the merge-back rule as a new decision and mark the daily-train record
+    ask: Record the merge-back rule as a new decision and mark the daily-train record
       partly superseded?
     memory:
-      - decisions
-      - decisions:bob-cli-releases-ride-a-daily-train
-      - decisions:release-bumps-merge-back
+    - decisions
+    - decisions:bob-cli-releases-ride-a-daily-train
+    - decisions:release-bumps-merge-back
     default: true
-    corrects:
-      A push can race the full CI gate; the fast-forward-only version bump then fails
-      and waits for a retry slot.
+    corrects: A push can race the full CI gate; the fast-forward-only version bump
+      then fails and waits for a retry slot.
     answer: true
 phases:
-  - id: green-master
-    title: Make an exact master SHA pass the train's full gate
-    depends_on: []
-    size: medium
-    description:
-      "green-master: root-cause the two macOS flakes, sweep every remaining red node at
-      the tip, and prove the full gate green with a release dry run."
-  - id: train-race
-    title: Stop a moving master from dropping a green release
-    depends_on: []
-    size: medium
-    description:
-      "train-race: per race_fix, add a tested merge-back integration step to release.yml
-      (or document quiet-window shipping), update release docs, and record the decision."
-  - id: ship
-    title: Dispatch, shepherd, and verify the release
-    depends_on:
-      - green-master
-      - train-race
-    size: medium
-    description:
-      "ship: dry-run then dispatch release.yml, fix or rerun by failure class until it
-      ships, then verify tag, Release, archives, and master ancestry."
-  - id: report
-    title: Research report with figures
-    depends_on:
-      - ship
-    size: medium
-    description:
-      "report: collect the train and CI run data, render charts and Mermaid diagrams,
-      and publish the report and infographic in the research sidecar."
+- id: green-master
+  title: Make an exact master SHA pass the train's full gate
+  depends_on: []
+  size: medium
+  description: 'green-master: root-cause the two macOS flakes, sweep every remaining
+    red node at the tip, and prove the full gate green with a release dry run.'
+- id: train-race
+  title: Stop a moving master from dropping a green release
+  depends_on: []
+  size: medium
+  description: 'train-race: per race_fix, add a tested merge-back integration step
+    to release.yml (or document quiet-window shipping), update release docs, and record
+    the decision.'
+- id: ship
+  title: Dispatch, shepherd, and verify the release
+  depends_on:
+  - green-master
+  - train-race
+  size: medium
+  description: 'ship: dry-run then dispatch release.yml, fix or rerun by failure class
+    until it ships, then verify tag, Release, archives, and master ancestry.'
+- id: report
+  title: Research report with figures
+  depends_on:
+  - ship
+  size: medium
+  description: 'report: collect the train and CI run data, render charts and Mermaid
+    diagrams, and publish the report and infographic in the research sidecar.'
 proposed_by: bbugyi200.athena.1kb
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-06 06:49:44
 status: wip
+bead_id: bob-cli-us
 ---
 
-- **PROMPT:**
-  [prompts/202612/ship_bob_cli_release_train.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/ship_bob_cli_release_train.md)
+- **PROMPT:** [prompts/202612/ship_bob_cli_release_train.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/ship_bob_cli_release_train.md)
+- **BEAD:** [bob-cli-us](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-us/README.md)
 
 # Ship bob-cli's next release
 
