@@ -1,8 +1,8 @@
 ---
 tier: epic
-title: "Empty gap bullets: track every noteworthy gap in ## Gaps"
-goal: 'Every settled gap of at least gaps.note_prompt minutes on today''s daily note has
-  a row in ## Gaps — an authored Gap Note or a Bob-owned empty gap bullet `- **HHMM**`
+title: 'Empty gap bullets: track every noteworthy gap in ## Gaps'
+goal: 'Every settled gap of at least gaps.note_prompt minutes on today''s daily note
+  has a row in ## Gaps — an authored Gap Note or a Bob-owned empty gap bullet `- **HHMM**`
   that Bob keeps true to the ledger, flags quietly as "needs a note", and that Bryan
   turns into a Gap Note in place from the card, the CLI, Ctrl+Enter, Alt+G, or by
   typing.
@@ -10,111 +10,102 @@ goal: 'Every settled gap of at least gaps.note_prompt minutes on today''s daily 
   '
 decisions:
   backfill:
-    ask:
-      After the hooks ship, backfill empty bullets for launch week (2026-12-03 to ship
-      day)?
+    ask: After the hooks ship, backfill empty bullets for launch week (2026-12-03
+      to ship day)?
     choices:
-      since_launch:
-        One `bob gaps sync -r 2026-12-03..today` run adds about 4 bullets (5h 10m)
-      none:
-        Start clean on ship day; launch-week misses stay as ghost rows and in `bob gaps
-        list -u`
+      since_launch: One `bob gaps sync -r 2026-12-03..today` run adds about 4 bullets
+        (5h 10m)
+      none: Start clean on ship day; launch-week misses stay as ghost rows and in
+        `bob gaps list -u`
     default: since_launch
     why: The four misses are the largest unnoted gaps, and those days already have
     answer: since_launch
   memory_decision_records:
-    ask:
-      Record decision empty-gap-bullets-track-unnoted-gaps and mark the two gap records
-      partly superseded?
+    ask: Record decision empty-gap-bullets-track-unnoted-gaps and mark the two gap
+      records partly superseded?
     memory:
-      - decisions
-      - decisions:gap-time-is-read-from-the-ledger
-      - decisions:gap-notes-are-pin-keyed-annotations
+    - decisions
+    - decisions:gap-time-is-read-from-the-ledger
+    - decisions:gap-notes-are-pin-keyed-annotations
     default: true
     corrects: Bob reads the ledger and writes no gap rows or counters.
     answer: true
   memory_gap_note_glossary:
     ask: Add the empty gap bullet concept to the Gap Note glossary entry?
     memory:
-      - glossary:gap-note
+    - glossary:gap-note
     default: false
     answer: true
 phases:
-  - id: empty-rows
-    title: bob-cli empty row kind, read-time join, JSON, and list/check
-    depends_on: []
-    size: medium
-    description:
-      "empty-rows: parse `- **HHMM**` as a pin-only Empty row, classify it in the join
-      without touching any authored-note count, transform it in place on upsert, publish
-      additive day_span and gaps JSON, bump the stats cache, and update the shared
-      vectors and docs."
-  - id: sync-engine
-    title: bob-cli bullet sync planner, gaps.track_empty, and bob gaps sync
-    depends_on:
-      - empty-rows
-    size: medium
-    description:
-      "sync-engine: add the pure idempotent planner that inserts, prunes, and re-pins
-      childless empty bullets, the gaps.track_empty opt-out, the explicit `bob gaps
-      sync` command, stale-bullet lint fixes, and Rust-only sync vectors."
-  - id: sync-hooks
-    title: bob-cli capture, reconcile, and gcal sync hooks
-    depends_on:
-      - sync-engine
-    size: medium
-    description:
-      "sync-hooks: run the planner inside the atomic daily-note writes of capture, bob
-      task reconcile (today, healing hand edits), and bob gcal sync (today and
-      yesterday), with a capture bench before and after."
-  - id: plugin-paint
-    title: bob-plugins empty-row paint, flag layers, and ghost dedup
-    depends_on:
-      - empty-rows
-    size: medium
-    description:
-      "plugin-paint: update the JS row/write twins from the shared vectors, paint empty
-      and stale bullets in Live Preview and Reading view, add the quiet needs-note flag
-      to the heading chip and Day Strip, show the live tail as an unflagged open row,
-      and suppress duplicate ghosts."
-  - id: plugin-keys
-    title: bob-plugins Ctrl+Enter claim, Alt+G gap picker, and card fixes
-    depends_on:
-      - plugin-paint
-    size: medium
-    description:
-      "plugin-keys: route Ctrl+Enter on a ## Gaps row through task-status-cycler to the
-      Gap Note card, add Alt+G with a keyboard-first gap picker, and fix the card's
-      kicker, prefill, and past-day fill button."
-  - id: mac-flag
-    title: Bob Mac Capture needs-note count on the idle ribbon
-    depends_on:
-      - empty-rows
-    size: small
-    description:
-      "mac-flag: decode the additive empty_count and show a quiet needs-note count
-      beside the noted count on the idle day ribbon, gated by the exact-SHA macOS CI
-      run."
-  - id: closeout
-    title: Launch-week backfill and memory records
-    depends_on:
-      - sync-hooks
-      - plugin-keys
-      - mac-flag
-    size: small
-    description:
-      "closeout: run the approved launch-week backfill and write the approved decision
-      record, supersession marks, and glossary entry."
+- id: empty-rows
+  title: bob-cli empty row kind, read-time join, JSON, and list/check
+  depends_on: []
+  size: medium
+  description: 'empty-rows: parse `- **HHMM**` as a pin-only Empty row, classify it
+    in the join without touching any authored-note count, transform it in place on
+    upsert, publish additive day_span and gaps JSON, bump the stats cache, and update
+    the shared vectors and docs.'
+- id: sync-engine
+  title: bob-cli bullet sync planner, gaps.track_empty, and bob gaps sync
+  depends_on:
+  - empty-rows
+  size: medium
+  description: 'sync-engine: add the pure idempotent planner that inserts, prunes,
+    and re-pins childless empty bullets, the gaps.track_empty opt-out, the explicit
+    `bob gaps sync` command, stale-bullet lint fixes, and Rust-only sync vectors.'
+- id: sync-hooks
+  title: bob-cli capture, reconcile, and gcal sync hooks
+  depends_on:
+  - sync-engine
+  size: medium
+  description: 'sync-hooks: run the planner inside the atomic daily-note writes of
+    capture, bob task reconcile (today, healing hand edits), and bob gcal sync (today
+    and yesterday), with a capture bench before and after.'
+- id: plugin-paint
+  title: bob-plugins empty-row paint, flag layers, and ghost dedup
+  depends_on:
+  - empty-rows
+  size: medium
+  description: 'plugin-paint: update the JS row/write twins from the shared vectors,
+    paint empty and stale bullets in Live Preview and Reading view, add the quiet
+    needs-note flag to the heading chip and Day Strip, show the live tail as an unflagged
+    open row, and suppress duplicate ghosts.'
+- id: plugin-keys
+  title: bob-plugins Ctrl+Enter claim, Alt+G gap picker, and card fixes
+  depends_on:
+  - plugin-paint
+  size: medium
+  description: 'plugin-keys: route Ctrl+Enter on a ## Gaps row through task-status-cycler
+    to the Gap Note card, add Alt+G with a keyboard-first gap picker, and fix the
+    card''s kicker, prefill, and past-day fill button.'
+- id: mac-flag
+  title: Bob Mac Capture needs-note count on the idle ribbon
+  depends_on:
+  - empty-rows
+  size: small
+  description: 'mac-flag: decode the additive empty_count and show a quiet needs-note
+    count beside the noted count on the idle day ribbon, gated by the exact-SHA macOS
+    CI run.'
+- id: closeout
+  title: Launch-week backfill and memory records
+  depends_on:
+  - sync-hooks
+  - plugin-keys
+  - mac-flag
+  size: small
+  description: 'closeout: run the approved launch-week backfill and write the approved
+    decision record, supersession marks, and glossary entry.'
 proposed_by: bbugyi200.apollo.research.84.final.w0
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-06 13:55:43
 status: wip
+bead_id: bob-cli-v3
 ---
 
-- **PROMPT:**
-  [prompts/202612/empty_gap_bullets.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/empty_gap_bullets.md)
+- **PROMPT:** [prompts/202612/empty_gap_bullets.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/empty_gap_bullets.md)
+- **BEAD:** [bob-cli-v3](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-v3/README.md)
 
 # Plan: Empty gap bullets — track every noteworthy gap in `## Gaps`
 
