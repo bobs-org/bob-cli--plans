@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "may_drafts",
+      "kind": "choice",
+      "ask": "Should the nine May draft posts be deleted along with the July post?",
+      "why": "Public, ghost-written, stale, and pinned by slug; the real backlog lives in the vault",
+      "choices": [
+        {
+          "key": "delete",
+          "label": "Remove all nine May drafts too; git history keeps their text"
+        },
+        {
+          "key": "keep",
+          "label": "Keep them as draft:true files; the generic no-draft-leak check guards them"
+        }
+      ],
+      "default": "delete",
+      "effective_default": "delete",
+      "requested_verified": false
+    },
+    {
+      "id": "polls",
+      "kind": "choice",
+      "ask": "Should the conclusion's polls use GitHub Discussions polls (enabling Discussions)?",
+      "why": "Native poll format and keeps poll traffic out of the issue tracker",
+      "choices": [
+        {
+          "key": "discussions",
+          "label": "Enable Discussions on sase-org/sase; you create native polls before publish"
+        },
+        {
+          "key": "issues",
+          "label": "Keep the planned type:poll issues; no repo-settings change"
+        }
+      ],
+      "default": "discussions",
+      "effective_default": "discussions",
+      "requested_verified": false
+    },
+    {
+      "id": "launch_note",
+      "kind": "toggle",
+      "ask": "Should an agent scaffold a sase_blog_launch project note with one Blocked task per channel?",
+      "why": "Day-ordered tasks with copy slots make launch week a walk, not improvisation",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "memory_frozen_essays",
+      "kind": "toggle",
+      "ask": "Should sase's docs_writing.md memory gain the frozen-published-essay rule?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "docs_writing.md"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "docs_writing.md",
+          "kind": "note",
+          "scope": "project",
+          "path": "sase/memory/docs_writing.md",
+          "type": "reference",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
