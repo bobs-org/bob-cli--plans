@@ -1,125 +1,109 @@
 ---
 tier: epic
 title: Numbered sections on generated track and subtrack pages
-goal:
-  Track pages of an opted-in Choices field carry prose-style section numbers (1., 3.4)
-  on their generated outline headings, written by bob albums sync and styled like
-  prose's muted hanging numbers, while every other page stays byte-identical.
+goal: Track pages of an opted-in Choices field carry prose-style section numbers (1.,
+  3.4) on their generated outline headings, written by bob albums sync and styled
+  like prose's muted hanging numbers, while every other page stays byte-identical.
 decisions:
   chapter_lede:
-    ask:
-      Should a parent chapter's own root records stay an unnumbered lede before its
-      numbered sections?
+    ask: Should a parent chapter's own root records stay an unnumbered lede before
+      its numbered sections?
     choices:
-      lede:
-        Own records stay unnumbered; sections read 1., 2., ... and root captures never
-        renumber them
-      numbered:
-        Own records read 1..N and sections continue N+1..; a root capture shifts every
-        section
+      lede: Own records stay unnumbered; sections read 1., 2., ... and root captures
+        never renumber them
+      numbered: Own records read 1..N and sections continue N+1..; a root capture
+        shifts every section
     default: lede
-    why:
-      It is prose's preamble rule and keeps top-level section numbers stable under root
-      captures
+    why: It is prose's preamble rule and keeps top-level section numbers stable under
+      root captures
     answer: lede
   leaf_records:
     ask: Should a leaf page number its own records as depth-1 sections (1., 2., 3.)?
     choices:
-      numbered:
-        Leaf records read 1., 2., 3.; records under chapter sections read 3.1, 3.2
-      bare:
-        Records never carry numbers; only subtrack section headings do, so leaf pages
-        show none
+      numbered: Leaf records read 1., 2., 3.; records under chapter sections read
+        3.1, 3.2
+      bare: Records never carry numbers; only subtrack section headings do, so leaf
+        pages show none
     default: numbered
-    why:
-      Bare leaves leave most numbered-field pages without numbers, under-delivering the
-      request
+    why: Bare leaves leave most numbered-field pages without numbers, under-delivering
+      the request
     answer: numbered
   pdf_editions:
     ask: Should this epic also number structured track PDF editions?
     choices:
-      include:
-        The pdf-track-editions phase numbers track editions and harmonizes the Section i
-        of n kicker
-      defer:
-        Skip it; -M prints of stored pages already show numbers, and the phase only logs
-        a follow-up
+      include: The pdf-track-editions phase numbers track editions and harmonizes
+        the Section i of n kicker
+      defer: Skip it; -M prints of stored pages already show numbers, and the phase
+        only logs a follow-up
     default: include
-    why:
-      The report keeps it as phase 2 of the same epic so printed editions match stored
-      pages
+    why: The report keeps it as phase 2 of the same epic so printed editions match
+      stored pages
     answer: include
   memory_decision_record:
-    ask:
-      Add a decisions-web record that track outline headings carry page-local numbers,
+    ask: Add a decisions-web record that track outline headings carry page-local numbers,
       opt-in per field?
     default: false
     memory:
-      - decisions
+    - decisions
     answer: false
   memory_glossary:
-    ask:
-      Add a numbering sentence to the Album Track and Album Subtrack glossary strands?
+    ask: Add a numbering sentence to the Album Track and Album Subtrack glossary strands?
     default: false
     memory:
-      - glossary:album-track
-      - glossary:album-subtrack
+    - glossary:album-track
+    - glossary:album-subtrack
     answer: true
 phases:
-  - id: numbered-schema-key
-    title: Parse, validate, fingerprint, report, and update the numbered field key
-    size: medium
-    depends_on: []
-    description:
-      "numbered-schema-key: add the Choices-only numbered key to the record schema,
-      fingerprint, schema JSON, the albums update field.set/remove-inverse protocol, and
-      the schema docs; the renderer still ignores it."
-  - id: numbered-track-render
-    title: Render page-local prose-grammar numbers on numbered-field track pages
-    size: medium
-    depends_on:
-      - numbered-schema-key
-    description:
-      "numbered-track-render: move the prose token grammar into a shared markdown
-      module, thread a page-local counter through the track renderer, emit the
-      section_numbers page gate and token escape, add the capability and numbered
-      goldens, and document the rules."
-  - id: plugin-numbered-headings
-    title: Teach the Track Card model to classify and de-number numbered headings
-    size: medium
-    depends_on: []
-    description:
-      "plugin-numbered-headings: in bob-plugins, add the strict section/record/body
-      classifier and the de-number helper, fix jump fragments, Edit Guard labels, member
-      rows, and managed keys, and keep bob-articles off track pages."
-  - id: plugin-secno-look
-    title: Give track section numbers prose's muted hanging look
-    size: medium
-    depends_on:
-      - plugin-numbered-headings
-    description:
-      "plugin-secno-look: in bob-plugins, wrap the number token in Reading view and Live
-      Preview, style it muted and hanging like prose, add the cabinet number column, and
-      verify the look with screenshot e2e."
-  - id: pdf-track-editions
-    title: Number structured track PDF editions with the same tokens
-    size: large
-    depends_on:
-      - numbered-track-render
-    description:
-      "pdf-track-editions: plan, then number structured track PDF editions through the
-      shared helper and harmonize the section kicker, leaving unnumbered editions
-      byte-identical."
+- id: numbered-schema-key
+  title: Parse, validate, fingerprint, report, and update the numbered field key
+  size: medium
+  depends_on: []
+  description: 'numbered-schema-key: add the Choices-only numbered key to the record
+    schema, fingerprint, schema JSON, the albums update field.set/remove-inverse protocol,
+    and the schema docs; the renderer still ignores it.'
+- id: numbered-track-render
+  title: Render page-local prose-grammar numbers on numbered-field track pages
+  size: medium
+  depends_on:
+  - numbered-schema-key
+  description: 'numbered-track-render: move the prose token grammar into a shared
+    markdown module, thread a page-local counter through the track renderer, emit
+    the section_numbers page gate and token escape, add the capability and numbered
+    goldens, and document the rules.'
+- id: plugin-numbered-headings
+  title: Teach the Track Card model to classify and de-number numbered headings
+  size: medium
+  depends_on: []
+  description: 'plugin-numbered-headings: in bob-plugins, add the strict section/record/body
+    classifier and the de-number helper, fix jump fragments, Edit Guard labels, member
+    rows, and managed keys, and keep bob-articles off track pages.'
+- id: plugin-secno-look
+  title: Give track section numbers prose's muted hanging look
+  size: medium
+  depends_on:
+  - plugin-numbered-headings
+  description: 'plugin-secno-look: in bob-plugins, wrap the number token in Reading
+    view and Live Preview, style it muted and hanging like prose, add the cabinet
+    number column, and verify the look with screenshot e2e.'
+- id: pdf-track-editions
+  title: Number structured track PDF editions with the same tokens
+  size: large
+  depends_on:
+  - numbered-track-render
+  description: 'pdf-track-editions: plan, then number structured track PDF editions
+    through the shared helper and harmonize the section kicker, leaving unnumbered
+    editions byte-identical.'
 proposed_by: bbugyi200.apollo.research.86.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-06 16:18:29
 status: wip
+bead_id: bob-cli-va
 ---
 
-- **PROMPT:**
-  [prompts/202612/track_section_numbering.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/track_section_numbering.md)
+- **PROMPT:** [prompts/202612/track_section_numbering.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/track_section_numbering.md)
+- **BEAD:** [bob-cli-va](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-va/README.md)
 
 # Numbered sections on generated track and subtrack pages
 
