@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "athena_force",
+      "kind": "choice",
+      "ask": "May the fix overwrite athena's protected bob-ledger-tools deploy with -F when sync refuses it?",
+      "why": "Its bytes are in no commit and the fix holds all their work, the case deployment.md allows -F",
+      "choices": [
+        {
+          "key": "force",
+          "label": "Drops the uncommitted pre-rebase lifecycle build, which crashes too and is on master as abd6ffa9"
+        },
+        {
+          "key": "hold",
+          "label": "Athena keeps the crashing build; its cards and strips break on the next Obsidian reload"
+        }
+      ],
+      "default": "force",
+      "effective_default": "force",
+      "requested_verified": false
+    },
+    {
+      "id": "build_guard",
+      "kind": "toggle",
+      "ask": "Should npm run build and build:check also refuse a fragment mixin that no install fragment lists?",
+      "why": "The lifecycle phase's build:check and focused tests were green while the mixin guard test was red",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
