@@ -1,20 +1,17 @@
 ---
 tier: tale
 size: medium
-title:
-  "Land printed outlines: honor -M on invalid tracks, keep Key text inert, tighten Key
-  selection, then close bob-cli-up"
-goal:
-  "Epic bob-cli-up meets its own spec: `-M` prints a stored track page even when its
-  track edition is unavailable, Key and kicker user text stays inert in TeX, the Key
-  defines only fields printed cards show, the track dry run counts printed sections, a
-  test pins track-edition order to the stored page, the docs match, and the epic is
-  closed with its plan marked done."
+title: 'Land printed outlines: honor -M on invalid tracks, keep Key text inert, tighten
+  Key selection, then close bob-cli-up'
+goal: 'Epic bob-cli-up meets its own spec: `-M` prints a stored track page even when
+  its track edition is unavailable, Key and kicker user text stays inert in TeX, the
+  Key defines only fields printed cards show, the track dry run counts printed sections,
+  a test pins track-edition order to the stored page, the docs match, and the epic
+  is closed with its plan marked done.'
 proposed_by: bbugyi200.apollo.bob-cli-up.land
 proposed_with: claude/opus
 bead: bob-cli-up
-create_time: 2026-12-06 03:30:38
-status: wip
+status: done
 ---
 
 - **PARENT:**
