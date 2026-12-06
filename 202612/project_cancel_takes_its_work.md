@@ -1,137 +1,128 @@
 ---
 tier: epic
 title: Project cancel takes its work
-goal: "Canceling a project's ^prj cancels every open task in its note and its open
-  sub-projects in the same gesture, and each task says why. Reopening the project brings
-  that work back exactly as it was, with no Bob log left behind, unless you have since
-  given a task your own reason.
+goal: 'Canceling a project''s ^prj cancels every open task in its note and its open
+  sub-projects in the same gesture, and each task says why. Reopening the project
+  brings that work back exactly as it was, with no Bob log left behind, unless you
+  have since given a task your own reason.
 
-  "
+  '
 decisions:
   live_cancel:
     ask: Who should do the live sase_blog_drafts cancel that the task asks for?
     choices:
-      bryan:
-        The agent rehearses on a vault copy, then you cancel ^prj with the Task Card
-        yourself
-      agent:
-        The agent rehearses, then cancels sase_blog_drafts live with bob projects cancel
+      bryan: The agent rehearses on a vault copy, then you cancel ^prj with the Task
+        Card yourself
+      agent: The agent rehearses, then cancels sase_blog_drafts live with bob projects
+        cancel
     default: bryan
-    why: The Task Card gesture is the real acceptance test, and only you can drive it
+    why: The Task Card gesture is the real acceptance test, and only you can drive
+      it
     answer: bryan
   decision_record:
-    ask:
-      Should the plan record this policy as a new
-      decisions:project-cancel-takes-its-work record?
+    ask: Should the plan record this policy as a new decisions:project-cancel-takes-its-work
+      record?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: true
 phases:
-  - id: planner
-    title: Cascade and restore planner
-    depends_on: []
-    size: medium
-    description:
-      "planner: Build the pure Rust project_cancel module. It works out membership
-      across the project tree, writes the cascade (status, cancelled date, Cancel Log
-      entry, lane tail, Pomodoro link prune, recovery of outside dependents), recognizes
-      untouched cascade entries, and plans the restore that runs on every sync pass,
-      including re-deriving Blocked. It returns refusals with fixture tests."
-  - id: sync
-    title: bob projects sync cascades and restores
-    depends_on:
-      - planner
-    size: medium
-    description:
-      "sync: Wire the planner into bob projects sync. Cascade when a ^prj turns
-      canceled, restore on every run, and keep a refused project pending. Add JSON
-      events and human lines, add -o/--offline, and rewrite the docs/projects.md cancel
-      contract as a ! break."
-  - id: guards
-    title: Reconcile, archive, Gmail, and move guards
-    depends_on:
-      - planner
-    size: medium
-    description:
-      "guards: Reconcile holds the residents of a project whose cascade is still
-      pending. Archive skips rows that still carry an untouched cascade entry. Gmail
-      reopen refuses a task canceled with a project that stays closed. bob task move
-      refuses to move tasks into a closed project. Update the matching docs."
-  - id: commands
-    title: bob projects cancel and reopen
-    depends_on:
-      - sync
-    size: medium
-    description:
-      "commands: Add bob projects cancel and bob projects reopen. Each one edits the
-      ^prj line and runs the sync pipeline in a single guarded transaction, with an
-      authoritative --dry-run preview, refusals, JSON with write_images, readable human
-      output, help, and docs."
-  - id: writers
-    title: Rust cancel writers settle projects
-    depends_on:
-      - sync
-    size: medium
-    description:
-      "writers: Stop recovering residents when a project is canceled (flip the locked
-      tests). Capture cancel labels, capture offer verdicts, and bob task relate settle
-      project lifecycles after they commit. bob task merge refuses a ^prj that still has
-      open work. The ^prj cancel copy changes from 'stay open' to 'takes … with it', and
-      the offer_close vectors move to match. This is a ! break."
-  - id: lifecycle-api
-    title: Ledger-tools project lifecycle API
-    depends_on:
-      - commands
-    size: small
-    description:
-      "lifecycle-api: Add a desktop-only api.projectLifecycle to bob-ledger-tools
-      (capability, preview, cancel, reopen, settle). It saves dirty editors, then spawns
-      bob projects with -o -f json. Includes tests."
-  - id: task-card
-    title: Task Card project cancel
-    depends_on:
-      - lifecycle-api
-    size: medium
-    description:
-      "task-card: In bob-navigation-hotkeys, Task Card x on a lone ^prj shows bob's
-      cascade preview, needs a second ↵ for large or multi-note cascades, applies
-      through bob, and ends with a notice that has a guarded Undo. Every other nav ^prj
-      cancel writer settles. Relation-stage copy flips, the move picker drops terminal
-      projects, and the mobile fallback still works."
-  - id: cycler
-    title: Cycler project cancel and reopen
-    depends_on:
-      - lifecycle-api
-      - writers
-    size: medium
-    description:
-      "cycler: In task-status-cycler, Alt+[ into Cancelled and Alt+] out of it on a ^prj
-      go through bob. Ranges, transclusions, and rescues settle. Remove resident
-      recovery on cancel, fix the local fallback so it adds and strips [cancelled::],
-      copy the offer_close vectors, and stay within the bundle budget."
-  - id: acceptance
-    title: Rehearsal, docs pass, and live verification
-    depends_on:
-      - guards
-      - writers
-      - task-card
-      - cycler
-    size: small
-    description:
-      "acceptance: Install bob, deploy the plugins, rehearse the whole round trip on a
-      disposable vault clone with the sase_blog_drafts topology, check idempotency and
-      the docs, then do the live step chosen in the live_cancel decision."
+- id: planner
+  title: Cascade and restore planner
+  depends_on: []
+  size: medium
+  description: 'planner: Build the pure Rust project_cancel module. It works out membership
+    across the project tree, writes the cascade (status, cancelled date, Cancel Log
+    entry, lane tail, Pomodoro link prune, recovery of outside dependents), recognizes
+    untouched cascade entries, and plans the restore that runs on every sync pass,
+    including re-deriving Blocked. It returns refusals with fixture tests.'
+- id: sync
+  title: bob projects sync cascades and restores
+  depends_on:
+  - planner
+  size: medium
+  description: 'sync: Wire the planner into bob projects sync. Cascade when a ^prj
+    turns canceled, restore on every run, and keep a refused project pending. Add
+    JSON events and human lines, add -o/--offline, and rewrite the docs/projects.md
+    cancel contract as a ! break.'
+- id: guards
+  title: Reconcile, archive, Gmail, and move guards
+  depends_on:
+  - planner
+  size: medium
+  description: 'guards: Reconcile holds the residents of a project whose cascade is
+    still pending. Archive skips rows that still carry an untouched cascade entry.
+    Gmail reopen refuses a task canceled with a project that stays closed. bob task
+    move refuses to move tasks into a closed project. Update the matching docs.'
+- id: commands
+  title: bob projects cancel and reopen
+  depends_on:
+  - sync
+  size: medium
+  description: 'commands: Add bob projects cancel and bob projects reopen. Each one
+    edits the ^prj line and runs the sync pipeline in a single guarded transaction,
+    with an authoritative --dry-run preview, refusals, JSON with write_images, readable
+    human output, help, and docs.'
+- id: writers
+  title: Rust cancel writers settle projects
+  depends_on:
+  - sync
+  size: medium
+  description: 'writers: Stop recovering residents when a project is canceled (flip
+    the locked tests). Capture cancel labels, capture offer verdicts, and bob task
+    relate settle project lifecycles after they commit. bob task merge refuses a ^prj
+    that still has open work. The ^prj cancel copy changes from ''stay open'' to ''takes
+    … with it'', and the offer_close vectors move to match. This is a ! break.'
+- id: lifecycle-api
+  title: Ledger-tools project lifecycle API
+  depends_on:
+  - commands
+  size: small
+  description: 'lifecycle-api: Add a desktop-only api.projectLifecycle to bob-ledger-tools
+    (capability, preview, cancel, reopen, settle). It saves dirty editors, then spawns
+    bob projects with -o -f json. Includes tests.'
+- id: task-card
+  title: Task Card project cancel
+  depends_on:
+  - lifecycle-api
+  size: medium
+  description: 'task-card: In bob-navigation-hotkeys, Task Card x on a lone ^prj shows
+    bob''s cascade preview, needs a second ↵ for large or multi-note cascades, applies
+    through bob, and ends with a notice that has a guarded Undo. Every other nav ^prj
+    cancel writer settles. Relation-stage copy flips, the move picker drops terminal
+    projects, and the mobile fallback still works.'
+- id: cycler
+  title: Cycler project cancel and reopen
+  depends_on:
+  - lifecycle-api
+  - writers
+  size: medium
+  description: 'cycler: In task-status-cycler, Alt+[ into Cancelled and Alt+] out
+    of it on a ^prj go through bob. Ranges, transclusions, and rescues settle. Remove
+    resident recovery on cancel, fix the local fallback so it adds and strips [cancelled::],
+    copy the offer_close vectors, and stay within the bundle budget.'
+- id: acceptance
+  title: Rehearsal, docs pass, and live verification
+  depends_on:
+  - guards
+  - writers
+  - task-card
+  - cycler
+  size: small
+  description: 'acceptance: Install bob, deploy the plugins, rehearse the whole round
+    trip on a disposable vault clone with the sase_blog_drafts topology, check idempotency
+    and the docs, then do the live step chosen in the live_cancel decision.'
 proposed_by: bbugyi200.athena.1kg
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-06 09:02:21
 status: wip
+bead_id: bob-cli-ux
 ---
 
-- **PROMPT:**
-  [prompts/202612/project_cancel_takes_its_work.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/project_cancel_takes_its_work.md)
+- **PROMPT:** [prompts/202612/project_cancel_takes_its_work.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/project_cancel_takes_its_work.md)
+- **BEAD:** [bob-cli-ux](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-ux/README.md)
 
 # Plan: Project cancel takes its work
 
