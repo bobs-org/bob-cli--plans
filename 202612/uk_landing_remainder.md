@@ -1,20 +1,17 @@
 ---
 tier: tale
 size: medium
-title:
-  "Finish landing bob-cli-uk: scrub invalid descriptions, name description edits, repair
-  two description-broken tests, close the epic"
-goal:
-  "Fix the four bob-cli-uk-caused defects the land agent found: invalid-description
+title: 'Finish landing bob-cli-uk: scrub invalid descriptions, name description edits,
+  repair two description-broken tests, close the epic'
+goal: 'Fix the four bob-cli-uk-caused defects the land agent found: invalid-description
   sentinels leak into capture-complete JSON and zsh, the choice.set summary hides
-  description edits, a uk.7 Track Card unit test has failed since its own commit, and
-  the real-Obsidian head-schema-at-field check is broken by the new warnings. Then close
-  the epic."
+  description edits, a uk.7 Track Card unit test has failed since its own commit,
+  and the real-Obsidian head-schema-at-field check is broken by the new warnings.
+  Then close the epic.'
 proposed_by: bbugyi200.apollo.bob-cli-uk.land
 proposed_with: claude/opus
 bead: bob-cli-uk
-create_time: 2026-12-06 07:59:55
-status: wip
+status: done
 ---
 
 - **PARENT:**
