@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "field_decision_record",
+      "kind": "toggle",
+      "ask": "Record the rule as decisions:album-fields-carry-descriptions and mark the choice record superseded in part?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:album-fields-carry-descriptions",
+          "decisions:album-choices-carry-descriptions"
+        ]
+      },
+      "corrects": "An optional field description explains how to choose; it does not replace the choice descriptions.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:album-fields-carry-descriptions",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/album-fields-carry-descriptions.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:album-choices-carry-descriptions",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Album Choices Carry Descriptions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "album_note_glossary",
+      "kind": "toggle",
+      "ask": "Correct glossary:album-note so it says every new field needs a description?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:album-note"
+        ]
+      },
+      "corrects": "A choice may include a short plain-text description beside its label and parent; an optional field description says how to choose.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:album-note",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Album Note",
+            "Capture",
+            "Notebook",
+            "Task Type",
+            "Root Parent",
+            "Record Note",
+            "Project Note",
+            "Pomodoro",
+            "Keep Streak",
+            "Note Bullet",
+            "Area Note",
+            "Task Link",
+            "Task Drawer",
+            "Task Requirement",
+            "Task Relation",
+            "Task Freshness",
+            "Copy Chip",
+            "Task Successor",
+            "Snoozed Task",
+            "Walker Footer",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro",
+            "Event Task"
+          ]
+        }
+      ]
+    }
+  ]
+}
