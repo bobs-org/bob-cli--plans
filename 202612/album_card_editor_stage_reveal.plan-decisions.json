@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "sticky_actions",
+      "kind": "choice",
+      "ask": "Should Save / Cancel stay pinned to the bottom of the edit panel while its inputs scroll?",
+      "why": "The field edit panel now has a Description and overflows its box, hiding Save on open",
+      "choices": [
+        {
+          "key": "sticky",
+          "label": "Save and Cancel stay visible at the panel's bottom edge as long panels scroll beneath"
+        },
+        {
+          "key": "inline",
+          "label": "Save and Cancel stay after the last input; long panels hide them until scrolled"
+        }
+      ],
+      "default": "sticky",
+      "effective_default": "sticky",
+      "requested_verified": false
+    }
+  ]
+}
