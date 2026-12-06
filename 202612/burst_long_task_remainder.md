@@ -50,7 +50,7 @@ proposed_with: claude/opus
 parent_bead: bob-cli-s9.19.3
 decided_by: auto
 create_time: 2026-12-04 12:33:11
-status: wip
+status: done
 bead_id: bob-cli-s9.19.3.1
 ---
 
