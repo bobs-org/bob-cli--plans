@@ -1,84 +1,75 @@
 ---
 tier: epic
-title: "Described album fields: every field says what belongs in it"
-goal: "Every new album field is born with a one-sentence description of what belongs in
-  it and how to decide it; legacy gaps warn without ever holding an album; every surface
-  that asks someone to fill or read a field shows that sentence; and all 44 live fields
-  in the vault are described.
+title: 'Described album fields: every field says what belongs in it'
+goal: 'Every new album field is born with a one-sentence description of what belongs
+  in it and how to decide it; legacy gaps warn without ever holding an album; every
+  surface that asks someone to fill or read a field shows that sentence; and all 44
+  live fields in the vault are described.
 
-  "
+  '
 phases:
-  - id: contract
-    title:
-      "bob-cli: field.add carries a description, legacy gaps warn, menus and records
-      show say it"
-    depends_on: []
-    size: medium
-    description:
-      "contract: let field.add carry a field description and emit it from field.remove
-      inverses, warn album_field_description_missing, advertise
-      album_field_descriptions_v1, add the description to capture's field-key menu, zsh,
-      bob records show, and the create teaching example, and post the coordination notes
-      on bob-cli-uk."
-  - id: display
-    title: "bob-plugins: field descriptions on every read surface"
-    depends_on: []
-    size: medium
-    description:
-      "display: paint the field description where Obsidian shows a field label: Record
-      Card and record sheet labels, the = picker's described-by wiring, the Track Card
-      field crumb, the Tracks cabinet, and the Album Card Schema cabinet's second lines."
-  - id: schema_card
-    title: Schema Card authoring, then bob requires a description on every new field
-    depends_on:
-      - contract
-    size: medium
-    description:
-      "schema_card: add the required Description input to Add field, rename How to
-      choose, mark and count undescribed fields, make the Track Card ghost actually open
-      the Schema Card, deploy, then land the bob-cli ! flip refusing undescribed
-      field.add."
-  - id: mac
-    title: "Bob Mac Capture: the field list and every active field show their rule"
-    depends_on:
-      - contract
-    size: medium
-    description:
-      "mac: decode field-key descriptions, give the Record Card field list two-line
-      rows, paint the field rule under every active non-choice field, extend fixtures
-      and tests, and update the Mac docs."
-  - id: backfill
-    title: Describe the vault's 40 remaining fields and accept every surface
-    depends_on:
-      - contract
-      - display
-      - schema_card
-    size: medium
-    description:
-      "backfill: after bob-cli-uk.10 closes, apply the approved field copy one guarded
-      envelope per album, prove zero field warnings and zero stored-page churn, accept
-      the surfaces, apply the accepted memory decisions, and hand off."
+- id: contract
+  title: 'bob-cli: field.add carries a description, legacy gaps warn, menus and records
+    show say it'
+  depends_on: []
+  size: medium
+  description: 'contract: let field.add carry a field description and emit it from
+    field.remove inverses, warn album_field_description_missing, advertise album_field_descriptions_v1,
+    add the description to capture''s field-key menu, zsh, bob records show, and the
+    create teaching example, and post the coordination notes on bob-cli-uk.'
+- id: display
+  title: 'bob-plugins: field descriptions on every read surface'
+  depends_on: []
+  size: medium
+  description: 'display: paint the field description where Obsidian shows a field
+    label: Record Card and record sheet labels, the = picker''s described-by wiring,
+    the Track Card field crumb, the Tracks cabinet, and the Album Card Schema cabinet''s
+    second lines.'
+- id: schema_card
+  title: Schema Card authoring, then bob requires a description on every new field
+  depends_on:
+  - contract
+  size: medium
+  description: 'schema_card: add the required Description input to Add field, rename
+    How to choose, mark and count undescribed fields, make the Track Card ghost actually
+    open the Schema Card, deploy, then land the bob-cli ! flip refusing undescribed
+    field.add.'
+- id: mac
+  title: 'Bob Mac Capture: the field list and every active field show their rule'
+  depends_on:
+  - contract
+  size: medium
+  description: 'mac: decode field-key descriptions, give the Record Card field list
+    two-line rows, paint the field rule under every active non-choice field, extend
+    fixtures and tests, and update the Mac docs.'
+- id: backfill
+  title: Describe the vault's 40 remaining fields and accept every surface
+  depends_on:
+  - contract
+  - display
+  - schema_card
+  size: medium
+  description: 'backfill: after bob-cli-uk.10 closes, apply the approved field copy
+    one guarded envelope per album, prove zero field warnings and zero stored-page
+    churn, accept the surfaces, apply the accepted memory decisions, and hand off.'
 decisions:
   field_decision_record:
-    ask:
-      Record the rule as decisions:album-fields-carry-descriptions and mark the choice
-      record superseded in part?
+    ask: Record the rule as decisions:album-fields-carry-descriptions and mark the
+      choice record superseded in part?
     memory:
-      - decisions:album-fields-carry-descriptions
-      - decisions:album-choices-carry-descriptions
+    - decisions:album-fields-carry-descriptions
+    - decisions:album-choices-carry-descriptions
     default: true
-    corrects:
-      An optional field description explains how to choose; it does not replace the
-      choice descriptions.
+    corrects: An optional field description explains how to choose; it does not replace
+      the choice descriptions.
     answer: true
   album_note_glossary:
     ask: Correct glossary:album-note so it says every new field needs a description?
     memory:
-      - glossary:album-note
+    - glossary:album-note
     default: true
-    corrects:
-      A choice may include a short plain-text description beside its label and parent;
-      an optional field description says how to choose.
+    corrects: A choice may include a short plain-text description beside its label
+      and parent; an optional field description says how to choose.
     answer: true
 proposed_by: bbugyi200.apollo.ht
 proposed_with: claude/opus
@@ -86,10 +77,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-06 03:36:42
 status: wip
+bead_id: bob-cli-ur
 ---
 
-- **PROMPT:**
-  [prompts/202612/described_album_fields.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/described_album_fields.md)
+- **PROMPT:** [prompts/202612/described_album_fields.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/described_album_fields.md)
+- **BEAD:** [bob-cli-ur](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-ur/README.md)
 
 # Described album fields: every field says what belongs in it
 
