@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Reparent archived reference reading tasks
-goal: Complete bob-cli-vg.4 with guarded archive-to-archive moves, correct residence
-  and embed projections, and verified move-back behavior.
+goal:
+  Complete bob-cli-vg.4 with guarded archive-to-archive moves, correct residence and
+  embed projections, and verified move-back behavior.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-vg.4
 proposed_with: codex/gpt-6-astra
@@ -14,6 +15,11 @@ status: done
   [202612/ref_reparent_residence_rule.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/ref_reparent_residence_rule.md)
 - **BEAD:**
   [bob-cli-vg.4](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-vg/bob-cli-vg.4.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-vg.4](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-vg.4.md)
+- **COMMITS:**
+  - [4816230](https://github.com/bobs-org/bob-cli/commit/4816230f2f06bbf469b5289e97860d5ea19dc855)
+    — feat(ref)\!: transplant closed archived reading tasks on reparent
 
 # Reparent archived reference reading tasks
 
