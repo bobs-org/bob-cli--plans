@@ -1,12 +1,14 @@
 ---
 tier: tale
 size: medium
-title: Stop the Track Card's album subscription from refreshing editors on unrelated
-  writes, then land bob-cli-s9.19.7 and its ancestors
-goal: Unrelated vault writes no longer refresh any editor through the Track Card's
-  album-data subscription, so bob-cli-s9.19.4 and bob-cli-s9.19.5 close, epic bob-cli-s9.19.7
-  closes, and the landing chain closes bob-cli-s9.19 and bob-cli-s9 while each remains
-  complete.
+title:
+  Stop the Track Card's album subscription from refreshing editors on unrelated writes,
+  then land bob-cli-s9.19.7 and its ancestors
+goal:
+  Unrelated vault writes no longer refresh any editor through the Track Card's
+  album-data subscription, so bob-cli-s9.19.4 and bob-cli-s9.19.5 close, epic
+  bob-cli-s9.19.7 closes, and the landing chain closes bob-cli-s9.19 and bob-cli-s9
+  while each remains complete.
 proposed_by: bbugyi200.athena.bob-cli-s9.19.7.land
 proposed_with: claude/opus
 bead: bob-cli-s9.19.7
@@ -17,6 +19,11 @@ status: done
   [202612/s9_closeout.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/s9_closeout.md)
 - **BEAD:**
   [bob-cli-s9.19.7](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-s9/bob-cli-s9.19.7.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-s9.19.7.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-s9.19.7.land.md)
+- **COMMITS:**
+  - [ffbf8b4](https://github.com/bobs-org/bob-cli--plans/commit/ffbf8b4781e048244f478d8de83921d7ddd2ffaa)
+    — chore(plans): mark s9 closeout, landing remainder, and latency plans done
 
 # Plan: Finish the Track Card refresh gap and land bob-cli-s9.19.7
 
