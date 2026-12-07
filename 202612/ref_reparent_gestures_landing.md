@@ -1,7 +1,8 @@
 ---
 tier: tale
 title: Finish safe reference reparent gestures and land bob-cli-vg.6.1
-goal: Reference reparent gestures preserve edits and settle safely, pass real Obsidian
+goal:
+  Reference reparent gestures preserve edits and settle safely, pass real Obsidian
   acceptance, and close bob-cli-vg.6.1 and parent phase bob-cli-vg.6.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-vg.6.1.land
@@ -14,6 +15,11 @@ status: done
   [202612/ref_reparent_obsidian_gestures.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/ref_reparent_obsidian_gestures.md)
 - **BEAD:**
   [bob-cli-vg.6.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-vg/bob-cli-vg.6.1.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-vg.6.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-vg.6.1.land.md)
+- **COMMITS:**
+  - [e1cd8c2](https://github.com/bobs-org/bob-plugins/commit/e1cd8c297ae61a2f693f70ff4e687692804f8a53)
+    — feat(ref): finish safe reparent gesture guards and acceptance harness
 
 # Finish safe reference reparent gestures and land bob-cli-vg.6.1
 
