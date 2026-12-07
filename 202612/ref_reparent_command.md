@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Add the reference-addressed reparent command
-goal:
-  Complete bob-cli-vg.2 with single and batch reference reparenting, guarded writes,
+goal: Complete bob-cli-vg.2 with single and batch reference reparenting, guarded writes,
   reports, completion, documentation, and verification.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-vg.2
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-vg.2
-create_time: 2026-12-06 23:27:50
-status: wip
+status: done
 ---
 
 - **PARENT:**
