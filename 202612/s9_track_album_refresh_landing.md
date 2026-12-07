@@ -1,19 +1,16 @@
 ---
 tier: tale
 size: medium
-title:
-  Stop the Track Card's album subscription from refreshing editors on unrelated writes,
-  then land bob-cli-s9.19.7 and its ancestors
-goal:
-  Unrelated vault writes no longer refresh any editor through the Track Card's
-  album-data subscription, so bob-cli-s9.19.4 and bob-cli-s9.19.5 close, epic
-  bob-cli-s9.19.7 closes, and the landing chain closes bob-cli-s9.19 and bob-cli-s9
-  while each remains complete.
+title: Stop the Track Card's album subscription from refreshing editors on unrelated
+  writes, then land bob-cli-s9.19.7 and its ancestors
+goal: Unrelated vault writes no longer refresh any editor through the Track Card's
+  album-data subscription, so bob-cli-s9.19.4 and bob-cli-s9.19.5 close, epic bob-cli-s9.19.7
+  closes, and the landing chain closes bob-cli-s9.19 and bob-cli-s9 while each remains
+  complete.
 proposed_by: bbugyi200.athena.bob-cli-s9.19.7.land
 proposed_with: claude/opus
 bead: bob-cli-s9.19.7
-create_time: 2026-12-07 10:58:41
-status: wip
+status: done
 ---
 
 - **PARENT:**
