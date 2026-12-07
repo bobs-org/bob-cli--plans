@@ -1,108 +1,99 @@
 ---
 tier: epic
 title: Highlights ⌘S scans only the saved PDF
-goal: "Saving a library PDF in Highlights syncs just that PDF in about a second without
-  freezing Highlights or forcing a reload of the open tab, and every remaining full bob
-  ref scan stops rebuilding the whole-vault parent list per archived PDF.
+goal: 'Saving a library PDF in Highlights syncs just that PDF in about a second without
+  freezing Highlights or forcing a reload of the open tab, and every remaining full
+  bob ref scan stops rebuilding the whole-vault parent list per archived PDF.
 
-  "
+  '
 decisions:
   save_argv:
-    ask:
-      Should the Highlights ⌘S scan drop -a (keep -w) and flush editor_active holds when
-      you leave Highlights?
+    ask: Should the Highlights ⌘S scan drop -a (keep -w) and flush editor_active holds
+      when you leave Highlights?
     choices:
-      drop_attended:
-        No reload of the tab you just saved; a pending status change waits until you
-        leave Highlights
-      keep_attended:
-        Imports at once, but a pending status change forces a save/reload of the open
-        tab ~1 s after ⌘S
+      drop_attended: No reload of the tab you just saved; a pending status change
+        waits until you leave Highlights
+      keep_attended: Imports at once, but a pending status change forces a save/reload
+        of the open tab ~1 s after ⌘S
     default: drop_attended
-    why:
-      The only variant the report found freeze-free and clean under today's hold
+    why: The only variant the report found freeze-free and clean under today's hold
       machinery
     answer: drop_attended
   unknown_path:
-    ask:
-      When neither FSEvents nor Accessibility names the saved PDF, should ⌘S skip the
-      scan?
+    ask: When neither FSEvents nor Accessibility names the saved PDF, should ⌘S skip
+      the scan?
     choices:
       skip: Scan nothing; the 15-minute tick converges the note
-      full_utility:
-        "Run today's full-library scan at .utility QoS: fresher, but minutes of CPU"
+      full_utility: 'Run today''s full-library scan at .utility QoS: fresher, but
+        minutes of CPU'
     default: skip
     why: Rare case, and a full scan is the exact cost this epic removes
     answer: skip
   selector_spelling:
     ask: Which spelling should the repeatable bob ref scan PDF selector use?
     choices:
-      pdf:
-        "-p, --pdf PATH: names what it selects; -p means --prefer on the sibling ref
-        sync"
-      only: "-o, --only PATH: avoids reusing a short letter that differs on ref sync"
+      pdf: '-p, --pdf PATH: names what it selects; -p means --prefer on the sibling
+        ref sync'
+      only: '-o, --only PATH: avoids reusing a short letter that differs on ref sync'
     default: pdf
     why: Options are per-subcommand, -p is free on scan, and spellings become permanent
     answer: pdf
   ax_read_timing:
-    ask:
-      Should the saved path come from FSEvents first, with one AX read after the settle
-      window as fallback?
+    ask: Should the saved path come from FSEvents first, with one AX read after the
+      settle window as fallback?
     choices:
-      fsevents_first:
-        Use library PDF paths seen while armed; read AX once after settle only if none
-        arrived
-      ax_after_settle:
-        Always read AX once after the settle deadline and ignore FSEvents paths
+      fsevents_first: Use library PDF paths seen while armed; read AX once after settle
+        only if none arrived
+      ax_after_settle: Always read AX once after the settle deadline and ignore FSEvents
+        paths
     default: fsevents_first
-    why: Both remove the AX walk at keyDown; FSEvents-first usually needs no AX at all
+    why: Both remove the AX walk at keyDown; FSEvents-first usually needs no AX at
+      all
     answer: fsevents_first
   xlib_save:
-    ask:
-      When the saved PDF sits under xlib/, should ⌘S fall back to a full scan without
+    ask: When the saved PDF sits under xlib/, should ⌘S fall back to a full scan without
       -a?
     choices:
-      full_scan: Full writing scan without -a, so queued intake still files from the Mac
+      full_scan: Full writing scan without -a, so queued intake still files from the
+        Mac
       skip: Scan nothing; the host intake drain or the tick files it
     default: full_scan
     why: Rare, and the full scan is the only Mac path that files queued intake today
     answer: full_scan
 phases:
-  - id: parent-once
-    title: Resolve reading-task parents lazily, once per scan
-    size: medium
-    depends_on: []
-    description:
-      "parent-once: cache read-only parent candidates per ScanContext, evaluate
-      archive_source_open only on reopen, add a scaling guard, and measure the full-scan
-      CPU drop."
-  - id: scan-pdf
-    title: Add a repeatable PDF selector to bob ref scan
-    size: medium
-    depends_on: []
-    description:
-      "scan-pdf: add repeatable -p/--pdf to bob ref scan that plans, locks, and writes
-      only named lib/ PDFs, skips hook and intake, and reports an additive scope
-      envelope field."
-  - id: mac-save-scope
-    title: Scope the Highlights ⌘S scan to the saved PDF in Bob Mac Capture
-    size: medium
-    depends_on:
-      - scan-pdf
-    description:
-      "mac-save-scope: pass the saved path from FSEvents or a post-settle AX read, run a
-      targeted scan without -a, flush editor_active holds on deactivate, and fall back
-      for old bob."
+- id: parent-once
+  title: Resolve reading-task parents lazily, once per scan
+  size: medium
+  depends_on: []
+  description: 'parent-once: cache read-only parent candidates per ScanContext, evaluate
+    archive_source_open only on reopen, add a scaling guard, and measure the full-scan
+    CPU drop.'
+- id: scan-pdf
+  title: Add a repeatable PDF selector to bob ref scan
+  size: medium
+  depends_on: []
+  description: 'scan-pdf: add repeatable -p/--pdf to bob ref scan that plans, locks,
+    and writes only named lib/ PDFs, skips hook and intake, and reports an additive
+    scope envelope field.'
+- id: mac-save-scope
+  title: Scope the Highlights ⌘S scan to the saved PDF in Bob Mac Capture
+  size: medium
+  depends_on:
+  - scan-pdf
+  description: 'mac-save-scope: pass the saved path from FSEvents or a post-settle
+    AX read, run a targeted scan without -a, flush editor_active holds on deactivate,
+    and fall back for old bob.'
 proposed_by: bbugyi200.apollo.research.8a.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-06 21:42:26
 status: wip
+bead_id: bob-cli-vf
 ---
 
-- **PROMPT:**
-  [prompts/202612/highlights_cmd_s_scoped_ref_scan.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/highlights_cmd_s_scoped_ref_scan.md)
+- **PROMPT:** [prompts/202612/highlights_cmd_s_scoped_ref_scan.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/highlights_cmd_s_scoped_ref_scan.md)
+- **BEAD:** [bob-cli-vf](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-vf/README.md)
 
 # Highlights ⌘S scans only the saved PDF
 
