@@ -1,15 +1,14 @@
 ---
 tier: tale
 title: Finish scoped Highlights scans and close bob-cli-vf
-goal:
-  Scoped scans skip xlib inventory, held saves converge across deactivation and fallback
-  responses, and bob-cli-vf closes with verified integration and triaged follow-ups.
+goal: Scoped scans skip xlib inventory, held saves converge across deactivation and
+  fallback responses, and bob-cli-vf closes with verified integration and triaged
+  follow-ups.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-vf.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-vf
-create_time: 2026-12-07 08:22:58
-status: wip
+status: done
 ---
 
 - **PARENT:**
