@@ -2,11 +2,11 @@
 tier: tale
 size: medium
 title: Finish the sase.sh publish runway and close epic bob-cli-vb
-goal:
-  The blog support added by epic bob-cli-vb works as its plan promised. Posts emit a
-  real article:author URL. Every stale-term guard exempts frozen posts. The converter
-  strips exactly the section numbers bob writes, and the fixture and publish recipes
-  check the rendered post page, not just a successful build. Then the epic is closed.
+goal: The blog support added by epic bob-cli-vb works as its plan promised. Posts
+  emit a real article:author URL. Every stale-term guard exempts frozen posts. The
+  converter strips exactly the section numbers bob writes, and the fixture and publish
+  recipes check the rendered post page, not just a successful build. Then the epic
+  is closed.
 proposed_by: bbugyi200.athena.bob-cli-vb.land
 proposed_with: claude/opus
 bead: bob-cli-vb
@@ -17,11 +17,6 @@ status: done
   [202612/sase_sh_publish_runway.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/sase_sh_publish_runway.md)
 - **BEAD:**
   [bob-cli-vb](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-vb/README.md)
-- **AGENTS:**
-  - [bbugyi200.athena.bob-cli-vb.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-vb.land.md)
-- **COMMITS:**
-  - [8eedb97](https://github.com/sase-org/sase/commit/8eedb975b73858512489f60413a2bcaea84673ac)
-    — fix(blog): verify rendered post output
 
 # Finish the sase.sh publish runway and close epic bob-cli-vb
 
