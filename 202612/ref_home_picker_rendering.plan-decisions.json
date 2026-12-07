@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "kind_groups",
+      "kind": "choice",
+      "ask": "Should the home list also split into headed groups (Sub-projects of X, Inbox, Areas, Projects)?",
+      "why": "the badge fixes the mashed text without changing ranking or keyboard model",
+      "choices": [
+        {
+          "key": "badges",
+          "label": "One flat list in bob's order; each row's kind shows only as a colored badge"
+        },
+        {
+          "key": "headed",
+          "label": "Non-selectable headings above each kind run; arrow keys skip them"
+        }
+      ],
+      "default": "badges",
+      "effective_default": "badges",
+      "requested_verified": false
+    }
+  ]
+}
