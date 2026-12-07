@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "derived_warning",
+      "kind": "choice",
+      "ask": "Should props Done also warn when the hand edit changed a bob-derived value, such as a ref note's parent?",
+      "why": "Bryan's parent edit was silently reverted about five minutes later",
+      "choices": [
+        {
+          "key": "warn",
+          "label": "Done shows bob's reason for the derived value in a notice, then finishes normally"
+        },
+        {
+          "key": "skip",
+          "label": "Mode fix only; derived edits keep reverting silently on bob's next projection"
+        }
+      ],
+      "default": "warn",
+      "effective_default": "warn",
+      "requested_verified": false
+    }
+  ]
+}
