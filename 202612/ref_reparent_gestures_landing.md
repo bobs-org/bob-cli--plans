@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish safe reference reparent gestures and land bob-cli-vg.6.1
-goal:
-  Reference reparent gestures preserve edits and settle safely, pass real Obsidian
+goal: Reference reparent gestures preserve edits and settle safely, pass real Obsidian
   acceptance, and close bob-cli-vg.6.1 and parent phase bob-cli-vg.6.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-vg.6.1.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-vg.6.1
-create_time: 2026-12-07 08:31:56
-status: wip
+status: done
 ---
 
 - **PARENT:**
