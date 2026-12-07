@@ -1,12 +1,14 @@
 ---
 tier: tale
 size: small
-title: 'Land empty gap bullets: give every {date, pin} Gap Note card its gap context
-  and prefill, then close bob-cli-v3'
-goal: Every Gap Note card opened by {date, pin} shows the full kicker, the neighbour
+title:
+  "Land empty gap bullets: give every {date, pin} Gap Note card its gap context and
+  prefill, then close bob-cli-v3"
+goal:
+  Every Gap Note card opened by {date, pin} shows the full kicker, the neighbour
   mini-ribbon, and the existing note text. That covers the Day Strip, the Stats Dash
-  Add/Edit note chip, ghost rows, the row claim, and the picker. Then the epic bob-cli-v3
-  closes.
+  Add/Edit note chip, ghost rows, the row claim, and the picker. Then the epic
+  bob-cli-v3 closes.
 proposed_by: bbugyi200.apollo.bob-cli-v3.land
 proposed_with: claude/opus
 bead: bob-cli-v3
@@ -17,6 +19,11 @@ status: done
   [202612/empty_gap_bullets.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/empty_gap_bullets.md)
 - **BEAD:**
   [bob-cli-v3](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-v3/README.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-v3.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-v3.land.md)
+- **COMMITS:**
+  - [4ae06d9](https://github.com/bobs-org/bob-plugins/commit/4ae06d91675627b8769f60eabaee8cc5b0d14b43)
+    — feat(gap-notes): resolve card kicker, ribbon, and prefill for pin opens
 
 # Plan: Finish the bob-cli-v3 landing: Gap Note card context for every {date, pin} open
 
