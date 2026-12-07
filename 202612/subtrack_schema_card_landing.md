@@ -2,12 +2,12 @@
 tier: tale
 size: medium
 title: Finish and land the subtrack Schema Card epic (bob-cli-v5)
-goal: The subtrack authoring epic bob-cli-v5 meets its own acceptance bar. Every save
-  is one schema commit whose post-apply track sync reports honestly. The undo chain
-  restores the album YAML byte for byte. Lift-and-remove saves in real Obsidian. The
-  375 px outline never scrolls sideways. The plugin and bob-cli gates are green. The
-  dry-run tracks consequence also stays truthful for numbered fields. Then the epic
-  closes.
+goal:
+  The subtrack authoring epic bob-cli-v5 meets its own acceptance bar. Every save is one
+  schema commit whose post-apply track sync reports honestly. The undo chain restores
+  the album YAML byte for byte. Lift-and-remove saves in real Obsidian. The 375 px
+  outline never scrolls sideways. The plugin and bob-cli gates are green. The dry-run
+  tracks consequence also stays truthful for numbered fields. Then the epic closes.
 proposed_by: bbugyi200.athena.bob-cli-v5.land
 proposed_with: claude/opus
 bead: bob-cli-v5
@@ -18,6 +18,11 @@ status: done
   [202612/subtrack_schema_card.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/subtrack_schema_card.md)
 - **BEAD:**
   [bob-cli-v5](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-v5/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-v5.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-v5.land.md)
+- **COMMITS:**
+  - [2d96ff3](https://github.com/bobs-org/bob-cli/commit/2d96ff35e1de5d22802b858791f2a3319ddc30f6)
+    — fix(albums): include numbered flag in track page signatures
 
 # Plan: Finish and land the subtrack Schema Card epic (bob-cli-v5)
 
