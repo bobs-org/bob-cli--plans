@@ -1,39 +1,36 @@
 ---
 tier: epic
 title: Change Parent in Bob Refs
-goal:
-  Bob Refs can preview and apply a reference parent change through Bob's existing
+goal: Bob Refs can preview and apply a reference parent change through Bob's existing
   command, refresh the selected reference, and offer an offline move-back action.
 phases:
-  - id: reparent-core
-    title: Reparent protocol, destination ranking, and card state
-    size: medium
-    depends_on: []
-    description:
-      "reparent-core: add portable Refs reparent JSON and transport contracts, optional
-      capability detection, parent-aware destination ranking, and a tested pure card
-      state machine for preview, apply, and move-back."
-  - id: reparent-panel
-    title: Wire Change Parent into Bob Refs and verify it on macOS
-    size: medium
-    depends_on:
-      - reparent-core
-    description:
-      "reparent-panel: integrate the card with the shared target cache, menu and
-      keyboard routing, debounced previews, a serialized mutation lane, refresh and
-      move-back; update docs and the already-authorized Ref Panel glossary, and verify
-      macOS CI."
+- id: reparent-core
+  title: Reparent protocol, destination ranking, and card state
+  size: medium
+  depends_on: []
+  description: 'reparent-core: add portable Refs reparent JSON and transport contracts,
+    optional capability detection, parent-aware destination ranking, and a tested
+    pure card state machine for preview, apply, and move-back.'
+- id: reparent-panel
+  title: Wire Change Parent into Bob Refs and verify it on macOS
+  size: medium
+  depends_on:
+  - reparent-core
+  description: 'reparent-panel: integrate the card with the shared target cache, menu
+    and keyboard routing, debounced previews, a serialized mutation lane, refresh
+    and move-back; update docs and the already-authorized Ref Panel glossary, and
+    verify macOS CI.'
 proposed_by: bbugyi200.apollo.bob-cli-vg.7
 proposed_with: codex/gpt-6-astra
 parent_bead: bob-cli-vg.7
 create_time: 2026-12-07 03:43:13
 status: wip
+bead_id: bob-cli-vg.7.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/refs_change_parent.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/refs_change_parent.md)
-- **PARENT:**
-  [202612/ref_reparent_residence_rule.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/ref_reparent_residence_rule.md)
+- **PROMPT:** [prompts/202612/refs_change_parent.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/refs_change_parent.md)
+- **PARENT:** [202612/ref_reparent_residence_rule.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/ref_reparent_residence_rule.md)
+- **BEAD:** [bob-cli-vg.7.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-vg/bob-cli-vg.7.1.md)
 
 # Change Parent in Bob Refs
 
