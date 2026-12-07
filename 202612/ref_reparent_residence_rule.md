@@ -1,140 +1,131 @@
 ---
 tier: epic
 title: Reparent references through one shared residence rule
-goal: "Changing where a reference lives is one intuitive, reliable gesture on every
+goal: 'Changing where a reference lives is one intuitive, reliable gesture on every
   surface: every Bob writer that moves a reading task updates the task, the managed
-  embed, and frontmatter `parent:` in one write batch; `bob ref reparent` is the
-  reference-addressed front door; reference-side gestures (Ctrl+Shift+-, Ref Card, Bob
-  Refs) become real reparents; and the scan stops silently reverting `parent:` edits.
+  embed, and frontmatter `parent:` in one write batch; `bob ref reparent` is the reference-addressed
+  front door; reference-side gestures (Ctrl+Shift+-, Ref Card, Bob Refs) become real
+  reparents; and the scan stops silently reverting `parent:` edits.
 
-  "
+  '
 decisions:
   archive_transplant:
-    ask:
-      Include the archive-transplant phase so `bob ref reparent` also handles references
+    ask: Include the archive-transplant phase so `bob ref reparent` also handles references
       whose task is archived in done/?
     default: true
-    why:
-      It unlocks 32% of the library; phases before it already ship a complete feature.
+    why: It unlocks 32% of the library; phases before it already ship a complete feature.
     answer: true
   stamp_freshness:
-    ask:
-      Should `bob ref reparent` stamp `[fresh::]` on the moved reading task, like `task
-      move -t` and Ctrl+Shift+M?
+    ask: Should `bob ref reparent` stamp `[fresh::]` on the moved reading task, like
+      `task move -t` and Ctrl+Shift+M?
     default: true
-    why:
-      Reparent is the interactive library refile; its keyboard and -t siblings already
-      stamp.
+    why: Reparent is the interactive library refile; its keyboard and -t siblings
+      already stamp.
     answer: true
   batch_form:
-    ask:
-      Ship the batch form `bob ref reparent -P <PARENT> <REF>...` (one plan, one commit)
-      in V1?
+    ask: Ship the batch form `bob ref reparent -P <PARENT> <REF>...` (one plan, one
+      commit) in V1?
     default: true
-    why:
-      Bulk triage is the observed pattern; it is one clap shape plus a loop over one
-      plan.
+    why: Bulk triage is the observed pattern; it is one clap shape plus a loop over
+      one plan.
     answer: true
   memory_glossary_fixes:
-    ask:
-      Update the Ref Card and Ref Panel glossary strands when their reparent surfaces
+    ask: Update the Ref Card and Ref Panel glossary strands when their reparent surfaces
       land?
     memory:
-      - glossary:ref-card
-      - glossary:ref-panel
+    - glossary:ref-card
+    - glossary:ref-panel
     default: true
-    corrects:
-      It routes reading state, residence, and file name to the [[reference-task]] and
-      `bob ref rename`.
+    corrects: It routes reading state, residence, and file name to the [[reference-task]]
+      and `bob ref rename`.
     answer: true
   memory_reparent_record:
     ask: Record the eager parent-projection invariant as a new accepted decision strand?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: true
 phases:
-  - id: residence-rule
-    title: Shared residence rule in the Rust task-move engine
-    depends_on: []
-    size: medium
-    description: "residence-rule: add a pure Rust residence rule that updates a moved
-      reading task's reference note `parent:` and managed embed inside `plan_task_move`,
-      report `ref_parents[]`, and publish the cross-language golden-vector fixture.
+- id: residence-rule
+  title: Shared residence rule in the Rust task-move engine
+  depends_on: []
+  size: medium
+  description: 'residence-rule: add a pure Rust residence rule that updates a moved
+    reading task''s reference note `parent:` and managed embed inside `plan_task_move`,
+    report `ref_parents[]`, and publish the cross-language golden-vector fixture.
 
-      "
-  - id: reparent-command
-    title: The bob ref reparent command
-    depends_on:
-      - residence-rule
-    size: large
-    description: "reparent-command: add the reference-addressed `bob ref reparent`
-      facade over the Rust engine for live v2 and frontmatter-owned references, with
-      batch, dry-run, JSON, same-parent repair, undo argv, completion, and docs.
+    '
+- id: reparent-command
+  title: The bob ref reparent command
+  depends_on:
+  - residence-rule
+  size: large
+  description: 'reparent-command: add the reference-addressed `bob ref reparent` facade
+    over the Rust engine for live v2 and frontmatter-owned references, with batch,
+    dry-run, JSON, same-parent repair, undo argv, completion, and docs.
 
-      "
-  - id: cli-surfaces
-    title: bob-cli surfaces, diagnostics, and loud scan reverts
-    depends_on:
-      - reparent-command
-    size: medium
-    description: "cli-surfaces: make the scan report every parent revert with the
-      honoring command, point diagnostics at the new verb, add the Command Mode row, the
-      `props_ref_reparent_v1` capability with a residence-valued Lives under row, and a
-      `parent` field on capture-targets.
+    '
+- id: cli-surfaces
+  title: bob-cli surfaces, diagnostics, and loud scan reverts
+  depends_on:
+  - reparent-command
+  size: medium
+  description: 'cli-surfaces: make the scan report every parent revert with the honoring
+    command, point diagnostics at the new verb, add the Command Mode row, the `props_ref_reparent_v1`
+    capability with a residence-valued Lives under row, and a `parent` field on capture-targets.
 
-      "
-  - id: archive-transplant
-    title: Archive transplant for done/ reading tasks
-    depends_on:
-      - reparent-command
-    size: large
-    description: "archive-transplant: let `bob ref reparent` move a closed reading task
-      archived under done/ into the destination's done archive under its close month,
-      healing links and the projected parent, gated by the archive_transplant decision.
+    '
+- id: archive-transplant
+  title: Archive transplant for done/ reading tasks
+  depends_on:
+  - reparent-command
+  size: large
+  description: 'archive-transplant: let `bob ref reparent` move a closed reading task
+    archived under done/ into the destination''s done archive under its close month,
+    healing links and the projected parent, gated by the archive_transplant decision.
 
-      "
-  - id: plugin-twin
-    title: JavaScript twin of the residence rule behind Ctrl+Shift+M
-    depends_on:
-      - residence-rule
-    size: medium
-    description: "plugin-twin: implement the residence rule inside bob-plugins' JS task
-      mover under the shared golden vectors, so Ctrl+Shift+M, counted moves, and plugin
-      inbox routing carry the reference along, with a naming toast and picker subtitle.
+    '
+- id: plugin-twin
+  title: JavaScript twin of the residence rule behind Ctrl+Shift+M
+  depends_on:
+  - residence-rule
+  size: medium
+  description: 'plugin-twin: implement the residence rule inside bob-plugins'' JS
+    task mover under the shared golden vectors, so Ctrl+Shift+M, counted moves, and
+    plugin inbox routing carry the reference along, with a naming toast and picker
+    subtitle.
 
-      "
-  - id: plugin-gestures
-    title: Reference-side gestures in Obsidian
-    depends_on:
-      - cli-surfaces
-      - plugin-twin
-    size: large
-    description: "plugin-gestures: route Ctrl+Shift+- on ref notes, Ctrl+Shift+M on the
-      managed embed line, the capability-gated Ref Card Lives under row, and a
-      YAML-excursion offer through a new ledger-tools `refReparent` API over `bob ref
-      reparent -f json`.
+    '
+- id: plugin-gestures
+  title: Reference-side gestures in Obsidian
+  depends_on:
+  - cli-surfaces
+  - plugin-twin
+  size: large
+  description: 'plugin-gestures: route Ctrl+Shift+- on ref notes, Ctrl+Shift+M on
+    the managed embed line, the capability-gated Ref Card Lives under row, and a YAML-excursion
+    offer through a new ledger-tools `refReparent` API over `bob ref reparent -f json`.
 
-      "
-  - id: mac-change-parent
-    title: Change Parent card in Bob Mac Capture's Refs panel
-    depends_on:
-      - cli-surfaces
-    size: large
-    description:
-      "mac-change-parent: add a ⌘K Change Parent card to the Bob Refs panel that ranks
-      destinations from cached capture-targets, previews by dry-run, runs `bob ref
-      reparent -o -f json` in its own mutation lane, and offers move-back."
+    '
+- id: mac-change-parent
+  title: Change Parent card in Bob Mac Capture's Refs panel
+  depends_on:
+  - cli-surfaces
+  size: large
+  description: 'mac-change-parent: add a ⌘K Change Parent card to the Bob Refs panel
+    that ranks destinations from cached capture-targets, previews by dry-run, runs
+    `bob ref reparent -o -f json` in its own mutation lane, and offers move-back.'
 proposed_by: bbugyi200.apollo.research.8b.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-06 21:45:57
 status: wip
+bead_id: bob-cli-vg
 ---
 
-- **PROMPT:**
-  [prompts/202612/ref_reparent_residence_rule.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/ref_reparent_residence_rule.md)
+- **PROMPT:** [prompts/202612/ref_reparent_residence_rule.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/ref_reparent_residence_rule.md)
+- **BEAD:** [bob-cli-vg](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-vg/README.md)
 
 # Plan: Reparent references through one shared residence rule
 
