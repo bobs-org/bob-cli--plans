@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Reparent archived reference reading tasks
-goal:
-  Complete bob-cli-vg.4 with guarded archive-to-archive moves, correct residence and
-  embed projections, and verified move-back behavior.
+goal: Complete bob-cli-vg.4 with guarded archive-to-archive moves, correct residence
+  and embed projections, and verified move-back behavior.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-vg.4
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-vg.4
-create_time: 2026-12-07 02:12:07
-status: wip
+status: done
 ---
 
 - **PARENT:**
