@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "save_argv",
+      "kind": "choice",
+      "ask": "Should the Highlights \u2318S scan drop -a (keep -w) and flush editor_active holds when you leave Highlights?",
+      "why": "The only variant the report found freeze-free and clean under today's hold machinery",
+      "choices": [
+        {
+          "key": "drop_attended",
+          "label": "No reload of the tab you just saved; a pending status change waits until you leave Highlights"
+        },
+        {
+          "key": "keep_attended",
+          "label": "Imports at once, but a pending status change forces a save/reload of the open tab ~1 s after \u2318S"
+        }
+      ],
+      "default": "drop_attended",
+      "effective_default": "drop_attended",
+      "requested_verified": false
+    },
+    {
+      "id": "unknown_path",
+      "kind": "choice",
+      "ask": "When neither FSEvents nor Accessibility names the saved PDF, should \u2318S skip the scan?",
+      "why": "Rare case, and a full scan is the exact cost this epic removes",
+      "choices": [
+        {
+          "key": "skip",
+          "label": "Scan nothing; the 15-minute tick converges the note"
+        },
+        {
+          "key": "full_utility",
+          "label": "Run today's full-library scan at .utility QoS: fresher, but minutes of CPU"
+        }
+      ],
+      "default": "skip",
+      "effective_default": "skip",
+      "requested_verified": false
+    },
+    {
+      "id": "selector_spelling",
+      "kind": "choice",
+      "ask": "Which spelling should the repeatable bob ref scan PDF selector use?",
+      "why": "Options are per-subcommand, -p is free on scan, and spellings become permanent",
+      "choices": [
+        {
+          "key": "pdf",
+          "label": "-p, --pdf PATH: names what it selects; -p means --prefer on the sibling ref sync"
+        },
+        {
+          "key": "only",
+          "label": "-o, --only PATH: avoids reusing a short letter that differs on ref sync"
+        }
+      ],
+      "default": "pdf",
+      "effective_default": "pdf",
+      "requested_verified": false
+    },
+    {
+      "id": "ax_read_timing",
+      "kind": "choice",
+      "ask": "Should the saved path come from FSEvents first, with one AX read after the settle window as fallback?",
+      "why": "Both remove the AX walk at keyDown; FSEvents-first usually needs no AX at all",
+      "choices": [
+        {
+          "key": "fsevents_first",
+          "label": "Use library PDF paths seen while armed; read AX once after settle only if none arrived"
+        },
+        {
+          "key": "ax_after_settle",
+          "label": "Always read AX once after the settle deadline and ignore FSEvents paths"
+        }
+      ],
+      "default": "fsevents_first",
+      "effective_default": "fsevents_first",
+      "requested_verified": false
+    },
+    {
+      "id": "xlib_save",
+      "kind": "choice",
+      "ask": "When the saved PDF sits under xlib/, should \u2318S fall back to a full scan without -a?",
+      "why": "Rare, and the full scan is the only Mac path that files queued intake today",
+      "choices": [
+        {
+          "key": "full_scan",
+          "label": "Full writing scan without -a, so queued intake still files from the Mac"
+        },
+        {
+          "key": "skip",
+          "label": "Scan nothing; the host intake drain or the tick files it"
+        }
+      ],
+      "default": "full_scan",
+      "effective_default": "full_scan",
+      "requested_verified": false
+    }
+  ]
+}
