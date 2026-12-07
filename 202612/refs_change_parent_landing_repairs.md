@@ -2,14 +2,12 @@
 tier: tale
 size: medium
 title: Finish Change Parent lifecycle integration and land its epic
-goal:
-  Repair the remaining Change Parent lifecycle defects, verify the integrated feature,
-  and close bob-cli-vg.7.1 and parent phase bob-cli-vg.7.
+goal: Repair the remaining Change Parent lifecycle defects, verify the integrated
+  feature, and close bob-cli-vg.7.1 and parent phase bob-cli-vg.7.
 proposed_by: bbugyi200.apollo.bob-cli-vg.7.1.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-vg.7.1
-create_time: 2026-12-07 10:45:42
-status: wip
+status: done
 ---
 
 - **PARENT:**
