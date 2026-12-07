@@ -10,7 +10,7 @@ bead: bob-cli-va
 proposed_by: bbugyi200.apollo.bob-cli-va.land
 proposed_with: claude/opus
 create_time: 2026-12-06 22:43:19
-status: wip
+status: done
 ---
 
 - **PARENT:**
