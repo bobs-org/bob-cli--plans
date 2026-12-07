@@ -1,7 +1,8 @@
 ---
 tier: tale
 title: Add the reference-addressed reparent command
-goal: Complete bob-cli-vg.2 with single and batch reference reparenting, guarded writes,
+goal:
+  Complete bob-cli-vg.2 with single and batch reference reparenting, guarded writes,
   reports, completion, documentation, and verification.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-vg.2
@@ -14,6 +15,11 @@ status: done
   [202612/ref_reparent_residence_rule.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/ref_reparent_residence_rule.md)
 - **BEAD:**
   [bob-cli-vg.2](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-vg/bob-cli-vg.2.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-vg.2](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-vg.2.md)
+- **COMMITS:**
+  - [54e5f56](https://github.com/bobs-org/bob-cli/commit/54e5f56fd93e2ec9cf40921188327c2083cbe5e4)
+    — feat(ref): add safe reference reparent command
 
 # Implement the reference-addressed reparent command
 
