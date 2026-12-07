@@ -2,8 +2,9 @@
 tier: tale
 size: medium
 title: Finish Change Parent lifecycle integration and land its epic
-goal: Repair the remaining Change Parent lifecycle defects, verify the integrated
-  feature, and close bob-cli-vg.7.1 and parent phase bob-cli-vg.7.
+goal:
+  Repair the remaining Change Parent lifecycle defects, verify the integrated feature,
+  and close bob-cli-vg.7.1 and parent phase bob-cli-vg.7.
 proposed_by: bbugyi200.apollo.bob-cli-vg.7.1.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-vg.7.1
@@ -14,6 +15,11 @@ status: done
   [202612/refs_change_parent.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/refs_change_parent.md)
 - **BEAD:**
   [bob-cli-vg.7.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-vg/bob-cli-vg.7.1.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-vg.7.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-vg.7.1.land.md)
+- **COMMITS:**
+  - [57c9e88](https://github.com/bobs-org/bob-mac-capture/commit/57c9e8867a157eac6c52d8c8fbc84601ca68a763)
+    — fix(mac-capture): keep Change Parent writes across hide and scan
 
 # Finish Change Parent and its landing
 
