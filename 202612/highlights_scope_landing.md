@@ -1,9 +1,9 @@
 ---
 tier: tale
 title: Finish scoped Highlights scans and close bob-cli-vf
-goal:
-  Scoped scans skip xlib inventory, held saves converge across deactivation and fallback
-  responses, and bob-cli-vf closes with verified integration and triaged follow-ups.
+goal: Scoped scans skip xlib inventory, held saves converge across deactivation and
+  fallback responses, and bob-cli-vf closes with verified integration and triaged
+  follow-ups.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-vf.land
 proposed_with: codex/gpt-6-astra
@@ -15,11 +15,6 @@ status: done
   [202612/highlights_cmd_s_scoped_ref_scan.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/highlights_cmd_s_scoped_ref_scan.md)
 - **BEAD:**
   [bob-cli-vf](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-vf/README.md)
-- **AGENTS:**
-  - [bbugyi200.apollo.bob-cli-vf.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-vf.land.md)
-- **COMMITS:**
-  - [011c2dc](https://github.com/bobs-org/bob-cli/commit/011c2dc5443533dc11c9a64b524d1218553094fb)
-    — fix(ref): isolate selected-PDF scans from xlib membership walks
 
 # Finish scoped scan isolation and held-save convergence, then close bob-cli-vf
 
