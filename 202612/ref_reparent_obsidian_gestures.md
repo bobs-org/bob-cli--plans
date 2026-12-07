@@ -1,48 +1,44 @@
 ---
 tier: epic
 title: Reference-side reparent gestures in Obsidian
-goal:
-  Complete bob-cli-vg.6 with capability-gated reference reparent gestures, one shared
-  home picker, and safe YAML parent-change offers.
+goal: Complete bob-cli-vg.6 with capability-gated reference reparent gestures, one
+  shared home picker, and safe YAML parent-change offers.
 phases:
-  - id: reparent-service
-    title: Reference reparent service and residence picker model
-    size: medium
-    depends_on: []
-    description:
-      "reparent-service: add the desktop ledger-tools refReparent API, capability
-      availability, cached residence candidates, guarded report handling, and focused
-      service/model tests."
-  - id: reparent-surfaces
-    title: Shared reference home picker and hotkey/card routing
-    size: medium
-    depends_on:
-      - reparent-service
-    description:
-      "reparent-surfaces: reuse the Lives under presentation for one reference home
-      picker and route Ctrl+Shift+-, managed-embed Ctrl+Shift+M, and the Ref Card
-      through it; document and test the surfaces."
-  - id: yaml-reparent-offer
-    title: Guarded YAML parent offer and final reference contract
-    size: medium
-    depends_on:
-      - reparent-surfaces
-    description:
-      "yaml-reparent-offer: capture the original parent span during property YAML
-      excursions, offer an explicit reference reparent on return, restore it on
-      dismissal without losing other edits, and finish lifecycle tests, docs, and the
-      inherited Ref Card glossary correction."
+- id: reparent-service
+  title: Reference reparent service and residence picker model
+  size: medium
+  depends_on: []
+  description: 'reparent-service: add the desktop ledger-tools refReparent API, capability
+    availability, cached residence candidates, guarded report handling, and focused
+    service/model tests.'
+- id: reparent-surfaces
+  title: Shared reference home picker and hotkey/card routing
+  size: medium
+  depends_on:
+  - reparent-service
+  description: 'reparent-surfaces: reuse the Lives under presentation for one reference
+    home picker and route Ctrl+Shift+-, managed-embed Ctrl+Shift+M, and the Ref Card
+    through it; document and test the surfaces.'
+- id: yaml-reparent-offer
+  title: Guarded YAML parent offer and final reference contract
+  size: medium
+  depends_on:
+  - reparent-surfaces
+  description: 'yaml-reparent-offer: capture the original parent span during property
+    YAML excursions, offer an explicit reference reparent on return, restore it on
+    dismissal without losing other edits, and finish lifecycle tests, docs, and the
+    inherited Ref Card glossary correction.'
 proposed_by: bbugyi200.apollo.bob-cli-vg.6
 proposed_with: codex/gpt-6-astra
 parent_bead: bob-cli-vg.6
 create_time: 2026-12-07 03:40:38
 status: wip
+bead_id: bob-cli-vg.6.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/ref_reparent_obsidian_gestures.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/ref_reparent_obsidian_gestures.md)
-- **PARENT:**
-  [202612/ref_reparent_residence_rule.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/ref_reparent_residence_rule.md)
+- **PROMPT:** [prompts/202612/ref_reparent_obsidian_gestures.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/ref_reparent_obsidian_gestures.md)
+- **PARENT:** [202612/ref_reparent_residence_rule.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/ref_reparent_residence_rule.md)
+- **BEAD:** [bob-cli-vg.6.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-vg/bob-cli-vg.6.1.md)
 
 # Reference-side reparent gestures in Obsidian
 
