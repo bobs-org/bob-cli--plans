@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "advisory_only",
+      "kind": "choice",
+      "ask": "Should the pass write advisory notes only and leave every record's status, section, and claim untouched?",
+      "why": "Bryan asked to make the status calls himself; anchor-or-fold is his judgment",
+      "choices": [
+        {
+          "key": "advisory",
+          "label": "Notes only, worded as dispositions; Bryan sets status and section in his sweeps"
+        },
+        {
+          "key": "apply",
+          "label": "Also set status and section in the same call, so each note justifies a status already set"
+        }
+      ],
+      "default": "advisory",
+      "effective_default": "advisory",
+      "requested_verified": false
+    },
+    {
+      "id": "hide_tag",
+      "kind": "choice",
+      "ask": "Should each note's first-level line end with a trailing #hide tag at write time?",
+      "why": "Notes are append-only, so the tag is only cheap to add at write time",
+      "choices": [
+        {
+          "key": "tag",
+          "label": "Tag now; inert and check-clean today, and no retagging pass is needed later"
+        },
+        {
+          "key": "no_tag",
+          "label": "No tag; hiding later needs hand edits, since no bob writer edits existing bullets"
+        }
+      ],
+      "default": "tag",
+      "effective_default": "tag",
+      "requested_verified": false
+    },
+    {
+      "id": "future_work",
+      "kind": "choice",
+      "ask": "Should all ten Future Work records get a Fold recommendation, per Bryan's ^mark-future-records task?",
+      "why": "Bryan's decision is newer than the triage; the Alt line keeps the dispute visible",
+      "choices": [
+        {
+          "key": "fold_all",
+          "label": "All ten Fold to the report's hosts; the contested five add an Alt line naming the conflict"
+        },
+        {
+          "key": "triage_baseline",
+          "label": "Keep cld's Cut or Later on the contested five, offering Fold in an Alt line"
+        }
+      ],
+      "default": "fold_all",
+      "effective_default": "fold_all",
+      "requested_verified": false
+    },
+    {
+      "id": "writer",
+      "kind": "choice",
+      "ask": "Should the notes be written with one bob records update -n call per record?",
+      "why": "The hide tag needs this writer, and a marker-guarded loop reruns safely",
+      "choices": [
+        {
+          "key": "records_update",
+          "label": "73 marker-guarded calls; the only writer that handles nested children and the hide tag"
+        },
+        {
+          "key": "capture_batch",
+          "label": "One atomic bob capture batch; nested children but no hide tag, which capture refuses"
+        }
+      ],
+      "default": "records_update",
+      "effective_default": "records_update",
+      "requested_verified": false
+    },
+    {
+      "id": "auto_directive",
+      "kind": "choice",
+      "ask": "Should the_auto_directive be recommended as Fold into plan_mode_is_a_gate (moving macros to gate)?",
+      "why": "Two of five researchers chose the gate story, and it had the best verified grounding",
+      "choices": [
+        {
+          "key": "fold_gate",
+          "label": "Fold after the part on who answers a checkpoint; Alt Later; labeled agent call"
+        },
+        {
+          "key": "later",
+          "label": "Later, with Fold into plan_mode_is_a_gate as the Alt line"
+        }
+      ],
+      "default": "fold_gate",
+      "effective_default": "fold_gate",
+      "requested_verified": false
+    }
+  ]
+}
