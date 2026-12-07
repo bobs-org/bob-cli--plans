@@ -2,16 +2,15 @@
 tier: tale
 size: medium
 title: Finish the sase.sh publish runway and close epic bob-cli-vb
-goal:
-  The blog support added by epic bob-cli-vb works as its plan promised. Posts emit a
-  real article:author URL. Every stale-term guard exempts frozen posts. The converter
-  strips exactly the section numbers bob writes, and the fixture and publish recipes
-  check the rendered post page, not just a successful build. Then the epic is closed.
+goal: The blog support added by epic bob-cli-vb works as its plan promised. Posts
+  emit a real article:author URL. Every stale-term guard exempts frozen posts. The
+  converter strips exactly the section numbers bob writes, and the fixture and publish
+  recipes check the rendered post page, not just a successful build. Then the epic
+  is closed.
 proposed_by: bbugyi200.athena.bob-cli-vb.land
 proposed_with: claude/opus
 bead: bob-cli-vb
-create_time: 2026-12-06 21:41:11
-status: wip
+status: done
 ---
 
 - **PARENT:**
