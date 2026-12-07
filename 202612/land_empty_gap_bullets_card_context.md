@@ -1,19 +1,16 @@
 ---
 tier: tale
 size: small
-title:
-  "Land empty gap bullets: give every {date, pin} Gap Note card its gap context and
-  prefill, then close bob-cli-v3"
-goal:
-  Every Gap Note card opened by {date, pin} shows the full kicker, the neighbour
+title: 'Land empty gap bullets: give every {date, pin} Gap Note card its gap context
+  and prefill, then close bob-cli-v3'
+goal: Every Gap Note card opened by {date, pin} shows the full kicker, the neighbour
   mini-ribbon, and the existing note text. That covers the Day Strip, the Stats Dash
-  Add/Edit note chip, ghost rows, the row claim, and the picker. Then the epic
-  bob-cli-v3 closes.
+  Add/Edit note chip, ghost rows, the row claim, and the picker. Then the epic bob-cli-v3
+  closes.
 proposed_by: bbugyi200.apollo.bob-cli-v3.land
 proposed_with: claude/opus
 bead: bob-cli-v3
-create_time: 2026-12-06 20:32:19
-status: wip
+status: done
 ---
 
 - **PARENT:**
