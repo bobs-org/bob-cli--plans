@@ -1,16 +1,14 @@
 ---
 tier: tale
 title: Prove reference reparent gestures in real Obsidian and land bob-cli-vg.6.1
-goal:
-  A genuine real-Obsidian acceptance run proves every reference reparent gesture, any
-  defects it exposes are fixed, and bob-cli-vg.6.1 plus parent phase bob-cli-vg.6 close
-  in the same turn.
+goal: A genuine real-Obsidian acceptance run proves every reference reparent gesture,
+  any defects it exposes are fixed, and bob-cli-vg.6.1 plus parent phase bob-cli-vg.6
+  close in the same turn.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-vg.6.1.land
 proposed_with: claude/opus
 bead: bob-cli-vg.6.1
-create_time: 2026-12-07 10:11:54
-status: wip
+status: done
 ---
 
 - **BEAD:**
