@@ -1,22 +1,22 @@
 ---
 tier: epic
 title: Audible books become first-class book references
-goal: "An Audible book link given to `bob ref create`, capture, or Keep files one
+goal: 'An Audible book link given to `bob ref create`, capture, or Keep files one
   deduplicated `books` reference. Its PDF is a quiet Book Dossier (cover, byline,
   narrator, runtime, a chapter table, and the publisher overview), and it gets one
   reading task. No browser, login, or DRM is involved. Every other Audible link, and
   every Amazon product page, is refused or kept as an ordinary item, with a hint that
-  says what to do instead. Four Thousand Weeks is filed this week and upgraded to the
-  dossier once the route lands. The Ref Card, Reading Board, Bob Refs, and refs.base
+  says what to do instead. Four Thousand Weeks is filed this week and upgraded to
+  the dossier once the route lands. The Ref Card, Reading Board, Bob Refs, and refs.base
   present books properly.
 
-  "
+  '
 decisions:
   file_now:
     ask: File Four Thousand Weeks from authored Markdown now, before the route ships?
     default: true
-    why:
-      The first listen should not wait on the release train; rollout upgrades the note.
+    why: The first listen should not wait on the release train; rollout upgrades the
+      note.
     answer: true
   edition:
     ask: Which Audible edition did Bryan buy with the credit?
@@ -32,15 +32,16 @@ decisions:
       gtd: gtd.md, beside the ^find-new-productivity-book task that led to the purchase
       bob: bob.md, beside ^audible-ref, which mixes the reading with Bob tooling work
     default: gtd
-    why: The reference lives where its reading task lives; this is a productivity book.
+    why: The reference lives where its reading task lives; this is a productivity
+      book.
     answer: gtd
   access_chip:
     ask: Where should the dossier's access pill and the Ref Card's Listen chip open?
     choices:
-      pd_page:
-        The canonical /pd/<ASIN> page; the Audible app on phones, the store page on Mac
-      cloud_player:
-        The /webplayer?asin=<ASIN> Cloud Player; plays on Mac, a web player on phones
+      pd_page: The canonical /pd/<ASIN> page; the Audible app on phones, the store
+        page on Mac
+      cloud_player: The /webplayer?asin=<ASIN> Cloud Player; plays on Mac, a web player
+        on phones
     default: pd_page
     why: It works everywhere, and no public link can seek to a position.
     answer: pd_page
@@ -50,105 +51,98 @@ decisions:
     why: Finds canonical Audible links without guessing from Amazon URLs; cut it first.
     answer: true
 phases:
-  - id: file_the_book
-    title: File Four Thousand Weeks today from authored Markdown
-    depends_on: []
-    size: small
-    description:
-      "file_the_book: file the purchased edition as a `books` reference from a small
-      authored catalog-card Markdown under the chosen parent, stamp its Audible
-      frontmatter, and retitle the misheard req under ^audible-ref."
-  - id: audible_identity
-    title: Audible link identity, canonical dedupe, and routing guards
-    depends_on: []
-    size: medium
-    description:
-      "audible_identity: add the pure audible.rs marketplace and ASIN grammar. It gives
-      canonical /pd/<ASIN> identity and dedupe, audible: find keys, and
-      RouteHint::Audiobook with capture/Keep admission. Non-book Audible paths, Amazon
-      product pages, -L, -H, and collections are refused with teaching hints."
-  - id: audible_metadata
-    title: Browserless catalog ladder, chapters, and cover
-    depends_on:
-      - audible_identity
-    size: medium
-    description:
-      "audible_metadata: fetch book metadata from the public catalog API, with
-      product-page JSON-LD as the fallback (fail closed). Refuse series and podcasts.
-      Attach first-party chapters fail-open behind highlights.audible.chapters, and
-      download the cover. Everything is fixture-tested through fake curl."
-  - id: dossier_render
-    title: The audiobook Book Dossier layout in the offline renderer
-    depends_on: []
-    size: medium
-    description:
-      "dossier_render: teach web_clip_render.py the `audiobook` payload kind, meaning
-      contract validation plus the book plate, chapter table, overview, provenance
-      footer, CSS, and source view, all covered by adapter self-test fixtures."
-  - id: audiobook_route
-    title: The audiobook route in bob ref create
-    depends_on:
-      - audible_metadata
-      - dossier_render
-    size: medium
-    description:
-      "audiobook_route: build and render the dossier, plan books/<title_stem>, and stamp
-      narrator and duration_minutes. Also covers dry-run parity, reread and in-place
-      overwrite (including the Markdown-born upgrade), the write-once source store,
-      help, and docs."
-  - id: audiobook_ingest
-    title: Capture jobs and Keep file Audible books through the same route
-    depends_on:
-      - audiobook_route
-    size: medium
-    description:
-      "audiobook_ingest: route admitted Audible book URLs from capture jobs and Keep
-      through the dossier builder, with typed permanent refusals, quiet source store
-      persistence, and the %l ignored hint."
-  - id: audible_search
-    title: bob audible search for canonical book links
-    depends_on:
-      - audible_metadata
-    size: medium
-    description:
-      "audible_search: add a read-only `bob audible search WORDS` command over the
-      public catalog. It prints ranked books with a ready-to-run create line, or the
-      stem when the book is already filed, and has --json, --limit, and --marketplace."
-  - id: plugin_surfaces
-    title: Ref Card byline, generalized Listen chip, and Reading Board books
-    depends_on: []
-    size: medium
-    description:
-      "plugin_surfaces: in bob-plugins, extend the Ref Card byline with narrator and
-      runtime and make Listen open an audio-primary source_url. Give the Reading Board a
-      books kind, update the mounted ref-card docs, build, and run bob plugins sync."
-  - id: mac_surfaces
-    title: Bob Refs shows books with cover, tint, and search words
-    depends_on: []
-    size: small
-    description:
-      "mac_surfaces: in bob-mac-capture, show the dossier cover thumbnail for .book
-      rows, give books an orange tint, add book/audiobook/audible kind words, and
-      confirm the audiobook route chip. macOS CI must be green on the exact SHA."
-  - id: rollout
-    title: refs.base books branch, upgrade the filed book, and live smoke
-    depends_on:
-      - file_the_book
-      - audiobook_ingest
-    size: small
-    description:
-      "rollout: add the refs.base books branch and upgrade the Phase-0 note in place to
-      the real Audible dossier with a freshly built bob, and run the one live smoke."
+- id: file_the_book
+  title: File Four Thousand Weeks today from authored Markdown
+  depends_on: []
+  size: small
+  description: 'file_the_book: file the purchased edition as a `books` reference from
+    a small authored catalog-card Markdown under the chosen parent, stamp its Audible
+    frontmatter, and retitle the misheard req under ^audible-ref.'
+- id: audible_identity
+  title: Audible link identity, canonical dedupe, and routing guards
+  depends_on: []
+  size: medium
+  description: 'audible_identity: add the pure audible.rs marketplace and ASIN grammar.
+    It gives canonical /pd/<ASIN> identity and dedupe, audible: find keys, and RouteHint::Audiobook
+    with capture/Keep admission. Non-book Audible paths, Amazon product pages, -L,
+    -H, and collections are refused with teaching hints.'
+- id: audible_metadata
+  title: Browserless catalog ladder, chapters, and cover
+  depends_on:
+  - audible_identity
+  size: medium
+  description: 'audible_metadata: fetch book metadata from the public catalog API,
+    with product-page JSON-LD as the fallback (fail closed). Refuse series and podcasts.
+    Attach first-party chapters fail-open behind highlights.audible.chapters, and
+    download the cover. Everything is fixture-tested through fake curl.'
+- id: dossier_render
+  title: The audiobook Book Dossier layout in the offline renderer
+  depends_on: []
+  size: medium
+  description: 'dossier_render: teach web_clip_render.py the `audiobook` payload kind,
+    meaning contract validation plus the book plate, chapter table, overview, provenance
+    footer, CSS, and source view, all covered by adapter self-test fixtures.'
+- id: audiobook_route
+  title: The audiobook route in bob ref create
+  depends_on:
+  - audible_metadata
+  - dossier_render
+  size: medium
+  description: 'audiobook_route: build and render the dossier, plan books/<title_stem>,
+    and stamp narrator and duration_minutes. Also covers dry-run parity, reread and
+    in-place overwrite (including the Markdown-born upgrade), the write-once source
+    store, help, and docs.'
+- id: audiobook_ingest
+  title: Capture jobs and Keep file Audible books through the same route
+  depends_on:
+  - audiobook_route
+  size: medium
+  description: 'audiobook_ingest: route admitted Audible book URLs from capture jobs
+    and Keep through the dossier builder, with typed permanent refusals, quiet source
+    store persistence, and the %l ignored hint.'
+- id: audible_search
+  title: bob audible search for canonical book links
+  depends_on:
+  - audible_metadata
+  size: medium
+  description: 'audible_search: add a read-only `bob audible search WORDS` command
+    over the public catalog. It prints ranked books with a ready-to-run create line,
+    or the stem when the book is already filed, and has --json, --limit, and --marketplace.'
+- id: plugin_surfaces
+  title: Ref Card byline, generalized Listen chip, and Reading Board books
+  depends_on: []
+  size: medium
+  description: 'plugin_surfaces: in bob-plugins, extend the Ref Card byline with narrator
+    and runtime and make Listen open an audio-primary source_url. Give the Reading
+    Board a books kind, update the mounted ref-card docs, build, and run bob plugins
+    sync.'
+- id: mac_surfaces
+  title: Bob Refs shows books with cover, tint, and search words
+  depends_on: []
+  size: small
+  description: 'mac_surfaces: in bob-mac-capture, show the dossier cover thumbnail
+    for .book rows, give books an orange tint, add book/audiobook/audible kind words,
+    and confirm the audiobook route chip. macOS CI must be green on the exact SHA.'
+- id: rollout
+  title: refs.base books branch, upgrade the filed book, and live smoke
+  depends_on:
+  - file_the_book
+  - audiobook_ingest
+  size: small
+  description: 'rollout: add the refs.base books branch and upgrade the Phase-0 note
+    in place to the real Audible dossier with a freshly built bob, and run the one
+    live smoke.'
 proposed_by: bbugyi200.apollo.research.8k.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-08 11:49:48
 status: wip
+bead_id: bob-cli-w0
 ---
 
-- **PROMPT:**
-  [prompts/202612/audible_books_route.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/audible_books_route.md)
+- **PROMPT:** [prompts/202612/audible_books_route.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/audible_books_route.md)
+- **BEAD:** [bob-cli-w0](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-w0/README.md)
 
 # Plan: Audible books become first-class book references
 
