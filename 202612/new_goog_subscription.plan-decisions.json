@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "title",
+      "kind": "choice",
+      "ask": "What should the new subscription record be called?",
+      "why": "Credits only buy Gemini API, and records are named for products, like Google One",
+      "choices": [
+        {
+          "key": "gemini_api",
+          "label": "Named for what the $20 buys; the Dec 7 row's payee becomes Gemini API"
+        },
+        {
+          "key": "google_cloud",
+          "label": "Matches the statement text, but hides that the credits only pay for Gemini API"
+        }
+      ],
+      "default": "gemini_api",
+      "effective_default": "gemini_api",
+      "requested_verified": false
+    },
+    {
+      "id": "status",
+      "kind": "choice",
+      "ask": "Which status should the new record start in?",
+      "why": "The audit guide keeps unreviewed charges in to_decide, as does bank check's hint",
+      "choices": [
+        {
+          "key": "to_decide",
+          "label": "The monthly audit asks whether the Gemini API spend earns its keep"
+        },
+        {
+          "key": "active",
+          "label": "Recorded as kept on purpose, since auto-reload was turned on deliberately"
+        }
+      ],
+      "default": "to_decide",
+      "effective_default": "to_decide",
+      "requested_verified": false
+    },
+    {
+      "id": "google_one",
+      "kind": "toggle",
+      "ask": "Should this plan also fix Google One's unmatched Nov 16 charge and link its row?",
+      "why": "Same matcher gap; without it, Google One's ledger stops at Oct 15 and check flags a dupe",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
