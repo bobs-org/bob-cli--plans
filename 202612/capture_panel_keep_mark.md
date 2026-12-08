@@ -1,72 +1,68 @@
 ---
 tier: epic
 title: Google Keep mark in the capture panel
-goal: "The Mac capture panel shows a gold Keep bulb with a count in exactly the cases,
-  and for the same reason, as the Obsidian footer's Keep segment, because both follow
+goal: 'The Mac capture panel shows a gold Keep bulb with a count in exactly the cases,
+  and for the same reason, as the Obsidian footer''s Keep segment, because both follow
   one rule that bob owns and pins with conformance vectors.
 
-  "
+  '
 decisions:
   placement:
     ask: Where should the capture panel show the Keep mark?
     choices:
-      title_row:
-        Idle title row after the s/w/b marks; shows only while the draft is empty
-      footer:
-        Always-visible footer row; stays while typing but crowds the action buttons
+      title_row: Idle title row after the s/w/b marks; shows only while the draft
+        is empty
+      footer: Always-visible footer row; stays while typing but crowds the action
+        buttons
     default: title_row
-    why:
-      the title row is already the panel's attention strip; the mark is noise while
+    why: the title row is already the panel's attention strip; the mark is noise while
       typing
     answer: title_row
   decision_record:
     ask: Add a decisions-web record for the Keep mark design once the Mac mark lands?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: false
 phases:
-  - id: bob-indicator
-    title: bob computes keep.indicator with conformance vectors
-    depends_on: []
-    size: medium
-    description:
-      "bob-indicator: add the additive keep.indicator block to bob gkeep status JSON,
-      K1-K14 vector tests, goldens, and docs/gkeep.md."
-  - id: footer-vectors
-    title: Pin the Obsidian footer's Keep segment to K1-K14
-    depends_on:
-      - bob-indicator
-    size: small
-    description:
-      "footer-vectors: bob-plugins vector test for keepInboxViewModel, plus the
-      singular-count and UTC-clock copy fixes it exposes."
-  - id: mac-core
-    title: Keep status decode, client, policy, tone, and presentation (CaptureCore)
-    depends_on:
-      - bob-indicator
-    size: medium
-    description:
-      "mac-core: CaptureCore models, the gkeep-status client lane, refresh policy,
-      KeepMarkTone, presentation threading, and tests."
-  - id: mac-mark
-    title: KeepStatusStore, the Keep mark view, Settings, and docs (BobMacCapture)
-    depends_on:
-      - mac-core
-    size: medium
-    description:
-      "mac-mark: the presence-gated store, the title-row mark view and design renders,
-      Settings diagnostic, docs, and the optional decision record."
+- id: bob-indicator
+  title: bob computes keep.indicator with conformance vectors
+  depends_on: []
+  size: medium
+  description: 'bob-indicator: add the additive keep.indicator block to bob gkeep
+    status JSON, K1-K14 vector tests, goldens, and docs/gkeep.md.'
+- id: footer-vectors
+  title: Pin the Obsidian footer's Keep segment to K1-K14
+  depends_on:
+  - bob-indicator
+  size: small
+  description: 'footer-vectors: bob-plugins vector test for keepInboxViewModel, plus
+    the singular-count and UTC-clock copy fixes it exposes.'
+- id: mac-core
+  title: Keep status decode, client, policy, tone, and presentation (CaptureCore)
+  depends_on:
+  - bob-indicator
+  size: medium
+  description: 'mac-core: CaptureCore models, the gkeep-status client lane, refresh
+    policy, KeepMarkTone, presentation threading, and tests.'
+- id: mac-mark
+  title: KeepStatusStore, the Keep mark view, Settings, and docs (BobMacCapture)
+  depends_on:
+  - mac-core
+  size: medium
+  description: 'mac-mark: the presence-gated store, the title-row mark view and design
+    renders, Settings diagnostic, docs, and the optional decision record.'
 proposed_by: bbugyi200.apollo.i4
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-08 11:08:52
 status: wip
+bead_id: bob-cli-vz
 ---
 
-- **PROMPT:**
-  [prompts/202612/capture_panel_keep_mark.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_panel_keep_mark.md)
+- **PROMPT:** [prompts/202612/capture_panel_keep_mark.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_panel_keep_mark.md)
+- **BEAD:** [bob-cli-vz](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-vz/README.md)
 
 # Google Keep mark in the capture panel
 
