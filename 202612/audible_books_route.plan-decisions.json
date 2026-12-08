@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "file_now",
+      "kind": "toggle",
+      "ask": "File Four Thousand Weeks from authored Markdown now, before the route ships?",
+      "why": "The first listen should not wait on the release train; rollout upgrades the note.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "edition",
+      "kind": "choice",
+      "ask": "Which Audible edition did Bryan buy with the credit?",
+      "why": "The lead's live probe found full US catalog metadata for this ASIN.",
+      "choices": [
+        {
+          "key": "us",
+          "label": "US Macmillan Audio edition, ASIN 1250834384, 6 h 13 min on audible.com"
+        },
+        {
+          "key": "uk",
+          "label": "UK Vintage edition, ASIN 1473564956, 5 h 54 min on audible.co.uk"
+        }
+      ],
+      "default": "us",
+      "effective_default": "us",
+      "requested_verified": false
+    },
+    {
+      "id": "parent",
+      "kind": "choice",
+      "ask": "Which note should own the book's reading task?",
+      "why": "The reference lives where its reading task lives; this is a productivity book.",
+      "choices": [
+        {
+          "key": "gtd",
+          "label": "gtd.md, beside the ^find-new-productivity-book task that led to the purchase"
+        },
+        {
+          "key": "bob",
+          "label": "bob.md, beside ^audible-ref, which mixes the reading with Bob tooling work"
+        }
+      ],
+      "default": "gtd",
+      "effective_default": "gtd",
+      "requested_verified": false
+    },
+    {
+      "id": "access_chip",
+      "kind": "choice",
+      "ask": "Where should the dossier's access pill and the Ref Card's Listen chip open?",
+      "why": "It works everywhere, and no public link can seek to a position.",
+      "choices": [
+        {
+          "key": "pd_page",
+          "label": "The canonical /pd/<ASIN> page; the Audible app on phones, the store page on Mac"
+        },
+        {
+          "key": "cloud_player",
+          "label": "The /webplayer?asin=<ASIN> Cloud Player; plays on Mac, a web player on phones"
+        }
+      ],
+      "default": "pd_page",
+      "effective_default": "pd_page",
+      "requested_verified": false
+    },
+    {
+      "id": "search",
+      "kind": "toggle",
+      "ask": "Ship `bob audible search <WORDS>` (phase audible_search) in this epic?",
+      "why": "Finds canonical Audible links without guessing from Amazon URLs; cut it first.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
