@@ -1,7 +1,8 @@
 ---
 tier: tale
 title: Complete copy-task-text acceptance and land bob-cli-vy
-goal: Verify copy intent across choices, resolve preview benchmark overages, and close
+goal:
+  Verify copy intent across choices, resolve preview benchmark overages, and close
   bob-cli-vy.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-vy.land
@@ -14,6 +15,11 @@ status: done
   [202612/capture_copy_task_text.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/capture_copy_task_text.md)
 - **BEAD:**
   [bob-cli-vy](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-vy/README.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-vy.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-vy.land.md)
+- **COMMITS:**
+  - [feaf453](https://github.com/bobs-org/bob-mac-capture/commit/feaf45307abed4053bc257bf8cb8251bbcca585d)
+    — test(capture): cover copy intent choice paths
 
 # Complete copy-task-text acceptance and land bob-cli-vy
 
