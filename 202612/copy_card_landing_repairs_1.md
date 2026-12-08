@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Repair Copy card naming and finish bob-cli-vt
-goal:
-  Honor the naming API and Copy card contracts, restore docs gates, and close
+goal: Honor the naming API and Copy card contracts, restore docs gates, and close
   bob-cli-vt.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-vt.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-vt
-create_time: 2026-12-08 08:40:42
-status: wip
+status: done
 ---
 
 - **PARENT:**
