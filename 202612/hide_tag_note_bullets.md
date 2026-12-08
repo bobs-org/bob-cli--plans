@@ -1,135 +1,128 @@
 ---
 tier: epic
-title: "Hide #hide note bullets from album tracks and reading editions"
-goal: "A record note bullet tagged #hide stays in its record but drops, with its whole
-  subtree, out of stored album tracks and out of bob ref create album, track, and record
-  editions. Every one of those surfaces says how many notes it hid. `bob ref create
-  --show-hidden` brings back today's output exactly, and bob capture accepts #hide on
-  record note lines.
+title: 'Hide #hide note bullets from album tracks and reading editions'
+goal: 'A record note bullet tagged #hide stays in its record but drops, with its whole
+  subtree, out of stored album tracks and out of bob ref create album, track, and
+  record editions. Every one of those surfaces says how many notes it hid. `bob ref
+  create --show-hidden` brings back today''s output exactly, and bob capture accepts
+  #hide on record note lines.
 
-  "
+  '
 decisions:
   short_flag:
     ask: Which short flag should --show-hidden use, given -H is already --html?
     choices:
       upper_u: -U, --show-hidden; joins the uppercase Vault-notes flags (-C, -M, -S)
-      lower_u: -u, --show-hidden; lowercase, like the unrestricted flag in fd and rg
+      lower_u: -u, --show-hidden; lowercase, like the unrestricted flag in fd and
+        rg
     default: upper_u
-    why:
-      Uppercase matches every other Vault-notes flag; -H cannot be renamed away from
-      --html
+    why: Uppercase matches every other Vault-notes flag; -H cannot be renamed away
+      from --html
     answer: upper_u
   track_release:
-    ask:
-      When the track phase is ready, should stored tracks start hiding without checking
-      with Bryan first?
+    ask: When the track phase is ready, should stored tracks start hiding without
+      checking with Bryan first?
     choices:
-      ship:
-        Track hiding lands with its phase; the next nightly sync drops the Rec trees
-        from tracks
-      confirm_first:
-        The track-hiding worker asks Bryan before committing, so zettel sweeps can
-        finish
+      ship: Track hiding lands with its phase; the next nightly sync drops the Rec
+        trees from tracks
+      confirm_first: The track-hiding worker asks Bryan before committing, so zettel
+        sweeps can finish
     default: ship
-    why:
-      Approving this plan is the coordination point; hidden notes stay visible on Record
-      Cards
+    why: Approving this plan is the coordination point; hidden notes stay visible
+      on Record Cards
     answer: ship
   capture_scope:
-    ask: "Which capture routes should accept a typed #hide on note lines?"
+    ask: 'Which capture routes should accept a typed #hide on note lines?'
     choices:
-      records:
-        Record note lines only, where v1 hides; notebook lines keep refusing until
-        notebooks hide
-      records_notebooks:
-        Record and notebook note lines; on a notebook the tag does nothing until a
-        follow-up
+      records: Record note lines only, where v1 hides; notebook lines keep refusing
+        until notebooks hide
+      records_notebooks: Record and notebook note lines; on a notebook the tag does
+        nothing until a follow-up
     default: records
     why: A tag that capture accepts should already do something where it was typed
     answer: records
   memory_decision_record:
-    ask:
-      Add a decisions-web record saying hidden notes stay out of compiled projections?
+    ask: Add a decisions-web record saying hidden notes stay out of compiled projections?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: false
   memory_glossary_note_bullet:
-    ask: "Add a paragraph about #hide-hidden notes to the glossary's Note Bullet term?"
+    ask: 'Add a paragraph about #hide-hidden notes to the glossary''s Note Bullet
+      term?'
     memory:
-      - glossary:note-bullet
+    - glossary:note-bullet
     default: false
     answer: true
 phases:
-  - id: hide-core
-    title: Shared hidden-note predicate and subtree pass
-    depends_on: []
-    size: medium
-    description: "hide-core: add one crate-wide #hide note predicate and a line-based
-      pass that drops tagged subtrees, counts roots, never touches tasks, and removes
-      emptied Notes sections, pinned by a shared vector fixture and property tests.
+- id: hide-core
+  title: Shared hidden-note predicate and subtree pass
+  depends_on: []
+  size: medium
+  description: 'hide-core: add one crate-wide #hide note predicate and a line-based
+    pass that drops tagged subtrees, counts roots, never touches tasks, and removes
+    emptied Notes sections, pinned by a shared vector fixture and property tests.
 
-      "
-  - id: edition-masthead
-    title: Make the edition omitted line print on every record-bearing edition
-    depends_on: []
-    size: small
-    description: "edition-masthead: fix note.lua so bob-omitted renders without
-      bob-stats, give Album, Track, and Record editions one shared omitted builder, and
-      keep bookkeeping counters in the dry-run line only.
+    '
+- id: edition-masthead
+  title: Make the edition omitted line print on every record-bearing edition
+  depends_on: []
+  size: small
+  description: 'edition-masthead: fix note.lua so bob-omitted renders without bob-stats,
+    give Album, Track, and Record editions one shared omitted builder, and keep bookkeeping
+    counters in the dry-run line only.
 
-      "
-  - id: capture-hide-tag
-    title: "Accept #hide on record note lines in bob capture"
-    depends_on: []
-    size: small
-    description: "capture-hide-tag: exempt the exact #hide tag from the record route's
-      task-marker refusal on note lines, keep every other refusal, and keep type
-      completion and expansion away from it.
+    '
+- id: capture-hide-tag
+  title: 'Accept #hide on record note lines in bob capture'
+  depends_on: []
+  size: small
+  description: 'capture-hide-tag: exempt the exact #hide tag from the record route''s
+    task-marker refusal on note lines, keep every other refusal, and keep type completion
+    and expansion away from it.
 
-      "
-  - id: edition-hiding
-    title: Hide notes in bob ref create editions and add --show-hidden
-    depends_on:
-      - hide-core
-      - edition-masthead
-    size: medium
-    description: "edition-hiding: run the shared pass on every edition record body
-      before density, print per-card and masthead counts plus dry-run lines, add the
-      --show-hidden flag with its refusals, and write the canonical Hidden notes docs
-      section.
+    '
+- id: edition-hiding
+  title: Hide notes in bob ref create editions and add --show-hidden
+  depends_on:
+  - hide-core
+  - edition-masthead
+  size: medium
+  description: 'edition-hiding: run the shared pass on every edition record body before
+    density, print per-card and masthead counts plus dry-run lines, add the --show-hidden
+    flag with its refusals, and write the canonical Hidden notes docs section.
 
-      "
-  - id: ref-note-count
-    title: Carry the hidden-note count into the reference note
-    depends_on:
-      - edition-hiding
-    size: small
-    description: "ref-note-count: stamp a hidden_notes marker extra when hiding removed
-      notes, register it as a standard field so scans project it into reference-note
-      frontmatter, and drop it on an overwrite with --show-hidden.
+    '
+- id: ref-note-count
+  title: Carry the hidden-note count into the reference note
+  depends_on:
+  - edition-hiding
+  size: small
+  description: 'ref-note-count: stamp a hidden_notes marker extra when hiding removed
+    notes, register it as a standard field so scans project it into reference-note
+    frontmatter, and drop it on an overwrite with --show-hidden.
 
-      "
-  - id: track-hiding
-    title: Hide notes in stored album tracks
-    depends_on:
-      - hide-core
-      - edition-hiding
-    size: medium
-    description:
-      "track-hiding: run the shared pass before empty-Notes stripping in the track body
-      cache, add the per-record meta segment and the track-header tally segment, keep
-      TRACK_VERSION 1, and document the track surfaces."
+    '
+- id: track-hiding
+  title: Hide notes in stored album tracks
+  depends_on:
+  - hide-core
+  - edition-hiding
+  size: medium
+  description: 'track-hiding: run the shared pass before empty-Notes stripping in
+    the track body cache, add the per-record meta segment and the track-header tally
+    segment, keep TRACK_VERSION 1, and document the track surfaces.'
 proposed_by: bbugyi200.apollo.research.8n.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-08 14:28:54
 status: wip
+bead_id: bob-cli-w1
 ---
 
-- **PROMPT:**
-  [prompts/202612/hide_tag_note_bullets.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/hide_tag_note_bullets.md)
+- **PROMPT:** [prompts/202612/hide_tag_note_bullets.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/hide_tag_note_bullets.md)
+- **BEAD:** [bob-cli-w1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-w1/README.md)
 
 <!-- sase:links:start -->
 
