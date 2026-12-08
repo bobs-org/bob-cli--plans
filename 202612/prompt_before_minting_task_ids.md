@@ -1,51 +1,45 @@
 ---
 tier: epic
 title: Prompt, pre-filled, before a gesture names an existing task
-goal: "Ctrl+Shift+B and every other interactive Depends-On, Blocks, and relation gesture
-  stop silently appending a ^block-id to an existing task: they show nav's New block ID
-  stage pre-filled with the ID that would have been minted, ↵ writes it in the same
-  transaction, and Esc cancels the whole gesture with nothing written.
+goal: 'Ctrl+Shift+B and every other interactive Depends-On, Blocks, and relation gesture
+  stop silently appending a ^block-id to an existing task: they show nav''s New block
+  ID stage pre-filled with the ID that would have been minted, ↵ writes it in the
+  same transaction, and Esc cancels the whole gesture with nothing written.
 
-  "
+  '
 phases:
-  - id: mint-confirm-seam
-    title: Planner overrides, mint reports, and the commit callback
-    depends_on: []
-    size: medium
-    description:
-      "mint-confirm-seam: planners accept dependent/source ID overrides and report the
-      mints they would make; every interactive commit path takes an optional
-      confirmMintedIds callback (cancel writes nothing, no callback stays
-      byte-identical)."
-  - id: dependency-gestures-prompt
-    title: Depends-On and Blocks gestures ask first
-    depends_on:
-      - mint-confirm-seam
-    size: medium
-    description:
-      "dependency-gestures-prompt: add the picker's mint-confirm stage pre-filled with
-      the SB mint, wire every Depends-On and Blocks gesture to it, prove it in real
-      Obsidian, update the dependency contract docs, and deploy."
-  - id: relation-gestures-prompt
-    title: Links and Linked-from gestures ask first
-    depends_on:
-      - dependency-gestures-prompt
-    size: small
-    description:
-      "relation-gestures-prompt: wire the Links-to, Linked-from, label, merge/move, and
-      plain-tie relation gestures to the same prompt, update the relation contract docs,
-      deploy, and propose the remaining silent paths as follow-ups."
+- id: mint-confirm-seam
+  title: Planner overrides, mint reports, and the commit callback
+  depends_on: []
+  size: medium
+  description: 'mint-confirm-seam: planners accept dependent/source ID overrides and
+    report the mints they would make; every interactive commit path takes an optional
+    confirmMintedIds callback (cancel writes nothing, no callback stays byte-identical).'
+- id: dependency-gestures-prompt
+  title: Depends-On and Blocks gestures ask first
+  depends_on:
+  - mint-confirm-seam
+  size: medium
+  description: 'dependency-gestures-prompt: add the picker''s mint-confirm stage pre-filled
+    with the SB mint, wire every Depends-On and Blocks gesture to it, prove it in
+    real Obsidian, update the dependency contract docs, and deploy.'
+- id: relation-gestures-prompt
+  title: Links and Linked-from gestures ask first
+  depends_on:
+  - dependency-gestures-prompt
+  size: small
+  description: 'relation-gestures-prompt: wire the Links-to, Linked-from, label, merge/move,
+    and plain-tie relation gestures to the same prompt, update the relation contract
+    docs, deploy, and propose the remaining silent paths as follow-ups.'
 decisions:
   batch_accept:
-    ask:
-      When one gesture needs several pre-filled IDs, should one key accept all remaining
-      suggestions at once?
+    ask: When one gesture needs several pre-filled IDs, should one key accept all
+      remaining suggestions at once?
     choices:
       each: Every id-less task gets its own prompt, answered one at a time with ↵
       bulk: Shift+↵ accepts this and every remaining pre-filled ID in one press
     default: each
-    why:
-      matches today's one-at-a-time target ID batches and "I should always be prompted"
+    why: matches today's one-at-a-time target ID batches and "I should always be prompted"
     answer: each
 proposed_by: bbugyi200.athena.1l7
 proposed_with: claude/opus
@@ -53,10 +47,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-08 07:14:15
 status: wip
+bead_id: bob-cli-vu
 ---
 
-- **PROMPT:**
-  [prompts/202612/prompt_before_minting_task_ids.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/prompt_before_minting_task_ids.md)
+- **PROMPT:** [prompts/202612/prompt_before_minting_task_ids.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/prompt_before_minting_task_ids.md)
+- **BEAD:** [bob-cli-vu](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-vu/README.md)
 
 # Prompt, pre-filled, before a gesture names an existing task
 
