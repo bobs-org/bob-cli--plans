@@ -1,8 +1,7 @@
 ---
 tier: tale
 title: Repair Copy card naming and finish bob-cli-vt
-goal:
-  Honor the naming API and Copy card contracts, restore docs gates, and close
+goal: Honor the naming API and Copy card contracts, restore docs gates, and close
   bob-cli-vt.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-vt.land
@@ -15,11 +14,6 @@ status: done
   [202612/copy_card_bullet_link.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/copy_card_bullet_link.md)
 - **BEAD:**
   [bob-cli-vt](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-vt/README.md)
-- **AGENTS:**
-  - [bbugyi200.athena.bob-cli-vt.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-vt.land.md)
-- **COMMITS:**
-  - [2a28b6a](https://github.com/bobs-org/bob-plugins/commit/2a28b6a301ba01639339f426c17d95d0d12cb019)
-    — fix(copy-card): repair naming guards, settlement, and single notice
 
 # Repair the Copy card naming contract and finish bob-cli-vt
 
