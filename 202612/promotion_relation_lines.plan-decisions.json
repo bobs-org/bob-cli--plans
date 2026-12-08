@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "vault_cleanup",
+      "kind": "choice",
+      "ask": "Should the implementer also repair the vault damage left by the 2026-12-08 sase_blog promotion?",
+      "why": "The leftover duplicates the new ^prj and only one stale link points at it",
+      "choices": [
+        {
+          "key": "repair",
+          "label": "Delete the leftover duplicate ^v1-draft task and repoint the last link to it"
+        },
+        {
+          "key": "leave",
+          "label": "Change only code and docs; the duplicate open task stays in sase_blog.md"
+        }
+      ],
+      "default": "repair",
+      "effective_default": "repair",
+      "requested_verified": false
+    }
+  ]
+}
