@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Complete copy-task-text acceptance and land bob-cli-vy
-goal:
-  Verify copy intent across choices, resolve preview benchmark overages, and close
+goal: Verify copy intent across choices, resolve preview benchmark overages, and close
   bob-cli-vy.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-vy.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-vy
-create_time: 2026-12-08 17:38:29
-status: wip
+status: done
 ---
 
 - **PARENT:**
