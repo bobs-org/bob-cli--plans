@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "arch_now",
+      "kind": "choice",
+      "ask": "Should ARCH ship now, as a dated trial, alongside TEST?",
+      "why": "Bryan asked for it, and `bob types rename ARCH BUILD` makes reversal one commit",
+      "choices": [
+        {
+          "key": "now",
+          "label": "Add ARCH (orange, #a) now; review ~2027-01-08 and fold back with one rename if unused"
+        },
+        {
+          "key": "defer",
+          "label": "Ship TEST only; #a stays free and the orange slot stays in reserve"
+        }
+      ],
+      "default": "now",
+      "effective_default": "now",
+      "requested_verified": false
+    },
+    {
+      "id": "arch_lead",
+      "kind": "choice",
+      "ask": "Should a lead word follow the #arch marker when #a expands?",
+      "why": "0 of ~58 structural tasks start with Improve; ~85% of Improve titles are BUILD polish",
+      "choices": [
+        {
+          "key": "none",
+          "label": "No lead, like CHORE and MEET; #a gives `#arch \u258c`"
+        },
+        {
+          "key": "simplify",
+          "label": "Lead Simplify; #a gives `#arch Simplify \u258c`"
+        },
+        {
+          "key": "improve",
+          "label": "Lead Improve, as originally requested; #a gives `#arch Improve \u258c`"
+        }
+      ],
+      "default": "none",
+      "effective_default": "none",
+      "requested_verified": false
+    },
+    {
+      "id": "test_lead",
+      "kind": "choice",
+      "ask": "Which lead should #t type after the #test marker?",
+      "why": "Best hit rate of any lead in the system, and one Backspace peels it when wrong",
+      "choices": [
+        {
+          "key": "e2e_test",
+          "label": "E2E test, as requested; 61-66% of past verification titles start with it"
+        },
+        {
+          "key": "verify",
+          "label": "Verify; broader, fits manual checks that are not end to end"
+        },
+        {
+          "key": "test",
+          "label": "Test; shortest and least specific"
+        }
+      ],
+      "default": "e2e_test",
+      "effective_default": "e2e_test",
+      "requested_verified": false
+    },
+    {
+      "id": "retype_open_tasks",
+      "kind": "choice",
+      "ask": "Should the coder retype the open verification and structural tasks itself?",
+      "why": "Task Card retypes move live links; raw edits and capture retypes can break the ledger",
+      "choices": [
+        {
+          "key": "bryan",
+          "label": "Coder lists re-checked candidates; Bryan retypes each via the Task Card t stage"
+        },
+        {
+          "key": "coder",
+          "label": "Coder hand-edits [type::] on unlinked, unscheduled candidates; lists the rest"
+        },
+        {
+          "key": "none",
+          "label": "No retypes; only new tasks use TEST and ARCH"
+        }
+      ],
+      "default": "bryan",
+      "effective_default": "bryan",
+      "requested_verified": false
+    },
+    {
+      "id": "review_reminder",
+      "kind": "toggle",
+      "ask": "Capture one PLAN task in bob.md, scheduled for 2027-01-08, that names the trial's kill criteria?",
+      "why": "The kill gate is the price of shipping ARCH now; it only fires if something dated points at it",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
