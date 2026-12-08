@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "multi_copy",
+      "kind": "choice",
+      "ask": "When one Command-Shift-Return captures several tasks, should each task's text get its own clipboard entry?",
+      "why": "Bryan reads counted history via Alfred; one entry per task starts one agent prompt each",
+      "choices": [
+        {
+          "key": "history",
+          "label": "One clipboard entry per task, spaced so Alfred history keeps each one"
+        },
+        {
+          "key": "joined",
+          "label": "One clipboard entry holding every task's text, separated by blank lines"
+        }
+      ],
+      "default": "history",
+      "effective_default": "history",
+      "requested_verified": false
+    },
+    {
+      "id": "missing_block_id",
+      "kind": "choice",
+      "ask": "When the template uses {block_id} and a new task has no block ID, should bob refuse the capture?",
+      "why": "Bryan's task ^fix-id-auto-ctrl-shift-b asks to be prompted, not given auto-added IDs",
+      "choices": [
+        {
+          "key": "refuse",
+          "label": "Refuse before writing, naming the task and a free suggested ID to type (`@route^id`)"
+        },
+        {
+          "key": "mint",
+          "label": "Write the first free suggested ID onto the new task and copy it, without asking"
+        }
+      ],
+      "default": "refuse",
+      "effective_default": "refuse",
+      "requested_verified": false
+    }
+  ]
+}
