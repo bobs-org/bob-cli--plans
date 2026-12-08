@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "progress",
+      "kind": "choice",
+      "ask": "Should the relation card show a working state while a moving close waits on bob?",
+      "why": "On the Mac a moving close waits 5\u201310 s on bob; an unchanged card makes a working \u21b5 look broken",
+      "choices": [
+        {
+          "key": "strip",
+          "label": "Strip and footer read \"checking with bob\u2026\" then \"moving dependents\u2026\" until the Notice"
+        },
+        {
+          "key": "none",
+          "label": "The card stays unchanged for the 5\u201310 s of bob calls, then the Notice appears"
+        }
+      ],
+      "default": "strip",
+      "effective_default": "strip",
+      "requested_verified": false
+    },
+    {
+      "id": "e2e",
+      "kind": "choice",
+      "ask": "Should a real-Obsidian e2e drive the moving supersede through the real \u2303\u21b5 and \u21b5 handlers?",
+      "why": "The stub classList accepts any token, so only real Obsidian caught this bug",
+      "choices": [
+        {
+          "key": "add",
+          "label": "An xvfb/CDP e2e plus offline self-test; runs only where Obsidian exists (athena)"
+        },
+        {
+          "key": "skip",
+          "label": "Only unit tests and the stricter DOM stub guard it; no real DOMTokenList check"
+        }
+      ],
+      "default": "add",
+      "effective_default": "add",
+      "requested_verified": false
+    }
+  ]
+}
