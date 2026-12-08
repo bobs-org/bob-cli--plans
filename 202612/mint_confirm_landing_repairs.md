@@ -2,14 +2,12 @@
 tier: tale
 size: medium
 title: Finish mint confirmation and land bob-cli-vu
-goal:
-  Preserve every confirmed task ID, refuse stale gestures before any write, verify real
-  interactions, and close bob-cli-vu.
+goal: Preserve every confirmed task ID, refuse stale gestures before any write, verify
+  real interactions, and close bob-cli-vu.
 proposed_by: bbugyi200.athena.bob-cli-vu.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-vu
-create_time: 2026-12-08 09:13:33
-status: wip
+status: done
 ---
 
 - **PARENT:**
