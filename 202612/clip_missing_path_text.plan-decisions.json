@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "spaced_missing_path",
+      "kind": "choice",
+      "ask": "Should an unquoted missing path that contains whitespace also read as text?",
+      "why": "Existing spaced paths still attach, and the preview shows the text before submit",
+      "choices": [
+        {
+          "key": "text",
+          "label": "Lone diagnostic or slash-command clips capture; a stale spaced path pastes as text"
+        },
+        {
+          "key": "refuse",
+          "label": "Only mixed multi-line text is fixed; a lone diagnostic line still refuses"
+        }
+      ],
+      "default": "text",
+      "effective_default": "text",
+      "requested_verified": false
+    }
+  ]
+}
