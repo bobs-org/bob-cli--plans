@@ -1,55 +1,49 @@
 ---
 tier: epic
 title: Capture panel Command-Shift-Return copies new tasks' text
-goal: "Command-Shift-Return in the capture panel captures the draft like Return, refuses
-  drafts that create no task, and then copies each new task's text, rendered by bob from
-  Bryan's configured capture.copy_template, to the clipboard.
+goal: 'Command-Shift-Return in the capture panel captures the draft like Return, refuses
+  drafts that create no task, and then copies each new task''s text, rendered by bob
+  from Bryan''s configured capture.copy_template, to the clipboard.
 
-  "
+  '
 phases:
-  - id: bob-copy-text
-    title: bob capture -y/--copy-text contract and Bryan's config key
-    depends_on: []
-    size: medium
-    description:
-      "bob-copy-text: add capture.copy_template (Copy card grammar), the -y/--copy-text
-      flag that refuses task-less drafts before writing and returns per-task rendered
-      text in copy_text, docs, tests, bench evidence, and Bryan's chezmoi config key."
-  - id: mac-copy-key
-    title: Bob Mac Capture binds Command-Shift-Return to submit and copy
-    depends_on:
-      - bob-copy-text
-    size: medium
-    description:
-      "mac-copy-key: route Command-Shift-Return to a capability-gated submit with copy
-      intent that survives choice cards, then write bob's copy_text strings to the
-      pasteboard, with docs, tests, and macOS CI."
+- id: bob-copy-text
+  title: bob capture -y/--copy-text contract and Bryan's config key
+  depends_on: []
+  size: medium
+  description: 'bob-copy-text: add capture.copy_template (Copy card grammar), the
+    -y/--copy-text flag that refuses task-less drafts before writing and returns per-task
+    rendered text in copy_text, docs, tests, bench evidence, and Bryan''s chezmoi
+    config key.'
+- id: mac-copy-key
+  title: Bob Mac Capture binds Command-Shift-Return to submit and copy
+  depends_on:
+  - bob-copy-text
+  size: medium
+  description: 'mac-copy-key: route Command-Shift-Return to a capability-gated submit
+    with copy intent that survives choice cards, then write bob''s copy_text strings
+    to the pasteboard, with docs, tests, and macOS CI.'
 decisions:
   multi_copy:
-    ask:
-      When one Command-Shift-Return captures several tasks, should each task's text get
-      its own clipboard entry?
+    ask: When one Command-Shift-Return captures several tasks, should each task's
+      text get its own clipboard entry?
     choices:
       history: One clipboard entry per task, spaced so Alfred history keeps each one
       joined: One clipboard entry holding every task's text, separated by blank lines
     default: history
-    why:
-      Bryan reads counted history via Alfred; one entry per task starts one agent prompt
-      each
+    why: Bryan reads counted history via Alfred; one entry per task starts one agent
+      prompt each
     answer: history
   missing_block_id:
-    ask:
-      When the template uses {block_id} and a new task has no block ID, should bob
-      refuse the capture?
+    ask: When the template uses {block_id} and a new task has no block ID, should
+      bob refuse the capture?
     choices:
-      refuse:
-        Refuse before writing, naming the task and a free suggested ID to type
+      refuse: Refuse before writing, naming the task and a free suggested ID to type
         (`@route^id`)
-      mint:
-        Write the first free suggested ID onto the new task and copy it, without asking
+      mint: Write the first free suggested ID onto the new task and copy it, without
+        asking
     default: refuse
-    why:
-      Bryan's task ^fix-id-auto-ctrl-shift-b asks to be prompted, not given auto-added
+    why: Bryan's task ^fix-id-auto-ctrl-shift-b asks to be prompted, not given auto-added
       IDs
     answer: refuse
 proposed_by: bbugyi200.apollo.i5
@@ -58,10 +52,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-08 11:02:11
 status: wip
+bead_id: bob-cli-vy
 ---
 
-- **PROMPT:**
-  [prompts/202612/capture_copy_task_text.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_copy_task_text.md)
+- **PROMPT:** [prompts/202612/capture_copy_task_text.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_copy_task_text.md)
+- **BEAD:** [bob-cli-vy](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-vy/README.md)
 
 # Capture panel: Command-Shift-Return captures, then copies each new task's text
 
