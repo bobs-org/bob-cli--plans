@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "batch_accept",
+      "kind": "choice",
+      "ask": "When one gesture needs several pre-filled IDs, should one key accept all remaining suggestions at once?",
+      "why": "matches today's one-at-a-time target ID batches and \"I should always be prompted\"",
+      "choices": [
+        {
+          "key": "each",
+          "label": "Every id-less task gets its own prompt, answered one at a time with \u21b5"
+        },
+        {
+          "key": "bulk",
+          "label": "Shift+\u21b5 accepts this and every remaining pre-filled ID in one press"
+        }
+      ],
+      "default": "each",
+      "effective_default": "each",
+      "requested_verified": false
+    }
+  ]
+}
