@@ -1,47 +1,45 @@
 ---
 tier: epic
-title: "Copy card: copy the bullet's link with B"
-goal: "Cmd+Y then B copies the canonical block link of the list item under the cursor
-  (bank rows, notebook notes, note bullets under tasks), and a note bullet with no ID is
-  named through the pre-filled Block ID prompt and copied in one gesture, without
+title: 'Copy card: copy the bullet''s link with B'
+goal: 'Cmd+Y then B copies the canonical block link of the list item under the cursor
+  (bank rows, notebook notes, note bullets under tasks), and a note bullet with no
+  ID is named through the pre-filled Block ID prompt and copied in one gesture, without
   disturbing any existing Copy card key, row, or invariant.
 
-  "
+  '
 phases:
-  - id: bullet-link-row
-    title: The B Bullet link row (read-only)
-    depends_on: []
-    size: medium
-    description:
-      "bullet-link-row: add the BULLET group and reserved B row to the nav Copy card
-      with ready, duplicate, and no-id states, a conservative note-bullet predicate,
-      tests, real-Obsidian e2e, docs, and deploy."
-  - id: block-id-naming-api
-    title: block-id-prompt api.blockIdNaming v1
-    depends_on: []
-    size: small
-    description:
-      "block-id-naming-api: expose a never-rejecting nameLine API that opens the
-      existing Block ID prompt for a given line and settles named, cancelled, or
-      refused, with tests and API docs."
-  - id: bullet-name-and-copy
-    title: B names a bare note bullet, then copies
-    depends_on:
-      - bullet-link-row
-      - block-id-naming-api
-    size: small
-    description:
-      "bullet-name-and-copy: make the no-id bullet row actionable when api.blockIdNaming
-      v1 exists, closing the card, naming through the prompt, and copying the resulting
-      link, with fallback, tests, e2e, and docs."
+- id: bullet-link-row
+  title: The B Bullet link row (read-only)
+  depends_on: []
+  size: medium
+  description: 'bullet-link-row: add the BULLET group and reserved B row to the nav
+    Copy card with ready, duplicate, and no-id states, a conservative note-bullet
+    predicate, tests, real-Obsidian e2e, docs, and deploy.'
+- id: block-id-naming-api
+  title: block-id-prompt api.blockIdNaming v1
+  depends_on: []
+  size: small
+  description: 'block-id-naming-api: expose a never-rejecting nameLine API that opens
+    the existing Block ID prompt for a given line and settles named, cancelled, or
+    refused, with tests and API docs.'
+- id: bullet-name-and-copy
+  title: B names a bare note bullet, then copies
+  depends_on:
+  - bullet-link-row
+  - block-id-naming-api
+  size: small
+  description: 'bullet-name-and-copy: make the no-id bullet row actionable when api.blockIdNaming
+    v1 exists, closing the card, naming through the prompt, and copying the resulting
+    link, with fallback, tests, e2e, and docs.'
 proposed_by: bbugyi200.athena.1l6
 proposed_with: claude/opus
 create_time: 2026-12-08 06:53:29
 status: wip
+bead_id: bob-cli-vt
 ---
 
-- **PROMPT:**
-  [prompts/202612/copy_card_bullet_link.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/copy_card_bullet_link.md)
+- **PROMPT:** [prompts/202612/copy_card_bullet_link.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/copy_card_bullet_link.md)
+- **BEAD:** [bob-cli-vt](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-vt/README.md)
 
 # Copy card: copy the bullet's link with `B`
 
