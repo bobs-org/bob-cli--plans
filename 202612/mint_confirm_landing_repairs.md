@@ -2,8 +2,9 @@
 tier: tale
 size: medium
 title: Finish mint confirmation and land bob-cli-vu
-goal: Preserve every confirmed task ID, refuse stale gestures before any write, verify
-  real interactions, and close bob-cli-vu.
+goal:
+  Preserve every confirmed task ID, refuse stale gestures before any write, verify real
+  interactions, and close bob-cli-vu.
 proposed_by: bbugyi200.athena.bob-cli-vu.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-vu
@@ -14,6 +15,11 @@ status: done
   [202612/prompt_before_minting_task_ids.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/prompt_before_minting_task_ids.md)
 - **BEAD:**
   [bob-cli-vu](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-vu/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-vu.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-vu.land.md)
+- **COMMITS:**
+  - [461e8c1](https://github.com/bobs-org/bob-plugins/commit/461e8c1e95430e34b5e2e8ab4519c0bc446771fd)
+    — fix(navigation): revalidate mint-confirm writes
 
 # Finish mint confirmation and land bob-cli-vu
 
