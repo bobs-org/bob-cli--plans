@@ -1,7 +1,8 @@
 ---
 tier: tale
 title: Record Links cabinet and Walk footer
-goal: Complete bob-cli-wc.3 with a live derived record Links cabinet, Walk footer,
+goal:
+  Complete bob-cli-wc.3 with a live derived record Links cabinet, Walk footer,
   configured threshold, docs, and authorized glossary corrections.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-wc.3
@@ -14,6 +15,11 @@ status: done
   [202612/record_ref_plus_and_sections.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/record_ref_plus_and_sections.md)
 - **BEAD:**
   [bob-cli-wc.3](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-wc/bob-cli-wc.3.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-wc.3](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-wc.3.md)
+- **COMMITS:**
+  - [4f1a262](https://github.com/bbugyi200/dotfiles/commit/4f1a262678ff3dd3b6c10955b95f7d17fc5cbb65)
+    — feat(record-links): open Links on records with ten or fewer rows
 
 # Record Links cabinet, Walk footer, and personal threshold
 
