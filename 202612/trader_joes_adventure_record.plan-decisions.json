@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "status",
+      "kind": "choice",
+      "ask": "How did Abby take the Trader Joe's trip, as the record's status?",
+      "why": "Bryan told what happened, not how Abby rated it; the album says Tried when unsure.",
+      "choices": [
+        {
+          "key": "tried",
+          "label": "Files it under \u2705 Tried, the album's honest default when no verdict is recorded"
+        },
+        {
+          "key": "liked",
+          "label": "Files it under \ud83d\udc9a Liked: good, and worth repeating now and then"
+        },
+        {
+          "key": "loved",
+          "label": "Files it under \ud83d\ude0d Loved: in the rotation, and Abby asks for it by name"
+        }
+      ],
+      "default": "tried",
+      "effective_default": "tried",
+      "requested_verified": false
+    },
+    {
+      "id": "category",
+      "kind": "choice",
+      "ask": "Which category is the outing's main draw?",
+      "why": "The album defines Store adventures as exploring a store for fun, never an errand.",
+      "choices": [
+        {
+          "key": "shops",
+          "label": "Files it under \ud83d\uded2 Store adventures, exploring a store for fun"
+        },
+        {
+          "key": "treats",
+          "label": "Files it under \ud83e\uddcb Treats & eats beside Dino Boba; the cookies were the point"
+        },
+        {
+          "key": "play",
+          "label": "Files it under \ud83c\udfaa Play, as the Dec 8 report proposed, though Play covers play spaces"
+        }
+      ],
+      "default": "shops",
+      "effective_default": "shops",
+      "requested_verified": false
+    },
+    {
+      "id": "close_task",
+      "kind": "toggle",
+      "ask": "Also close the love.md ^did-we-go task in the same atomic capture?",
+      "why": "The task asks for exactly this record, so creating the record answers it.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
