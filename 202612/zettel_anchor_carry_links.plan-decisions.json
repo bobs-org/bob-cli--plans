@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "intro_folds",
+      "kind": "choice",
+      "ask": "Should the two intro-frame folds be re-hosted onto a record so that some anchor carries them?",
+      "why": "Both verdicts keep intro on purpose; rehosting changes triage, not just links.",
+      "choices": [
+        {
+          "key": "keep",
+          "label": "Leave both on the intro frame of sase_blog_contents as the recorded exception, with no record edits"
+        },
+        {
+          "key": "rehost",
+          "label": "Re-host both onto SASE Is a Meta-Harness (their Alt); Intro is left with no records"
+        }
+      ],
+      "default": "keep",
+      "effective_default": "keep",
+      "requested_verified": false
+    },
+    {
+      "id": "empty_anchors",
+      "kind": "choice",
+      "ask": "Should the three anchors that carry no folds also get an explicit \"Carries: none.\" note, like Out of Tokens?",
+      "why": "Nothing is missing from them, and each extra visible note shows up in the album's tracks.",
+      "choices": [
+        {
+          "key": "skip",
+          "label": "Leave them unchanged; the carry rule is already met because they carry nothing"
+        },
+        {
+          "key": "add",
+          "label": "Append a \"Carries: none.\" note to each so every anchor states its carry list"
+        }
+      ],
+      "default": "skip",
+      "effective_default": "skip",
+      "requested_verified": false
+    }
+  ]
+}
