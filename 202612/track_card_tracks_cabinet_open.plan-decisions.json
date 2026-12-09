@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "field_count",
+      "kind": "choice",
+      "ask": "Should a Track Card's Tracks header and 30-track cutoff count only its own field's tracks (the rows it lists)?",
+      "why": "The cutoff is about the rows the cabinet lists; the header must show the number it compares.",
+      "choices": [
+        {
+          "key": "field",
+          "label": "Anchor's header reads `6 tracks \u00b7 Status` and the cutoff compares 6; small plugin change"
+        },
+        {
+          "key": "album",
+          "label": "Config and docs only; header stays `21 tracks \u00b7 2 fields` and the cutoff counts all fields"
+        }
+      ],
+      "default": "field",
+      "effective_default": "field",
+      "requested_verified": false
+    },
+    {
+      "id": "album_card",
+      "kind": "toggle",
+      "ask": "Should the Album Card's Tracks cabinet also open on first paint when the album has at most 29 tracks?",
+      "why": "The task names Track Cards; the Album Card already opens Schema by default.",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    }
+  ]
+}
