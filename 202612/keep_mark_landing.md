@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Finish the Keep mark and land bob-cli-vz
-goal: Correct Keep mark styling and report lifecycle behavior, verify the integrated
-  tree, and close bob-cli-vz.
+goal:
+  Correct Keep mark styling and report lifecycle behavior, verify the integrated tree,
+  and close bob-cli-vz.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-vz.land
 proposed_with: codex/gpt-6-astra
@@ -14,6 +15,12 @@ status: done
   [202612/capture_panel_keep_mark.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/capture_panel_keep_mark.md)
 - **BEAD:**
   [bob-cli-vz](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-vz/README.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-vz.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-vz.land.md)
+- **COMMITS:**
+  - [ab6dc1c](https://github.com/bobs-org/bob-mac-capture/commit/ab6dc1cb34b5443de60e535a83211ec17edefd3c)
+    — fix(mac-capture): finish Keep mark styling, read-day validity, presence gating,
+    typed errors
 
 # Finish the Keep mark and land bob-cli-vz
 
