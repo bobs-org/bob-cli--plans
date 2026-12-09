@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "scope",
+      "kind": "choice",
+      "ask": "Should every item led by an album route get the no-space record list, not only a route-only draft?",
+      "why": "A batch item starts a capture just like the first item, so it should behave the same way",
+      "choices": [
+        {
+          "key": "item_start",
+          "label": "Any item led by the album route, batch items too; the Mac widens its record-list guard"
+        },
+        {
+          "key": "whole_draft",
+          "label": "Only a draft that is just the route; batch items keep the space and the field walk"
+        }
+      ],
+      "default": "item_start",
+      "effective_default": "item_start",
+      "requested_verified": false
+    }
+  ]
+}
