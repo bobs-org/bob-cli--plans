@@ -1,129 +1,115 @@
 ---
 tier: epic
 title: Digit route scopes for capture completion (@1 albums, @2 notebooks, @3 prose)
-goal: "With capture.route_scopes configured, typing @<digit> in a capture route slot
-  opens a route menu filtered to one note kind (album, notebook, or prose). With
-  capture.route_scope_expand set to unique, a provably unique word-boundary query
-  expands at once, so @1z, @1sa, and .1z all become @sase_blog_zettel/ with the record
-  menu open. Unconfigured vaults behave exactly as before, an unresolved scope token
-  never creates a note, and prose routes refuse task items.
+goal: 'With capture.route_scopes configured, typing @<digit> in a capture route slot
+  opens a route menu filtered to one note kind (album, notebook, or prose). With capture.route_scope_expand
+  set to unique, a provably unique word-boundary query expands at once, so @1z, @1sa,
+  and .1z all become @sase_blog_zettel/ with the record menu open. Unconfigured vaults
+  behave exactly as before, an unresolved scope token never creates a note, and prose
+  routes refuse task items.
 
-  "
+  '
 phases:
-  - id: prose-refusal
-    title: Refuse task items on prose routes
-    depends_on: []
-    size: small
-    description:
-      "prose-refusal: bob-cli fix(capture)! adding a prose_holds_no_tasks refusal that
-      mirrors the album and root task-home refusals and teaches @<prose>#section; gated
-      by prose_refusal."
-  - id: scope-grammar
-    title: Route-scope config, parse span, and unresolved-scope refusal
-    depends_on: []
-    size: medium
-    description:
-      "scope-grammar: bob-cli config loader for capture.route_scopes and
-      route_scope_expand, route_scope parse span with needs route, zero-write refusal,
-      grammar 46, docs and bench."
-  - id: scope-menus
-    title: Scoped route candidates in capture-complete
-    depends_on:
-      - scope-grammar
-    size: medium
-    description:
-      "scope-menus: bob-cli album, notebook, and prose scoped domains from the warm
-      route scan, rule-B ranking tiers, album dir/ and prose stem# replacements with
-      continuations, route_scope response object."
-  - id: scope-expand
-    title: Rule-B unique route-scope auto-apply
-    depends_on:
-      - scope-menus
-    size: medium
-    description:
-      "scope-expand: bob-cli auto_apply scope branch with full-domain word-boundary
-      uniqueness, destination-proof reparse, peel, notebook overtype, accelerators, and
-      the gated sibling decision record."
-  - id: mac-scope-menus
-    title: Mac defers scoped routes to bob and presents scoped menus
-    depends_on:
-      - scope-menus
-    size: medium
-    description:
-      "mac-scope-menus: bob-mac-capture cachedRouteCompletion defers on route_scope
-      spans, decodes route_scope, shows kind header, empty state, prose badge, and
-      continuations behind the grammar gate."
-  - id: mac-scope-expand
-    title: Mac applies route-scope expansions
-    depends_on:
-      - scope-expand
-      - mac-scope-menus
-    size: medium
-    description:
-      "mac-scope-expand: bob-mac-capture extends the expansion allowlist to scoped route
-      responses, reuses arm, peel, undo, and Return grace, absorbs notebook overtype,
-      underlines accelerators."
-  - id: chezmoi-config
-    title: Enable route scopes in Bryan's bob config
-    depends_on:
-      - scope-expand
-      - mac-scope-expand
-    size: small
-    description:
-      "chezmoi-config: add route_scopes 1 album, 2 notebook, 3 prose and
-      route_scope_expand unique beside capture.type_leads, deploy, and smoke-check @1z
-      and @1sa."
+- id: prose-refusal
+  title: Refuse task items on prose routes
+  depends_on: []
+  size: small
+  description: 'prose-refusal: bob-cli fix(capture)! adding a prose_holds_no_tasks
+    refusal that mirrors the album and root task-home refusals and teaches @<prose>#section;
+    gated by prose_refusal.'
+- id: scope-grammar
+  title: Route-scope config, parse span, and unresolved-scope refusal
+  depends_on: []
+  size: medium
+  description: 'scope-grammar: bob-cli config loader for capture.route_scopes and
+    route_scope_expand, route_scope parse span with needs route, zero-write refusal,
+    grammar 46, docs and bench.'
+- id: scope-menus
+  title: Scoped route candidates in capture-complete
+  depends_on:
+  - scope-grammar
+  size: medium
+  description: 'scope-menus: bob-cli album, notebook, and prose scoped domains from
+    the warm route scan, rule-B ranking tiers, album dir/ and prose stem# replacements
+    with continuations, route_scope response object.'
+- id: scope-expand
+  title: Rule-B unique route-scope auto-apply
+  depends_on:
+  - scope-menus
+  size: medium
+  description: 'scope-expand: bob-cli auto_apply scope branch with full-domain word-boundary
+    uniqueness, destination-proof reparse, peel, notebook overtype, accelerators,
+    and the gated sibling decision record.'
+- id: mac-scope-menus
+  title: Mac defers scoped routes to bob and presents scoped menus
+  depends_on:
+  - scope-menus
+  size: medium
+  description: 'mac-scope-menus: bob-mac-capture cachedRouteCompletion defers on route_scope
+    spans, decodes route_scope, shows kind header, empty state, prose badge, and continuations
+    behind the grammar gate.'
+- id: mac-scope-expand
+  title: Mac applies route-scope expansions
+  depends_on:
+  - scope-expand
+  - mac-scope-menus
+  size: medium
+  description: 'mac-scope-expand: bob-mac-capture extends the expansion allowlist
+    to scoped route responses, reuses arm, peel, undo, and Return grace, absorbs notebook
+    overtype, underlines accelerators.'
+- id: chezmoi-config
+  title: Enable route scopes in Bryan's bob config
+  depends_on:
+  - scope-expand
+  - mac-scope-expand
+  size: small
+  description: 'chezmoi-config: add route_scopes 1 album, 2 notebook, 3 prose and
+    route_scope_expand unique beside capture.type_leads, deploy, and smoke-check @1z
+    and @1sa.'
 decisions:
   prose_refusal:
-    ask:
-      Should this epic make capture refuse task items on prose routes and teach
+    ask: Should this epic make capture refuse task items on prose routes and teach
       `@<prose>#section` instead?
     default: true
-    why:
-      "Prose notes hold no #task lines (glossary, decision); @3 puts that bug one key
-      away"
+    why: 'Prose notes hold no #task lines (glossary, decision); @3 puts that bug one
+      key away'
     answer: true
   prose_continuation:
     ask: What should accepting a prose row from the @3 menu insert?
     choices:
-      section:
-        "`stem#` and open the section menu; the text you type becomes a section bullet"
+      section: '`stem#` and open the section menu; the text you type becomes a section
+        bullet'
       bare: Bare `stem`; the item stays a task, which prose_refusal then refuses
     default: section
     why: Section bullets are the only legal prose capture and already ship
     answer: section
   overtype:
-    ask:
-      Which expanded route rows should absorb the leftover stem letters you keep typing?
+    ask: Which expanded route rows should absorb the leftover stem letters you keep
+      typing?
     choices:
-      notebook:
-        Notebook rows only; albums and prose absorb nothing because a menu opens after
-        them
+      notebook: Notebook rows only; albums and prose absorb nothing because a menu
+        opens after them
       none: No rows absorb letters; fast typing after @2py can leave @pythonth
     default: notebook
-    why:
-      After an album/prose expansion, typed letters are a new menu query and must not
-      vanish
+    why: After an album/prose expansion, typed letters are a new menu query and must
+      not vanish
     answer: notebook
   memory_scope_decision_record:
-    ask:
-      Add a sibling route-scope decision record and mark
-      capture-expands-unique-type-prefixes superseded in part?
+    ask: Add a sibling route-scope decision record and mark capture-expands-unique-type-prefixes
+      superseded in part?
     memory:
-      - decisions
-      - decisions:capture-expands-unique-type-prefixes
+    - decisions
+    - decisions:capture-expands-unique-type-prefixes
     default: true
-    corrects:
-      Capture completion may offer an additive `auto_apply` proposal only for
-      `task_type`, `pomodoro_start_name`, and `pomodoro_past_name`
+    corrects: Capture completion may offer an additive `auto_apply` proposal only
+      for `task_type`, `pomodoro_start_name`, and `pomodoro_past_name`
     answer: true
   memory_route_scope_glossary:
-    ask:
-      Add a Route Scope glossary term and a capture-alias line noting that .1z rides the
-      item-start dot alias?
+    ask: Add a Route Scope glossary term and a capture-alias line noting that .1z
+      rides the item-start dot alias?
     memory:
-      - glossary
-      - glossary:capture-alias
+    - glossary
+    - glossary:capture-alias
     default: false
     answer: true
 proposed_by: bbugyi200.apollo.research.8u.plan
@@ -132,10 +118,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-09 15:38:52
 status: wip
+bead_id: bob-cli-we
 ---
 
-- **PROMPT:**
-  [prompts/202612/capture_digit_route_scopes.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_digit_route_scopes.md)
+- **PROMPT:** [prompts/202612/capture_digit_route_scopes.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_digit_route_scopes.md)
+- **BEAD:** [bob-cli-we](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-we/README.md)
 
 <!-- sase:links:start -->
 
