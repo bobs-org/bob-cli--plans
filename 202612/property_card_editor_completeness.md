@@ -1,109 +1,96 @@
 ---
 tier: epic
 title: Property-card = editors cover authored type-specific fields
-goal: "The Album Schema Card edits `numbered` and shows only settings bob accepts
+goal: 'The Album Schema Card edits `numbered` and shows only settings bob accepts
   (Minimum/Maximum on Number fields only). A bob-cli parity test fails CI when an
   authored property-card key has no recorded editor route, and an accepted decision
   records the rule.
 
-  "
+  '
 phases:
-  - id: schema-kind-gating
-    title: Album Schema Card kind gating
-    depends_on: []
-    size: medium
-    description:
-      "schema-kind-gating: in bob-plugins, render bounds only on Number fields as two
-      blank-means-unset inputs, hide Default on status, show Initial choices only for
-      Choices, and reword the migration copy."
-  - id: numbered-toggle
-    title: Numbered track sections from the Schema Card
-    depends_on:
-      - schema-kind-gating
-    size: medium
-    description:
-      "numbered-toggle: in bob-plugins, add the album_track_numbers_v1 gate,
-      authored-presence model, an n toggle fragment, a field-stage checkbox, hints,
-      tests, and docs in both repos."
-  - id: coverage-parity-test
-    title: bob-cli editor-coverage parity test
-    depends_on: []
-    size: medium
-    description:
-      "coverage-parity-test: in bob-cli, classify every authored property-card key
-      family (introducing an album top-level key list) and reclassify walk_by as a Card
-      role."
-  - id: coverage-decision
-    title: Card-editor coverage decision record
-    depends_on:
-      - schema-kind-gating
-      - numbered-toggle
-      - coverage-parity-test
-    size: small
-    description:
-      "coverage-decision: write decisions:card-editors-cover-authored-type-fields citing
-      the research, this plan, and the phase commits."
+- id: schema-kind-gating
+  title: Album Schema Card kind gating
+  depends_on: []
+  size: medium
+  description: 'schema-kind-gating: in bob-plugins, render bounds only on Number fields
+    as two blank-means-unset inputs, hide Default on status, show Initial choices
+    only for Choices, and reword the migration copy.'
+- id: numbered-toggle
+  title: Numbered track sections from the Schema Card
+  depends_on:
+  - schema-kind-gating
+  size: medium
+  description: 'numbered-toggle: in bob-plugins, add the album_track_numbers_v1 gate,
+    authored-presence model, an n toggle fragment, a field-stage checkbox, hints,
+    tests, and docs in both repos.'
+- id: coverage-parity-test
+  title: bob-cli editor-coverage parity test
+  depends_on: []
+  size: medium
+  description: 'coverage-parity-test: in bob-cli, classify every authored property-card
+    key family (introducing an album top-level key list) and reclassify walk_by as
+    a Card role.'
+- id: coverage-decision
+  title: Card-editor coverage decision record
+  depends_on:
+  - schema-kind-gating
+  - numbered-toggle
+  - coverage-parity-test
+  size: small
+  description: 'coverage-decision: write decisions:card-editors-cover-authored-type-fields
+    citing the research, this plan, and the phase commits.'
 decisions:
   coverage_guard_now:
     ask: Should this epic build the editor-coverage parity test in bob-cli now?
     choices:
       now: A new authored key fails CI until someone records where it is edited
-      defer:
-        No test; the parity phase only records a follow-up and the decision drops its
-        enforcement line
+      defer: No test; the parity phase only records a follow-up and the decision drops
+        its enforcement line
     default: now
-    why:
-      Five of the last seven album keys shipped YAML-only; a prose rule alone did not
-      stop it
+    why: Five of the last seven album keys shipped YAML-only; a prose rule alone did
+      not stop it
     answer: now
   numbered_key:
-    ask:
-      Should the Album Schema Card toggle numbered track sections with plain n in browse
-      mode?
+    ask: Should the Album Schema Card toggle numbered track sections with plain n
+      in browse mode?
     choices:
-      plain_n: "`n`, a free plain letter that matches the `s` and `w` toggles"
-      hash: "`#`, also free but needs a Shift chord on most layouts"
+      plain_n: '`n`, a free plain letter that matches the `s` and `w` toggles'
+      hash: '`#`, also free but needs a Shift chord on most layouts'
     default: plain_n
     why: All 241y* browse bindings were checked; n only appears as Ctrl+N inside pickers
     answer: plain_n
   choice_resolves_to_field:
-    ask:
-      Should n on a selected choice row (as after = from a Track Card) toggle its owning
-      field?
+    ask: Should n on a selected choice row (as after = from a Track Card) toggle its
+      owning field?
     choices:
-      resolve: "`n` on a choice toggles its owning field; one key from a Track Card"
-      refuse: "`n` on a choice shows a hint to select the field row first"
+      resolve: '`n` on a choice toggles its owning field; one key from a Track Card'
+      refuse: '`n` on a choice shows a hint to select the field row first'
     default: resolve
-    why:
-      Track Card = lands on the choice row, and the numbered page is where Bryan just
-      was
+    why: Track Card = lands on the choice row, and the numbered page is where Bryan
+      just was
     answer: resolve
   deferred_backends:
-    ask:
-      Should record title.set and the Prose/Notebook contracts stay behind the album
-      top-level ops?
+    ask: Should record title.set and the Prose/Notebook contracts stay behind the
+      album top-level ops?
     choices:
-      defer:
-        Both stay follow-ups in vault-usage order; title and prose keys stay Deferred
-      title_first:
-        Record title.set becomes the first follow-up; Prose/Notebook stay last
-      both_first:
-        Record title.set, then Prose/Notebook, both ahead of the album top-level ops
+      defer: Both stay follow-ups in vault-usage order; title and prose keys stay
+        Deferred
+      title_first: Record title.set becomes the first follow-up; Prose/Notebook stay
+        last
+      both_first: Record title.set, then Prose/Notebook, both ahead of the album top-level
+        ops
     default: defer
-    why:
-      No retitling friction yet, and the focus-a-row shims cover 39 notebook and 3 prose
-      notes
+    why: No retitling friction yet, and the focus-a-row shims cover 39 notebook and
+      3 prose notes
     answer: defer
   memory_coverage_decision:
-    ask:
-      Should phase coverage-decision write
-      decisions:card-editors-cover-authored-type-fields as drafted?
+    ask: Should phase coverage-decision write decisions:card-editors-cover-authored-type-fields
+      as drafted?
     memory:
-      - decisions:card-editors-cover-authored-type-fields
+    - decisions:card-editors-cover-authored-type-fields
     default: true
-    requested:
-      I want to complete the work associated with the ^property-card task in the
-      ~/bob/bob.md file
+    requested: I want to complete the work associated with the ^property-card task
+      in the ~/bob/bob.md file
     answer: true
 proposed_by: bbugyi200.apollo.research.8q.plan
 proposed_with: claude/opus
@@ -111,10 +98,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-09 08:12:18
 status: wip
+bead_id: bob-cli-w4
 ---
 
-- **PROMPT:**
-  [prompts/202612/property_card_editor_completeness.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/property_card_editor_completeness.md)
+- **PROMPT:** [prompts/202612/property_card_editor_completeness.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/property_card_editor_completeness.md)
+- **BEAD:** [bob-cli-w4](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-w4/README.md)
 
 <!-- sase:links:start -->
 
