@@ -1,143 +1,127 @@
 ---
 tier: epic
 title: Books as chaptered projects
-goal: "Every new `books` reference is born with a book project whose `^prj` is the
-  book's single reading task and whose residents are one chained chapter task per
+goal: 'Every new `books` reference is born with a book project whose `^prj` is the
+  book''s single reading task and whose residents are one chained chapter task per
   readable unit; the reference note shows a live chapter catalog (read / up next /
   blocked); Four Thousand Weeks is promoted in place and a PDF book is filed the same
   way.
 
-  "
+  '
 phases:
-  - id: outline
-    title: "Phase outline: book outline model and chapter sources"
-    depends_on: []
-    size: medium
-    description:
-      "outline: shared BookOutline model and classifier with Audible, PDF /Outlines, and
-      authored sources, chapters.json schema, and a Chapter outline section in the
-      create dry run."
-  - id: birth
-    title: "Phase birth: book project birth at the shared layer"
-    depends_on:
-      - outline
-    size: large
-    description:
-      "birth: every books reference is born with a settled book_<id> project, chained
-      #chapter tasks, the ref note Chapters catalog, chapters.json, and -c / -W flags."
-  - id: state
-    title: "Phase state: reading state, JSON, and `bob ref today`"
-    depends_on:
-      - birth
-    size: medium
-    description:
-      "state: chapter-derived book reading state, additive book JSON on list/show/find,
-      and bob ref today targeting the current chapter as the one ! break."
-  - id: catalog
-    title: "Phase catalog: Chapters projection upkeep, scan backstop, doctor"
-    depends_on:
-      - birth
-    size: medium
-    description:
-      "catalog: highlights sync keeps the Chapters catalog current, bob ref scan heals
-      it, and doctor warns on chapter-chain damage."
-  - id: promotion
-    title: "Phase promotion: overwrite promotion and chapter reconciliation"
-    depends_on:
-      - birth
-    size: large
-    description:
-      "promotion: -f overwrite promotes a classic ^ref reading task into the book ^prj
-      with link repair, and reconciles chapters without losing progress."
-  - id: moves
-    title: "Phase moves: reparent and rename book branches"
-    depends_on:
-      - birth
-    size: medium
-    description:
-      "moves: reparent moves the book project, rename renames the ref/project pair, and
-      residence vectors plus JS twins learn ^prj reading tasks."
-  - id: plugins
-    title: "Phase plugins: Chapters cabinet and queue kickers (bob-plugins)"
-    depends_on:
-      - state
-      - catalog
-    size: large
-    description:
-      "plugins: Ref Card Chapters cabinet with a proportional book spine, chapters
-      callout CSS, #chapter mark, page jump, and one-row-per-book kickers."
-  - id: docs
-    title: "Phase docs: contract docs and glossary"
-    depends_on:
-      - state
-      - catalog
-      - promotion
-      - moves
-      - plugins
-    size: medium
-    description:
-      "docs: docs/books.md contract, corrected reference docs, and the Book Project and
-      Chapter Task glossary strands per the memory decisions."
-  - id: verify
-    title: "Phase verify: live verification in the vault"
-    depends_on:
-      - docs
-    size: small
-    description:
-      "verify: promote Four Thousand Weeks, live-create Algorithms to Live By for Bryan
-      to cancel, and dry-run the classifier on four hard PDFs."
+- id: outline
+  title: 'Phase outline: book outline model and chapter sources'
+  depends_on: []
+  size: medium
+  description: 'outline: shared BookOutline model and classifier with Audible, PDF
+    /Outlines, and authored sources, chapters.json schema, and a Chapter outline section
+    in the create dry run.'
+- id: birth
+  title: 'Phase birth: book project birth at the shared layer'
+  depends_on:
+  - outline
+  size: large
+  description: 'birth: every books reference is born with a settled book_<id> project,
+    chained #chapter tasks, the ref note Chapters catalog, chapters.json, and -c /
+    -W flags.'
+- id: state
+  title: 'Phase state: reading state, JSON, and `bob ref today`'
+  depends_on:
+  - birth
+  size: medium
+  description: 'state: chapter-derived book reading state, additive book JSON on list/show/find,
+    and bob ref today targeting the current chapter as the one ! break.'
+- id: catalog
+  title: 'Phase catalog: Chapters projection upkeep, scan backstop, doctor'
+  depends_on:
+  - birth
+  size: medium
+  description: 'catalog: highlights sync keeps the Chapters catalog current, bob ref
+    scan heals it, and doctor warns on chapter-chain damage.'
+- id: promotion
+  title: 'Phase promotion: overwrite promotion and chapter reconciliation'
+  depends_on:
+  - birth
+  size: large
+  description: 'promotion: -f overwrite promotes a classic ^ref reading task into
+    the book ^prj with link repair, and reconciles chapters without losing progress.'
+- id: moves
+  title: 'Phase moves: reparent and rename book branches'
+  depends_on:
+  - birth
+  size: medium
+  description: 'moves: reparent moves the book project, rename renames the ref/project
+    pair, and residence vectors plus JS twins learn ^prj reading tasks.'
+- id: plugins
+  title: 'Phase plugins: Chapters cabinet and queue kickers (bob-plugins)'
+  depends_on:
+  - state
+  - catalog
+  size: large
+  description: 'plugins: Ref Card Chapters cabinet with a proportional book spine,
+    chapters callout CSS, #chapter mark, page jump, and one-row-per-book kickers.'
+- id: docs
+  title: 'Phase docs: contract docs and glossary'
+  depends_on:
+  - state
+  - catalog
+  - promotion
+  - moves
+  - plugins
+  size: medium
+  description: 'docs: docs/books.md contract, corrected reference docs, and the Book
+    Project and Chapter Task glossary strands per the memory decisions.'
+- id: verify
+  title: 'Phase verify: live verification in the vault'
+  depends_on:
+  - docs
+  size: small
+  description: 'verify: promote Four Thousand Weeks, live-create Algorithms to Live
+    By for Bryan to cancel, and dry-run the classifier on four hard PDFs.'
 decisions:
   finishing:
     ask: How should a book project finish once its last chapter closes?
     choices:
-      explicit:
-        "#hide lifts and the ^prj is offered as a project-finished pull-in; Bryan closes
-        it"
-      auto:
-        Closing the last chapter also closes ^prj and marks the book read; new close
-        writers
+      explicit: '#hide lifts and the ^prj is offered as a project-finished pull-in;
+        Bryan closes it'
+      auto: Closing the last chapter also closes ^prj and marks the book read; new
+        close writers
     default: explicit
-    why:
-      No Bob project auto-closes, and skipped chapters make "the last chapter" ambiguous
+    why: No Bob project auto-closes, and skipped chapters make "the last chapter"
+      ambiguous
     answer: explicit
   project_stem:
     ask: What should a book project's note be named?
     choices:
-      book_prefix:
-        Name it book_<ref-id>.md at the vault root; the book shows in every chapter link
-      parent_prefix:
-        Name it <parent>_<ref-id>.md like capture sub-projects; stale after a reparent
+      book_prefix: Name it book_<ref-id>.md at the vault root; the book shows in every
+        chapter link
+      parent_prefix: Name it <parent>_<ref-id>.md like capture sub-projects; stale
+        after a reparent
     default: book_prefix
-    why:
-      The book, not its movable parent, is the stable identity; refuse on a name
+    why: The book, not its movable parent, is the stable identity; refuse on a name
       collision
     answer: book_prefix
   unnumbered_units:
-    ask:
-      Should substantive unnumbered units (introduction, afterword, appendix) get
+    ask: Should substantive unnumbered units (introduction, afterword, appendix) get
       chapter tasks?
     default: true
-    why:
-      They are authored reading; one cancel skips any of them (Four Thousand Weeks -> 17
-      tasks)
+    why: They are authored reading; one cancel skips any of them (Four Thousand Weeks
+      -> 17 tasks)
     answer: true
   glossary_terms:
-    ask:
-      Should the epic add Book Project and Chapter Task terms and align Reference Task
-      and Note with them?
+    ask: Should the epic add Book Project and Chapter Task terms and align Reference
+      Task and Note with them?
     memory:
-      - glossary
+    - glossary
     default: true
-    requested:
-      As a part of this change, we should add excellent new glossary terms for "chapter
-      task" and "book project".
+    requested: As a part of this change, we should add excellent new glossary terms
+      for "chapter task" and "book project".
     answer: true
   decision_record:
-    ask:
-      Should the epic also record the report's new decision, books are read chapter by
-      chapter?
+    ask: Should the epic also record the report's new decision, books are read chapter
+      by chapter?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: true
 proposed_by: bbugyi200.athena.research.6c.plan
@@ -146,10 +130,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-09 11:13:02
 status: wip
+bead_id: bob-cli-wa
 ---
 
-- **PROMPT:**
-  [prompts/202612/books_as_chaptered_projects.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/books_as_chaptered_projects.md)
+- **PROMPT:** [prompts/202612/books_as_chaptered_projects.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/books_as_chaptered_projects.md)
+- **BEAD:** [bob-cli-wa](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-wa/README.md)
 
 # Plan: Books as chaptered projects
 
