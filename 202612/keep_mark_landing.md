@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish the Keep mark and land bob-cli-vz
-goal:
-  Correct Keep mark styling and report lifecycle behavior, verify the integrated tree,
-  and close bob-cli-vz.
+goal: Correct Keep mark styling and report lifecycle behavior, verify the integrated
+  tree, and close bob-cli-vz.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-vz.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-vz
-create_time: 2026-12-09 02:24:16
-status: wip
+status: done
 ---
 
 - **PARENT:**
