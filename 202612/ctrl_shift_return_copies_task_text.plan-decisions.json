@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "retired_chord",
+      "kind": "choice",
+      "ask": "After the switch, should Command-Shift-Return do nothing on every capture surface?",
+      "why": "A habit press during the switch should neither capture without copying nor open notes.",
+      "choices": [
+        {
+          "key": "inert",
+          "label": "\u2318\u21e7\u21a9 is swallowed everywhere; a habit press writes nothing and opens nothing"
+        },
+        {
+          "key": "open",
+          "label": "\u2318\u21e7\u21a9 acts as \u2318\u21a9 again, as before the copy feature; records, type leads, and cards still swallow it"
+        },
+        {
+          "key": "alias",
+          "label": "\u2318\u21e7\u21a9 keeps copying beside \u2303\u21e7\u21a9; docs name \u2303\u21e7\u21a9 first"
+        }
+      ],
+      "default": "inert",
+      "effective_default": "inert",
+      "requested_verified": false
+    }
+  ]
+}
