@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "coverage_guard_now",
+      "kind": "choice",
+      "ask": "Should this epic build the editor-coverage parity test in bob-cli now?",
+      "why": "Five of the last seven album keys shipped YAML-only; a prose rule alone did not stop it",
+      "choices": [
+        {
+          "key": "now",
+          "label": "A new authored key fails CI until someone records where it is edited"
+        },
+        {
+          "key": "defer",
+          "label": "No test; the parity phase only records a follow-up and the decision drops its enforcement line"
+        }
+      ],
+      "default": "now",
+      "effective_default": "now",
+      "requested_verified": false
+    },
+    {
+      "id": "numbered_key",
+      "kind": "choice",
+      "ask": "Should the Album Schema Card toggle numbered track sections with plain n in browse mode?",
+      "why": "All 241y* browse bindings were checked; n only appears as Ctrl+N inside pickers",
+      "choices": [
+        {
+          "key": "plain_n",
+          "label": "`n`, a free plain letter that matches the `s` and `w` toggles"
+        },
+        {
+          "key": "hash",
+          "label": "`#`, also free but needs a Shift chord on most layouts"
+        }
+      ],
+      "default": "plain_n",
+      "effective_default": "plain_n",
+      "requested_verified": false
+    },
+    {
+      "id": "choice_resolves_to_field",
+      "kind": "choice",
+      "ask": "Should n on a selected choice row (as after = from a Track Card) toggle its owning field?",
+      "why": "Track Card = lands on the choice row, and the numbered page is where Bryan just was",
+      "choices": [
+        {
+          "key": "resolve",
+          "label": "`n` on a choice toggles its owning field; one key from a Track Card"
+        },
+        {
+          "key": "refuse",
+          "label": "`n` on a choice shows a hint to select the field row first"
+        }
+      ],
+      "default": "resolve",
+      "effective_default": "resolve",
+      "requested_verified": false
+    },
+    {
+      "id": "deferred_backends",
+      "kind": "choice",
+      "ask": "Should record title.set and the Prose/Notebook contracts stay behind the album top-level ops?",
+      "why": "No retitling friction yet, and the focus-a-row shims cover 39 notebook and 3 prose notes",
+      "choices": [
+        {
+          "key": "defer",
+          "label": "Both stay follow-ups in vault-usage order; title and prose keys stay Deferred"
+        },
+        {
+          "key": "title_first",
+          "label": "Record title.set becomes the first follow-up; Prose/Notebook stay last"
+        },
+        {
+          "key": "both_first",
+          "label": "Record title.set, then Prose/Notebook, both ahead of the album top-level ops"
+        }
+      ],
+      "default": "defer",
+      "effective_default": "defer",
+      "requested_verified": false
+    },
+    {
+      "id": "memory_coverage_decision",
+      "kind": "toggle",
+      "ask": "Should phase coverage-decision write decisions:card-editors-cover-authored-type-fields as drafted?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:card-editors-cover-authored-type-fields"
+        ]
+      },
+      "requested": "I want to complete the work associated with the ^property-card task in the ~/bob/bob.md file",
+      "provenance": "asked",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:card-editors-cover-authored-type-fields",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/card-editors-cover-authored-type-fields.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
