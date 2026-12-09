@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Complete the coverage guard and land bob-cli-w4
-goal:
-  Classify deferred Prose and Notebook settings, regenerate decision docs, verify, and
-  close bob-cli-w4.
+goal: Classify deferred Prose and Notebook settings, regenerate decision docs, verify,
+  and close bob-cli-w4.
 size: small
 proposed_by: bbugyi200.apollo.bob-cli-w4.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-w4
-create_time: 2026-12-09 09:40:20
-status: wip
+status: done
 ---
 
 - **PARENT:**
