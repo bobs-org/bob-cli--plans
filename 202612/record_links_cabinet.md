@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Record Links cabinet and Walk footer
-goal:
-  Complete bob-cli-wc.3 with a live derived record Links cabinet, Walk footer,
+goal: Complete bob-cli-wc.3 with a live derived record Links cabinet, Walk footer,
   configured threshold, docs, and authorized glossary corrections.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-wc.3
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-wc.3
-create_time: 2026-12-09 13:19:19
-status: wip
+status: done
 ---
 
 - **PARENT:**
