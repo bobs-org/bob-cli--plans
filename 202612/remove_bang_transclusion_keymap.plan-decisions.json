@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "command",
+      "kind": "choice",
+      "ask": "Should the whole transclusion toggle be retired, including its \"Toggle line transclusions\" palette command?",
+      "why": "The request names the keymap; the palette command has no hotkey and costs nothing",
+      "choices": [
+        {
+          "key": "keep",
+          "label": "Only ! and N! go away; the palette command still toggles one line's embeds"
+        },
+        {
+          "key": "retire",
+          "label": "Also delete the command, its helpers, and tests; Bob never toggles embed markers again"
+        }
+      ],
+      "default": "keep",
+      "effective_default": "keep",
+      "requested_verified": false
+    }
+  ]
+}
