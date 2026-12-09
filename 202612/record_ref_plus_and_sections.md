@@ -1,33 +1,30 @@
 ---
 tier: epic
 title: Record refs as +stem (alias ,), record section bullets, and the Links cabinet
-goal: "In capture, `+` plus a few letters on a record note links a sibling record in the
-  same album (`,` types the `+`), and the record stores an ordinary titled wikilink. On
-  a record, `- #Section` (or `- /`) picks the H2 section the nested notes go under.
-  Every record card shows its same-album outbound and inbound links in a live Links
-  cabinet. bob-cli-w9 stays closed and is linked as superseded by this epic.
+goal: 'In capture, `+` plus a few letters on a record note links a sibling record
+  in the same album (`,` types the `+`), and the record stores an ordinary titled
+  wikilink. On a record, `- #Section` (or `- /`) picks the H2 section the nested notes
+  go under. Every record card shows its same-album outbound and inbound links in a
+  live Links cabinet. bob-cli-w9 stays closed and is linked as superseded by this
+  epic.
 
-  "
+  '
 decisions:
   record_sections:
-    ask:
-      Should `#` and `/` on record items become full H2 section bullets (menu plus
+    ask: Should `#` and `/` on record items become full H2 section bullets (menu plus
       commit; the epic's one `!`)?
     choices:
-      full:
-        "Typed `- #Slug` with nested notes files under that H2; the menu inserts the
-        bold form"
-      menu_only:
-        "Only the menu lists record sections; typed `- #word` commits as today; no `!`"
+      full: 'Typed `- #Slug` with nested notes files under that H2; the menu inserts
+        the bold form'
+      menu_only: 'Only the menu lists record sections; typed `- #word` commits as
+        today; no `!`'
     default: full
-    why:
-      "A typed `- #Draft` should mean what the menu inserts; menu-only leaves two
-      meanings"
+    why: 'A typed `- #Draft` should mean what the menu inserts; menu-only leaves two
+      meanings'
     answer: full
   plus_non_ref:
-    ask:
-      Should non-ref `+` tokens in record note text (`+1`, `+1.5`, a lone `+`, `+$5`)
-      commit as plain text?
+    ask: Should non-ref `+` tokens in record note text (`+1`, `+1.5`, a lone `+`,
+      `+$5`) commit as plain text?
     choices:
       prose: Commit literally and never resolve, even if a numeric stem exists later
       refuse: Keep today's `record_marker_unsupported` refusal for them
@@ -37,108 +34,102 @@ decisions:
   cross_album_ref:
     ask: How should a cross-album `+album/stem` in record note text behave?
     choices:
-      refuse:
-        Refuse with copy that points at `[[album/stem`; the spelling stays reserved
+      refuse: Refuse with copy that points at `[[album/stem`; the spelling stays reserved
       resolve: Resolve against that album's records and write its titled wikilink
     default: refuse
     why: The Links cabinet is same-album, and `[[` already reaches other albums
     answer: refuse
   section_catalog:
-    ask: "Which section names should the record `- #` menu list?"
+    ask: 'Which section names should the record `- #` menu list?'
     choices:
-      record_only:
-        This record's H2s, then Notes, then a create row; no other bodies read
-      album_wide:
-        Also sibling records' H2 names from a new warm cache; heavier section phase
+      record_only: This record's H2s, then Notes, then a create row; no other bodies
+        read
+      album_wide: Also sibling records' H2 names from a new warm cache; heavier section
+        phase
     default: record_only
     why: An album-wide list needs every record body per keystroke without a new cache
     answer: record_only
   memory_record_capture:
-    ask:
-      Update memory for record refs and sections (two decision records, Record Link
-      term, five glossary strands)?
+    ask: Update memory for record refs and sections (two decision records, Record
+      Link term, five glossary strands)?
     memory:
-      - decisions
-      - glossary
-      - glossary:capture-alias
-      - glossary:record-note
-      - glossary:task-drawer
-      - glossary:record-card
-      - glossary:cabinet
+    - decisions
+    - glossary
+    - glossary:capture-alias
+    - glossary:record-note
+    - glossary:task-drawer
+    - glossary:record-card
+    - glossary:cabinet
     default: false
     answer: true
 phases:
-  - id: w9-lineage
-    title: Link this epic to the superseded bob-cli-w9
-    depends_on: []
-    size: xsmall
-    description:
-      "w9-lineage: add the typed bead supersedes link from this epic to bob-cli-w9,
-      check the plan-level supersedes link, and leave successor notes on bob-cli-w9 and
-      bob-cli-wb without reopening or re-closing anything."
-  - id: record-link-index
-    title: Record Link index model (bob-plugins)
-    depends_on: []
-    size: medium
-    description:
-      "record-link-index: build the synchronous, read-only, same-album Record Link index
-      in bob-ledger-tools with content-aware invalidation and a cold/warm state, plus
-      the Record links rule in bob-cli docs/records.md."
-  - id: links-cabinet
-    title: Links cabinet on record cards, Walk footer rename, and the chezmoi threshold
-    depends_on:
-      - record-link-index
-    size: large
-    description:
-      "links-cabinet: add the derived `links` cabinet kind to record cards (new extras
-      hosting in the record foot), show hidden-only and broken-only cabinets, rename the
-      record footer to Walk, and set `open_up_to: 10` in Bryan's chezmoi Bob config."
-  - id: record-ref-grammar
-    title: +stem record refs in capture grammar (bob-cli, additive)
-    depends_on: []
-    size: medium
-    description:
-      "record-ref-grammar: lex `+stem` in record note text, resolve it exact-or-refuse
-      against one album snapshot, write `[[album/stem|Title]]`, report `record_ref`
-      spans and `record.links` JSON, and bump the grammar revision with no `!`."
-  - id: record-ref-completion
-    title: record_ref completion, the record_ref comma alias, and the wrong-menu fixes
-    depends_on:
-      - record-ref-grammar
-    size: medium
-    description:
-      "record-ref-completion: claim `record_ref` for `+` on record note text before
-      task_parent, give `,` its own `record_ref` alias id, and stop the task-type, `/`,
-      and `=` relation menus from opening on record note text."
-  - id: record-section-bullets
-    title: Record H2 section bullets (absorbs bob-cli-wb)
-    depends_on:
-      - record-ref-completion
-    size: medium
-    description:
-      "record-section-bullets: make `- #Section` and `- /` on record items open a record
-      section menu and file nested notes under that H2 at commit, guard duplicate H2s,
-      and fix bob-cli-wb so plain notes after a bold group land stamped in Notes."
-  - id: mac-record-capture
-    title: Bob Mac Capture record_ref and record_section rows, spans, tip, and preview
-    depends_on:
-      - record-ref-completion
-      - record-section-bullets
-    size: medium
-    description:
-      "mac-record-capture: render bob's `record_ref`, `record_tag`, and `record_section`
-      rows, spans, the completion-list comma tip, and the preview Links row as a thin
-      client, with version-skew checks and the exact-SHA macOS CI watch."
+- id: w9-lineage
+  title: Link this epic to the superseded bob-cli-w9
+  depends_on: []
+  size: xsmall
+  description: 'w9-lineage: add the typed bead supersedes link from this epic to bob-cli-w9,
+    check the plan-level supersedes link, and leave successor notes on bob-cli-w9
+    and bob-cli-wb without reopening or re-closing anything.'
+- id: record-link-index
+  title: Record Link index model (bob-plugins)
+  depends_on: []
+  size: medium
+  description: 'record-link-index: build the synchronous, read-only, same-album Record
+    Link index in bob-ledger-tools with content-aware invalidation and a cold/warm
+    state, plus the Record links rule in bob-cli docs/records.md.'
+- id: links-cabinet
+  title: Links cabinet on record cards, Walk footer rename, and the chezmoi threshold
+  depends_on:
+  - record-link-index
+  size: large
+  description: 'links-cabinet: add the derived `links` cabinet kind to record cards
+    (new extras hosting in the record foot), show hidden-only and broken-only cabinets,
+    rename the record footer to Walk, and set `open_up_to: 10` in Bryan''s chezmoi
+    Bob config.'
+- id: record-ref-grammar
+  title: +stem record refs in capture grammar (bob-cli, additive)
+  depends_on: []
+  size: medium
+  description: 'record-ref-grammar: lex `+stem` in record note text, resolve it exact-or-refuse
+    against one album snapshot, write `[[album/stem|Title]]`, report `record_ref`
+    spans and `record.links` JSON, and bump the grammar revision with no `!`.'
+- id: record-ref-completion
+  title: record_ref completion, the record_ref comma alias, and the wrong-menu fixes
+  depends_on:
+  - record-ref-grammar
+  size: medium
+  description: 'record-ref-completion: claim `record_ref` for `+` on record note text
+    before task_parent, give `,` its own `record_ref` alias id, and stop the task-type,
+    `/`, and `=` relation menus from opening on record note text.'
+- id: record-section-bullets
+  title: Record H2 section bullets (absorbs bob-cli-wb)
+  depends_on:
+  - record-ref-completion
+  size: medium
+  description: 'record-section-bullets: make `- #Section` and `- /` on record items
+    open a record section menu and file nested notes under that H2 at commit, guard
+    duplicate H2s, and fix bob-cli-wb so plain notes after a bold group land stamped
+    in Notes.'
+- id: mac-record-capture
+  title: Bob Mac Capture record_ref and record_section rows, spans, tip, and preview
+  depends_on:
+  - record-ref-completion
+  - record-section-bullets
+  size: medium
+  description: 'mac-record-capture: render bob''s `record_ref`, `record_tag`, and
+    `record_section` rows, spans, the completion-list comma tip, and the preview Links
+    row as a thin client, with version-skew checks and the exact-SHA macOS CI watch.'
 proposed_by: bbugyi200.athena.research.6d.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-09 12:07:32
 status: wip
+bead_id: bob-cli-wc
 ---
 
-- **PROMPT:**
-  [prompts/202612/record_ref_plus_and_sections.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/record_ref_plus_and_sections.md)
+- **PROMPT:** [prompts/202612/record_ref_plus_and_sections.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/record_ref_plus_and_sections.md)
+- **BEAD:** [bob-cli-wc](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-wc/README.md)
 
 <!-- sase:links:start -->
 
