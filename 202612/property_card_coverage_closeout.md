@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Complete the coverage guard and land bob-cli-w4
-goal: Classify deferred Prose and Notebook settings, regenerate decision docs, verify,
-  and close bob-cli-w4.
+goal:
+  Classify deferred Prose and Notebook settings, regenerate decision docs, verify, and
+  close bob-cli-w4.
 size: small
 proposed_by: bbugyi200.apollo.bob-cli-w4.land
 proposed_with: codex/gpt-6-astra
@@ -14,6 +15,11 @@ status: done
   [202612/property_card_editor_completeness.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/property_card_editor_completeness.md)
 - **BEAD:**
   [bob-cli-w4](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-w4/README.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-w4.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-w4.land.md)
+- **COMMITS:**
+  - [d7b490e](https://github.com/bobs-org/bob-cli--plans/commit/d7b490efc4c2471a6f381a87aa55022854db602e)
+    — chore(plans): mark property-card coverage epic and closeout done
 
 # Complete the coverage guard and land bob-cli-w4
 
