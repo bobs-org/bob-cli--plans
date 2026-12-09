@@ -1,58 +1,55 @@
 ---
 tier: epic
 title: Book project birth at the shared reference layer
-goal:
-  Complete bob-cli-wa.2 so every new books reference uses one guarded birth plan for a
-  settled book project, chained chapter tasks, a reference catalog, and stored outline,
-  with durable authored-outline and whole-book choices across queued intake.
+goal: Complete bob-cli-wa.2 so every new books reference uses one guarded birth plan
+  for a settled book project, chained chapter tasks, a reference catalog, and stored
+  outline, with durable authored-outline and whole-book choices across queued intake.
 phases:
-  - id: inputs
-    title: Durable book birth inputs and chapter source storage
-    size: medium
-    depends_on: []
-    description:
-      "inputs: implement shared source selection, validated content-addressed
-      chapters.json storage, and durable host-local birth intent so queued intake
-      retains authored outlines and whole-book mode. Reuse the landed BookOutline model."
-  - id: shape
-    title: Settled book project and reference catalog planning
-    size: medium
-    depends_on:
-      - inputs
-    description:
-      "shape: build a pure BookBirthPlan with the project, chapter chain, parent
-      catalog, reference embed and Chapters region, and source_chapters metadata; share
-      the parent catalog planner with capture and exclude generated chapters from prose."
-  - id: execute
-    title: Shared guarded book birth execution
-    size: medium
-    depends_on:
-      - shape
-    description:
-      "execute: integrate BookBirthPlan into reading-task planning, sync guards,
-      execution, intake commits, and producer paths. Verify queued retries,
-      partial-write recovery, strict parent/collision refusal, and settled create/scan
-      births."
-  - id: cli
-    title: Book creation flags, complete previews, and acceptance
-    size: medium
-    depends_on:
-      - execute
-    description:
-      "cli: add -c/--chapters and -W/--whole-book, wire every books create route and
-      reread, print the shared full birth plan in human and additive JSON dry runs,
-      regenerate CLI documentation, and finish the birth-phase acceptance matrix."
+- id: inputs
+  title: Durable book birth inputs and chapter source storage
+  size: medium
+  depends_on: []
+  description: 'inputs: implement shared source selection, validated content-addressed
+    chapters.json storage, and durable host-local birth intent so queued intake retains
+    authored outlines and whole-book mode. Reuse the landed BookOutline model.'
+- id: shape
+  title: Settled book project and reference catalog planning
+  size: medium
+  depends_on:
+  - inputs
+  description: 'shape: build a pure BookBirthPlan with the project, chapter chain,
+    parent catalog, reference embed and Chapters region, and source_chapters metadata;
+    share the parent catalog planner with capture and exclude generated chapters from
+    prose.'
+- id: execute
+  title: Shared guarded book birth execution
+  size: medium
+  depends_on:
+  - shape
+  description: 'execute: integrate BookBirthPlan into reading-task planning, sync
+    guards, execution, intake commits, and producer paths. Verify queued retries,
+    partial-write recovery, strict parent/collision refusal, and settled create/scan
+    births.'
+- id: cli
+  title: Book creation flags, complete previews, and acceptance
+  size: medium
+  depends_on:
+  - execute
+  description: 'cli: add -c/--chapters and -W/--whole-book, wire every books create
+    route and reread, print the shared full birth plan in human and additive JSON
+    dry runs, regenerate CLI documentation, and finish the birth-phase acceptance
+    matrix.'
 proposed_by: bbugyi200.athena.bob-cli-wa.2
 proposed_with: codex/gpt-6-astra
 parent_bead: bob-cli-wa.2
 create_time: 2026-12-09 12:35:45
 status: wip
+bead_id: bob-cli-wa.2.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/book_project_birth.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/book_project_birth.md)
-- **PARENT:**
-  [202612/books_as_chaptered_projects.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/books_as_chaptered_projects.md)
+- **PROMPT:** [prompts/202612/book_project_birth.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/book_project_birth.md)
+- **PARENT:** [202612/books_as_chaptered_projects.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/books_as_chaptered_projects.md)
+- **BEAD:** [bob-cli-wa.2.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-wa/bob-cli-wa.2.1.md)
 
 # Book project birth at the shared reference layer
 
