@@ -2,13 +2,13 @@
 tier: tale
 size: medium
 title: Finish and land the Audible books epic (bob-cli-w0)
-goal: 'The Audible books route matches its own plan before epic bob-cli-w0 closes.
-  A temporary Audible outage during a capture or Keep job stays retryable. `-A` wins
-  on the dossier byline. The renderer reads the shared `audiobook` payload directly,
-  without a normalizer. The docs list the `audiobook` route hint and every named non-goal.
-  Then the epic closes.
+goal: "The Audible books route matches its own plan before epic bob-cli-w0 closes. A
+  temporary Audible outage during a capture or Keep job stays retryable. `-A` wins on
+  the dossier byline. The renderer reads the shared `audiobook` payload directly,
+  without a normalizer. The docs list the `audiobook` route hint and every named
+  non-goal. Then the epic closes.
 
-  '
+  "
 proposed_by: bbugyi200.apollo.bob-cli-w0.land
 proposed_with: claude/opus
 bead: bob-cli-w0
@@ -19,6 +19,11 @@ status: done
   [202612/audible_books_route.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/audible_books_route.md)
 - **BEAD:**
   [bob-cli-w0](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-w0/README.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-w0.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-w0.land.md)
+- **COMMITS:**
+  - [f2a31d1](https://github.com/bobs-org/bob-cli--plans/commit/f2a31d11684d518b6426fff24efbd5058f51fed0)
+    — docs(plan): mark Audible books epic and landing tale done
 
 # Plan: Finish and land the Audible books epic (bob-cli-w0)
 
