@@ -1,39 +1,37 @@
 ---
 tier: epic
 title: Record-to-record links — Links cabinet and
-goal: "Linking a record note to a sibling record in the same album takes a `#` and a few
-  letters in capture, always stores an ordinary titled wikilink, and never mints an
-  accidental tag; every record card shows its same-album outbound and inbound links in a
-  beautiful, live Links cabinet.
+goal: 'Linking a record note to a sibling record in the same album takes a `#` and
+  a few letters in capture, always stores an ordinary titled wikilink, and never mints
+  an accidental tag; every record card shows its same-album outbound and inbound links
+  in a beautiful, live Links cabinet.
 
-  "
+  '
 decisions:
   unknown_hash_word:
-    ask:
-      Should an unmatched `#word` in record note text refuse the capture with rewrites?
+    ask: Should an unmatched `#word` in record note text refuse the capture with rewrites?
     choices:
-      refuse:
-        Refuse with up to 3 did-you-mean rewrites plus a Keep-as-text (`\#word`) rewrite
-      prose:
-        Write unmatched `#word` literally as today; Obsidian keeps reading it as a tag
+      refuse: Refuse with up to 3 did-you-mean rewrites plus a Keep-as-text (`\#word`)
+        rewrite
+      prose: Write unmatched `#word` literally as today; Obsidian keeps reading it
+        as a tag
     default: refuse
-    why:
-      Prose passthrough keeps minting the accidental tags already found in record notes
+    why: Prose passthrough keeps minting the accidental tags already found in record
+      notes
     answer: refuse
   clock_tag_spellings:
-    ask:
-      Should `#on`/`#off`/`#offclock`/`#off-clock`/`#untracked` in record notes follow
-      the sibling-ref rule?
+    ask: Should `#on`/`#off`/`#offclock`/`#off-clock`/`#untracked` in record notes
+      follow the sibling-ref rule?
     choices:
-      uniform:
-        Only `#hide` stays reserved; clock spellings resolve to a sibling or refuse
+      uniform: Only `#hide` stays reserved; clock spellings resolve to a sibling or
+        refuse
       literal: Keep the five clock spellings as literal tags inside record note text
     default: uniform
     why: One rule beats five invisible exceptions that keep minting tags in records
     answer: uniform
   accept_insert_form:
-    ask:
-      What should accepting a record row in the `#` menu insert into the capture draft?
+    ask: What should accepting a record row in the `#` menu insert into the capture
+      draft?
     choices:
       stem: The compact `#stem` token; commit expands it to the titled wikilink
       wikilink: The full `[[album/stem|Title]]` wikilink at accept time
@@ -43,87 +41,86 @@ decisions:
   hidden_links:
     ask: How should the Links cabinet treat link mentions inside `#hide` notes?
     choices:
-      exclude_reveal:
-        Exclude by default, show a hidden count, offer a session-only reveal
+      exclude_reveal: Exclude by default, show a hidden count, offer a session-only
+        reveal
       include_muted: Always list them as muted rows; hidden text is never a snippet
     default: exclude_reveal
     why: Follows the documented hidden-notes contract verbatim
     answer: exclude_reveal
   memory_record_links:
-    ask:
-      Update memory for record links (new decision record, Record Link term,
-      Card/Cabinet/Alias strands)?
+    ask: Update memory for record links (new decision record, Record Link term, Card/Cabinet/Alias
+      strands)?
     memory:
-      - decisions
-      - glossary
-      - glossary:record-card
-      - glossary:cabinet
-      - glossary:capture-alias
+    - decisions
+    - glossary
+    - glossary:record-card
+    - glossary:cabinet
+    - glossary:capture-alias
     default: false
     answer: true
 phases:
-  - id: record-link-index
-    title: Record Link index model (bob-plugins)
-    depends_on: []
-    size: medium
-    description: "record-link-index: pure, memoized per-album index of same-album
-      record-to-record links from Obsidian's metadata cache (walk-line, track,
-      album-note, self, and hidden filtering; broken detection; dedupe; walk order), its
-      fixtures, and the documented Record Link rule.
+- id: record-link-index
+  title: Record Link index model (bob-plugins)
+  depends_on: []
+  size: medium
+  description: 'record-link-index: pure, memoized per-album index of same-album record-to-record
+    links from Obsidian''s metadata cache (walk-line, track, album-note, self, and
+    hidden filtering; broken detection; dedupe; walk order), its fixtures, and the
+    documented Record Link rule.
 
-      "
-  - id: links-cabinet
-    title: Links cabinet on record cards and the Walk footer rename (bob-plugins)
-    depends_on:
-      - record-link-index
-    size: large
-    description: "links-cabinet: new derived `links` cabinet kind hosted on record cards
-      with the two-lane design, lazy inbound snippets, jumps, broken and hidden
-      handling, liveness, accessibility, the `--` ladder, the record-card footer rename
-      to Walk, docs, Bryan's `open_up_to: 10` chezmoi config, and `bob plugins sync`.
+    '
+- id: links-cabinet
+  title: Links cabinet on record cards and the Walk footer rename (bob-plugins)
+  depends_on:
+  - record-link-index
+  size: large
+  description: 'links-cabinet: new derived `links` cabinet kind hosted on record cards
+    with the two-lane design, lazy inbound snippets, jumps, broken and hidden handling,
+    liveness, accessibility, the `--` ladder, the record-card footer rename to Walk,
+    docs, Bryan''s `open_up_to: 10` chezmoi config, and `bob plugins sync`.
 
-      "
-  - id: record-ref-grammar
-    title: "#stem record refs in capture grammar (bob-cli, grammar 44, !)"
-    depends_on: []
-    size: large
-    description: "record-ref-grammar: lex `#stem` tokens in record note text, resolve
-      them against the item's album, refuse unknown/self/title placements with rewrites,
-      expand to titled wikilinks at commit, add record_ref spans and links arrays to the
-      JSON, bump the grammar to 44, and document it; ships as one `!` commit.
+    '
+- id: record-ref-grammar
+  title: '#stem record refs in capture grammar (bob-cli, grammar 44, !)'
+  depends_on: []
+  size: large
+  description: 'record-ref-grammar: lex `#stem` tokens in record note text, resolve
+    them against the item''s album, refuse unknown/self/title placements with rewrites,
+    expand to titled wikilinks at commit, add record_ref spans and links arrays to
+    the JSON, bump the grammar to 44, and document it; ships as one `!` commit.
 
-      "
-  - id: record-ref-completion
-    title: record_ref completion context (bob-cli)
-    depends_on:
-      - record-ref-grammar
-    size: medium
-    description: "record-ref-completion: replace the wrong task-type menu on record
-      items with a same-album record_ref menu (rows, groups, ranking, `#hide` utility
-      row, no auto-apply), confirm the `/` alias, and hold the keystroke latency budgets
-      with before/after benches.
+    '
+- id: record-ref-completion
+  title: record_ref completion context (bob-cli)
+  depends_on:
+  - record-ref-grammar
+  size: medium
+  description: 'record-ref-completion: replace the wrong task-type menu on record
+    items with a same-album record_ref menu (rows, groups, ranking, `#hide` utility
+    row, no auto-apply), confirm the `/` alias, and hold the keystroke latency budgets
+    with before/after benches.
 
-      "
-  - id: mac-record-refs
-    title: Bob Mac Capture record_ref rows, spans, and preview Links row
-    depends_on:
-      - record-ref-grammar
-      - record-ref-completion
-    size: medium
-    description:
-      "mac-record-refs: render bob's record_ref completion rows, record_ref editor
-      spans, and a display-only Links row on the Record Card preview as a thin client,
-      with version-skew fallback checks and the exact-SHA macOS CI gate."
+    '
+- id: mac-record-refs
+  title: Bob Mac Capture record_ref rows, spans, and preview Links row
+  depends_on:
+  - record-ref-grammar
+  - record-ref-completion
+  size: medium
+  description: 'mac-record-refs: render bob''s record_ref completion rows, record_ref
+    editor spans, and a display-only Links row on the Record Card preview as a thin
+    client, with version-skew fallback checks and the exact-SHA macOS CI gate.'
 proposed_by: bbugyi200.athena.research.6b.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-09 10:39:28
 status: wip
+bead_id: bob-cli-w9
 ---
 
-- **PROMPT:**
-  [prompts/202612/record_links.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/record_links.md)
+- **PROMPT:** [prompts/202612/record_links.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/record_links.md)
+- **BEAD:** [bob-cli-w9](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-w9/README.md)
 
 # Plan: Record-to-record links — Links cabinet and `#stem` capture refs
 
