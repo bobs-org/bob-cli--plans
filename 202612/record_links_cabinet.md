@@ -1,7 +1,8 @@
 ---
 tier: tale
 title: Record Links cabinet and Walk footer
-goal: Complete bob-cli-wc.3 with a live derived record Links cabinet, Walk footer,
+goal:
+  Complete bob-cli-wc.3 with a live derived record Links cabinet, Walk footer,
   configured threshold, docs, and authorized glossary corrections.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-wc.3
@@ -14,6 +15,11 @@ status: done
   [202612/record_ref_plus_and_sections.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/record_ref_plus_and_sections.md)
 - **BEAD:**
   [bob-cli-wc.3](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-wc/bob-cli-wc.3.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-wc.3](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-wc.3.md)
+- **COMMITS:**
+  - [18a3f3d](https://github.com/bobs-org/bob-plugins/commit/18a3f3df21ccf6fefec17f6fa5f6726f24d9a2c2)
+    — feat(record-links): derived Links cabinet and Walk footer on record cards
 
 # Record Links cabinet, Walk footer, and personal threshold
 
