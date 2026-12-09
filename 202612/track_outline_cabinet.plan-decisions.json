@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "stack_slot",
+      "kind": "choice",
+      "ask": "Should the track Outline take the Prose Card's Outline slot, directly above Properties (-1)?",
+      "why": "One key opens every outline, and the stack order matches the Prose Card's",
+      "choices": [
+        {
+          "key": "floor",
+          "label": "Outline sits above Properties as on prose cards, so -1 opens it; Tracks moves up to -2"
+        },
+        {
+          "key": "top",
+          "label": "Outline keeps Records' slot at the top of the stack (-2); Tracks stays -1"
+        }
+      ],
+      "default": "floor",
+      "effective_default": "floor",
+      "requested_verified": false
+    },
+    {
+      "id": "body_headings",
+      "kind": "choice",
+      "ask": "Should record-internal headings other than Notes (e.g. Draft) also stay out of the Outline?",
+      "why": "A row means a chapter member, and a record's insides are one jump away",
+      "choices": [
+        {
+          "key": "hide",
+          "label": "The Outline lists only sections and records; every record-internal heading stays out"
+        },
+        {
+          "key": "nest",
+          "label": "Other record-internal headings stay as quieter rows nested under their record"
+        }
+      ],
+      "default": "hide",
+      "effective_default": "hide",
+      "requested_verified": false
+    },
+    {
+      "id": "memory_glossary",
+      "kind": "toggle",
+      "ask": "Update the Cabinet and Track Card glossary strands to name the track Outline cabinet?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:cabinet",
+          "glossary:track-card"
+        ]
+      },
+      "corrects": "Records and Tracks on a [[track-card]]",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:cabinet",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Cabinet",
+            "Copy Chip",
+            "Notebook",
+            "Album Track",
+            "Prose Card",
+            "Root Card",
+            "Album Card",
+            "Record Link",
+            "Keep Streak",
+            "Task Type",
+            "Note Bullet",
+            "Pomodoro",
+            "Area Note",
+            "Project Note",
+            "Root Parent",
+            "Capture",
+            "Record Note",
+            "Prose Note",
+            "Period Note",
+            "Album Note",
+            "Task Link",
+            "Task Drawer",
+            "Task Requirement",
+            "Intention",
+            "Task Relation",
+            "Task Freshness",
+            "Task Successor",
+            "Snoozed Task",
+            "Walker Footer",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro",
+            "Event Task"
+          ]
+        },
+        {
+          "selector": "glossary:track-card",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Track Card",
+            "Album Track",
+            "Album Subtrack",
+            "Cabinet",
+            "Capture",
+            "Record Note",
+            "Pomodoro",
+            "Copy Chip",
+            "Notebook",
+            "Prose Card",
+            "Root Card",
+            "Album Card",
+            "Record Link",
+            "Keep Streak",
+            "Task Type",
+            "Project Note",
+            "Task Link",
+            "Note Bullet",
+            "Area Note",
+            "Root Parent",
+            "Prose Note",
+            "Period Note",
+            "Album Note",
+            "Task Relation",
+            "Task Drawer",
+            "Task Requirement",
+            "Intention",
+            "Task Freshness",
+            "Task Successor",
+            "Snoozed Task",
+            "Walker Footer",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro",
+            "Event Task"
+          ]
+        }
+      ]
+    }
+  ]
+}
