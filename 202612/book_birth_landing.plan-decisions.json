@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "authored_confidence",
+      "kind": "choice",
+      "ask": "Should any explicit -c outline with 1-40 chapters birth those chapters, numbered or not?",
+      "why": "The parent plan says -c always wins, and Bryan typed the outline himself.",
+      "choices": [
+        {
+          "key": "honor",
+          "label": "-c outlines with 1-40 chapters always birth them; empty or over-cap -c refuses"
+        },
+        {
+          "key": "refuse",
+          "label": "Keep the three-numbered rule for -c but refuse a non-confident outline with exit 2"
+        }
+      ],
+      "default": "honor",
+      "effective_default": "honor",
+      "requested_verified": false
+    }
+  ]
+}
