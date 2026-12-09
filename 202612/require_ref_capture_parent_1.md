@@ -1,37 +1,31 @@
 ---
 tier: epic
 title: Require a named parent for queued capture references
-goal: "A `bob capture` item that would queue a new reference job must name its parent
+goal: 'A `bob capture` item that would queue a new reference job must name its parent
   (`@route`, `@@route`, or `-r route`); otherwise the whole batch refuses with a coded,
-  write-free `ref_parent_required` error. Bob Mac Capture asks for that parent with a
-  picker that never offers an inbox and never takes Esc as permission to use the
+  write-free `ref_parent_required` error. Bob Mac Capture asks for that parent with
+  a picker that never offers an inbox and never takes Esc as permission to use the
   default. Google Keep pull, library hits, plain URL tasks, and a deliberately typed
   inbox route keep working as they do today.
 
-  "
+  '
 decisions:
   inbox_hatch:
-    ask:
-      How should a typed inbox route (`@mac_inbox`, `-r mac_inbox`, `@@mac_inbox`) be
-      treated?
+    ask: How should a typed inbox route (`@mac_inbox`, `-r mac_inbox`, `@@mac_inbox`)
+      be treated?
     choices:
-      allow:
-        Counts as a deliberate file-later parent; pickers and empty `@` completion stop
-        offering it
-      refuse:
-        All five inbox notes refuse as reference parents; only -R (plain task) defers
-        filing
+      allow: Counts as a deliberate file-later parent; pickers and empty `@` completion
+        stop offering it
+      refuse: All five inbox notes refuse as reference parents; only -R (plain task)
+        defers filing
     default: allow
-    why:
-      The bug is the silent default; refusing inboxes risks captures that get abandoned
+    why: The bug is the silent default; refusing inboxes risks captures that get abandoned
     answer: allow
   cli_scope:
     ask: Where should the new refusal apply?
     choices:
-      everywhere:
-        Every `bob capture` refuses a bare queued URL; shipped as `feat(capture)!`
-      panel:
-        Only when the panel passes a hidden guard flag; terminal capture keeps
+      everywhere: Every `bob capture` refuses a bare queued URL; shipped as `feat(capture)!`
+      panel: Only when the panel passes a hidden guard flag; terminal capture keeps
         `mac_inbox`
     default: everywhere
     why: No script or agent captures bare URLs, and one rule also closes the CLI hole
@@ -39,9 +33,8 @@ decisions:
   mac_picker:
     ask: How much Mac picker work should the panel get?
     choices:
-      card:
-        New filterable parent card opened on Return; typing filters and never edits the
-        URL
+      card: New filterable parent card opened on Return; typing filters and never
+        edits the URL
       inline: Keep the inline File under list, opened on Return; no type-to-filter
     default: card
     why: Typing in the inline list edits the URL, a verified defect
@@ -49,7 +42,8 @@ decisions:
   first_run:
     ask: With no remembered parent yet, which picker row should start selected?
     choices:
-      first_target: First non-inbox target in capture-targets order; Return files there
+      first_target: First non-inbox target in capture-targets order; Return files
+        there
       none: No row until the user types; Return on an empty filter does nothing
     default: first_target
     why: Keeps the one-chord path; it only matters until the first parent is remembered
@@ -57,52 +51,52 @@ decisions:
   decision_record:
     ask: After landing, add a decisions record "Queued capture refs name their parent"?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: false
 phases:
-  - id: inbox-facts
-    title: bob-cli additive inbox facts, ref-context route ranking, and listen hint
-    depends_on: []
-    size: small
-    description: "inbox-facts: add `is_inbox` to every `capture-targets` row; drop inbox
-      rows from empty-query `@` route completion when the draft is a reference; drop `-P
-      mac_inbox` from the unchanged-item listen hint when no route was typed; update the
-      docs. Additive `feat(capture)`, no `!`.
+- id: inbox-facts
+  title: bob-cli additive inbox facts, ref-context route ranking, and listen hint
+  depends_on: []
+  size: small
+  description: 'inbox-facts: add `is_inbox` to every `capture-targets` row; drop inbox
+    rows from empty-query `@` route completion when the draft is a reference; drop
+    `-P mac_inbox` from the unchanged-item listen hint when no route was typed; update
+    the docs. Additive `feat(capture)`, no `!`.
 
-      "
-  - id: mac-picker
-    title: Bob Mac Capture parent picker that never offers or defaults to an inbox
-    depends_on:
-      - inbox-facts
-    size: medium
-    description: "mac-picker: replace the auto-opening File under list with a parent
-      picker opened on Return, from either an old bob's queued-default dry run or a new
-      bob's `ref_parent_required` refusal. It hides `is_inbox` rows, never remembers an
-      inbox parent, treats Esc as dismiss-only, splices at bob's `insert_at` offsets for
-      multi-URL drafts, and updates the Mac docs and tests.
+    '
+- id: mac-picker
+  title: Bob Mac Capture parent picker that never offers or defaults to an inbox
+  depends_on:
+  - inbox-facts
+  size: medium
+  description: 'mac-picker: replace the auto-opening File under list with a parent
+    picker opened on Return, from either an old bob''s queued-default dry run or a
+    new bob''s `ref_parent_required` refusal. It hides `is_inbox` rows, never remembers
+    an inbox parent, treats Esc as dismiss-only, splices at bob''s `insert_at` offsets
+    for multi-URL drafts, and updates the Mac docs and tests.
 
-      "
-  - id: ref-refusal
-    title: bob-cli `ref_parent_required` planner refusal
-    depends_on:
-      - mac-picker
-    size: medium
-    description:
-      "ref-refusal: refuse the whole batch in the capture planner when a ref item would
-      queue a job with a default parent source. Emit the fixed `ref_parent_required`
-      JSON payload, invert the bare-URL happy-path tests, update the capture/ref docs
-      and clap help, and ship as `feat(capture)!` on the train."
+    '
+- id: ref-refusal
+  title: bob-cli `ref_parent_required` planner refusal
+  depends_on:
+  - mac-picker
+  size: medium
+  description: 'ref-refusal: refuse the whole batch in the capture planner when a
+    ref item would queue a job with a default parent source. Emit the fixed `ref_parent_required`
+    JSON payload, invert the bare-URL happy-path tests, update the capture/ref docs
+    and clap help, and ship as `feat(capture)!` on the train.'
 proposed_by: bbugyi200.apollo.research.8t.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-09 09:34:04
 status: wip
+bead_id: bob-cli-w6
 ---
 
-- **PROMPT:**
-  [prompts/202612/require_ref_capture_parent_1.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/require_ref_capture_parent_1.md)
+- **PROMPT:** [prompts/202612/require_ref_capture_parent_1.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/require_ref_capture_parent_1.md)
+- **BEAD:** [bob-cli-w6](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-w6/README.md)
 
 # Plan: Require a named parent for queued capture references
 
