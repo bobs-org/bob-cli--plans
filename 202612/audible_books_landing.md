@@ -2,18 +2,17 @@
 tier: tale
 size: medium
 title: Finish and land the Audible books epic (bob-cli-w0)
-goal: "The Audible books route matches its own plan before epic bob-cli-w0 closes. A
-  temporary Audible outage during a capture or Keep job stays retryable. `-A` wins on
-  the dossier byline. The renderer reads the shared `audiobook` payload directly,
-  without a normalizer. The docs list the `audiobook` route hint and every named
-  non-goal. Then the epic closes.
+goal: 'The Audible books route matches its own plan before epic bob-cli-w0 closes.
+  A temporary Audible outage during a capture or Keep job stays retryable. `-A` wins
+  on the dossier byline. The renderer reads the shared `audiobook` payload directly,
+  without a normalizer. The docs list the `audiobook` route hint and every named non-goal.
+  Then the epic closes.
 
-  "
+  '
 proposed_by: bbugyi200.apollo.bob-cli-w0.land
 proposed_with: claude/opus
 bead: bob-cli-w0
-create_time: 2026-12-08 20:20:01
-status: wip
+status: done
 ---
 
 - **PARENT:**
