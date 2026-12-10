@@ -1,7 +1,9 @@
 ---
 tier: tale
-title: Map promoted book-owner anatomy, finish overwrite acceptance, and land bob-cli-wa.5.1
-goal: Finish the last book-overwrite gaps (owner anatomy mapping on classic promotion,
+title:
+  Map promoted book-owner anatomy, finish overwrite acceptance, and land bob-cli-wa.5.1
+goal:
+  Finish the last book-overwrite gaps (owner anatomy mapping on classic promotion,
   transaction and route acceptance coverage), verify the integrated result, and close
   bob-cli-wa.5.1 plus its parent phase bob-cli-wa.5.
 size: medium
@@ -13,6 +15,11 @@ status: done
 
 - **BEAD:**
   [bob-cli-wa.5.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-wa/bob-cli-wa.5.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-wa.5.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-wa.5.1.land.md)
+- **COMMITS:**
+  - [721f321](https://github.com/bobs-org/bob-cli--plans/commit/721f321c7e613670244f5ac95ea26c902307a7f8)
+    — docs(plans): mark book overwrite landing plans done
 
 # Finish book overwrite landing for bob-cli-wa.5.1
 
