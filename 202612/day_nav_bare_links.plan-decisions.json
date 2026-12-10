@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "vault_links",
+      "kind": "choice",
+      "ask": "Should the bare day links Obsidian wrote into three vault notes be rewritten to the 2026/ form?",
+      "why": "Bare links are valid, and Obsidian writes them again after any rename.",
+      "choices": [
+        {
+          "key": "keep",
+          "label": "Leave them as written; they stay live proof that the card accepts bare links"
+        },
+        {
+          "key": "repair",
+          "label": "Rewrite the four links to 2026/YYYYMMDD form; nothing live exercises bare links"
+        }
+      ],
+      "default": "keep",
+      "effective_default": "keep",
+      "requested_verified": false
+    }
+  ]
+}
