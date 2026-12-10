@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish Record Link latency, nested dates, and empty-list verification
-goal:
-  Repair the three remaining Record Link gaps and close bob-cli-wc.8.5 and its ready
-  plan ancestors.
+goal: Repair the three remaining Record Link gaps and close bob-cli-wc.8.5 and its
+  ready plan ancestors.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-wc.8.5.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-wc.8.5
-create_time: 2026-12-10 03:54:44
-status: wip
+status: done
 ---
 
 - **PARENT:**
