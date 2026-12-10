@@ -2,9 +2,9 @@
 tier: tale
 size: medium
 title: Finish queued-reference parent selection and land bob-cli-w6
-goal:
-  Repair the remaining inbox classification, cached completion, and stale parent-offer
-  gaps, verify the integrated feature, and close bob-cli-w6 in the implementation turn.
+goal: Repair the remaining inbox classification, cached completion, and stale parent-offer
+  gaps, verify the integrated feature, and close bob-cli-w6 in the implementation
+  turn.
 proposed_by: bbugyi200.apollo.bob-cli-w6.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-w6
@@ -15,11 +15,6 @@ status: done
   [202612/require_ref_capture_parent_1.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/require_ref_capture_parent_1.md)
 - **BEAD:**
   [bob-cli-w6](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-w6/README.md)
-- **AGENTS:**
-  - [bbugyi200.apollo.bob-cli-w6.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-w6.land.md)
-- **COMMITS:**
-  - [06c63b9](https://github.com/bobs-org/bob-cli/commit/06c63b945801c8b0b2e6b5e99d5f2886d6f80009)
-    — fix(capture): repair ref-parent landing is_inbox parity and reference predicate
 
 # Remaining work and evidence
 
