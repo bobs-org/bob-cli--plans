@@ -1,67 +1,63 @@
 ---
 tier: epic
-title:
-  Finish bob-cli-wc - Record Link index and Links cabinet fixes, record_ref contract
+title: Finish bob-cli-wc - Record Link index and Links cabinet fixes, record_ref contract
   fixes, and Mac record capture fixes
-goal: "Record cards count every same-album link correctly, with #hide children hidden,
-  frontmatter links included, and no Obsidian hang or vault-wide repaint, and the Links
-  cabinet looks and reads the way bob-cli-wc specified. In Bob Mac Capture, Return
-  submits after a +stem ref, a comma restores only where it should, and an older app
-  still decodes new-bob record_ref rows.
+goal: 'Record cards count every same-album link correctly, with #hide children hidden,
+  frontmatter links included, and no Obsidian hang or vault-wide repaint, and the
+  Links cabinet looks and reads the way bob-cli-wc specified. In Bob Mac Capture,
+  Return submits after a +stem ref, a comma restores only where it should, and an
+  older app still decodes new-bob record_ref rows.
 
-  "
+  '
 parent_bead: bob-cli-wc
 phases:
-  - id: links-index-fixes
-    title: Record Link index correctness (bob-plugins)
-    depends_on: []
-    size: medium
-    description:
-      "links-index-fixes: fix the bob-ledger-tools Record Link index so #hide subtrees
-      use Obsidian list parent line numbers with a cycle guard, frontmatter links count,
-      metadata resolved events stay incremental and notify only changed records,
-      snippets drop hidden text and italic stamps, and row dates come from mention
-      stamps."
-  - id: links-cabinet-fixes
-    title: Links cabinet and Walk footer conformance (bob-plugins)
-    depends_on:
-      - links-index-fixes
-    size: medium
-    description:
-      "links-cabinet-fixes: bring the record-card Links cabinet and Walk footer up to
-      the bob-cli-wc spec: content-only paint keys, newest-mention snippets, group chip
-      only across groups, eye-slash and a two-way Show hidden toggle, labelled lanes and
-      focusable rows, album-title broken rows, mode-preserving jumps, the Walk
-      empty-state fallback, and ladder tests."
-  - id: record-ref-contract-fixes
-    title: record_ref Return, group shape, and links copy contract (bob-cli)
-    depends_on: []
-    size: small
-    description:
-      "record-ref-contract-fixes: in bob-cli, stop the record_ref list from reselecting
-      an already-complete +stem, send the record_ref walk group as a string plus
-      group_key so older Mac apps decode the rows, add bob's links success copy to the
-      JSON, and align the record_ref tip docs with the copy bob sends."
-  - id: mac-record-fixes
-    title: Bob Mac Capture record_ref follow-through
-    depends_on:
-      - record-ref-contract-fixes
-    size: medium
-    description:
-      "mac-record-fixes: in bob-mac-capture, decode the new record_ref group shape,
-      scope the comma restore to record_ref, render bob's links copy and refusal
-      messages, test the A9 input states against real bob fixtures, fix the #hide row
-      hint and the stateless span color, update the docs, and watch exact-SHA macOS CI."
+- id: links-index-fixes
+  title: Record Link index correctness (bob-plugins)
+  depends_on: []
+  size: medium
+  description: 'links-index-fixes: fix the bob-ledger-tools Record Link index so #hide
+    subtrees use Obsidian list parent line numbers with a cycle guard, frontmatter
+    links count, metadata resolved events stay incremental and notify only changed
+    records, snippets drop hidden text and italic stamps, and row dates come from
+    mention stamps.'
+- id: links-cabinet-fixes
+  title: Links cabinet and Walk footer conformance (bob-plugins)
+  depends_on:
+  - links-index-fixes
+  size: medium
+  description: 'links-cabinet-fixes: bring the record-card Links cabinet and Walk
+    footer up to the bob-cli-wc spec: content-only paint keys, newest-mention snippets,
+    group chip only across groups, eye-slash and a two-way Show hidden toggle, labelled
+    lanes and focusable rows, album-title broken rows, mode-preserving jumps, the
+    Walk empty-state fallback, and ladder tests.'
+- id: record-ref-contract-fixes
+  title: record_ref Return, group shape, and links copy contract (bob-cli)
+  depends_on: []
+  size: small
+  description: 'record-ref-contract-fixes: in bob-cli, stop the record_ref list from
+    reselecting an already-complete +stem, send the record_ref walk group as a string
+    plus group_key so older Mac apps decode the rows, add bob''s links success copy
+    to the JSON, and align the record_ref tip docs with the copy bob sends.'
+- id: mac-record-fixes
+  title: Bob Mac Capture record_ref follow-through
+  depends_on:
+  - record-ref-contract-fixes
+  size: medium
+  description: 'mac-record-fixes: in bob-mac-capture, decode the new record_ref group
+    shape, scope the comma restore to record_ref, render bob''s links copy and refusal
+    messages, test the A9 input states against real bob fixtures, fix the #hide row
+    hint and the stateless span color, update the docs, and watch exact-SHA macOS
+    CI.'
 proposed_by: bbugyi200.athena.bob-cli-wc.land
 proposed_with: claude/opus
 create_time: 2026-12-09 19:32:06
 status: wip
+bead_id: bob-cli-wc.8
 ---
 
-- **PROMPT:**
-  [prompts/202612/record_links_landing_fixes.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/record_links_landing_fixes.md)
-- **PARENT:**
-  [202612/record_ref_plus_and_sections.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/record_ref_plus_and_sections.md)
+- **PROMPT:** [prompts/202612/record_links_landing_fixes.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/record_links_landing_fixes.md)
+- **PARENT:** [202612/record_ref_plus_and_sections.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/record_ref_plus_and_sections.md)
+- **BEAD:** [bob-cli-wc.8](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-wc/bob-cli-wc.8.md)
 
 # Plan: finish bob-cli-wc (Record Link fixes, record_ref contract, Mac follow-through)
 
