@@ -1,56 +1,54 @@
 ---
 tier: epic
-title:
-  Finish bob-cli-wc.8 - record-note comma rewrite, live Record Link dates and cabinet
-  fixes, and real-reply Mac record tests
-goal: "On a record note, bob's capture-rewrite answers a typed comma with the record_ref
-  alias, so Bob Mac Capture's comma restore and record_ref tip work against real bob.
-  Record cards show real mention dates, pick the right snippet, scroll jumps in every
-  view mode, and are deployed to the vault. The Mac's Return, comma, and A9 behavior is
-  proven against real bob replies rather than hand-edited fixtures.
+title: Finish bob-cli-wc.8 - record-note comma rewrite, live Record Link dates and
+  cabinet fixes, and real-reply Mac record tests
+goal: 'On a record note, bob''s capture-rewrite answers a typed comma with the record_ref
+  alias, so Bob Mac Capture''s comma restore and record_ref tip work against real
+  bob. Record cards show real mention dates, pick the right snippet, scroll jumps
+  in every view mode, and are deployed to the vault. The Mac''s Return, comma, and
+  A9 behavior is proven against real bob replies rather than hand-edited fixtures.
 
-  "
+  '
 parent_bead: bob-cli-wc.8
 phases:
-  - id: record-comma-rewrite
-    title: Record-note comma rewrite loads the record policy (bob-cli)
-    depends_on: []
-    size: small
-    description:
-      "record-comma-rewrite: make bob capture-rewrite load the album record policy for a
-      comma or + on record-note text, so it returns the record_ref alias and tip instead
-      of parent_task. Add record lanes to scripts/dev/bench_capture and bench before and
-      after. Correct the capture-rewrite help and the docs/capture.md tip sentence."
-  - id: record-links-live
-    title: Live Record Link dates, snippets, jumps, and deploy (bob-plugins)
-    depends_on: []
-    size: medium
-    description:
-      "record-links-live: in bob-ledger-tools, derive mention stamp dates from note text
-      so dates and newest-mention snippets work against the real ListItemCache. Pick
-      fallback snippets in document order without frontmatter mentions, scroll jumps in
-      Reading mode, keep in-flight snippets from sticking, and use an eye-off icon. Make
-      the fixtures and tests realistic, correct the docs, then build, commit, and run
-      bob plugins sync."
-  - id: mac-record-real-replies
-    title: Mac record_ref behavior proven against real bob replies (bob-mac-capture)
-    depends_on:
-      - record-comma-rewrite
-    size: medium
-    description:
-      "mac-record-real-replies: in bob-mac-capture, restore the real exact-stem fixture
-      and make Return submit with bob's open, unselected record_ref list. Prove comma
-      restore and every A9 state against real bob rewrite replies, add a true
-      pre-e65a72d decoder test, and make the fixtures reproducible. Fix the docs and the
-      app-built Links text, then pass the macOS gate and an exact-SHA CI run."
+- id: record-comma-rewrite
+  title: Record-note comma rewrite loads the record policy (bob-cli)
+  depends_on: []
+  size: small
+  description: 'record-comma-rewrite: make bob capture-rewrite load the album record
+    policy for a comma or + on record-note text, so it returns the record_ref alias
+    and tip instead of parent_task. Add record lanes to scripts/dev/bench_capture
+    and bench before and after. Correct the capture-rewrite help and the docs/capture.md
+    tip sentence.'
+- id: record-links-live
+  title: Live Record Link dates, snippets, jumps, and deploy (bob-plugins)
+  depends_on: []
+  size: medium
+  description: 'record-links-live: in bob-ledger-tools, derive mention stamp dates
+    from note text so dates and newest-mention snippets work against the real ListItemCache.
+    Pick fallback snippets in document order without frontmatter mentions, scroll
+    jumps in Reading mode, keep in-flight snippets from sticking, and use an eye-off
+    icon. Make the fixtures and tests realistic, correct the docs, then build, commit,
+    and run bob plugins sync.'
+- id: mac-record-real-replies
+  title: Mac record_ref behavior proven against real bob replies (bob-mac-capture)
+  depends_on:
+  - record-comma-rewrite
+  size: medium
+  description: 'mac-record-real-replies: in bob-mac-capture, restore the real exact-stem
+    fixture and make Return submit with bob''s open, unselected record_ref list. Prove
+    comma restore and every A9 state against real bob rewrite replies, add a true
+    pre-e65a72d decoder test, and make the fixtures reproducible. Fix the docs and
+    the app-built Links text, then pass the macOS gate and an exact-SHA CI run.'
 proposed_by: bbugyi200.athena.bob-cli-wc.8.land
 proposed_with: claude/opus
 create_time: 2026-12-10 00:54:49
 status: wip
+bead_id: bob-cli-wc.8.5
 ---
 
-- **PROMPT:**
-  [prompts/202612/record_links_finish.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/record_links_finish.md)
+- **PROMPT:** [prompts/202612/record_links_finish.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/record_links_finish.md)
+- **BEAD:** [bob-cli-wc.8.5](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-wc/bob-cli-wc.8.5.md)
 
 # Plan: finish bob-cli-wc.8 (comma rewrite, live Record Link fixes, real-reply Mac tests)
 
