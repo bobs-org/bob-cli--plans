@@ -2,14 +2,13 @@
 tier: tale
 size: medium
 title: Finish queued-reference parent selection and land bob-cli-w6
-goal:
-  Repair the remaining inbox classification, cached completion, and stale parent-offer
-  gaps, verify the integrated feature, and close bob-cli-w6 in the implementation turn.
+goal: Repair the remaining inbox classification, cached completion, and stale parent-offer
+  gaps, verify the integrated feature, and close bob-cli-w6 in the implementation
+  turn.
 proposed_by: bbugyi200.apollo.bob-cli-w6.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-w6
-create_time: 2026-12-09 18:38:20
-status: wip
+status: done
 ---
 
 - **PARENT:**
