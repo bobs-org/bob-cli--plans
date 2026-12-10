@@ -1,56 +1,51 @@
 ---
 tier: epic
 title: Book overwrite promotion and chapter reconciliation
-goal:
-  Complete bob-cli-wa.5 with atomic classic-book promotion, complete task-link repair,
-  safe chapter reconciliation, and faithful read-only overwrite previews.
+goal: Complete bob-cli-wa.5 with atomic classic-book promotion, complete task-link
+  repair, safe chapter reconciliation, and faithful read-only overwrite previews.
 phases:
-  - id: promotion_plan
-    title: Plan classic book promotion and link repair
-    size: medium
-    depends_on: []
-    description:
-      "promotion_plan: build the read-only promotion overlay, reuse book birth and
-      task-move primitives, and test complete postimages and refusals. Keep CLI
-      enablement gated until the transaction and chapter reconciliation are ready."
-  - id: transaction
-    title: Execute book promotion through overwrite recovery
-    size: medium
-    depends_on:
-      - promotion_plan
-    description:
-      "transaction: consume the promotion overlay inside the existing overwrite
-      transaction, including all preimages, scoped writes, verification, rollback,
-      recovery, and one scoped commit. Test via the existing local transaction seam."
-  - id: reconciliation
-    title: Reconcile existing book chapters without losing work
-    size: medium
-    depends_on:
-      - transaction
-    description:
-      "reconciliation: add conservative untouched-chapter replacement and
-      progress-preserving outline updates to the same overlay and transaction. Test
-      reruns, adoption, changed outlines, authored changes, and terminal books."
-  - id: routes
-    title: Enable book overwrite routes and complete acceptance tests
-    size: medium
-    depends_on:
-      - reconciliation
-    description:
-      "routes: resolve replacement outlines across supported book create routes, enable
-      the existing book flags for overwrite, expose complete human and JSON previews,
-      update inaccurate help, and verify the phase acceptance matrix."
+- id: promotion_plan
+  title: Plan classic book promotion and link repair
+  size: medium
+  depends_on: []
+  description: 'promotion_plan: build the read-only promotion overlay, reuse book
+    birth and task-move primitives, and test complete postimages and refusals. Keep
+    CLI enablement gated until the transaction and chapter reconciliation are ready.'
+- id: transaction
+  title: Execute book promotion through overwrite recovery
+  size: medium
+  depends_on:
+  - promotion_plan
+  description: 'transaction: consume the promotion overlay inside the existing overwrite
+    transaction, including all preimages, scoped writes, verification, rollback, recovery,
+    and one scoped commit. Test via the existing local transaction seam.'
+- id: reconciliation
+  title: Reconcile existing book chapters without losing work
+  size: medium
+  depends_on:
+  - transaction
+  description: 'reconciliation: add conservative untouched-chapter replacement and
+    progress-preserving outline updates to the same overlay and transaction. Test
+    reruns, adoption, changed outlines, authored changes, and terminal books.'
+- id: routes
+  title: Enable book overwrite routes and complete acceptance tests
+  size: medium
+  depends_on:
+  - reconciliation
+  description: 'routes: resolve replacement outlines across supported book create
+    routes, enable the existing book flags for overwrite, expose complete human and
+    JSON previews, update inaccurate help, and verify the phase acceptance matrix.'
 proposed_by: bbugyi200.athena.bob-cli-wa.5
 proposed_with: codex/gpt-6-astra
 parent_bead: bob-cli-wa.5
 create_time: 2026-12-09 19:18:31
 status: wip
+bead_id: bob-cli-wa.5.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/book_overwrite_promotion.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/book_overwrite_promotion.md)
-- **PARENT:**
-  [202612/books_as_chaptered_projects.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/books_as_chaptered_projects.md)
+- **PROMPT:** [prompts/202612/book_overwrite_promotion.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/book_overwrite_promotion.md)
+- **PARENT:** [202612/books_as_chaptered_projects.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/books_as_chaptered_projects.md)
+- **BEAD:** [bob-cli-wa.5.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-wa/bob-cli-wa.5.1.md)
 
 # Book overwrite promotion and chapter reconciliation
 
