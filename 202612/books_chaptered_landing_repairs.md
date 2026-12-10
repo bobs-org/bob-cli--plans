@@ -2,25 +2,22 @@
 tier: tale
 size: medium
 title: Finish and land books as chaptered projects (bob-cli-wa)
-goal:
-  Fix the five remaining book-project defects the bob-cli-wa landing audit found, then
-  close epic bob-cli-wa and mark its plan done.
+goal: Fix the five remaining book-project defects the bob-cli-wa landing audit found,
+  then close epic bob-cli-wa and mark its plan done.
 decisions:
   glossary_book_project:
-    ask:
-      Should the tale correct the Book Project glossary strand's born ^prj sample to the
-      titled form?
+    ask: Should the tale correct the Book Project glossary strand's born ^prj sample
+      to the titled form?
     memory:
-      - glossary:book-project
+    - glossary:book-project
     default: true
-    corrects: "(`- [ ] #task #prj #ref [[<id>]] … ^prj`)"
+    corrects: '(`- [ ] #task #prj #ref [[<id>]] … ^prj`)'
     answer: true
 proposed_by: bbugyi200.athena.bob-cli-wa.land
 proposed_with: claude/opus
 bead: bob-cli-wa
 decided_by: auto
-create_time: 2026-12-10 13:10:40
-status: wip
+status: done
 ---
 
 - **PARENT:**
