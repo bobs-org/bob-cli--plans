@@ -1,17 +1,14 @@
 ---
 tier: tale
-title:
-  Map promoted book-owner anatomy, finish overwrite acceptance, and land bob-cli-wa.5.1
-goal:
-  Finish the last book-overwrite gaps (owner anatomy mapping on classic promotion,
+title: Map promoted book-owner anatomy, finish overwrite acceptance, and land bob-cli-wa.5.1
+goal: Finish the last book-overwrite gaps (owner anatomy mapping on classic promotion,
   transaction and route acceptance coverage), verify the integrated result, and close
   bob-cli-wa.5.1 plus its parent phase bob-cli-wa.5.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-wa.5.1.land
 proposed_with: claude/opus
 bead: bob-cli-wa.5.1
-create_time: 2026-12-10 08:15:29
-status: wip
+status: done
 ---
 
 - **BEAD:**
