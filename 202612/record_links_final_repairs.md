@@ -1,9 +1,8 @@
 ---
 tier: tale
 title: Finish Record Link latency, nested dates, and empty-list verification
-goal:
-  Repair the three remaining Record Link gaps and close bob-cli-wc.8.5 and its ready
-  plan ancestors.
+goal: Repair the three remaining Record Link gaps and close bob-cli-wc.8.5 and its
+  ready plan ancestors.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-wc.8.5.land
 proposed_with: codex/gpt-6-astra
@@ -15,11 +14,6 @@ status: done
   [202612/record_links_finish.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/record_links_finish.md)
 - **BEAD:**
   [bob-cli-wc.8.5](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-wc/bob-cli-wc.8.5.md)
-- **AGENTS:**
-  - [bbugyi200.athena.bob-cli-wc.8.5.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-wc.8.5.land.md)
-- **COMMITS:**
-  - [9b0ae17](https://github.com/bobs-org/bob-cli/commit/9b0ae17395f6c82fa5b6fdcaa8e8a73d465f0a6e)
-    — perf(capture): skip album presentation reads for rewrite policy
 
 # Finish the Record Link landing: bounded rewrite, nested dates, truthful empty-list test
 
