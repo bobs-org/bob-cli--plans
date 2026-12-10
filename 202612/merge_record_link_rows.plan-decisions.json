@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "summary",
+      "kind": "choice",
+      "ask": "Should the closed Links header count rows by direction (\u21c4 2 \u00b7 \u2192 1 \u00b7 \u2190 1) instead of keeping per-direction totals?",
+      "why": "Each segment names rows the open body shows, so header and body never disagree.",
+      "choices": [
+        {
+          "key": "partition",
+          "label": "Header reads \u21c4 N \u00b7 \u2192 N \u00b7 \u2190 N; zero segments drop and the segments sum to the rows shown"
+        },
+        {
+          "key": "totals",
+          "label": "Header keeps today's \u2192 N \u00b7 \u2190 M; a two-way neighbour counts on both sides"
+        }
+      ],
+      "default": "partition",
+      "effective_default": "partition",
+      "requested_verified": false
+    },
+    {
+      "id": "order",
+      "kind": "choice",
+      "ask": "Should merged rows be grouped by direction (\u21c4 rows, then \u2192 rows, then \u2190 rows) instead of one album walk order?",
+      "why": "The direction pills read as three clean blocks and the per-direction index stays untouched.",
+      "choices": [
+        {
+          "key": "direction",
+          "label": "\u21c4 rows, then \u2192 rows, then \u2190 rows, walk order inside each; the index is untouched"
+        },
+        {
+          "key": "walk",
+          "label": "One album walk order across rows; the record-link index gains a per-row walk rank"
+        }
+      ],
+      "default": "direction",
+      "effective_default": "direction",
+      "requested_verified": false
+    }
+  ]
+}
