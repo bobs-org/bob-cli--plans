@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Finish book chapter surfaces and close bob-cli-wa.7.1
-goal: Book cabinets and source opening prove current ownership, pass visual acceptance,
-  and close bob-cli-wa.7.1 and parent phase bob-cli-wa.7.
+goal:
+  Book cabinets and source opening prove current ownership, pass visual acceptance, and
+  close bob-cli-wa.7.1 and parent phase bob-cli-wa.7.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-wa.7.1.land
 proposed_with: codex/gpt-6-astra
@@ -14,6 +15,11 @@ status: done
   [202612/book_chapter_surfaces.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/book_chapter_surfaces.md)
 - **BEAD:**
   [bob-cli-wa.7.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-wa/bob-cli-wa.7.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-wa.7.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-wa.7.1.land.md)
+- **COMMITS:**
+  - [02bf9dc](https://github.com/bobs-org/bob-plugins/commit/02bf9dcfd0ff4b850cc264f4860438d48b4000fb)
+    — feat(cabinets): harden book chapter ownership and lifecycle
 
 # Finish book chapter surface correctness and land bob-cli-wa.7.1
 
