@@ -2,22 +2,19 @@
 tier: tale
 size: medium
 title: Finish book project birth so every birth is settled, linked, and honors -c
-goal:
-  Fix the four book-birth defects that the bob-cli-wa.2.1 land agent found. Born
-  projects must be settled, catalog links must resolve, explicit -c outlines must be
-  honored, and pending intent must survive until the whole birth succeeds. Then close
-  epic bob-cli-wa.2.1 and its parent phase bob-cli-wa.2.
+goal: Fix the four book-birth defects that the bob-cli-wa.2.1 land agent found. Born
+  projects must be settled, catalog links must resolve, explicit -c outlines must
+  be honored, and pending intent must survive until the whole birth succeeds. Then
+  close epic bob-cli-wa.2.1 and its parent phase bob-cli-wa.2.
 decisions:
   authored_confidence:
-    ask:
-      Should any explicit -c outline with 1-40 chapters birth those chapters, numbered
+    ask: Should any explicit -c outline with 1-40 chapters birth those chapters, numbered
       or not?
     choices:
-      honor:
-        -c outlines with 1-40 chapters always birth them; empty or over-cap -c refuses
-      refuse:
-        Keep the three-numbered rule for -c but refuse a non-confident outline with exit
-        2
+      honor: -c outlines with 1-40 chapters always birth them; empty or over-cap -c
+        refuses
+      refuse: Keep the three-numbered rule for -c but refuse a non-confident outline
+        with exit 2
     default: honor
     why: The parent plan says -c always wins, and Bryan typed the outline himself.
     answer: honor
@@ -30,11 +27,6 @@ status: done
 
 - **BEAD:**
   [bob-cli-wa.2.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-wa/bob-cli-wa.2.1.md)
-- **AGENTS:**
-  - [bbugyi200.athena.bob-cli-wa.2.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-wa.2.1.land.md)
-- **COMMITS:**
-  - [ee390ec](https://github.com/bobs-org/bob-cli/commit/ee390ecd1462a4cce3ca4d13c13a1ce8fa436ae6)
-    — fix(books)\!: settle book births under authored-confidence honor branch
 
 # Finish book project birth (landing remediation for bob-cli-wa.2.1)
 
