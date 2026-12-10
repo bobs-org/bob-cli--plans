@@ -51,7 +51,7 @@ phases:
 proposed_by: bbugyi200.athena.bob-cli-wc.land
 proposed_with: claude/opus
 create_time: 2026-12-09 19:32:06
-status: wip
+status: done
 bead_id: bob-cli-wc.8
 ---
 

@@ -12,7 +12,7 @@ proposed_by: bbugyi200.athena.bob-cli-wc.8.5.land
 proposed_with: claude/opus
 bead: bob-cli-wc.8.5
 create_time: 2026-12-10 10:24:35
-status: wip
+status: done
 ---
 
 - **BEAD:**
