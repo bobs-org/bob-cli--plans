@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish book chapter surfaces and close bob-cli-wa.7.1
-goal:
-  Book cabinets and source opening prove current ownership, pass visual acceptance, and
-  close bob-cli-wa.7.1 and parent phase bob-cli-wa.7.
+goal: Book cabinets and source opening prove current ownership, pass visual acceptance,
+  and close bob-cli-wa.7.1 and parent phase bob-cli-wa.7.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-wa.7.1.land
 proposed_with: codex/gpt-6-astra
 bead: bob-cli-wa.7.1
-create_time: 2026-12-10 02:14:41
-status: wip
+status: done
 ---
 
 - **PARENT:**
