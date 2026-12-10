@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "live_key_check",
+      "kind": "choice",
+      "ask": "Should the fix also add a real-Obsidian `--` / `-1` key check on a Track Card to the track acceptance suite?",
+      "why": "The bug shipped because every track e2e opens Outline by clicking its header",
+      "choices": [
+        {
+          "key": "add",
+          "label": "A real Live Preview dash-pick probe guards Track Cards; acceptance runs a few seconds longer"
+        },
+        {
+          "key": "skip",
+          "label": "Unit regression tests only; no real key coverage of the track Outline cabinet"
+        }
+      ],
+      "default": "add",
+      "effective_default": "add",
+      "requested_verified": false
+    }
+  ]
+}
