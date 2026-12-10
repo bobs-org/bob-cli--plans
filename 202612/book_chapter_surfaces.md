@@ -1,52 +1,47 @@
 ---
 tier: epic
 title: Book chapter cabinets, navigation, and queue progress
-goal:
-  Complete bob-cli-wa.7 with a truthful Chapters cabinet, chapter source opening, and
-  one-row-per-book progress in Reading Board and Bob Refs.
+goal: Complete bob-cli-wa.7 with a truthful Chapters cabinet, chapter source opening,
+  and one-row-per-book progress in Reading Board and Bob Refs.
 phases:
-  - id: book_data
-    title: Book detail service and Reading Board progress
-    description:
-      "book_data: preserve book rollups, load bounded chapter detail outside paint,
-      expose a shared read-only API, and add Reading Board kickers."
-    size: medium
-    depends_on: []
-  - id: cabinet
-    title: Ref Card Chapters cabinet and stored-callout fallback
-    description:
-      "cabinet: absorb the stored Chapters catalog into the first Ref Card cabinet, with
-      a proportional spine, state labels, and fail-open rendering."
-    size: medium
-    depends_on:
-      - book_data
-  - id: chapter_actions
-    title: Chapter mark and source-opening gesture
-    description:
-      "chapter_actions: paint the chapter task identity and route Cmd+Enter through the
-      shared book detail service to a physical PDF page or Listen target."
-    size: medium
-    depends_on:
-      - book_data
-      - cabinet
-  - id: mac_rows
-    title: Bob Refs chapter progress captions
-    description:
-      "mac_rows: decode optional book rollups into the native reference queue, add
-      one-row-per-book captions, and verify Swift on macOS."
-    size: medium
-    depends_on: []
+- id: book_data
+  title: Book detail service and Reading Board progress
+  description: 'book_data: preserve book rollups, load bounded chapter detail outside
+    paint, expose a shared read-only API, and add Reading Board kickers.'
+  size: medium
+  depends_on: []
+- id: cabinet
+  title: Ref Card Chapters cabinet and stored-callout fallback
+  description: 'cabinet: absorb the stored Chapters catalog into the first Ref Card
+    cabinet, with a proportional spine, state labels, and fail-open rendering.'
+  size: medium
+  depends_on:
+  - book_data
+- id: chapter_actions
+  title: Chapter mark and source-opening gesture
+  description: 'chapter_actions: paint the chapter task identity and route Cmd+Enter
+    through the shared book detail service to a physical PDF page or Listen target.'
+  size: medium
+  depends_on:
+  - book_data
+  - cabinet
+- id: mac_rows
+  title: Bob Refs chapter progress captions
+  description: 'mac_rows: decode optional book rollups into the native reference queue,
+    add one-row-per-book captions, and verify Swift on macOS.'
+  size: medium
+  depends_on: []
 proposed_by: bbugyi200.athena.bob-cli-wa.7
 proposed_with: codex/gpt-6-astra
 parent_bead: bob-cli-wa.7
 create_time: 2026-12-09 23:58:43
 status: wip
+bead_id: bob-cli-wa.7.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/book_chapter_surfaces.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/book_chapter_surfaces.md)
-- **PARENT:**
-  [202612/books_as_chaptered_projects.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/books_as_chaptered_projects.md)
+- **PROMPT:** [prompts/202612/book_chapter_surfaces.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/book_chapter_surfaces.md)
+- **PARENT:** [202612/books_as_chaptered_projects.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/books_as_chaptered_projects.md)
+- **BEAD:** [bob-cli-wa.7.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-wa/bob-cli-wa.7.1.md)
 
 # Book chapter surfaces for bob-cli-wa.7
 
