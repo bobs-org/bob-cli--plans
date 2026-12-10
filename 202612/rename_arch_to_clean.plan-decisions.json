@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "mac_underline",
+      "kind": "choice",
+      "ask": "Should Bob Mac Capture underline a configured accelerator inside the type name (the L in CLEAN)?",
+      "why": "Without it the new `l` key is invisible in the menu Bob's contract says underlines it",
+      "choices": [
+        {
+          "key": "underline",
+          "label": "Small CaptureCore Swift change plus a macOS CI run; menus show CL\u0332EAN"
+        },
+        {
+          "key": "skip",
+          "label": "bob-cli and config only; the CLEAN row shows no underline until a later Mac change"
+        }
+      ],
+      "default": "underline",
+      "effective_default": "underline",
+      "requested_verified": false
+    },
+    {
+      "id": "clean_trial",
+      "kind": "choice",
+      "ask": "Should CLEAN inherit ARCH's dated trial (review about 2027-01-08, fold into BUILD if unused)?",
+      "why": "A rename changes the name, not the trial Bryan already scheduled",
+      "choices": [
+        {
+          "key": "inherit",
+          "label": "Config comment and the vault trial review task are rewritten to name CLEAN"
+        },
+        {
+          "key": "permanent",
+          "label": "Trial sentence and ARCH kill lines are dropped; TEST's trial review stays"
+        }
+      ],
+      "default": "inherit",
+      "effective_default": "inherit",
+      "requested_verified": false
+    },
+    {
+      "id": "memory_type_accelerators",
+      "kind": "toggle",
+      "ask": "Should the plan add the type-accelerator decision record and mark the prefix-expansion record partly superseded?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:capture-expands-unique-type-prefixes",
+          "decisions:type-accelerators-claim-one-letter"
+        ]
+      },
+      "corrects": "Per-row `accelerator` values identify the shortest prefix that passes the same gates.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:capture-expands-unique-type-prefixes",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capture Expands Unique Type Prefixes"
+          ]
+        },
+        {
+          "selector": "decisions:type-accelerators-claim-one-letter",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/type-accelerators-claim-one-letter.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
