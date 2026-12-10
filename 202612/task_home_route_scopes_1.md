@@ -1,129 +1,116 @@
 ---
 tier: epic
 title: Task-home route scopes (@4 leaf projects, @5 root notes, @6 projects, @7 areas)
-goal: "With capture.route_scopes mapping 4 leaf, 5 root, 6 project, and 7 area, typing
-  @4 through @7 in a capture route slot opens a route menu narrowed to that set of task
-  homes. Each menu has a header that says what the filter means, and each row shows
-  where the work will go (breadcrumb, summary, role). A provably unique query expands at
-  once, and fast typing can never mint a misspelled note. Roles agree with Stats and
-  keep-moving by construction. The glossary gains one meaning of Root Note, and capture
-  type filter becomes an alias of Route Scope. Unconfigured vaults behave exactly as
-  before, and an unresolved scope never writes.
+goal: 'With capture.route_scopes mapping 4 leaf, 5 root, 6 project, and 7 area, typing
+  @4 through @7 in a capture route slot opens a route menu narrowed to that set of
+  task homes. Each menu has a header that says what the filter means, and each row
+  shows where the work will go (breadcrumb, summary, role). A provably unique query
+  expands at once, and fast typing can never mint a misspelled note. Roles agree with
+  Stats and keep-moving by construction. The glossary gains one meaning of Root Note,
+  and capture type filter becomes an alias of Route Scope. Unconfigured vaults behave
+  exactly as before, and an unresolved scope never writes.
 
-  "
-model: "@xlarge"
+  '
+model: '@xlarge'
 phases:
-  - id: home-scopes
-    title: Four task-home scope kinds, role classifier, and home row detail in bob
-    depends_on: []
-    size: medium
-    model: "@xlarge"
-    description:
-      "home-scopes: bob-cli leaf/root/project/area RouteScopeKind arms and loader slugs,
-      a snapshot-backed HomeResolver role classifier proved at parity with keep-moving
-      and Stats, the four scoped domains including inbox areas, header
-      description/broader/legend fields, breadcrumb/summary/role row detail, cross-epic
-      dependency edges and coordination notes on bob-cli-we, docs, and bench."
-  - id: home-expand
-    title: Continuation-less overtype and home-scope auto-apply proofs
-    depends_on:
-      - home-scopes
-    size: small
-    model: "@xlarge"
-    description:
-      "home-expand: after bob-cli-we.4 lands, widen auto-apply overtype to every
-      continuation-less scoped row (segment matches included, per segment_overtype),
-      exclude digit-led accelerators, prove full-domain uniqueness for the four home
-      kinds with the worked queries, and write the gated superseding decision record."
-  - id: root-glossary
-    title: Root Note and Route Scope glossary consolidation plus root-note docs sweep
-    depends_on:
-      - home-scopes
-    size: small
-    model: "@xlarge"
-    description:
-      "root-glossary: after bob-cli-we.4's Route Scope strand lands, add the Root Note
-      strand, widen Route Scope to seven kinds with the capture type filter alias,
-      consolidate Root Card, Root Parent, Leaf Project, Top-Level Project, Event Task,
-      and Task Split, and retire the other root-note senses in docs and user-visible
-      strings."
-  - id: mac-home-rows
-    title: Mac presents task-home scoped menus with crumbs, summaries, and hints
-    depends_on:
-      - home-expand
-    size: medium
-    model: "@xlarge"
-    description:
-      "mac-home-rows: after bob-cli-we.5 and we.6 land, bob-mac-capture decodes the new
-      kinds and header fields additively, renders breadcrumb, summary, and role badge in
-      place of the filename line, shows empty states with broader-digit hints and the
-      legend, verifies absorption on segment overtype, and passes exact-SHA macOS CI."
-  - id: home-config
-    title: Probe every host and enable @4 through @7 in Bryan's bob config
-    depends_on:
-      - mac-home-rows
-    size: small
-    model: "@xlarge"
-    description:
-      "home-config: after bob-cli-we.7 lands, probe each host's resolved bob for the
-      four kinds, then add 4 leaf, 5 root, 6 project, 7 area to the chezmoi
-      capture.route_scopes block, deploy, and smoke @7c plus a refused @4sa test on
-      every host."
+- id: home-scopes
+  title: Four task-home scope kinds, role classifier, and home row detail in bob
+  depends_on: []
+  size: medium
+  model: '@xlarge'
+  description: 'home-scopes: bob-cli leaf/root/project/area RouteScopeKind arms and
+    loader slugs, a snapshot-backed HomeResolver role classifier proved at parity
+    with keep-moving and Stats, the four scoped domains including inbox areas, header
+    description/broader/legend fields, breadcrumb/summary/role row detail, cross-epic
+    dependency edges and coordination notes on bob-cli-we, docs, and bench.'
+- id: home-expand
+  title: Continuation-less overtype and home-scope auto-apply proofs
+  depends_on:
+  - home-scopes
+  size: small
+  model: '@xlarge'
+  description: 'home-expand: after bob-cli-we.4 lands, widen auto-apply overtype to
+    every continuation-less scoped row (segment matches included, per segment_overtype),
+    exclude digit-led accelerators, prove full-domain uniqueness for the four home
+    kinds with the worked queries, and write the gated superseding decision record.'
+- id: root-glossary
+  title: Root Note and Route Scope glossary consolidation plus root-note docs sweep
+  depends_on:
+  - home-scopes
+  size: small
+  model: '@xlarge'
+  description: 'root-glossary: after bob-cli-we.4''s Route Scope strand lands, add
+    the Root Note strand, widen Route Scope to seven kinds with the capture type filter
+    alias, consolidate Root Card, Root Parent, Leaf Project, Top-Level Project, Event
+    Task, and Task Split, and retire the other root-note senses in docs and user-visible
+    strings.'
+- id: mac-home-rows
+  title: Mac presents task-home scoped menus with crumbs, summaries, and hints
+  depends_on:
+  - home-expand
+  size: medium
+  model: '@xlarge'
+  description: 'mac-home-rows: after bob-cli-we.5 and we.6 land, bob-mac-capture decodes
+    the new kinds and header fields additively, renders breadcrumb, summary, and role
+    badge in place of the filename line, shows empty states with broader-digit hints
+    and the legend, verifies absorption on segment overtype, and passes exact-SHA
+    macOS CI.'
+- id: home-config
+  title: Probe every host and enable @4 through @7 in Bryan's bob config
+  depends_on:
+  - mac-home-rows
+  size: small
+  model: '@xlarge'
+  description: 'home-config: after bob-cli-we.7 lands, probe each host''s resolved
+    bob for the four kinds, then add 4 leaf, 5 root, 6 project, 7 area to the chezmoi
+    capture.route_scopes block, deploy, and smoke @7c plus a refused @4sa test on
+    every host.'
 decisions:
   segment_overtype:
-    ask:
-      Should every continuation-less scoped row also absorb leftover stem letters after
-      a segment match?
+    ask: Should every continuation-less scoped row also absorb leftover stem letters
+      after a segment match?
     default: true
-    why:
-      Without it, fast-typed @4monitor silently files into a brand-new
-      sase_monitoritor.md
+    why: Without it, fast-typed @4monitor silently files into a brand-new sase_monitoritor.md
     answer: true
   home_row_detail:
-    ask:
-      Should scoped home rows show a parent breadcrumb, summary, and role badge instead
-      of the filename?
+    ask: Should scoped home rows show a parent breadcrumb, summary, and role badge
+      instead of the filename?
     default: true
-    why:
-      33 of 38 leaves start with sase_; bare stems in a filename column are an
+    why: 33 of 38 leaves start with sase_; bare stems in a filename column are an
       unreadable wall
     answer: true
   filter_term_headline:
     ask: Which name should head the one glossary strand for digit filters?
     choices:
-      route_scope:
-        Route Scope heads it, matching config, JSON, and error names; alias capture type
-        filter
-      capture_type_filter:
-        Capture Type Filter heads it; route scope becomes an alias; wire names unchanged
+      route_scope: Route Scope heads it, matching config, JSON, and error names; alias
+        capture type filter
+      capture_type_filter: Capture Type Filter heads it; route scope becomes an alias;
+        wire names unchanged
     default: route_scope
     why: Every config key, JSON span, and error code already says route_scope
     answer: route_scope
   memory_glossary:
-    ask:
-      Add the Root Note strand, widen Route Scope with its aliases, and consolidate the
-      root-related strands?
+    ask: Add the Root Note strand, widen Route Scope with its aliases, and consolidate
+      the root-related strands?
     memory:
-      - glossary
-      - glossary:root-card
-      - glossary:root-parent
-      - glossary:leaf-project
-      - glossary:top-level-project
-      - glossary:event-task
-      - glossary:task-split
+    - glossary
+    - glossary:root-card
+    - glossary:root-parent
+    - glossary:leaf-project
+    - glossary:top-level-project
+    - glossary:event-task
+    - glossary:task-split
     default: true
-    requested:
-      As a part of this change we should add excellent new glossary terms for "capture
-      type filter" and "root note" (I think we have another glossary term that mentions
-      roots; make sure that one is updated / consolidated with this new one if
-      necessary).
+    requested: As a part of this change we should add excellent new glossary terms
+      for "capture type filter" and "root note" (I think we have another glossary
+      term that mentions roots; make sure that one is updated / consolidated with
+      this new one if necessary).
     answer: true
   memory_home_scope_decision:
-    ask:
-      Write a task-home route-scope decision record that supersedes we.4's route-scope
+    ask: Write a task-home route-scope decision record that supersedes we.4's route-scope
       record in part?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: true
 proposed_by: bbugyi200.apollo.research.8w.plan
@@ -132,10 +119,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-10 09:09:03
 status: wip
+bead_id: bob-cli-wm
 ---
 
-- **PROMPT:**
-  [prompts/202612/task_home_route_scopes_1.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/task_home_route_scopes_1.md)
+- **PROMPT:** [prompts/202612/task_home_route_scopes_1.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/task_home_route_scopes_1.md)
+- **BEAD:** [bob-cli-wm](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-wm/README.md)
 
 <!-- sase:links:start -->
 
