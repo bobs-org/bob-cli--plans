@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "glossary_book_project",
+      "kind": "toggle",
+      "ask": "Should the tale correct the Book Project glossary strand's born ^prj sample to the titled form?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:book-project"
+        ]
+      },
+      "corrects": "(`- [ ] #task #prj #ref [[<id>]] \u2026 ^prj`)",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:book-project",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Book Project",
+            "Capture",
+            "Keep Streak",
+            "Task Type",
+            "Chapter Task",
+            "Reference Note",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Pomodoro",
+            "Task Link",
+            "Inbox File",
+            "Note Bullet",
+            "Area Note",
+            "Root Parent",
+            "Task Relation",
+            "Event Task",
+            "Task Drawer",
+            "Task Requirement",
+            "Album Track",
+            "Task Freshness",
+            "Task Successor",
+            "Copy Chip",
+            "Snoozed Task",
+            "Walker Footer",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro"
+          ]
+        }
+      ]
+    }
+  ]
+}
