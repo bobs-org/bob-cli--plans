@@ -2,16 +2,18 @@
 tier: tale
 size: medium
 title: Finish and land books as chaptered projects (bob-cli-wa)
-goal: Fix the five remaining book-project defects the bob-cli-wa landing audit found,
-  then close epic bob-cli-wa and mark its plan done.
+goal:
+  Fix the five remaining book-project defects the bob-cli-wa landing audit found, then
+  close epic bob-cli-wa and mark its plan done.
 decisions:
   glossary_book_project:
-    ask: Should the tale correct the Book Project glossary strand's born ^prj sample
-      to the titled form?
+    ask:
+      Should the tale correct the Book Project glossary strand's born ^prj sample to the
+      titled form?
     memory:
-    - glossary:book-project
+      - glossary:book-project
     default: true
-    corrects: '(`- [ ] #task #prj #ref [[<id>]] … ^prj`)'
+    corrects: "(`- [ ] #task #prj #ref [[<id>]] … ^prj`)"
     answer: true
 proposed_by: bbugyi200.athena.bob-cli-wa.land
 proposed_with: claude/opus
@@ -24,6 +26,11 @@ status: done
   [202612/books_as_chaptered_projects.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/books_as_chaptered_projects.md)
 - **BEAD:**
   [bob-cli-wa](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-wa/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-wa.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-wa.land.md)
+- **COMMITS:**
+  - [4599087](https://github.com/bobs-org/bob-cli--plans/commit/45990873fcbb607b8d13db188b8b54c80255246b)
+    — chore(plans): mark books_as_chaptered_projects done
 
 # Plan: Finish and land books as chaptered projects (bob-cli-wa)
 
