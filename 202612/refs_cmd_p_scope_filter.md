@@ -1,110 +1,100 @@
 ---
 tier: epic
 title: Bob Refs ⌘P project/area scope filter (^cmd-p-ref-key)
-goal: 'In Bob Refs, ⌘P opens a searchable picker that scopes the reference list to one
-  project, area, or legacy ref collection, including everything filed beneath it, and a
-  bare Return on the preselected "All" row clears an active scope. bob computes every
-  ref''s ancestry; the Mac app only filters what bob returned.
+goal: 'In Bob Refs, ⌘P opens a searchable picker that scopes the reference list to
+  one project, area, or legacy ref collection, including everything filed beneath
+  it, and a bare Return on the preselected "All" row clears an active scope. bob computes
+  every ref''s ancestry; the Mac app only filters what bob returned.
 
   '
 decisions:
   membership:
-    ask:
-      Should a scope include everything filed under the chosen note, not just its direct
-      children?
+    ask: Should a scope include everything filed under the chosen note, not just its
+      direct children?
     choices:
-      hybrid:
-        Subtree via bob's parent_chain plus exact direct parent; `sase` shows 259 refs,
-        31 open
-      direct:
-        Direct parent only (chain still feeds badges/crumbs); `sase` hides 111 of its
-        259 refs
+      hybrid: Subtree via bob's parent_chain plus exact direct parent; `sase` shows
+        259 refs, 31 open
+      direct: Direct parent only (chain still feeds badges/crumbs); `sase` hides 111
+        of its 259 refs
     default: hybrid
     why: Verified counts show direct-parent scoping hides 22 of sase's 31 open refs
     answer: hybrid
   picker_domain:
     ask: Should the picker offer areas and legacy ref collections as well as projects?
     choices:
-      full:
-        Projects, then areas, then legacy collections such as obsidian_ref and sase_ref
+      full: Projects, then areas, then legacy collections such as obsidian_ref and
+        sase_ref
       homes: Projects and areas only; obsidian_ref's 262 refs become unscopable
-      projects:
-        Projects only, as the task literally says; areas and collections are not
-        pickable
+      projects: Projects only, as the task literally says; areas and collections are
+        not pickable
     default: full
     why: dev scopes 557 refs and obsidian_ref holds 29% of the panel
     answer: full
   closed_projects:
-    ask:
-      Should closed (done or canceled) projects stay pickable, dimmed with a "closed"
+    ask: Should closed (done or canceled) projects stay pickable, dimmed with a "closed"
       caption?
     default: true
-    why:
-      813 of the 908 panel refs are finished; past projects are what history browsing
+    why: 813 of the 908 panel refs are finished; past projects are what history browsing
       needs
     answer: true
   memory_scope_decision_record:
-    ask:
-      After shipping, add a decisions-web record that ref scope membership is bob's
+    ask: After shipping, add a decisions-web record that ref scope membership is bob's
       parent walk?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: false
   memory_ref_panel_glossary:
-    ask:
-      After shipping, update the ref-panel glossary strand to name ⌘P and the scope
+    ask: After shipping, update the ref-panel glossary strand to name ⌘P and the scope
       token?
     memory:
-      - glossary:ref-panel
+    - glossary:ref-panel
     default: false
     answer: true
 phases:
-  - id: chain
-    title: bob ref rows emit parent_chain (bob-cli)
-    depends_on: []
-    size: small
-    description: "chain: add the additive `parent_chain` field (HomeResolver ancestry,
-      area and project notes only, nearest first, `closed` flags, `[]` when no home) to
-      every `bob ref list` / `find` / `show` row under schema 1, with synthetic-vault
-      tests, a before/after bench, and docs/ref.md; `-P` keeps its direct-parent
-      semantics.
+- id: chain
+  title: bob ref rows emit parent_chain (bob-cli)
+  depends_on: []
+  size: small
+  description: 'chain: add the additive `parent_chain` field (HomeResolver ancestry,
+    area and project notes only, nearest first, `closed` flags, `[]` when no home)
+    to every `bob ref list` / `find` / `show` row under schema 1, with synthetic-vault
+    tests, a before/after bench, and docs/ref.md; `-P` keeps its direct-parent semantics.
 
-      "
-  - id: core
-    title: RefsCore scope filter, ranker seam, and picker state (bob-mac-capture)
-    depends_on: []
-    size: medium
-    description: "core: in bob-mac-capture's portable RefsCore, decode and round-trip
-      `parent_chain`, add the scope-filter value with its membership predicate, apply it
-      at the kind-scope seam of RefsRanker and RefsTabsRanker, build the pure picker
-      state (rows, groups, counts, A4 selection rules, key-based commit, revalidation),
-      and add `refs-rank --project`, all with RefsCoreTests.
+    '
+- id: core
+  title: RefsCore scope filter, ranker seam, and picker state (bob-mac-capture)
+  depends_on: []
+  size: medium
+  description: 'core: in bob-mac-capture''s portable RefsCore, decode and round-trip
+    `parent_chain`, add the scope-filter value with its membership predicate, apply
+    it at the kind-scope seam of RefsRanker and RefsTabsRanker, build the pure picker
+    state (rows, groups, counts, A4 selection rules, key-based commit, revalidation),
+    and add `refs-rank --project`, all with RefsCoreTests.
 
-      "
-  - id: panel
-    title: ⌘P picker card, scope token, and panel lifecycle (bob-mac-capture)
-    depends_on:
-      - core
-      - chain
-    size: medium
-    description:
-      "panel: in bob-mac-capture's app target, route ⌘P to a Change-Parent-styled picker
-      card, hold the scope filter in RefsPanelModel with full kind-scope lifecycle
-      parity (token, Backspace peel, Ctrl-C, remembered view), meet the
-      refresh-correctness criteria, add the ⌘K/footer/empty-state/VoiceOver surfaces and
-      the older-bob banner, update docs/refs.md and docs/keyboard.md, and land through
-      macOS CI."
+    '
+- id: panel
+  title: ⌘P picker card, scope token, and panel lifecycle (bob-mac-capture)
+  depends_on:
+  - core
+  - chain
+  size: medium
+  description: 'panel: in bob-mac-capture''s app target, route ⌘P to a Change-Parent-styled
+    picker card, hold the scope filter in RefsPanelModel with full kind-scope lifecycle
+    parity (token, Backspace peel, Ctrl-C, remembered view), meet the refresh-correctness
+    criteria, add the ⌘K/footer/empty-state/VoiceOver surfaces and the older-bob banner,
+    update docs/refs.md and docs/keyboard.md, and land through macOS CI.'
 proposed_by: bbugyi200.apollo.research.8y.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-11 08:07:49
 status: wip
+bead_id: bob-cli-x0
 ---
 
-- **PROMPT:**
-  [prompts/202612/refs_cmd_p_scope_filter.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/refs_cmd_p_scope_filter.md)
+- **PROMPT:** [prompts/202612/refs_cmd_p_scope_filter.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/refs_cmd_p_scope_filter.md)
+- **BEAD:** [bob-cli-x0](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-x0/README.md)
 
 # Plan: Bob Refs ⌘P project/area scope filter
 
