@@ -1,125 +1,119 @@
 ---
 tier: epic
 title: Agent-signed record notes
-goal: "When an agent adds a first-level note to a dated album record through bob, the
-  note's italic lead names the agent right after the write minute (`*2026-12-11 11:22 ·
-  🤖 research.91.grk* — body`). Bob takes the name from environment variables listed in
-  host config and ships with the list empty, so bob has no SASE coupling. Human notes
-  keep today's exact bytes. Every reader (bob-cli, Bob Ledger Tools, Bob Mac Capture)
-  understands the signed lead before Bryan's config turns the feature on.
+goal: 'When an agent adds a first-level note to a dated album record through bob,
+  the note''s italic lead names the agent right after the write minute (`*2026-12-11
+  11:22 · 🤖 research.91.grk* — body`). Bob takes the name from environment variables
+  listed in host config and ships with the list empty, so bob has no SASE coupling.
+  Human notes keep today''s exact bytes. Every reader (bob-cli, Bob Ledger Tools,
+  Bob Mac Capture) understands the signed lead before Bryan''s config turns the feature
+  on.
 
-  "
+  '
 decisions:
   lead_glyph:
     ask: How should the agent name appear inside the italic lead?
     choices:
-      robot: "`*STAMP · 🤖 NAME*`, so one glance tells agent lines from Bryan's"
-      name_only:
-        "`*STAMP · NAME*`; quieter, but a bare ` · word` interior becomes the signer"
+      robot: '`*STAMP · 🤖 NAME*`, so one glance tells agent lines from Bryan''s'
+      name_only: '`*STAMP · NAME*`; quieter, but a bare ` · word` interior becomes
+        the signer'
     default: robot
-    why:
-      🤖 makes the line self-explaining and gives all three parsers an unambiguous
+    why: 🤖 makes the line self-explaining and gives all three parsers an unambiguous
       sentinel
     answer: robot
   ai_agent_fallback:
-    ask:
-      Should Bryan's config list AI_AGENT after SASE_AGENT_NAME, so agents run outside
-      SASE also sign?
+    ask: Should Bryan's config list AI_AGENT after SASE_AGENT_NAME, so agents run
+      outside SASE also sign?
     default: true
-    why:
-      Its value (claude-code_…_agent) passes the name grammar, and Bryan's own shells
-      never set it
+    why: Its value (claude-code_…_agent) passes the name grammar, and Bryan's own
+      shells never set it
     answer: true
   sign_canonical:
-    ask:
-      Should agent runs also sign input that already has an unsigned `*STAMP* — body`
-      lead?
+    ask: Should agent runs also sign input that already has an unsigned `*STAMP* —
+      body` lead?
     default: false
-    why:
-      Signing pasted history would invent provenance and break idempotent
-      copy-between-records
+    why: Signing pasted history would invent provenance and break idempotent copy-between-records
     answer: false
   memory_feature_record:
-    ask:
-      After rollout, add a decisions record and a glossary term for agent-signed record
-      notes?
+    ask: After rollout, add a decisions record and a glossary term for agent-signed
+      record notes?
     memory:
-      - decisions
-      - glossary
+    - decisions
+    - glossary
     default: false
     answer: false
   memory_record_writes:
-    ask:
-      Add vault guidance saying agents write record notes only through bob, never by
-      editing files?
+    ask: Add vault guidance saying agents write record notes only through bob, never
+      by editing files?
     memory:
-      - obsidian.md
+    - obsidian.md
     default: false
     answer: true
 phases:
-  - id: plugins-reader
-    title: Ledger Tools reads signed record-note leads
-    depends_on: []
-    size: small
-    description: "plugins-reader: in bob-plugins, make the record-links stamp regex
-      accept the optional signer interior, so Links-cabinet neighbour dates and snippets
-      keep working on signed notes. Add fixture tests, rebuild, and deploy with `bob
-      plugins sync`.
+- id: plugins-reader
+  title: Ledger Tools reads signed record-note leads
+  depends_on: []
+  size: small
+  description: 'plugins-reader: in bob-plugins, make the record-links stamp regex
+    accept the optional signer interior, so Links-cabinet neighbour dates and snippets
+    keep working on signed notes. Add fixture tests, rebuild, and deploy with `bob
+    plugins sync`.
 
-      "
-  - id: mac-reader
-    title: Mac Capture previews render signed leads
-    depends_on: []
-    size: small
-    description: 'mac-reader: in bob-mac-capture, have RecordNoteStampLead return an
-      optional actor, show it as a quieter run inside the muted lead, give VoiceOver
-      "stamp, agent NAME, body", and test both forms. Gated by exact-SHA macOS CI.
+    '
+- id: mac-reader
+  title: Mac Capture previews render signed leads
+  depends_on: []
+  size: small
+  description: 'mac-reader: in bob-mac-capture, have RecordNoteStampLead return an
+    optional actor, show it as a quieter run inside the muted lead, give VoiceOver
+    "stamp, agent NAME, body", and test both forms. Gated by exact-SHA macOS CI.
 
-      '
-  - id: cli-engine
-    title: bob-cli signer config, resolver, lead grammar, and records CLI
-    depends_on: []
-    size: medium
-    description: "cli-engine: add the `agent.name_env` config block, a generic resolver,
-      the tolerant signed-lead reader, and the signing writer. Thread the signer through
-      the records planners into `bob records new` and `bob records update -n`, keep tidy
-      from ever signing, add the additive JSON field and warnings, and update
-      records/config/JSON/vault-format docs. Capture call sites pass no signer yet.
+    '
+- id: cli-engine
+  title: bob-cli signer config, resolver, lead grammar, and records CLI
+  depends_on: []
+  size: medium
+  description: 'cli-engine: add the `agent.name_env` config block, a generic resolver,
+    the tolerant signed-lead reader, and the signing writer. Thread the signer through
+    the records planners into `bob records new` and `bob records update -n`, keep
+    tidy from ever signing, add the additive JSON field and warnings, and update records/config/JSON/vault-format
+    docs. Capture call sites pass no signer yet.
 
-      "
-  - id: cli-capture
-    title: bob-cli capture surfaces sign record notes
-    depends_on:
-      - cli-engine
-    size: medium
-    description: "cli-capture: resolve the signer once per capture invocation, and only
-      when record intents exist. Thread it through the capture commit, dry-run, parse,
-      and complete record planners so preview bytes equal commit bytes. Add the additive
-      capture JSON field, update capture docs, and bench the record-touching keystroke
-      lanes before and after.
+    '
+- id: cli-capture
+  title: bob-cli capture surfaces sign record notes
+  depends_on:
+  - cli-engine
+  size: medium
+  description: 'cli-capture: resolve the signer once per capture invocation, and only
+    when record intents exist. Thread it through the capture commit, dry-run, parse,
+    and complete record planners so preview bytes equal commit bytes. Add the additive
+    capture JSON field, update capture docs, and bench the record-touching keystroke
+    lanes before and after.
 
-      "
-  - id: rollout
-    title: Turn the feature on in Bryan's config
-    depends_on:
-      - plugins-reader
-      - mac-reader
-      - cli-capture
-    size: small
-    description:
-      "rollout: add the `agent.name_env` block to the chezmoi-managed bob config,
-      smoke-test signed and unsigned output with a freshly built bob against a scratch
-      vault, apply per the chezmoi repo's rules, and do any accepted memory work."
+    '
+- id: rollout
+  title: Turn the feature on in Bryan's config
+  depends_on:
+  - plugins-reader
+  - mac-reader
+  - cli-capture
+  size: small
+  description: 'rollout: add the `agent.name_env` block to the chezmoi-managed bob
+    config, smoke-test signed and unsigned output with a freshly built bob against
+    a scratch vault, apply per the chezmoi repo''s rules, and do any accepted memory
+    work.'
 proposed_by: bbugyi200.apollo.research.91.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-11 11:58:21
 status: wip
+bead_id: bob-cli-x2
 ---
 
-- **PROMPT:**
-  [prompts/202612/agent_signed_record_notes.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/agent_signed_record_notes.md)
+- **PROMPT:** [prompts/202612/agent_signed_record_notes.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/agent_signed_record_notes.md)
+- **BEAD:** [bob-cli-x2](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-x2/README.md)
 
 <!-- sase:links:start -->
 
