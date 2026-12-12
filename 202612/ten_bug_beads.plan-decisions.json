@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "direct_cancel_notes",
+      "kind": "toggle",
+      "ask": "Should cancelling a task directly also keep the notes under its Pomodoro link?",
+      "why": "The bead covers the unattended reconcile; the direct prune is documented and spans two repos",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "gmail_partial_exit",
+      "kind": "choice",
+      "ask": "How should `bob gmail list -r` exit when only some saved threads fail?",
+      "why": "A thread deleted in Gmail is a normal state, and the failed row already reports it",
+      "choices": [
+        {
+          "key": "zero",
+          "label": "Exits 0 with `ok` true; each failed row carries its own error"
+        },
+        {
+          "key": "nonzero",
+          "label": "Exits 1 with `ok` false, as unsafe archive receipts do today; healthy rows still print"
+        }
+      ],
+      "default": "zero",
+      "effective_default": "zero",
+      "requested_verified": false
+    },
+    {
+      "id": "uncertain_needle",
+      "kind": "choice",
+      "ask": "What should bank check show when a charge's stable name is uncertain?",
+      "why": "The charge stays visible, and nothing over-broad can be pasted",
+      "choices": [
+        {
+          "key": "omit_needle",
+          "label": "Keeps the candidate finding but offers no match text or dismissal rule"
+        },
+        {
+          "key": "hide",
+          "label": "Drops the candidate finding until its name is certain"
+        }
+      ],
+      "default": "omit_needle",
+      "effective_default": "omit_needle",
+      "requested_verified": false
+    },
+    {
+      "id": "reading_marks_fallback",
+      "kind": "choice",
+      "ask": "If the known cause of the missing Reading-view tomato proves wrong, what should phase 10 do?",
+      "why": "bob-cli-ri still needs its own remedy decision, so it should not start mid-phase",
+      "choices": [
+        {
+          "key": "stop",
+          "label": "Records the findings on the bead and leaves it open"
+        },
+        {
+          "key": "swap",
+          "label": "Works bob-cli-ri instead (Obsidian spawning bob on every note switch)"
+        }
+      ],
+      "default": "stop",
+      "effective_default": "stop",
+      "requested_verified": false
+    },
+    {
+      "id": "close_stale_beads",
+      "kind": "toggle",
+      "ask": "Should the land agent also re-check and close beads the audit thinks are already fixed?",
+      "why": "Each closure needs its own proof; a note on each bead is enough to start",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    }
+  ]
+}
