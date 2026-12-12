@@ -1,147 +1,134 @@
 ---
 tier: epic
 title: Fix ten verified bug beads, one phase at a time
-goal: "Ten confirmed bug beads are fixed in order by one agent at a time. Each fix
-  starts from a failing regression test, master CI and the daily release train are green
-  again, and every bead is closed with evidence from the fix that resolved it.
+goal: 'Ten confirmed bug beads are fixed in order by one agent at a time. Each fix
+  starts from a failing regression test, master CI and the daily release train are
+  green again, and every bead is closed with evidence from the fix that resolved it.
 
-  "
+  '
 decisions:
   direct_cancel_notes:
-    ask: Should cancelling a task directly also keep the notes under its Pomodoro link?
+    ask: Should cancelling a task directly also keep the notes under its Pomodoro
+      link?
     default: false
-    why:
-      The bead covers the unattended reconcile; the direct prune is documented and spans
-      two repos
+    why: The bead covers the unattended reconcile; the direct prune is documented
+      and spans two repos
     answer: false
   gmail_partial_exit:
     ask: How should `bob gmail list -r` exit when only some saved threads fail?
     choices:
       zero: Exits 0 with `ok` true; each failed row carries its own error
-      nonzero:
-        Exits 1 with `ok` false, as unsafe archive receipts do today; healthy rows still
-        print
+      nonzero: Exits 1 with `ok` false, as unsafe archive receipts do today; healthy
+        rows still print
     default: zero
-    why:
-      A thread deleted in Gmail is a normal state, and the failed row already reports it
+    why: A thread deleted in Gmail is a normal state, and the failed row already reports
+      it
     answer: zero
   uncertain_needle:
     ask: What should bank check show when a charge's stable name is uncertain?
     choices:
-      omit_needle:
-        Keeps the candidate finding but offers no match text or dismissal rule
+      omit_needle: Keeps the candidate finding but offers no match text or dismissal
+        rule
       hide: Drops the candidate finding until its name is certain
     default: omit_needle
     why: The charge stays visible, and nothing over-broad can be pasted
     answer: omit_needle
   reading_marks_fallback:
-    ask:
-      If the known cause of the missing Reading-view tomato proves wrong, what should
-      phase 10 do?
+    ask: If the known cause of the missing Reading-view tomato proves wrong, what
+      should phase 10 do?
     choices:
       stop: Records the findings on the bead and leaves it open
       swap: Works bob-cli-ri instead (Obsidian spawning bob on every note switch)
     default: stop
-    why:
-      bob-cli-ri still needs its own remedy decision, so it should not start mid-phase
+    why: bob-cli-ri still needs its own remedy decision, so it should not start mid-phase
     answer: stop
   close_stale_beads:
-    ask:
-      Should the land agent also re-check and close beads the audit thinks are already
-      fixed?
+    ask: Should the land agent also re-check and close beads the audit thinks are
+      already fixed?
     default: false
     why: Each closure needs its own proof; a note on each bead is enough to start
     answer: false
 phases:
-  - id: master-green
-    title: Turn master CI green again
-    depends_on: []
-    size: small
-    description:
-      "master-green: update three book-birth tests to the titled born `^prj` line so CI
-      and the release train pass (bob-cli-x3)."
-  - id: reconcile-keeps-notes
-    title: Reconcile keeps authored notes under a cancelled task's link
-    depends_on:
-      - master-green
-    size: medium
-    description:
-      "reconcile-keeps-notes: stop `bob task reconcile` from deleting authored notes and
-      prose with a cancelled task's Pomodoro link (bob-cli-v8)."
-  - id: rotten-log-bounds
-    title: Period briefs read only the Rotten Log, newest entry first
-    depends_on:
-      - reconcile-keeps-notes
-    size: small
-    description:
-      "rotten-log-bounds: bound the two Rotten Log readers in `bob periods brief` and
-      report the newest reason (bob-cli-rx)."
-  - id: notebook-header-need
-    title: A lone notebook route asks for its note instead of erroring
-    depends_on:
-      - rotten-log-bounds
-    size: medium
-    description:
-      "notebook-header-need: make `capture-parse` report a pending note for a lone
-      `@notebook` header and drop the workaround (bob-cli-ws)."
-  - id: list-child-pickers
-    title: Pickers open on child lines under task-list items
-    depends_on:
-      - notebook-header-need
-    size: medium
-    description:
-      "list-child-pickers: give admitted task-list child lines the same completion and
-      needs as other child lines (bob-cli-pe)."
-  - id: gmail-partial-list
-    title: One unreadable thread no longer blanks the Gmail list
-    depends_on:
-      - list-child-pickers
-    size: small
-    description:
-      "gmail-partial-list: keep healthy rows in `bob gmail list -r` and mark the failed
-      ones (bob-cli-ic)."
-  - id: log-recall-clock
-    title: Log Recall follows Bob's clock and cache rules
-    depends_on:
-      - gmail-partial-list
-    size: medium
-    description:
-      "log-recall-clock: cache date-free log facts in the shared vault cache and apply
-      Bob's day after load (bob-cli-ua)."
-  - id: overwrite-source-bytes
-    title: Overwrite preserves the Markdown it rendered
-    depends_on:
-      - log-recall-clock
-    size: small
-    description:
-      "overwrite-source-bytes: prepare assets before the overwrite path plans and stores
-      its source bytes (bob-cli-u7)."
-  - id: stable-needles
-    title: Subscription suggestions match every payment
-    depends_on:
-      - overwrite-source-bytes
-    size: medium
-    description:
-      "stable-needles: group charges that differ only by a payment code and prove each
-      suggested needle (bob-cli-vx)."
-  - id: reading-today-marks
-    title: Today tomatoes appear in Reading view
-    depends_on:
-      - stable-needles
-    size: medium
-    description:
-      "reading-today-marks: repaint Today marks after the Tasks plugin replaces rendered
-      rows, proven in real Obsidian (bob-cli-qs)."
+- id: master-green
+  title: Turn master CI green again
+  depends_on: []
+  size: small
+  description: 'master-green: update three book-birth tests to the titled born `^prj`
+    line so CI and the release train pass (bob-cli-x3).'
+- id: reconcile-keeps-notes
+  title: Reconcile keeps authored notes under a cancelled task's link
+  depends_on:
+  - master-green
+  size: medium
+  description: 'reconcile-keeps-notes: stop `bob task reconcile` from deleting authored
+    notes and prose with a cancelled task''s Pomodoro link (bob-cli-v8).'
+- id: rotten-log-bounds
+  title: Period briefs read only the Rotten Log, newest entry first
+  depends_on:
+  - reconcile-keeps-notes
+  size: small
+  description: 'rotten-log-bounds: bound the two Rotten Log readers in `bob periods
+    brief` and report the newest reason (bob-cli-rx).'
+- id: notebook-header-need
+  title: A lone notebook route asks for its note instead of erroring
+  depends_on:
+  - rotten-log-bounds
+  size: medium
+  description: 'notebook-header-need: make `capture-parse` report a pending note for
+    a lone `@notebook` header and drop the workaround (bob-cli-ws).'
+- id: list-child-pickers
+  title: Pickers open on child lines under task-list items
+  depends_on:
+  - notebook-header-need
+  size: medium
+  description: 'list-child-pickers: give admitted task-list child lines the same completion
+    and needs as other child lines (bob-cli-pe).'
+- id: gmail-partial-list
+  title: One unreadable thread no longer blanks the Gmail list
+  depends_on:
+  - list-child-pickers
+  size: small
+  description: 'gmail-partial-list: keep healthy rows in `bob gmail list -r` and mark
+    the failed ones (bob-cli-ic).'
+- id: log-recall-clock
+  title: Log Recall follows Bob's clock and cache rules
+  depends_on:
+  - gmail-partial-list
+  size: medium
+  description: 'log-recall-clock: cache date-free log facts in the shared vault cache
+    and apply Bob''s day after load (bob-cli-ua).'
+- id: overwrite-source-bytes
+  title: Overwrite preserves the Markdown it rendered
+  depends_on:
+  - log-recall-clock
+  size: small
+  description: 'overwrite-source-bytes: prepare assets before the overwrite path plans
+    and stores its source bytes (bob-cli-u7).'
+- id: stable-needles
+  title: Subscription suggestions match every payment
+  depends_on:
+  - overwrite-source-bytes
+  size: medium
+  description: 'stable-needles: group charges that differ only by a payment code and
+    prove each suggested needle (bob-cli-vx).'
+- id: reading-today-marks
+  title: Today tomatoes appear in Reading view
+  depends_on:
+  - stable-needles
+  size: medium
+  description: 'reading-today-marks: repaint Today marks after the Tasks plugin replaces
+    rendered rows, proven in real Obsidian (bob-cli-qs).'
 proposed_by: bbugyi200.athena.research.6i.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-12 10:11:54
 status: wip
+bead_id: bob-cli-x9
 ---
 
-- **PROMPT:**
-  [prompts/202612/ten_bug_beads.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/ten_bug_beads.md)
+- **PROMPT:** [prompts/202612/ten_bug_beads.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/ten_bug_beads.md)
+- **BEAD:** [bob-cli-x9](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-x9/README.md)
 
 <!-- sase:links:start -->
 
