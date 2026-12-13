@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "capability_name",
+      "kind": "choice",
+      "ask": "Which name and YAML key should this capability get?",
+      "why": "It names what the album is bound to, and \"zettel album\" stays as a glossary alias",
+      "choices": [
+        {
+          "key": "prose_album",
+          "label": "Prose Album, with a `prose:` block; reuses two glossary nouns and fits any long prose"
+        },
+        {
+          "key": "writing_album",
+          "label": "Writing Album, with a `writing:` block; plainer, but adds a brand-new noun"
+        },
+        {
+          "key": "zettel_album",
+          "label": "Zettel Album, with a `zettel:` block; your wording, but ties the tool to one record noun"
+        }
+      ],
+      "default": "prose_album",
+      "effective_default": "prose_album",
+      "requested_verified": false
+    },
+    {
+      "id": "sections_six_seven",
+      "kind": "choice",
+      "ask": "How should the migration treat the five beats behind the drafted \u00a76 and \u00a77?",
+      "why": "Both sections are already written, and one choice per heading keeps alignment exact",
+      "choices": [
+        {
+          "key": "split_and_place",
+          "label": "\u00a76 gets its own section choice, and its 3 beats plus \u00a77's 2 start as Placed"
+        },
+        {
+          "key": "split_only",
+          "label": "\u00a76 gets its own section choice, and all 5 beats start as To write for you to mark"
+        }
+      ],
+      "default": "split_and_place",
+      "effective_default": "split_and_place",
+      "requested_verified": false
+    },
+    {
+      "id": "retire_arrow_lines",
+      "kind": "toggle",
+      "ask": "Delete the 71 hand-kept arrow lines from the post once the Beats sheet replaces them?",
+      "why": "They leak into proof PDFs, and by then order and hosts live on the records",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "card_glossary_fixes",
+      "kind": "toggle",
+      "ask": "Fix the Prose Card and Cabinet glossary entries that the new Beats cabinet makes wrong?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:prose-card",
+          "glossary:cabinet"
+        ]
+      },
+      "corrects": "With no child prose cabinets, the details fold is the one rung.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:prose-card",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Prose Card",
+            "Copy Chip",
+            "Prose Note",
+            "Cabinet",
+            "Task Type",
+            "Notebook",
+            "Album Track",
+            "Root Card",
+            "Album Card",
+            "Record Link",
+            "Keep Streak",
+            "Pomodoro",
+            "Task Link",
+            "Note Bullet",
+            "Area Note",
+            "Project Note",
+            "Root Parent",
+            "Capture",
+            "Chapter Task",
+            "Record Note",
+            "Period Note",
+            "Album Note",
+            "Task Relation",
+            "Task Drawer",
+            "Task Requirement",
+            "Reference Note",
+            "Intention",
+            "Task Freshness",
+            "Task Successor",
+            "Inbox File",
+            "Snoozed Task",
+            "Walker Footer",
+            "Event Task",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro"
+          ]
+        },
+        {
+          "selector": "glossary:cabinet",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Cabinet",
+            "Copy Chip",
+            "Notebook",
+            "Album Track",
+            "Prose Card",
+            "Root Card",
+            "Album Card",
+            "Record Link",
+            "Keep Streak",
+            "Task Type",
+            "Note Bullet",
+            "Pomodoro",
+            "Area Note",
+            "Project Note",
+            "Root Parent",
+            "Capture",
+            "Chapter Task",
+            "Record Note",
+            "Prose Note",
+            "Period Note",
+            "Album Note",
+            "Task Link",
+            "Task Drawer",
+            "Task Requirement",
+            "Reference Note",
+            "Intention",
+            "Task Relation",
+            "Task Freshness",
+            "Task Successor",
+            "Inbox File",
+            "Snoozed Task",
+            "Walker Footer",
+            "Event Task",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prose_album_memory",
+      "kind": "toggle",
+      "ask": "Add the Prose Album glossary entry your task asks for, plus two decision records, to memory?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "glossary:prose-album",
+          "decisions:prose-albums-bind-one-authored-note",
+          "decisions:placement-facts-live-on-the-record"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "glossary:prose-album",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/glossary/prose-album.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:prose-albums-bind-one-authored-note",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/prose-albums-bind-one-authored-note.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:placement-facts-live-on-the-record",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/placement-facts-live-on-the-record.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
