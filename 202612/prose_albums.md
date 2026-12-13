@@ -1,198 +1,181 @@
 ---
 tier: epic
-title:
-  "Prose Albums: bind an album to the post it feeds, and work its beats in story order"
-goal: "An ordinary album can name the one prose note it feeds. Its records then carry an
-  explicit role, host, cue and order that survive being placed, every generated list
-  follows the story, and Bryan can see, place, park, re-host and reorder beats from
-  inside the post without bob ever writing a byte of it. `sase_blog_zettel` drives
+title: 'Prose Albums: bind an album to the post it feeds, and work its beats in story
+  order'
+goal: 'An ordinary album can name the one prose note it feeds. Its records then carry
+  an explicit role, host, cue and order that survive being placed, every generated
+  list follows the story, and Bryan can see, place, park, re-host and reorder beats
+  from inside the post without bob ever writing a byte of it. `sase_blog_zettel` drives
   `sase_blog_contents` this way, migrated with every existing note intact.
 
-  "
+  '
 decisions:
   capability_name:
     ask: Which name and YAML key should this capability get?
     choices:
-      prose_album:
-        Prose Album, with a `prose:` block; reuses two glossary nouns and fits any long
-        prose
-      writing_album:
-        Writing Album, with a `writing:` block; plainer, but adds a brand-new noun
-      zettel_album:
-        Zettel Album, with a `zettel:` block; your wording, but ties the tool to one
-        record noun
+      prose_album: Prose Album, with a `prose:` block; reuses two glossary nouns and
+        fits any long prose
+      writing_album: Writing Album, with a `writing:` block; plainer, but adds a brand-new
+        noun
+      zettel_album: Zettel Album, with a `zettel:` block; your wording, but ties the
+        tool to one record noun
     default: prose_album
-    why:
-      It names what the album is bound to, and "zettel album" stays as a glossary alias
+    why: It names what the album is bound to, and "zettel album" stays as a glossary
+      alias
     answer: prose_album
   sections_six_seven:
     ask: How should the migration treat the five beats behind the drafted §6 and §7?
     choices:
-      split_and_place:
-        §6 gets its own section choice, and its 3 beats plus §7's 2 start as Placed
-      split_only:
-        §6 gets its own section choice, and all 5 beats start as To write for you to
-        mark
+      split_and_place: §6 gets its own section choice, and its 3 beats plus §7's 2
+        start as Placed
+      split_only: §6 gets its own section choice, and all 5 beats start as To write
+        for you to mark
     default: split_and_place
-    why:
-      Both sections are already written, and one choice per heading keeps alignment
+    why: Both sections are already written, and one choice per heading keeps alignment
       exact
     answer: split_and_place
   retire_arrow_lines:
-    ask:
-      Delete the 71 hand-kept arrow lines from the post once the Beats sheet replaces
+    ask: Delete the 71 hand-kept arrow lines from the post once the Beats sheet replaces
       them?
     default: true
     why: They leak into proof PDFs, and by then order and hosts live on the records
     answer: true
   card_glossary_fixes:
-    ask:
-      Fix the Prose Card and Cabinet glossary entries that the new Beats cabinet makes
-      wrong?
+    ask: Fix the Prose Card and Cabinet glossary entries that the new Beats cabinet
+      makes wrong?
     memory:
-      - glossary:prose-card
-      - glossary:cabinet
+    - glossary:prose-card
+    - glossary:cabinet
     default: true
     corrects: With no child prose cabinets, the details fold is the one rung.
     answer: true
   prose_album_memory:
-    ask:
-      Add the Prose Album glossary entry your task asks for, plus two decision records,
-      to memory?
+    ask: Add the Prose Album glossary entry your task asks for, plus two decision
+      records, to memory?
     memory:
-      - glossary:prose-album
-      - decisions:prose-albums-bind-one-authored-note
-      - decisions:placement-facts-live-on-the-record
+    - glossary:prose-album
+    - decisions:prose-albums-bind-one-authored-note
+    - decisions:placement-facts-live-on-the-record
     default: false
     answer: true
 phases:
-  - id: prose_binding
-    title: The `prose:` binding, the pure beat plan, checks and JSON
-    depends_on: []
-    size: medium
-    description:
-      "prose_binding: parse and validate the album's `prose:` block, build the one pure
-      narrative plan every later phase consumes, report findings and heading alignment,
-      and publish it in `bob albums list -f json`."
-  - id: record_batch
-    title: One guarded envelope that updates several records
-    depends_on: []
-    size: medium
-    description:
-      "record_batch: let `bob records update -i` change several records of one album in
-      a single guarded transaction with exact inverse ops, leaving every single-record
-      caller unchanged."
-  - id: prose_rules
-    title: Structural rules on typed writes, and `bob records reorder`
-    depends_on:
-      - prose_binding
-      - record_batch
-    size: medium
-    description:
-      "prose_rules: refuse typed writes that would strand a fold or break a host, add
-      the `order.move` op and `bob records reorder`, and apply the same rules to capture
-      and `bob records new`."
-  - id: prose_schema_op
-    title: The `prose.set` album op, scaffolding and contract locks
-    depends_on:
-      - prose_binding
-    size: medium
-    description:
-      "prose_schema_op: bind, rebind and unbind through `bob albums update`, scaffold
-      missing contract fields in the same preview, lock them while bound, and return
-      exact inverses."
-  - id: narrative_order
-    title: Story order in the index, tracks and PDF editions
-    depends_on:
-      - prose_binding
-    size: medium
-    description:
-      "narrative_order: render a prose album's index, tracks and editions from the beat
-      plan, nest folds under their anchors on section tracks, and prove every other
-      album stays byte-identical."
-  - id: prose_cues
-    title: "`bob prose cues`, the terminal view of the plan"
-    depends_on:
-      - prose_binding
-    size: small
-    description:
-      "prose_cues: add the read-only `bob prose cues NOTE` report, in color for people
-      and JSON for agents."
-  - id: beats_cabinet
-    title: The album pill and the Beats cabinet on the Prose Card
-    depends_on:
-      - prose_binding
-    size: medium
-    description:
-      "beats_cabinet: paint the placed-count pill and a passive Beats cabinet on a bound
-      Prose Card, from bob's computed plan only."
-  - id: record_beats
-    title: Carries, host chips and the anchor picker on the Record Card
-    depends_on:
-      - prose_rules
-    size: medium
-    description:
-      "record_beats: show derived Carries and host chips on the Record Card, pick hosts
-      from same-album anchors, and build the shared sheet that resolves a move that
-      would strand folds."
-  - id: schema_prose_row
-    title: The Prose row and lock badges on the Schema Card
-    depends_on:
-      - prose_schema_op
-    size: medium
-    description:
-      "schema_prose_row: make every authored key of the `prose:` block editable from the
-      album card editor, and badge the contract fields that are locked while bound."
-  - id: beats_sheet
-    title: The Beats sheet, opened on the section you are writing
-    depends_on:
-      - beats_cabinet
-      - record_beats
-    size: medium
-    description:
-      "beats_sheet: add the keyboard-first modal that opens from anywhere in the post on
-      the caret's section, places, parks and cuts beats optimistically, and undoes
-      exactly."
-  - id: beats_arrange
-    title: Reorder, re-host, move and triage from the Beats sheet
-    depends_on:
-      - beats_sheet
-    size: medium
-    description:
-      "beats_arrange: add sibling reordering, re-hosting, section moves, seed triage and
-      cue editing to the Beats sheet, plus the live-app end-to-end proof."
-  - id: migrate_pilot
-    title: Migrate sase_blog_zettel on the live vault
-    depends_on:
-      - prose_rules
-      - prose_schema_op
-      - narrative_order
-      - prose_cues
-    size: medium
-    description:
-      "migrate_pilot: wait for every host to be current, then bind and migrate the live
-      album through previewed typed operations, with saved inverses and zero lost notes."
-  - id: finish
-    title: Retire the arrow lines, settle memory, accept on the live vault
-    depends_on:
-      - migrate_pilot
-      - beats_arrange
-      - schema_prose_row
-    size: medium
-    description:
-      "finish: prove the deployed workbench on the live post, retire the arrow lines as
-      the plan decision allows, apply the accepted memory decisions, and hand off with
-      measured budgets."
+- id: prose_binding
+  title: The `prose:` binding, the pure beat plan, checks and JSON
+  depends_on: []
+  size: medium
+  description: 'prose_binding: parse and validate the album''s `prose:` block, build
+    the one pure narrative plan every later phase consumes, report findings and heading
+    alignment, and publish it in `bob albums list -f json`.'
+- id: record_batch
+  title: One guarded envelope that updates several records
+  depends_on: []
+  size: medium
+  description: 'record_batch: let `bob records update -i` change several records of
+    one album in a single guarded transaction with exact inverse ops, leaving every
+    single-record caller unchanged.'
+- id: prose_rules
+  title: Structural rules on typed writes, and `bob records reorder`
+  depends_on:
+  - prose_binding
+  - record_batch
+  size: medium
+  description: 'prose_rules: refuse typed writes that would strand a fold or break
+    a host, add the `order.move` op and `bob records reorder`, and apply the same
+    rules to capture and `bob records new`.'
+- id: prose_schema_op
+  title: The `prose.set` album op, scaffolding and contract locks
+  depends_on:
+  - prose_binding
+  size: medium
+  description: 'prose_schema_op: bind, rebind and unbind through `bob albums update`,
+    scaffold missing contract fields in the same preview, lock them while bound, and
+    return exact inverses.'
+- id: narrative_order
+  title: Story order in the index, tracks and PDF editions
+  depends_on:
+  - prose_binding
+  size: medium
+  description: 'narrative_order: render a prose album''s index, tracks and editions
+    from the beat plan, nest folds under their anchors on section tracks, and prove
+    every other album stays byte-identical.'
+- id: prose_cues
+  title: '`bob prose cues`, the terminal view of the plan'
+  depends_on:
+  - prose_binding
+  size: small
+  description: 'prose_cues: add the read-only `bob prose cues NOTE` report, in color
+    for people and JSON for agents.'
+- id: beats_cabinet
+  title: The album pill and the Beats cabinet on the Prose Card
+  depends_on:
+  - prose_binding
+  size: medium
+  description: 'beats_cabinet: paint the placed-count pill and a passive Beats cabinet
+    on a bound Prose Card, from bob''s computed plan only.'
+- id: record_beats
+  title: Carries, host chips and the anchor picker on the Record Card
+  depends_on:
+  - prose_rules
+  size: medium
+  description: 'record_beats: show derived Carries and host chips on the Record Card,
+    pick hosts from same-album anchors, and build the shared sheet that resolves a
+    move that would strand folds.'
+- id: schema_prose_row
+  title: The Prose row and lock badges on the Schema Card
+  depends_on:
+  - prose_schema_op
+  size: medium
+  description: 'schema_prose_row: make every authored key of the `prose:` block editable
+    from the album card editor, and badge the contract fields that are locked while
+    bound.'
+- id: beats_sheet
+  title: The Beats sheet, opened on the section you are writing
+  depends_on:
+  - beats_cabinet
+  - record_beats
+  size: medium
+  description: 'beats_sheet: add the keyboard-first modal that opens from anywhere
+    in the post on the caret''s section, places, parks and cuts beats optimistically,
+    and undoes exactly.'
+- id: beats_arrange
+  title: Reorder, re-host, move and triage from the Beats sheet
+  depends_on:
+  - beats_sheet
+  size: medium
+  description: 'beats_arrange: add sibling reordering, re-hosting, section moves,
+    seed triage and cue editing to the Beats sheet, plus the live-app end-to-end proof.'
+- id: migrate_pilot
+  title: Migrate sase_blog_zettel on the live vault
+  depends_on:
+  - prose_rules
+  - prose_schema_op
+  - narrative_order
+  - prose_cues
+  size: medium
+  description: 'migrate_pilot: wait for every host to be current, then bind and migrate
+    the live album through previewed typed operations, with saved inverses and zero
+    lost notes.'
+- id: finish
+  title: Retire the arrow lines, settle memory, accept on the live vault
+  depends_on:
+  - migrate_pilot
+  - beats_arrange
+  - schema_prose_row
+  size: medium
+  description: 'finish: prove the deployed workbench on the live post, retire the
+    arrow lines as the plan decision allows, apply the accepted memory decisions,
+    and hand off with measured budgets.'
 proposed_by: bbugyi200.athena.research.6k.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-13 18:15:06
 status: wip
+bead_id: bob-cli-xs
 ---
 
-- **PROMPT:**
-  [prompts/202612/prose_albums.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/prose_albums.md)
+- **PROMPT:** [prompts/202612/prose_albums.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/prose_albums.md)
+- **BEAD:** [bob-cli-xs](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-xs/README.md)
 
 <!-- sase:links:start -->
 
