@@ -1,42 +1,41 @@
 ---
 tier: epic
 title: Name the exact bob and Mac Capture build in the capture panel
-goal: "The capture panel shows the bullet-b glyph plus the exact bob-cli and
-  bob-mac-capture builds that are running, and every clean installed build of either
-  program has a version string that names its commit, without touching release-train
-  version numbers.
+goal: 'The capture panel shows the bullet-b glyph plus the exact bob-cli and bob-mac-capture
+  builds that are running, and every clean installed build of either program has a
+  version string that names its commit, without touching release-train version numbers.
 
-  "
+  '
 decisions:
   title_labels:
     ask: How should the panel title say which version is which?
     choices:
-      cli_app: "`CLI 0.8.0+… · APP 0.1.0+…`; each number says which program it names"
-      cli_mac: "`CLI 0.8.0+… · MAC 0.1.0+…`; same layout, the app half is labelled MAC"
-      unlabelled:
-        Two bare versions, bob first; you learn the order, Settings spells it out
+      cli_app: '`CLI 0.8.0+… · APP 0.1.0+…`; each number says which program it names'
+      cli_mac: '`CLI 0.8.0+… · MAC 0.1.0+…`; same layout, the app half is labelled
+        MAC'
+      unlabelled: Two bare versions, bob first; you learn the order, Settings spells
+        it out
     default: cli_app
     why: Two unlabelled numbers are a puzzle, and the glyph cannot label both halves
     answer: cli_app
   title_warnings:
     ask: Which builds should show amber text in the title?
     choices:
-      every:
-        "Anything that does not name one clean commit: dirty, unstamped, unknown, not
-        found"
-      dirty_missing:
-        Only dirty builds and a missing bob; unstamped and unknown stay grey
-      hide_dirty:
-        As `every`, but dirty never shows in the title; only Settings reveals it
+      every: 'Anything that does not name one clean commit: dirty, unstamped, unknown,
+        not found'
+      dirty_missing: Only dirty builds and a missing bob; unstamped and unknown stay
+        grey
+      hide_dirty: As `every`, but dirty never shows in the title; only Settings reveals
+        it
     default: every
-    why:
-      Amber then has one meaning, and a silent dirty build is how bug reports go wrong
+    why: Amber then has one meaning, and a silent dirty build is how bug reports go
+      wrong
     answer: every
   sha_length:
     ask: How many commit characters should a version carry?
     choices:
-      nine: "`g9b60a310a`; matches SASE and stays unique across the whole history"
-      seven: "`g9b60a31`; GitHub's length, about 24 pt narrower in the title"
+      nine: '`g9b60a310a`; matches SASE and stays unique across the whole history'
+      seven: '`g9b60a31`; GitHub''s length, about 24 pt narrower in the title'
     default: nine
     why: It fits the 620 pt minimum panel, so the shorter form buys nothing
     answer: seven
@@ -46,61 +45,56 @@ decisions:
     why: Tagged builds print the same bytes; `!` would make the next release 0.9.0
     answer: false
   record_stamp_decision:
-    ask:
-      Record the build-stamp rule as a decision so nobody later moves it into build.rs?
+    ask: Record the build-stamp rule as a decision so nobody later moves it into build.rs?
     default: false
     memory:
-      - decisions:installed-builds-name-their-commit
+    - decisions:installed-builds-name-their-commit
     answer: false
 phases:
-  - id: host-currency
-    title: Teach bob-host-currency to read commit-stamped versions
-    depends_on: []
-    size: small
-    description:
-      "host-currency: parse stamped versions, answer --commit by ancestry, and add the
-      tool's first offline test."
-  - id: cli-stamp
-    title: Stamp bob --version with the built commit
-    depends_on:
-      - host-currency
-    size: medium
-    description:
-      "cli-stamp: add scripts/build-version, stamp just install and release binaries
-      through BOB_BUILD_VERSION, and update tests and docs."
-  - id: mac-stamp
-    title: Stamp the Mac app bundle with its commit
-    depends_on: []
-    size: small
-    description:
-      "mac-stamp: add Scripts/build-version, write the identity into the copied
-      Info.plist before signing, and assert it in macOS CI."
-  - id: mac-title
-    title: Redesign the capture-panel title
-    depends_on:
-      - mac-stamp
-    size: medium
-    description:
-      "mac-title: drop the BOB wordmark and show the glyph with both versions, per-side
-      accents, honest states, and reviewed renders."
-  - id: mac-settings
-    title: Show and copy both versions in Settings
-    depends_on:
-      - mac-title
-    size: small
-    description:
-      "mac-settings: add two selectable version rows and a Copy Versions button, then
-      update the settings docs."
+- id: host-currency
+  title: Teach bob-host-currency to read commit-stamped versions
+  depends_on: []
+  size: small
+  description: 'host-currency: parse stamped versions, answer --commit by ancestry,
+    and add the tool''s first offline test.'
+- id: cli-stamp
+  title: Stamp bob --version with the built commit
+  depends_on:
+  - host-currency
+  size: medium
+  description: 'cli-stamp: add scripts/build-version, stamp just install and release
+    binaries through BOB_BUILD_VERSION, and update tests and docs.'
+- id: mac-stamp
+  title: Stamp the Mac app bundle with its commit
+  depends_on: []
+  size: small
+  description: 'mac-stamp: add Scripts/build-version, write the identity into the
+    copied Info.plist before signing, and assert it in macOS CI.'
+- id: mac-title
+  title: Redesign the capture-panel title
+  depends_on:
+  - mac-stamp
+  size: medium
+  description: 'mac-title: drop the BOB wordmark and show the glyph with both versions,
+    per-side accents, honest states, and reviewed renders.'
+- id: mac-settings
+  title: Show and copy both versions in Settings
+  depends_on:
+  - mac-title
+  size: small
+  description: 'mac-settings: add two selectable version rows and a Copy Versions
+    button, then update the settings docs.'
 proposed_by: bbugyi200.apollo.research.97.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-13 15:54:34
 status: wip
+bead_id: bob-cli-xr
 ---
 
-- **PROMPT:**
-  [prompts/202612/version_identity.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/version_identity.md)
+- **PROMPT:** [prompts/202612/version_identity.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/version_identity.md)
+- **BEAD:** [bob-cli-xr](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-xr/README.md)
 
 <!-- sase:links:start -->
 
