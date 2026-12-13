@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "title_labels",
+      "kind": "choice",
+      "ask": "How should the panel title say which version is which?",
+      "why": "Two unlabelled numbers are a puzzle, and the glyph cannot label both halves",
+      "choices": [
+        {
+          "key": "cli_app",
+          "label": "`CLI 0.8.0+\u2026 \u00b7 APP 0.1.0+\u2026`; each number says which program it names"
+        },
+        {
+          "key": "cli_mac",
+          "label": "`CLI 0.8.0+\u2026 \u00b7 MAC 0.1.0+\u2026`; same layout, the app half is labelled MAC"
+        },
+        {
+          "key": "unlabelled",
+          "label": "Two bare versions, bob first; you learn the order, Settings spells it out"
+        }
+      ],
+      "default": "cli_app",
+      "effective_default": "cli_app",
+      "requested_verified": false
+    },
+    {
+      "id": "title_warnings",
+      "kind": "choice",
+      "ask": "Which builds should show amber text in the title?",
+      "why": "Amber then has one meaning, and a silent dirty build is how bug reports go wrong",
+      "choices": [
+        {
+          "key": "every",
+          "label": "Anything that does not name one clean commit: dirty, unstamped, unknown, not found"
+        },
+        {
+          "key": "dirty_missing",
+          "label": "Only dirty builds and a missing bob; unstamped and unknown stay grey"
+        },
+        {
+          "key": "hide_dirty",
+          "label": "As `every`, but dirty never shows in the title; only Settings reveals it"
+        }
+      ],
+      "default": "every",
+      "effective_default": "every",
+      "requested_verified": false
+    },
+    {
+      "id": "sha_length",
+      "kind": "choice",
+      "ask": "How many commit characters should a version carry?",
+      "why": "It fits the 620 pt minimum panel, so the shorter form buys nothing",
+      "choices": [
+        {
+          "key": "nine",
+          "label": "`g9b60a310a`; matches SASE and stays unique across the whole history"
+        },
+        {
+          "key": "seven",
+          "label": "`g9b60a31`; GitHub's length, about 24 pt narrower in the title"
+        }
+      ],
+      "default": "nine",
+      "effective_default": "nine",
+      "requested_verified": false
+    },
+    {
+      "id": "mark_breaking",
+      "kind": "toggle",
+      "ask": "Mark the new `bob --version` output as a breaking change with `!`?",
+      "why": "Tagged builds print the same bytes; `!` would make the next release 0.9.0",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "record_stamp_decision",
+      "kind": "toggle",
+      "ask": "Record the build-stamp rule as a decision so nobody later moves it into build.rs?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:installed-builds-name-their-commit"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:installed-builds-name-their-commit",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/installed-builds-name-their-commit.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
