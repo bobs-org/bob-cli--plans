@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "entry_ink",
+      "kind": "choice",
+      "ask": "Should the rows inside a log also drop to muted ink, not just the log header?",
+      "why": "New drawer notes now carry the same stamp as log rows, so only a dot or tick tells them apart",
+      "choices": [
+        {
+          "key": "muted",
+          "label": "Log rows recede as history; drawer notes keep full ink"
+        },
+        {
+          "key": "normal",
+          "label": "Only the header changes; log rows read as loudly as drawer notes"
+        }
+      ],
+      "default": "muted",
+      "effective_default": "muted",
+      "requested_verified": false
+    }
+  ]
+}
