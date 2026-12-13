@@ -1,10 +1,10 @@
 ---
 tier: tale
 title: Stop the Gmail list after two timeouts in a row, then close the bug epic
-goal: 'A stalled connection can no longer hold `bob gmail list -r` for a full timeout
-  on every row, and epic bob-cli-x9 is closed.
+goal: "A stalled connection can no longer hold `bob gmail list -r` for a full timeout on
+  every row, and epic bob-cli-x9 is closed.
 
-  '
+  "
 size: small
 proposed_by: bbugyi200.athena.bob-cli-x9.land
 proposed_with: claude/opus
@@ -16,6 +16,11 @@ status: done
   [202612/ten_bug_beads.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/ten_bug_beads.md)
 - **BEAD:**
   [bob-cli-x9](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-x9/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-x9.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-x9.land.md)
+- **COMMITS:**
+  - [80cb812](https://github.com/bobs-org/bob-cli--plans/commit/80cb8125677fa9e5d8f58371ea919fd8cc254a6e)
+    — chore(plans): mark gmail timeout epic done
 
 # Plan: Stop the Gmail list after two timeouts in a row, then close the bug epic
 
