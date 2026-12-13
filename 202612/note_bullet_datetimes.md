@@ -1,63 +1,61 @@
 ---
 tier: epic
 title: Datetime stamps on notes added to existing tasks
-goal: "A note bullet added to a task that already exists starts with the minute it was
-  added, as `- *YYYY-MM-DD HH:MM* — text`, whether it comes from capture or from a Bob
-  note gesture in Obsidian. Notes written together with a new task stay plain, and a
-  stamp never leaks into a task title, block ID, or Gmail watch.
+goal: 'A note bullet added to a task that already exists starts with the minute it
+  was added, as `- *YYYY-MM-DD HH:MM* — text`, whether it comes from capture or from
+  a Bob note gesture in Obsidian. Notes written together with a new task stay plain,
+  and a stamp never leaks into a task title, block ID, or Gmail watch.
 
-  "
+  '
 phases:
-  - id: stamp-core
-    title: Shared note-stamp grammar and stamp-free splits
-    depends_on: []
-    size: small
-    description: "stamp-core: share the record-note stamp grammar across bob-cli, add a
-      strip helper and a vector fixture, and make `bob task split` drop the stamp from
-      new task titles.
+- id: stamp-core
+  title: Shared note-stamp grammar and stamp-free splits
+  depends_on: []
+  size: small
+  description: 'stamp-core: share the record-note stamp grammar across bob-cli, add
+    a strip helper and a vector fixture, and make `bob task split` drop the stamp
+    from new task titles.
 
-      "
-  - id: capture-stamps
-    title: Capture stamps notes filed under existing tasks
-    depends_on:
-      - stamp-core
-    size: medium
-    description: "capture-stamps: stamp every top-level note that `bob capture` files
-      under an existing task, skip tasks created in the same draft and Gmail wires, and
-      update tests and docs.
+    '
+- id: capture-stamps
+  title: Capture stamps notes filed under existing tasks
+  depends_on:
+  - stamp-core
+  size: medium
+  description: 'capture-stamps: stamp every top-level note that `bob capture` files
+    under an existing task, skip tasks created in the same draft and Gmail wires,
+    and update tests and docs.
 
-      "
-  - id: obsidian-stamps
-    title: Obsidian readers and note gestures
-    depends_on:
-      - stamp-core
-    size: medium
-    description: "obsidian-stamps: port the strip rule to the plugins' split, promote,
-      and block-ID naming code, then stamp notes opened with Ctrl+Shift+O and o/O when
-      they are finished.
+    '
+- id: obsidian-stamps
+  title: Obsidian readers and note gestures
+  depends_on:
+  - stamp-core
+  size: medium
+  description: 'obsidian-stamps: port the strip rule to the plugins'' split, promote,
+    and block-ID naming code, then stamp notes opened with Ctrl+Shift+O and o/O when
+    they are finished.
 
-      "
+    '
 decisions:
   stamp_obsidian_notes:
-    ask:
-      Should notes opened in Obsidian with Ctrl+Shift+O or o/O be stamped too, not just
-      captured ones?
+    ask: Should notes opened in Obsidian with Ctrl+Shift+O or o/O be stamped too,
+      not just captured ones?
     default: true
-    why:
-      The task says all note bullets, and these gestures are Bob's own way to add one.
+    why: The task says all note bullets, and these gestures are Bob's own way to add
+      one.
     answer: true
   sign_agent_notes:
-    ask:
-      When an agent captures a note onto a task, should the stamp also name the agent?
+    ask: When an agent captures a note onto a task, should the stamp also name the
+      agent?
     default: false
-    why:
-      The task asks only for a datetime; every reader here accepts a signed stamp either
-      way.
+    why: The task asks only for a datetime; every reader here accepts a signed stamp
+      either way.
     answer: true
   glossary_note:
     ask: Should the Note Bullet glossary entry mention the new datetime stamp?
     memory:
-      - glossary:note-bullet
+    - glossary:note-bullet
     default: false
     answer: true
 proposed_by: bbugyi200.athena.1md
@@ -66,10 +64,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-13 14:53:31
 status: wip
+bead_id: bob-cli-xq
 ---
 
-- **PROMPT:**
-  [prompts/202612/note_bullet_datetimes.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/note_bullet_datetimes.md)
+- **PROMPT:** [prompts/202612/note_bullet_datetimes.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/note_bullet_datetimes.md)
+- **BEAD:** [bob-cli-xq](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-xq/README.md)
 
 # Plan: Datetime stamps on notes added to existing tasks
 
