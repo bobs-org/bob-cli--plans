@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "stamp_obsidian_notes",
+      "kind": "toggle",
+      "ask": "Should notes opened in Obsidian with Ctrl+Shift+O or o/O be stamped too, not just captured ones?",
+      "why": "The task says all note bullets, and these gestures are Bob's own way to add one.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "sign_agent_notes",
+      "kind": "toggle",
+      "ask": "When an agent captures a note onto a task, should the stamp also name the agent?",
+      "why": "The task asks only for a datetime; every reader here accepts a signed stamp either way.",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "glossary_note",
+      "kind": "toggle",
+      "ask": "Should the Note Bullet glossary entry mention the new datetime stamp?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "glossary:note-bullet"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "glossary:note-bullet",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Note Bullet",
+            "Notebook",
+            "Task Drawer",
+            "Task Requirement",
+            "Keep Streak",
+            "Project Note",
+            "Record Note",
+            "Album Track",
+            "Pomodoro",
+            "Task Type",
+            "Area Note",
+            "Root Parent",
+            "Capture",
+            "Task Relation",
+            "Task Freshness",
+            "Copy Chip",
+            "Task Successor",
+            "Chapter Task",
+            "Task Link",
+            "Snoozed Task",
+            "Walker Footer",
+            "Reference Note",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Inbox File",
+            "Gap Time",
+            "Event Task",
+            "Off-Clock Pomodoro"
+          ]
+        }
+      ]
+    }
+  ]
+}
