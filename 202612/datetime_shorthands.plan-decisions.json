@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "log_rows",
+      "kind": "choice",
+      "ask": "Should task log rows use the same shorthands as notes?",
+      "why": "Notes and logs share one stamp, often lines apart; shortening only notes looks like a bug",
+      "choices": [
+        {
+          "key": "shorten",
+          "label": "Every task log row shortens too, including Schedule dates (06:55 \u00b7 Dec 11 \u2192 Thu)"
+        },
+        {
+          "key": "keep_full",
+          "label": "Only notes shorten; log rows in the same task keep their full datetimes"
+        }
+      ],
+      "default": "shorten",
+      "effective_default": "shorten",
+      "requested_verified": false
+    }
+  ]
+}
