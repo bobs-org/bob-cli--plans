@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "ocr",
+      "kind": "choice",
+      "ask": "What should happen to the text Keep reads out of a picture that bob copied?",
+      "why": "The picture now says the same thing, and broken OCR lines bury the rest of the task",
+      "choices": [
+        {
+          "key": "drop",
+          "label": "Leave it out; the picture shows the words, but vault search will not find them"
+        },
+        {
+          "key": "keep",
+          "label": "Nest it under the picture as today; one screenshot added 38 lines"
+        }
+      ],
+      "default": "drop",
+      "effective_default": "drop",
+      "requested_verified": false
+    }
+  ]
+}
