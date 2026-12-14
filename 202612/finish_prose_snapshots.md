@@ -1,32 +1,28 @@
 ---
 tier: tale
-title: "Finish Prose Snapshots: one reading task per version, and a fast sheet"
-goal:
-  A version never gets two reading tasks unless Bryan asks for another copy, the
-  Snapshot sheet fills in its numbers within 300 ms on a vault the size of Bryan's, the
-  extra reading copies the lander made by mistake are dealt with as Bryan chooses, and
-  epic bob-cli-xt is closed.
+title: 'Finish Prose Snapshots: one reading task per version, and a fast sheet'
+goal: A version never gets two reading tasks unless Bryan asks for another copy, the
+  Snapshot sheet fills in its numbers within 300 ms on a vault the size of Bryan's,
+  the extra reading copies the lander made by mistake are dealt with as Bryan chooses,
+  and epic bob-cli-xt is closed.
 size: medium
 decisions:
   cleanup:
-    ask:
-      Undo the seven reading copies of your blog post that the lander made by mistake?
+    ask: Undo the seven reading copies of your blog post that the lander made by mistake?
     choices:
-      undo_all:
-        Removes v5 and all seven PDFs, references and tasks; v1 to v4 stay as they were
+      undo_all: Removes v5 and all seven PDFs, references and tasks; v1 to v4 stay
+        as they were
       keep_one: Keeps v5 and its first reading copy and task; removes the six duplicates
       leave: Nothing is removed for now; seven open tasks stay in sase_blog.md
     default: leave
-    why:
-      Deleting synced vault files needs your explicit yes, so approving by default must
-      not do it.
+    why: Deleting synced vault files needs your explicit yes, so approving by default
+      must not do it.
     answer: leave
 proposed_by: bbugyi200.athena.bob-cli-xt.land
 proposed_with: claude/opus
 bead: bob-cli-xt
 decided_by: auto
-create_time: 2026-12-14 11:35:12
-status: wip
+status: done
 ---
 
 - **PARENT:**
