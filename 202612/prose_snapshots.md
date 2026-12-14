@@ -1,19 +1,18 @@
 ---
 tier: epic
-title: "Prose Snapshots: keep the text first, then print a reading copy"
-goal:
-  One gesture on a prose note keeps its exact text as a version that can never change,
-  then prints a Highlights PDF from that text and files a reading task. Keeping only the
-  text is an equally visible second choice. Every version, including the three Bryan
-  already made by hand, is listed, readable and comparable from a Snapshots cabinet on
-  the Prose Card, and bob never writes a byte into the note.
+title: 'Prose Snapshots: keep the text first, then print a reading copy'
+goal: One gesture on a prose note keeps its exact text as a version that can never
+  change, then prints a Highlights PDF from that text and files a reading task. Keeping
+  only the text is an equally visible second choice. Every version, including the
+  three Bryan already made by hand, is listed, readable and comparable from a Snapshots
+  cabinet on the Prose Card, and bob never writes a byte into the note.
 decisions:
   opt_out:
     ask: What should the non-default choice, with no new reading task, leave behind?
     choices:
-      markdown_only:
-        "The saved text alone: no PDF, no reference note, no task. Instant."
-      born_done: A PDF and reference note too, with the reading task already checked off
+      markdown_only: 'The saved text alone: no PDF, no reference note, no task. Instant.'
+      born_done: A PDF and reference note too, with the reading task already checked
+        off
     default: markdown_only
     why: A checkpoint should be instant and leave nothing to clean up.
     answer: markdown_only
@@ -21,148 +20,138 @@ decisions:
     ask: Should a plain `bob ref create` on a prose note keep its exact text too?
     choices:
       yes_archive: One history, whichever command made the reading copy
-      no_archive:
-        "`bob ref create` stays as it is; its copies are listed as text not kept"
+      no_archive: '`bob ref create` stays as it is; its copies are listed as text
+        not kept'
     default: yes_archive
     why: Otherwise an old habit leaves holes in the history.
     answer: yes_archive
   recover_history:
-    ask: Recover the text behind the three PDFs printed on Dec 12 and 13 from vault git?
+    ask: Recover the text behind the three PDFs printed on Dec 12 and 13 from vault
+      git?
     choices:
       recover: All three become readable and comparable; their hashes match git commits
-      leave:
-        They are still listed and still open their PDFs, but can't be read or compared
+      leave: They are still listed and still open their PDFs, but can't be read or
+        compared
     default: recover
     why: The exact bytes are in git, and the check is a hash match.
     answer: recover
   card_glossary_fixes:
-    ask:
-      Update the Prose Card and Cabinet glossary entries for the editor and Snapshots?
+    ask: Update the Prose Card and Cabinet glossary entries for the editor and Snapshots?
     memory:
-      - glossary:prose-card
-      - glossary:cabinet
+    - glossary:prose-card
+    - glossary:cabinet
     default: false
     answer: true
   snapshot_memory:
     ask: Add a Prose Snapshot glossary entry and one decision record to memory?
     memory:
-      - glossary:prose-snapshot
-      - decisions:prose-snapshots-are-archive-first
+    - glossary:prose-snapshot
+    - decisions:prose-snapshots-are-archive-first
     default: false
     answer: true
 phases:
-  - id: print_profile
-    title: Print prose notes as prose, footnotes included
-    depends_on: []
-    size: medium
-    description:
-      "print_profile: Give prose notes their own PDF treatment in the note snapshot
-      renderer (PROSE kicker, summary as the dek, no synthetic Content heading) and
-      print Markdown footnotes as real footnotes, closing note 17 on bob-cli-87."
-  - id: snapshot_store
-    title: The write-once store, one history, and the card's data
-    depends_on: []
-    size: medium
-    description:
-      "snapshot_store: Build the .bob/prose-snapshots store (publish, verify, read), the
-      history that joins it with existing reading copies, the read-only `bob prose
-      snapshots` command, the additive `snapshots` data on the prose plan, and doctor
-      rows."
-  - id: prose_props
-    title: Typed settings for prose notes
-    depends_on: []
-    size: medium
-    description:
-      "prose_props: Add the props_prose_contract_v1 settings contract (title, summary,
-      parent, section_numbers) with prose-aware parent rules, and move those four rows
-      of the editor coverage table from deferred to covered."
-  - id: snapshot_write
-    title: "`bob prose snapshot`, keeping the text"
-    depends_on:
-      - snapshot_store
-    size: medium
-    description:
-      "snapshot_write: Add `bob prose snapshot NOTE` with preview, `-w`, label, the
-      Markdown-only mode, the unchanged and stale guards, versioned JSON and a scoped
-      local commit. Add the two vault git lines the store needs."
-  - id: reading_copy
-    title: Reading copies printed from the kept text
-    depends_on:
-      - snapshot_write
-    size: medium
-    description:
-      "reading_copy: Make the default mode print the PDF from the archived bytes and
-      file the reference and reading task through existing intake, with a sticky parent,
-      automatic same-day rereads, retry, honest partial failure, and archiving from `bob
-      ref create`."
-  - id: version_tools
-    title: Compare versions, and recover old ones from git
-    depends_on:
-      - snapshot_write
-    size: medium
-    description:
-      "version_tools: Add `bob prose diff`, a word-level comparison grouped by section,
-      and `bob prose snapshot --recover`, which archives the git bytes whose hash
-      matches a reading copy that has no saved text."
-  - id: prose_editor
-    title: The `=` editor on prose notes
-    depends_on:
-      - prose_props
-    size: medium
-    description:
-      "prose_editor: Make `=` on a prose note open a real Prose editor (Title, Summary,
-      Lives under, Section numbers) behind props_prose_contract_v1, and fix the trap
-      that types into a missing title."
-  - id: snapshots_cabinet
-    title: The Snapshots cabinet and the version sheet
-    depends_on:
-      - snapshot_store
-    size: medium
-    description:
-      "snapshots_cabinet: Add the derived Snapshots cabinet above Outline and a
-      read-only version sheet with Full text and Copy Markdown, painted from cached
-      data. Wire the cabinet registry after bob-cli-xs.7."
-  - id: snapshot_sheet
-    title: The Snapshot sheet and every door to it
-    depends_on:
-      - reading_copy
-      - prose_editor
-      - snapshots_cabinet
-    size: medium
-    description:
-      "snapshot_sheet: Build the sheet with its two labelled outcomes, the toasts and
-      retry, and its doors: the `=` editor row, `gs`, the cabinet button, the palette,
-      and a reroute of the old snapshot command. Map `gs` after bob-cli-xs.10."
-  - id: version_changes
-    title: What changed, inside the version sheet
-    depends_on:
-      - version_tools
-      - snapshots_cabinet
-    size: medium
-    description:
-      "version_changes: Add the Changes since and Changes in views to the version sheet,
-      rendering `bob prose diff` by section."
-  - id: finish
-    title: Accept it on the real post, then settle memory
-    depends_on:
-      - print_profile
-      - snapshot_sheet
-      - version_changes
-    size: medium
-    description:
-      "finish: Confirm every host is current, recover the old versions, run the
-      end-to-end script, the live acceptance on the real post and a scratch run on the
-      Mac, and apply only the accepted memory decisions after bob-cli-xs.13."
+- id: print_profile
+  title: Print prose notes as prose, footnotes included
+  depends_on: []
+  size: medium
+  description: 'print_profile: Give prose notes their own PDF treatment in the note
+    snapshot renderer (PROSE kicker, summary as the dek, no synthetic Content heading)
+    and print Markdown footnotes as real footnotes, closing note 17 on bob-cli-87.'
+- id: snapshot_store
+  title: The write-once store, one history, and the card's data
+  depends_on: []
+  size: medium
+  description: 'snapshot_store: Build the .bob/prose-snapshots store (publish, verify,
+    read), the history that joins it with existing reading copies, the read-only `bob
+    prose snapshots` command, the additive `snapshots` data on the prose plan, and
+    doctor rows.'
+- id: prose_props
+  title: Typed settings for prose notes
+  depends_on: []
+  size: medium
+  description: 'prose_props: Add the props_prose_contract_v1 settings contract (title,
+    summary, parent, section_numbers) with prose-aware parent rules, and move those
+    four rows of the editor coverage table from deferred to covered.'
+- id: snapshot_write
+  title: '`bob prose snapshot`, keeping the text'
+  depends_on:
+  - snapshot_store
+  size: medium
+  description: 'snapshot_write: Add `bob prose snapshot NOTE` with preview, `-w`,
+    label, the Markdown-only mode, the unchanged and stale guards, versioned JSON
+    and a scoped local commit. Add the two vault git lines the store needs.'
+- id: reading_copy
+  title: Reading copies printed from the kept text
+  depends_on:
+  - snapshot_write
+  size: medium
+  description: 'reading_copy: Make the default mode print the PDF from the archived
+    bytes and file the reference and reading task through existing intake, with a
+    sticky parent, automatic same-day rereads, retry, honest partial failure, and
+    archiving from `bob ref create`.'
+- id: version_tools
+  title: Compare versions, and recover old ones from git
+  depends_on:
+  - snapshot_write
+  size: medium
+  description: 'version_tools: Add `bob prose diff`, a word-level comparison grouped
+    by section, and `bob prose snapshot --recover`, which archives the git bytes whose
+    hash matches a reading copy that has no saved text.'
+- id: prose_editor
+  title: The `=` editor on prose notes
+  depends_on:
+  - prose_props
+  size: medium
+  description: 'prose_editor: Make `=` on a prose note open a real Prose editor (Title,
+    Summary, Lives under, Section numbers) behind props_prose_contract_v1, and fix
+    the trap that types into a missing title.'
+- id: snapshots_cabinet
+  title: The Snapshots cabinet and the version sheet
+  depends_on:
+  - snapshot_store
+  size: medium
+  description: 'snapshots_cabinet: Add the derived Snapshots cabinet above Outline
+    and a read-only version sheet with Full text and Copy Markdown, painted from cached
+    data. Wire the cabinet registry after bob-cli-xs.7.'
+- id: snapshot_sheet
+  title: The Snapshot sheet and every door to it
+  depends_on:
+  - reading_copy
+  - prose_editor
+  - snapshots_cabinet
+  size: medium
+  description: 'snapshot_sheet: Build the sheet with its two labelled outcomes, the
+    toasts and retry, and its doors: the `=` editor row, `gs`, the cabinet button,
+    the palette, and a reroute of the old snapshot command. Map `gs` after bob-cli-xs.10.'
+- id: version_changes
+  title: What changed, inside the version sheet
+  depends_on:
+  - version_tools
+  - snapshots_cabinet
+  size: medium
+  description: 'version_changes: Add the Changes since and Changes in views to the
+    version sheet, rendering `bob prose diff` by section.'
+- id: finish
+  title: Accept it on the real post, then settle memory
+  depends_on:
+  - print_profile
+  - snapshot_sheet
+  - version_changes
+  size: medium
+  description: 'finish: Confirm every host is current, recover the old versions, run
+    the end-to-end script, the live acceptance on the real post and a scratch run
+    on the Mac, and apply only the accepted memory decisions after bob-cli-xs.13.'
 proposed_by: bbugyi200.athena.research.6m.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: telegram
 create_time: 2026-12-13 20:24:08
 status: wip
+bead_id: bob-cli-xt
 ---
 
-- **PROMPT:**
-  [prompts/202612/prose_snapshots.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/prose_snapshots.md)
+- **PROMPT:** [prompts/202612/prose_snapshots.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/prose_snapshots.md)
+- **BEAD:** [bob-cli-xt](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-xt/README.md)
 
 <!-- sase:links:start -->
 
