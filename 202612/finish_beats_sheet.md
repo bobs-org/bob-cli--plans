@@ -1,9 +1,10 @@
 ---
 tier: tale
 title: Finish the Beats sheet and the Record Card's beat chips, then close Prose Albums
-goal: Every Beats sheet key does what the approved Prose Albums design says, fast
-  key presses never lose a gesture or get refused, each beat's record shows its folds
-  or host in the note, and epic bob-cli-xs is closed.
+goal:
+  Every Beats sheet key does what the approved Prose Albums design says, fast key
+  presses never lose a gesture or get refused, each beat's record shows its folds or
+  host in the note, and epic bob-cli-xs is closed.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-xs.land
 proposed_with: claude/opus
@@ -15,6 +16,11 @@ status: done
   [202612/prose_albums.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/prose_albums.md)
 - **BEAD:**
   [bob-cli-xs](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-xs/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-xs.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-xs.land.md)
+- **COMMITS:**
+  - [d77ddc8](https://github.com/bobs-org/bob-cli--plans/commit/d77ddc8e753f1a0c0b06d604cf0e5b83095f8903)
+    — docs(plans): mark the prose albums epic done
 
 # Plan: Finish the Beats sheet and close Prose Albums
 
