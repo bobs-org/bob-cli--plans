@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "stamp_project_bullets",
+      "kind": "toggle",
+      "ask": "Should a note opened with o/O beside a bullet in a project note's section be stamped too?",
+      "why": "The approved contract stamps these notes, and capture already does.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
