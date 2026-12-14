@@ -1,16 +1,14 @@
 ---
 tier: tale
 title: Finish the Beats sheet and the Record Card's beat chips, then close Prose Albums
-goal:
-  Every Beats sheet key does what the approved Prose Albums design says, fast key
-  presses never lose a gesture or get refused, each beat's record shows its folds or
-  host in the note, and epic bob-cli-xs is closed.
+goal: Every Beats sheet key does what the approved Prose Albums design says, fast
+  key presses never lose a gesture or get refused, each beat's record shows its folds
+  or host in the note, and epic bob-cli-xs is closed.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-xs.land
 proposed_with: claude/opus
 bead: bob-cli-xs
-create_time: 2026-12-14 10:01:50
-status: wip
+status: done
 ---
 
 - **PARENT:**
