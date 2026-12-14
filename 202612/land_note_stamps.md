@@ -1,16 +1,14 @@
 ---
 tier: tale
 title: Finish and land note stamps
-goal:
-  Stamping a note in Obsidian changes only that note and undoes in one step, a stamp
-  never reaches a task title through project or book promotion, and epic bob-cli-xq is
-  closed.
+goal: Stamping a note in Obsidian changes only that note and undoes in one step, a
+  stamp never reaches a task title through project or book promotion, and epic bob-cli-xq
+  is closed.
 size: medium
 decisions:
   stamp_project_bullets:
-    ask:
-      Should a note opened with o/O beside a bullet in a project note's section be
-      stamped too?
+    ask: Should a note opened with o/O beside a bullet in a project note's section
+      be stamped too?
     default: true
     why: The approved contract stamps these notes, and capture already does.
     answer: true
@@ -18,8 +16,7 @@ proposed_by: bbugyi200.athena.bob-cli-xq.land
 proposed_with: claude/opus
 bead: bob-cli-xq
 decided_by: auto
-create_time: 2026-12-13 19:57:04
-status: wip
+status: done
 ---
 
 - **BEAD:**
