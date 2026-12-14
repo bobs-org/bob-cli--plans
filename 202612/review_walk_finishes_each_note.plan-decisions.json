@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "record_note_grouping",
+      "kind": "toggle",
+      "ask": "Should this add a decision record for grouping the review walk by note?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:review-walk-finishes-each-note"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:review-walk-finishes-each-note",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/review-walk-finishes-each-note.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
