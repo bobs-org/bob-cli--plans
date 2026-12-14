@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "opt_out",
+      "kind": "choice",
+      "ask": "What should the non-default choice, with no new reading task, leave behind?",
+      "why": "A checkpoint should be instant and leave nothing to clean up.",
+      "choices": [
+        {
+          "key": "markdown_only",
+          "label": "The saved text alone: no PDF, no reference note, no task. Instant."
+        },
+        {
+          "key": "born_done",
+          "label": "A PDF and reference note too, with the reading task already checked off"
+        }
+      ],
+      "default": "markdown_only",
+      "effective_default": "markdown_only",
+      "requested_verified": false
+    },
+    {
+      "id": "ref_create_archives",
+      "kind": "choice",
+      "ask": "Should a plain `bob ref create` on a prose note keep its exact text too?",
+      "why": "Otherwise an old habit leaves holes in the history.",
+      "choices": [
+        {
+          "key": "yes_archive",
+          "label": "One history, whichever command made the reading copy"
+        },
+        {
+          "key": "no_archive",
+          "label": "`bob ref create` stays as it is; its copies are listed as text not kept"
+        }
+      ],
+      "default": "yes_archive",
+      "effective_default": "yes_archive",
+      "requested_verified": false
+    },
+    {
+      "id": "recover_history",
+      "kind": "choice",
+      "ask": "Recover the text behind the three PDFs printed on Dec 12 and 13 from vault git?",
+      "why": "The exact bytes are in git, and the check is a hash match.",
+      "choices": [
+        {
+          "key": "recover",
+          "label": "All three become readable and comparable; their hashes match git commits"
+        },
+        {
+          "key": "leave",
+          "label": "They are still listed and still open their PDFs, but can't be read or compared"
+        }
+      ],
+      "default": "recover",
+      "effective_default": "recover",
+      "requested_verified": false
+    },
+    {
+      "id": "card_glossary_fixes",
+      "kind": "toggle",
+      "ask": "Update the Prose Card and Cabinet glossary entries for the editor and Snapshots?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "glossary:prose-card",
+          "glossary:cabinet"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "glossary:prose-card",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Prose Card",
+            "Copy Chip",
+            "Prose Note",
+            "Cabinet",
+            "Task Type",
+            "Notebook",
+            "Album Track",
+            "Root Card",
+            "Album Card",
+            "Record Link",
+            "Keep Streak",
+            "Pomodoro",
+            "Task Link",
+            "Note Bullet",
+            "Area Note",
+            "Project Note",
+            "Root Parent",
+            "Capture",
+            "Chapter Task",
+            "Record Note",
+            "Period Note",
+            "Album Note",
+            "Task Relation",
+            "Task Drawer",
+            "Task Requirement",
+            "Reference Note",
+            "Intention",
+            "Task Freshness",
+            "Task Successor",
+            "Inbox File",
+            "Snoozed Task",
+            "Walker Footer",
+            "Event Task",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro"
+          ]
+        },
+        {
+          "selector": "glossary:cabinet",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Cabinet",
+            "Copy Chip",
+            "Notebook",
+            "Album Track",
+            "Prose Card",
+            "Root Card",
+            "Album Card",
+            "Record Link",
+            "Keep Streak",
+            "Task Type",
+            "Note Bullet",
+            "Pomodoro",
+            "Area Note",
+            "Project Note",
+            "Root Parent",
+            "Capture",
+            "Chapter Task",
+            "Record Note",
+            "Prose Note",
+            "Period Note",
+            "Album Note",
+            "Task Link",
+            "Task Drawer",
+            "Task Requirement",
+            "Reference Note",
+            "Intention",
+            "Task Relation",
+            "Task Freshness",
+            "Task Successor",
+            "Inbox File",
+            "Snoozed Task",
+            "Walker Footer",
+            "Event Task",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "snapshot_memory",
+      "kind": "toggle",
+      "ask": "Add a Prose Snapshot glossary entry and one decision record to memory?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "glossary:prose-snapshot",
+          "decisions:prose-snapshots-are-archive-first"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "glossary:prose-snapshot",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/glossary/prose-snapshot.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:prose-snapshots-are-archive-first",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/prose-snapshots-are-archive-first.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
