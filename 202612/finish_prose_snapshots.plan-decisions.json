@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "cleanup",
+      "kind": "choice",
+      "ask": "Undo the seven reading copies of your blog post that the lander made by mistake?",
+      "why": "Deleting synced vault files needs your explicit yes, so approving by default must not do it.",
+      "choices": [
+        {
+          "key": "undo_all",
+          "label": "Removes v5 and all seven PDFs, references and tasks; v1 to v4 stay as they were"
+        },
+        {
+          "key": "keep_one",
+          "label": "Keeps v5 and its first reading copy and task; removes the six duplicates"
+        },
+        {
+          "key": "leave",
+          "label": "Nothing is removed for now; seven open tasks stay in sase_blog.md"
+        }
+      ],
+      "default": "leave",
+      "effective_default": "leave",
+      "requested_verified": false
+    }
+  ]
+}
