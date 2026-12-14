@@ -146,7 +146,7 @@ proposed_with: claude/opus
 decided_by: reviewer
 decided_via: telegram
 create_time: 2026-12-13 20:24:08
-status: wip
+status: done
 bead_id: bob-cli-xt
 ---
 
