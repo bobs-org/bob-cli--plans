@@ -2,9 +2,10 @@
 tier: tale
 size: medium
 title: Instant contract, shared vectors, and Rust readers
-goal: The created_at/closed_at storage, validity, display, and witness contract is
-  published with shared vectors, and bob-cli reads, places, and tolerates the companions
-  without any writer emitting one yet.
+goal:
+  The created_at/closed_at storage, validity, display, and witness contract is published
+  with shared vectors, and bob-cli reads, places, and tolerates the companions without
+  any writer emitting one yet.
 proposed_by: bbugyi200.athena.bob-cli-y6.5
 proposed_with: claude/opus
 bead: bob-cli-y6.5
@@ -15,6 +16,11 @@ status: done
   [202612/task_birth_close_minutes.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/task_birth_close_minutes.md)
 - **BEAD:**
   [bob-cli-y6.5](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-y6/bob-cli-y6.5.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-y6.5](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-y6.5.md)
+- **COMMITS:**
+  - [129c423](https://github.com/bobs-org/bob-cli/commit/129c42320fd45d5e3bbf42dfc75348a02aed1008)
+    — feat(tasks): add the task-instants contract, shared vectors, and Rust readers
 
 # Plan: Instant contract, shared vectors, and Rust readers
 
