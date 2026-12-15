@@ -1,54 +1,49 @@
 ---
 tier: epic
 title: Rust writers stamp witnessed births
-goal:
-  "Every gesture-born Rust task birth writes `[created_at:: YYYY-MM-DDTHH:MM]` from the
-  gesture's one clock (capture, project-note capture, Task Split and req carry, `bob ref
-  create` reading tasks, book births), Google Keep imports write Keep's own instant, and
-  every reconstruction, recurring line, and ambiguous writer stays date-only, with
-  capture lanes inside their latency budgets."
+goal: 'Every gesture-born Rust task birth writes `[created_at:: YYYY-MM-DDTHH:MM]`
+  from the gesture''s one clock (capture, project-note capture, Task Split and req
+  carry, `bob ref create` reading tasks, book births), Google Keep imports write Keep''s
+  own instant, and every reconstruction, recurring line, and ambiguous writer stays
+  date-only, with capture lanes inside their latency budgets.'
 parent_bead: bob-cli-y6.9
 phases:
-  - id: capture-births
-    title: Birth helper and capture births
-    size: medium
-    depends_on: []
-    description:
-      "capture-births: add the task_instants birth-stamp helper, give the
-      format_task_line family an explicit Option birth minute, stamp capture and
-      project-note births from the draft clock (gmail and Keep pass None for now),
-      update docs/capture.md and every affected expectation, and bench capture before
-      and after."
-  - id: split-keep-births
-    title: Task Split, req carry, and Keep births
-    size: small
-    depends_on:
-      - capture-births
-    description:
-      "split-keep-births: stamp Task Split and Close Card req-carry births from the
-      gesture clock with an optional `now` input in the shared task_split vectors, and
-      stamp Google Keep imports from Keep's own creation instant; docs task-split,
-      gkeep, and the task-instants rollout."
-  - id: ref-book-births
-    title: Ref create and book births
-    size: medium
-    depends_on:
-      - capture-births
-    description:
-      "ref-book-births: carry one birth minute from `bob ref create` through SyncOptions
-      to the reading-task birth insert and the book birth (`^prj` and first chapter),
-      teach book overwrite to accept and carry a valid first-chapter created_at, and
-      keep scans, drains, reopens, and promotions date-only."
+- id: capture-births
+  title: Birth helper and capture births
+  size: medium
+  depends_on: []
+  description: 'capture-births: add the task_instants birth-stamp helper, give the
+    format_task_line family an explicit Option birth minute, stamp capture and project-note
+    births from the draft clock (gmail and Keep pass None for now), update docs/capture.md
+    and every affected expectation, and bench capture before and after.'
+- id: split-keep-births
+  title: Task Split, req carry, and Keep births
+  size: small
+  depends_on:
+  - capture-births
+  description: 'split-keep-births: stamp Task Split and Close Card req-carry births
+    from the gesture clock with an optional `now` input in the shared task_split vectors,
+    and stamp Google Keep imports from Keep''s own creation instant; docs task-split,
+    gkeep, and the task-instants rollout.'
+- id: ref-book-births
+  title: Ref create and book births
+  size: medium
+  depends_on:
+  - capture-births
+  description: 'ref-book-births: carry one birth minute from `bob ref create` through
+    SyncOptions to the reading-task birth insert and the book birth (`^prj` and first
+    chapter), teach book overwrite to accept and carry a valid first-chapter created_at,
+    and keep scans, drains, reopens, and promotions date-only.'
 proposed_by: bbugyi200.athena.bob-cli-y6.9
 proposed_with: claude/opus
 create_time: 2026-12-15 00:50:16
 status: wip
+bead_id: bob-cli-y6.9.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/rust_birth_writers.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/rust_birth_writers.md)
-- **PARENT:**
-  [202612/task_birth_close_minutes.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/task_birth_close_minutes.md)
+- **PROMPT:** [prompts/202612/rust_birth_writers.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/rust_birth_writers.md)
+- **PARENT:** [202612/task_birth_close_minutes.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/task_birth_close_minutes.md)
+- **BEAD:** [bob-cli-y6.9.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-y6/bob-cli-y6.9.1.md)
 
 # Rust writers stamp witnessed births
 
