@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "human_relation_rows",
+      "kind": "choice",
+      "ask": "Should a `%z` capture's plain-text summary also print its relation rows (link, cancel, complete)?",
+      "why": "else `%z` plus a closing label cancels or completes a task with no CLI mention",
+      "choices": [
+        {
+          "key": "include",
+          "label": "Snoozed CLI summaries show their \ud83e\udea2 / \u2298 / \u2713 relation rows like any other capture"
+        },
+        {
+          "key": "skip",
+          "label": "Fix only the failure; snoozed CLI summaries keep hiding relation rows (JSON unaffected)"
+        }
+      ],
+      "default": "include",
+      "effective_default": "include",
+      "requested_verified": false
+    }
+  ]
+}
