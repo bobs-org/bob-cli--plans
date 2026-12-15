@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "backfill",
+      "kind": "choice",
+      "ask": "Should the coder also rewrite bob-cli's existing plain-text Links tables in this change?",
+      "why": "Writing live sidecars from an unreleased build is this plan's riskiest step",
+      "choices": [
+        {
+          "key": "human",
+          "label": "Bryan runs the fixed `doctor --fix` per project after reinstall; old tables stay plain till then"
+        },
+        {
+          "key": "coder",
+          "label": "Coder runs only the Links rebuild from its dev checkout on bob-cli sidecars; host commits it"
+        }
+      ],
+      "default": "human",
+      "effective_default": "human",
+      "requested_verified": false
+    },
+    {
+      "id": "sidecar_branch",
+      "kind": "choice",
+      "ask": "Should sidecar document links always use GitHub's `HEAD` default-branch alias?",
+      "why": "Checkout-dependent output caused this bug; both URLs open the same file",
+      "choices": [
+        {
+          "key": "head",
+          "label": "Same bytes from every checkout; already-linked research URLs change once to blob/HEAD"
+        },
+        {
+          "key": "local",
+          "label": "Keeps today's blob/main URLs where cloned, but tables flip between branches by checkout"
+        }
+      ],
+      "default": "head",
+      "effective_default": "head",
+      "requested_verified": false
+    },
+    {
+      "id": "foreign_agents",
+      "kind": "choice",
+      "ask": "Should agent refs owned by another machine (e.g. athena agents on apollo) link to their pages?",
+      "why": "Referenced By rows are mostly agents from both machines; the shared sidecar has both",
+      "choices": [
+        {
+          "key": "link",
+          "label": "Every machine renders the same agent links; adds a small agent-identity resolver change"
+        },
+        {
+          "key": "plain",
+          "label": "Smaller change, but agent rows keep flipping between link and text by rendering machine"
+        }
+      ],
+      "default": "link",
+      "effective_default": "link",
+      "requested_verified": false
+    }
+  ]
+}
