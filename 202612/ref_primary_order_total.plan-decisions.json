@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "recapture",
+      "kind": "choice",
+      "ask": "Re-run the research capture for the two reports that missed their ref notes once the fix passes?",
+      "why": "The hook would already have made both notes; re-running only fills the panic's gap",
+      "choices": [
+        {
+          "key": "run",
+          "label": "Create both missing ref notes and Highlights PDFs now with the fixed workspace build"
+        },
+        {
+          "key": "skip",
+          "label": "Leave the vault alone; the summary lists the exact commands to run after installing"
+        }
+      ],
+      "default": "run",
+      "effective_default": "run",
+      "requested_verified": false
+    }
+  ]
+}
