@@ -1,168 +1,147 @@
 ---
 tier: epic
-title: "%o:<tag> — one capture directive for the task-tag family"
-goal:
-  Replace the per-tag %o (#off) and %a (#agent) capture directives with one line-owned
+title: '%o:<tag> — one capture directive for the task-tag family'
+goal: Replace the per-tag %o (#off) and %a (#agent) capture directives with one line-owned
   %o:<tag> directive backed by one ordered tag catalog (five always-parsing built-ins
   plus chezmoi-configured capture.tags), with a TAGS completion menu, unique-match
-  expansion, a %o; editor alias, teaching rewrites for every retired spelling, and a Mac
-  presentation, shipped as one grammar-50 break on the daily release train.
+  expansion, a %o; editor alias, teaching rewrites for every retired spelling, and
+  a Mac presentation, shipped as one grammar-50 break on the daily release train.
 decisions:
   bare_percent_o:
-    ask:
-      Should bare `%o` retire (incomplete; refuses at commit with a one-click `%o:off`
+    ask: Should bare `%o` retire (incomplete; refuses at commit with a one-click `%o:off`
       rewrite) instead of writing `#off`?
     choices:
-      retire:
-        Bare `%o` opens the tag menu and never writes; off-clock becomes `\o;of` (5
-        keys)
-      keep_off:
-        Bare `%o` keeps writing `#off`; a Return mid-way to `%o:agent` silently writes
-        `#off`
+      retire: Bare `%o` opens the tag menu and never writes; off-clock becomes `\o;of`
+        (5 keys)
+      keep_off: Bare `%o` keeps writing `#off`; a Return mid-way to `%o:agent` silently
+        writes `#off`
     default: retire
-    why:
-      Every tag gesture passes through `%o`, so a complete bare `%o` makes a hurried
+    why: Every tag gesture passes through `%o`, so a complete bare `%o` makes a hurried
       Return a wrong tag
     answer: retire
   seed_catalog:
-    ask:
-      Which tags and accelerators should the built-in default and the chezmoi
-      `capture.tags` block seed?
+    ask: Which tags and accelerators should the built-in default and the chezmoi `capture.tags`
+      block seed?
     choices:
-      six_agent_a:
-        agent (a), agent_plan, agent_research, off, on, hide; off-clock is `\o;of`
-      six_agent_a_off_o:
-        The same six plus `off` claiming `o`; off-clock is `\o;o`, and `o` stops
-        reaching `on`
-      five_agent_a:
-        Only the five built-ins, agent (a); `#hide` stays untypeable at a capture edge
+      six_agent_a: agent (a), agent_plan, agent_research, off, on, hide; off-clock
+        is `\o;of`
+      six_agent_a_off_o: The same six plus `off` claiming `o`; off-clock is `\o;o`,
+        and `o` stops reaching `on`
+      five_agent_a: Only the five built-ins, agent (a); `#hide` stays untypeable at
+        a capture edge
     default: six_agent_a
-    why:
-      "`#hide` is the most common hand-typed task tag; word-boundary matching reaches
-      the rest in 1 key"
+    why: '`#hide` is the most common hand-typed task tag; word-boundary matching reaches
+      the rest in 1 key'
     answer: six_agent_a
   edge_configured_tag:
-    ask:
-      Should an edge `#word` that names a configured tag (not a type) refuse with a
-      rewrite to `%o:<word>`?
+    ask: Should an edge `#word` that names a configured tag (not a type) refuse with
+      a rewrite to `%o:<word>`?
     choices:
-      teach:
-        "`#hide` refuses as a type and teaches `%o:hide`; draft meaning never depends on
-        config"
-      reserve:
-        Configured tags become reserved edge hashes like `#off` and block type-prefix
+      teach: '`#hide` refuses as a type and teaches `%o:hide`; draft meaning never
+        depends on config'
+      reserve: Configured tags become reserved edge hashes like `#off` and block type-prefix
         expansion
     default: teach
-    why:
-      Reserving configured names repeats the failure
-      decisions:capture-reserves-clock-tags records
+    why: Reserving configured names repeats the failure decisions:capture-reserves-clock-tags
+      records
     answer: teach
   stage1_menu:
-    ask:
-      Should the bare `%` menu show one Tag row (`%o:`) in place of the Off-clock and
-      Agent rows?
+    ask: Should the bare `%` menu show one Tag row (`%o:`) in place of the Off-clock
+      and Agent rows?
     choices:
-      one_tag_row:
-        One Tag row chains into the TAGS menu; the `%` menu fits the Mac's 9-row layout
-        again
-      tag_row_plus_agent:
-        The Tag row plus a direct `%o:agent` row; one more row, one fewer key for
-        dispatch
+      one_tag_row: One Tag row chains into the TAGS menu; the `%` menu fits the Mac's
+        9-row layout again
+      tag_row_plus_agent: The Tag row plus a direct `%o:agent` row; one more row,
+        one fewer key for dispatch
     default: one_tag_row
-    why: One row per directive keeps the `%` menu a list of gestures, not a list of tags
+    why: One row per directive keeps the `%` menu a list of gestures, not a list of
+      tags
     answer: one_tag_row
   memory_decision_records:
-    ask:
-      Should the epic add decision records for the `%o:` family and `task_tag` expansion
-      and mark the two older records?
+    ask: Should the epic add decision records for the `%o:` family and `task_tag`
+      expansion and mark the two older records?
     memory:
-      - decisions:capture-percent-o-tags-tasks
-      - decisions:capture-percent-o-writes-off
-      - decisions:task-tags-expand-unique-matches
-      - decisions:capture-expands-unique-type-prefixes
+    - decisions:capture-percent-o-tags-tasks
+    - decisions:capture-percent-o-writes-off
+    - decisions:task-tags-expand-unique-matches
+    - decisions:capture-expands-unique-type-prefixes
     default: false
     answer: true
 phases:
-  - id: tag-kind-unify
-    title: Collapse %o and %a into one internal task-tag kind
-    depends_on: []
-    size: medium
-    description:
-      "tag-kind-unify: refactor(capture) with no grammar, wire, copy, or byte change.
-      One DirectiveKind::TaskTag, ordered task_tags intents in place of the
-      off_clock/agent_request booleans, one task_tag_policy.rs, one splice, and a static
-      built-in tag table. Prove parity with byte-for-byte tests."
-  - id: tag-directive-grammar
-    title: Grammar 50 — the %o:<tag> directive and its retirements
-    depends_on:
-      - tag-kind-unify
-    size: large
-    description:
-      "tag-directive-grammar: feat(capture)! grammar 50. Add the %o: lexer family, a
-      TaskTagCatalog with the built-in default plumbed through every surface, a resolver
-      shared by capture-parse, dry run, and commit, retirement rewrites, multi-tag lines
-      in typed order, task_tag_sigil/task_tag spans with hue, a Stage-1 Tag row, docs,
-      tests, and a bench."
-  - id: tag-catalog-config
-    title: capture.tags configures the tag catalog
-    depends_on:
-      - tag-directive-grammar
-    size: medium
-    description:
-      "tag-catalog-config: feat(capture). A lenient per-entry capture.tags loader that
-      drives menu membership, order, descriptions, and accelerators; the built-ins
-      always parse; Bob-written and type-colliding names are refused; edge
-      #<configured-tag> type refusals teach %o:<tag>; docs/configuration.md."
-  - id: tag-menu
-    title: The TAGS completion menu, %o; alias, and zsh group
-    depends_on:
-      - tag-directive-grammar
-    size: medium
-    description:
-      "tag-menu: feat(capture). A task_tag completion context (opened by %o, %o:, %o;)
-      with catalog-only rows, ranking, initial_selection rules, and disabled reasons;
-      the Stage-1 Tag row chains into it; a %o;→%o: rewrite alias with its own AliasId;
-      a zsh tags group with nospace; bench before and after."
-  - id: tag-expansion
-    title: Tags expand as soon as one is unique
-    depends_on:
-      - tag-menu
-      - tag-catalog-config
-    size: medium
-    description:
-      "tag-expansion: feat(capture). An additive auto_apply on the task_tag context,
-      proved over the full catalog: claimed accelerator → unique full-name prefix →
-      unique _/-// segment prefix. No trailing space, overtype absorption, and peel;
-      reparse proves the edit. Bench, docs, and the optional decision record."
-  - id: tag-chezmoi-catalog
-    title: Seed capture.tags in the chezmoi bob config
-    depends_on:
-      - tag-catalog-config
-    size: xsmall
-    description:
-      "tag-chezmoi-catalog: open the chezmoi linked repo with /sase_repo, add the
-      commented capture.tags block to home/dot_config/bob/config.yml, and verify bob
-      loads it with no warnings."
-  - id: tag-mac-capture
-    title: Bob Mac Capture presents tags (grammar ≥ 50)
-    depends_on:
-      - tag-expansion
-    size: medium
-    description:
-      "tag-mac-capture: in bob-mac-capture, decode the task_tag rows, span hue, and
-      auto_apply; reuse the TypeExpansionArm stack; paint the two-part spans; render a
-      compact, bounded, scrollable TAGS menu; retire the off_clock mapping; gate on
-      grammar ≥ 50; watch the exact-SHA macOS CI run to green."
+- id: tag-kind-unify
+  title: Collapse %o and %a into one internal task-tag kind
+  depends_on: []
+  size: medium
+  description: 'tag-kind-unify: refactor(capture) with no grammar, wire, copy, or
+    byte change. One DirectiveKind::TaskTag, ordered task_tags intents in place of
+    the off_clock/agent_request booleans, one task_tag_policy.rs, one splice, and
+    a static built-in tag table. Prove parity with byte-for-byte tests.'
+- id: tag-directive-grammar
+  title: Grammar 50 — the %o:<tag> directive and its retirements
+  depends_on:
+  - tag-kind-unify
+  size: large
+  description: 'tag-directive-grammar: feat(capture)! grammar 50. Add the %o: lexer
+    family, a TaskTagCatalog with the built-in default plumbed through every surface,
+    a resolver shared by capture-parse, dry run, and commit, retirement rewrites,
+    multi-tag lines in typed order, task_tag_sigil/task_tag spans with hue, a Stage-1
+    Tag row, docs, tests, and a bench.'
+- id: tag-catalog-config
+  title: capture.tags configures the tag catalog
+  depends_on:
+  - tag-directive-grammar
+  size: medium
+  description: 'tag-catalog-config: feat(capture). A lenient per-entry capture.tags
+    loader that drives menu membership, order, descriptions, and accelerators; the
+    built-ins always parse; Bob-written and type-colliding names are refused; edge
+    #<configured-tag> type refusals teach %o:<tag>; docs/configuration.md.'
+- id: tag-menu
+  title: The TAGS completion menu, %o; alias, and zsh group
+  depends_on:
+  - tag-directive-grammar
+  size: medium
+  description: 'tag-menu: feat(capture). A task_tag completion context (opened by
+    %o, %o:, %o;) with catalog-only rows, ranking, initial_selection rules, and disabled
+    reasons; the Stage-1 Tag row chains into it; a %o;→%o: rewrite alias with its
+    own AliasId; a zsh tags group with nospace; bench before and after.'
+- id: tag-expansion
+  title: Tags expand as soon as one is unique
+  depends_on:
+  - tag-menu
+  - tag-catalog-config
+  size: medium
+  description: 'tag-expansion: feat(capture). An additive auto_apply on the task_tag
+    context, proved over the full catalog: claimed accelerator → unique full-name
+    prefix → unique _/-// segment prefix. No trailing space, overtype absorption,
+    and peel; reparse proves the edit. Bench, docs, and the optional decision record.'
+- id: tag-chezmoi-catalog
+  title: Seed capture.tags in the chezmoi bob config
+  depends_on:
+  - tag-catalog-config
+  size: xsmall
+  description: 'tag-chezmoi-catalog: open the chezmoi linked repo with /sase_repo,
+    add the commented capture.tags block to home/dot_config/bob/config.yml, and verify
+    bob loads it with no warnings.'
+- id: tag-mac-capture
+  title: Bob Mac Capture presents tags (grammar ≥ 50)
+  depends_on:
+  - tag-expansion
+  size: medium
+  description: 'tag-mac-capture: in bob-mac-capture, decode the task_tag rows, span
+    hue, and auto_apply; reuse the TypeExpansionArm stack; paint the two-part spans;
+    render a compact, bounded, scrollable TAGS menu; retire the off_clock mapping;
+    gate on grammar ≥ 50; watch the exact-SHA macOS CI run to green.'
 proposed_by: bbugyi200.athena.research.6u.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-15 09:44:59
 status: wip
+bead_id: bob-cli-yz
 ---
 
-- **PROMPT:**
-  [prompts/202612/percent_o_tag_family.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/percent_o_tag_family.md)
+- **PROMPT:** [prompts/202612/percent_o_tag_family.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/percent_o_tag_family.md)
+- **BEAD:** [bob-cli-yz](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-yz/README.md)
 
 <!-- sase:links:start -->
 
