@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "bare_percent_o",
+      "kind": "choice",
+      "ask": "Should bare `%o` retire (incomplete; refuses at commit with a one-click `%o:off` rewrite) instead of writing `#off`?",
+      "why": "Every tag gesture passes through `%o`, so a complete bare `%o` makes a hurried Return a wrong tag",
+      "choices": [
+        {
+          "key": "retire",
+          "label": "Bare `%o` opens the tag menu and never writes; off-clock becomes `\\o;of` (5 keys)"
+        },
+        {
+          "key": "keep_off",
+          "label": "Bare `%o` keeps writing `#off`; a Return mid-way to `%o:agent` silently writes `#off`"
+        }
+      ],
+      "default": "retire",
+      "effective_default": "retire",
+      "requested_verified": false
+    },
+    {
+      "id": "seed_catalog",
+      "kind": "choice",
+      "ask": "Which tags and accelerators should the built-in default and the chezmoi `capture.tags` block seed?",
+      "why": "`#hide` is the most common hand-typed task tag; word-boundary matching reaches the rest in 1 key",
+      "choices": [
+        {
+          "key": "six_agent_a",
+          "label": "agent (a), agent_plan, agent_research, off, on, hide; off-clock is `\\o;of`"
+        },
+        {
+          "key": "six_agent_a_off_o",
+          "label": "The same six plus `off` claiming `o`; off-clock is `\\o;o`, and `o` stops reaching `on`"
+        },
+        {
+          "key": "five_agent_a",
+          "label": "Only the five built-ins, agent (a); `#hide` stays untypeable at a capture edge"
+        }
+      ],
+      "default": "six_agent_a",
+      "effective_default": "six_agent_a",
+      "requested_verified": false
+    },
+    {
+      "id": "edge_configured_tag",
+      "kind": "choice",
+      "ask": "Should an edge `#word` that names a configured tag (not a type) refuse with a rewrite to `%o:<word>`?",
+      "why": "Reserving configured names repeats the failure decisions:capture-reserves-clock-tags records",
+      "choices": [
+        {
+          "key": "teach",
+          "label": "`#hide` refuses as a type and teaches `%o:hide`; draft meaning never depends on config"
+        },
+        {
+          "key": "reserve",
+          "label": "Configured tags become reserved edge hashes like `#off` and block type-prefix expansion"
+        }
+      ],
+      "default": "teach",
+      "effective_default": "teach",
+      "requested_verified": false
+    },
+    {
+      "id": "stage1_menu",
+      "kind": "choice",
+      "ask": "Should the bare `%` menu show one Tag row (`%o:`) in place of the Off-clock and Agent rows?",
+      "why": "One row per directive keeps the `%` menu a list of gestures, not a list of tags",
+      "choices": [
+        {
+          "key": "one_tag_row",
+          "label": "One Tag row chains into the TAGS menu; the `%` menu fits the Mac's 9-row layout again"
+        },
+        {
+          "key": "tag_row_plus_agent",
+          "label": "The Tag row plus a direct `%o:agent` row; one more row, one fewer key for dispatch"
+        }
+      ],
+      "default": "one_tag_row",
+      "effective_default": "one_tag_row",
+      "requested_verified": false
+    },
+    {
+      "id": "memory_decision_records",
+      "kind": "toggle",
+      "ask": "Should the epic add decision records for the `%o:` family and `task_tag` expansion and mark the two older records?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:capture-percent-o-tags-tasks",
+          "decisions:capture-percent-o-writes-off",
+          "decisions:task-tags-expand-unique-matches",
+          "decisions:capture-expands-unique-type-prefixes"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:capture-percent-o-tags-tasks",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/capture-percent-o-tags-tasks.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:capture-percent-o-writes-off",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capture Percent O Writes Off"
+          ]
+        },
+        {
+          "selector": "decisions:task-tags-expand-unique-matches",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/task-tags-expand-unique-matches.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:capture-expands-unique-type-prefixes",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capture Expands Unique Type Prefixes"
+          ]
+        }
+      ]
+    }
+  ]
+}
