@@ -53,7 +53,7 @@ proposed_by: bbugyi200.athena.bob-cli-yz.2
 proposed_with: claude/opus
 parent_bead: bob-cli-yz.2
 create_time: 2026-12-15 11:05:31
-status: wip
+status: done
 bead_id: bob-cli-yz.2.1
 ---
 
