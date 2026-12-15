@@ -27,7 +27,7 @@ phases:
 proposed_by: bbugyi200.athena.bob-cli-y6.8
 proposed_with: claude/opus
 create_time: 2026-12-14 23:03:55
-status: wip
+status: done
 bead_id: bob-cli-y6.8.1
 ---
 
