@@ -1,42 +1,39 @@
 ---
 tier: epic
 title: Date marks show today's minute
-goal:
-  Fold each valid created_at / closed_at companion into its date's mark so today reads
-  `+ 19:15` / `✓ 19:42` / `⊘ 08:03` in Live Preview, reading view, and Tasks results,
-  with exact-minute tooltips, rollover, repair pills, and accessible names, while legacy
-  lines render byte-identically; then deploy with `bob plugins sync`.
+goal: Fold each valid created_at / closed_at companion into its date's mark so today
+  reads `+ 19:15` / `✓ 19:42` / `⊘ 08:03` in Live Preview, reading view, and Tasks
+  results, with exact-minute tooltips, rollover, repair pills, and accessible names,
+  while legacy lines render byte-identically; then deploy with `bob plugins sync`.
 parent_bead: bob-cli-y6.8
 phases:
-  - id: minute-live-preview
-    title: Minute model, api option, and Live Preview folding
-    size: medium
-    depends_on: []
-    description:
-      "minute-live-preview: add the minute-aware date-mark model (label, tooltip, lead
-      line, data-time), the api.dateMarks time option, the companion locator, and Live
-      Preview folding with adjacent and pair-linked reveal plus the companion repair
-      flag; tests DT1-DT7, DN10-DN15, RA2; build, test, deploy."
-  - id: minute-rendered-views
-    title: Reading view, Tasks results, rollover, and accessibility
-    size: medium
-    depends_on:
-      - minute-live-preview
-    description:
-      "minute-rendered-views: fold valid companions in reading view (exact source line)
-      and Tasks query results (carrier plus row line), relabel minute marks at midnight,
-      make minute marks inspectable from keyboard and touch, finish the bob-cli and
-      bob-plugins docs, and deploy."
+- id: minute-live-preview
+  title: Minute model, api option, and Live Preview folding
+  size: medium
+  depends_on: []
+  description: 'minute-live-preview: add the minute-aware date-mark model (label,
+    tooltip, lead line, data-time), the api.dateMarks time option, the companion locator,
+    and Live Preview folding with adjacent and pair-linked reveal plus the companion
+    repair flag; tests DT1-DT7, DN10-DN15, RA2; build, test, deploy.'
+- id: minute-rendered-views
+  title: Reading view, Tasks results, rollover, and accessibility
+  size: medium
+  depends_on:
+  - minute-live-preview
+  description: 'minute-rendered-views: fold valid companions in reading view (exact
+    source line) and Tasks query results (carrier plus row line), relabel minute marks
+    at midnight, make minute marks inspectable from keyboard and touch, finish the
+    bob-cli and bob-plugins docs, and deploy.'
 proposed_by: bbugyi200.athena.bob-cli-y6.8
 proposed_with: claude/opus
 create_time: 2026-12-14 23:03:55
 status: wip
+bead_id: bob-cli-y6.8.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/date_mark_minutes.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/date_mark_minutes.md)
-- **PARENT:**
-  [202612/task_birth_close_minutes.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/task_birth_close_minutes.md)
+- **PROMPT:** [prompts/202612/date_mark_minutes.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/date_mark_minutes.md)
+- **PARENT:** [202612/task_birth_close_minutes.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/task_birth_close_minutes.md)
+- **BEAD:** [bob-cli-y6.8.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-y6/bob-cli-y6.8.1.md)
 
 # Date marks show today's minute
 
