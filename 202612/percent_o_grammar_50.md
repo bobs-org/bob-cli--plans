@@ -1,72 +1,65 @@
 ---
 tier: epic
-title:
-  Grammar 50 — the %o:<tag> directive and its retirements (child epic of bob-cli-yz.2)
-goal:
-  Land phase tag-directive-grammar of epic bob-cli-yz as four single-agent phases — a
-  zero-behavior catalog plumbing refactor, one atomic feat(capture)! grammar-50 break,
-  coverage plus the mixed-order guard, and guide docs plus the authorized decision
+title: Grammar 50 — the %o:<tag> directive and its retirements (child epic of bob-cli-yz.2)
+goal: Land phase tag-directive-grammar of epic bob-cli-yz as four single-agent phases
+  — a zero-behavior catalog plumbing refactor, one atomic feat(capture)! grammar-50
+  break, coverage plus the mixed-order guard, and guide docs plus the authorized decision
   record — so phases tag-catalog-config and tag-menu can start from a shipped grammar
   50.
 phases:
-  - id: catalog-plumbing
-    title: TaskTagCatalog and its plumbing, with no behavior change
-    depends_on: []
-    size: medium
-    description:
-      "catalog-plumbing: refactor(capture), grammar stays 49. Add TaskTagCatalog
-      (six-tag built-in default, case-insensitive lookup, near names, Bob-owned
-      blocklist with owners, name rule), thread it through
-      CaptureParseOptions/EditorParseOptions and the capture-parse, capture,
-      capture-complete, and capture-rewrite entry points, and move task_tag_policy and
-      the line layer onto catalog entries. Byte-identical output; bench before and
-      after."
-  - id: grammar-break
-    title: The grammar-50 break — %o:<tag> lexer, resolver, typed-order splice, wire
-    depends_on:
-      - catalog-plumbing
-    size: medium
-    description:
-      "grammar-break: feat(capture)!, GRAMMAR_REVISION 50, one atomic commit. The %o
-      family lexer and retirement forms, the shared four-step resolver, typed-order
-      splice, task_tag_sigil/task_tag spans with hue and tag, need task_tag, the new
-      codes, the Stage-1 Tag row, CLI help plus regenerated reference pages,
-      compatibility and json-outputs contract docs, every existing test migrated, core
-      tests, and bench."
-  - id: coverage-and-guard
-    title: Edge-case coverage and the mixed-order guard
-    depends_on:
-      - grammar-break
-    size: medium
-    description:
-      'coverage-and-guard: test(capture) plus feat(capture). CLI-level coverage of every
-      token-table row and the edge cases (UTF-8 after emoji, CRLF, nested / tags with a
-      constructed catalog, escaped and mid-line forms, template-row rollback, conflict
-      matrix, agent signer, capture-parse payloads), and the diagnostics-only "put the
-      tag directive last" guard (descope freely). Bench the parse lane.'
-  - id: docs-and-records
-    title: Guide docs and the %o:<tag> decision record
-    depends_on:
-      - coverage-and-guard
-    size: medium
-    description:
-      "docs-and-records: docs/capture.md (Directives table, a Tags (%o:) section,
-      grammar log), the one %o:<tag> card in docs/reference/capture-syntax.md, search
-      smoke, records.md, task-status-hooks.md, and a sweep of every remaining %a /
-      bare-%o mention; then, through /sase_memory_write, the authorized strand
-      decisions:capture-percent-o-tags-tasks and the superseded-in-part mark on
-      decisions:capture-percent-o-writes-off, then sase memory init."
+- id: catalog-plumbing
+  title: TaskTagCatalog and its plumbing, with no behavior change
+  depends_on: []
+  size: medium
+  description: 'catalog-plumbing: refactor(capture), grammar stays 49. Add TaskTagCatalog
+    (six-tag built-in default, case-insensitive lookup, near names, Bob-owned blocklist
+    with owners, name rule), thread it through CaptureParseOptions/EditorParseOptions
+    and the capture-parse, capture, capture-complete, and capture-rewrite entry points,
+    and move task_tag_policy and the line layer onto catalog entries. Byte-identical
+    output; bench before and after.'
+- id: grammar-break
+  title: The grammar-50 break — %o:<tag> lexer, resolver, typed-order splice, wire
+  depends_on:
+  - catalog-plumbing
+  size: medium
+  description: 'grammar-break: feat(capture)!, GRAMMAR_REVISION 50, one atomic commit.
+    The %o family lexer and retirement forms, the shared four-step resolver, typed-order
+    splice, task_tag_sigil/task_tag spans with hue and tag, need task_tag, the new
+    codes, the Stage-1 Tag row, CLI help plus regenerated reference pages, compatibility
+    and json-outputs contract docs, every existing test migrated, core tests, and
+    bench.'
+- id: coverage-and-guard
+  title: Edge-case coverage and the mixed-order guard
+  depends_on:
+  - grammar-break
+  size: medium
+  description: 'coverage-and-guard: test(capture) plus feat(capture). CLI-level coverage
+    of every token-table row and the edge cases (UTF-8 after emoji, CRLF, nested /
+    tags with a constructed catalog, escaped and mid-line forms, template-row rollback,
+    conflict matrix, agent signer, capture-parse payloads), and the diagnostics-only
+    "put the tag directive last" guard (descope freely). Bench the parse lane.'
+- id: docs-and-records
+  title: Guide docs and the %o:<tag> decision record
+  depends_on:
+  - coverage-and-guard
+  size: medium
+  description: 'docs-and-records: docs/capture.md (Directives table, a Tags (%o:)
+    section, grammar log), the one %o:<tag> card in docs/reference/capture-syntax.md,
+    search smoke, records.md, task-status-hooks.md, and a sweep of every remaining
+    %a / bare-%o mention; then, through /sase_memory_write, the authorized strand
+    decisions:capture-percent-o-tags-tasks and the superseded-in-part mark on decisions:capture-percent-o-writes-off,
+    then sase memory init.'
 proposed_by: bbugyi200.athena.bob-cli-yz.2
 proposed_with: claude/opus
 parent_bead: bob-cli-yz.2
 create_time: 2026-12-15 11:05:31
 status: wip
+bead_id: bob-cli-yz.2.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/percent_o_grammar_50.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/percent_o_grammar_50.md)
-- **PARENT:**
-  [202612/percent_o_tag_family.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/percent_o_tag_family.md)
+- **PROMPT:** [prompts/202612/percent_o_grammar_50.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/percent_o_grammar_50.md)
+- **PARENT:** [202612/percent_o_tag_family.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/percent_o_tag_family.md)
+- **BEAD:** [bob-cli-yz.2.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-yz/bob-cli-yz.2.1.md)
 
 # Plan: grammar 50 — the `%o:<tag>` directive and its retirements
 
