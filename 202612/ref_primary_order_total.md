@@ -1,248 +1,187 @@
 ---
 tier: tale
-title: Make ref primary-match order a total order
+title: Make ref primary-match ordering a total order
 goal:
-  bob ref show and find never panic on reading families, and the two missed research
-  reports get their ref notes.
+  bob ref show, find, and every other primary-match sort stop panicking because
+  compare_primary is a true total order. Reading families sort as one contiguous block,
+  newest reading first. The research-highlights hook can create ref notes again.
 size: medium
-decisions:
-  recapture:
-    ask:
-      Re-run the research capture for the two reports that missed their ref notes once
-      the fix passes?
-    choices:
-      run:
-        Create both missing ref notes and Highlights PDFs now with the fixed workspace
-        build
-      skip:
-        Leave the vault alone; the summary lists the exact commands to run after
-        installing
-    default: run
-    why:
-      The hook would already have made both notes; re-running only fills the panic's gap
-    answer: skip
-proposed_by: bbugyi200.apollo.research.9c.linker.f0.f0
+proposed_by: bbugyi200.athena.1mt
 proposed_with: claude/opus
-decided_by: reviewer
-decided_via: tui
 create_time: 2026-12-14 20:48:01
 status: wip
 ---
 
-# Make ref primary-match order a total order
+# Plan: Make ref primary-match ordering a total order so `bob ref show` stops panicking
+
+This plan implements task bead `bob-cli-y8`. Close it once the fix lands, after reading
+the `sase_beads.md` reference memory for close and resolution semantics. Governing
+decision: `decisions:bob-cli-releases-ride-a-daily-train` (ship as an ordinary
+`fix(ref): ...` commit; never touch the `Cargo.toml` version or `CHANGELOG.md`). This is
+not a CLI or JSON contract break. No fields change; only the relative order of rows from
+different families moves. So no `!` marker.
 
 ## Problem
 
-`bob ref show <stem> -f json` panics with
-`user-provided comparison function does not correctly implement a total order` for some
-queries against the live vault. Examples are `bob_sase_delegation_design` and
-`bob_task_agent_delegation`. The SASE research-highlights file hook
-(`bob_research_capture`) runs that `show` before every `bob ref create`. When `show`
-panics, the adapter exits 1 and no ref note or Highlights PDF is created. Two research
-reports have already missed capture:
+`bob ref show <query>` panics with
+`user-provided comparison function does not correctly implement a total order` (std
+`slice::sort` smallsort check) when a title-candidate search collects certain rows.
+Backtrace:
+`resolve::title_candidates <- resolve_query <- show::resolve_show <- show::run_show`.
 
-- sase project, `202612/bob_sase_delegation_design/bob_sase_delegation_design.md`
-- bob-cli project, `202612/bob_task_agent_delegation/bob_task_agent_delegation.md`
-
-This plan resolves bead `bob-cli-y8`. Read it with
-`sase bead read bob-cli-y8 -r "<why>"` for the full reproduction.
+The SASE research-highlights file hook (`bob_research_capture`) calls
+`bob ref show <stem> -f json` before every `bob ref create`. When `show` panics, the
+hook exits 1 with "empty JSON from bob ref show", and no ref note or Highlights PDF is
+created. So far, three research reports have silently missed capture:
+`bob_sase_delegation_design` (sase), `bob_task_agent_delegation` (bob-cli), and
+`bob_sase_agent_loop` (dev, 2026-12-14). Any later report whose title tokens overlap a
+mixed-state reading family will fail the same way.
 
 ## Root cause
 
-`compare_primary` in `src/native/ref_library/resolve.rs` is not transitive.
-`title_candidates`, `sort_primary`, and `show::resolve_show` all sort with it.
+`compare_primary` (`src/native/ref_library/resolve.rs`) is not transitive. It orders two
+rows by reading number (newest first) only when both rows are in the same reading family
+and both carry `reading`. Every other pair it orders by `(reading_state_rank, path)`.
+Any family whose newer reading has a later-ranked state than an older one therefore
+forms a cycle with an unrelated third row. A live-vault example (all three rows score 17
+on the title query):
 
-- Two rows in the same reading family (same `family`, both with `reading`) sort by
-  reading number, newest first.
-- Every other pair sorts by `(superseded, reading_state_rank, path)`.
+- A = an unrelated note, no family, `queued` (rank 2)
+- B = family X `__v3`, reading 3, `dropped` (rank 3)
+- C = family X root, reading 1, `finished` (rank 0)
 
-A family whose newer reading has a later-ranked state than an older one closes a cycle
-through any third row. Live example (all three score 17 for the query):
-
-- A = `ref/chat/pypi_release_reliability_design_and_work_split.md` (no family, queued,
-  rank 2)
-- B = `ref/notes/sase_blog_zettel_section_close_261209__v3.md` (reading 3, dropped,
-  rank 3)
-- C = `ref/notes/sase_blog_zettel_section_close_261209.md` (reading 1, finished, rank 0)
-
-A<B by rank, B<C by family reading, C<A by rank. The common reread shape (v1 finished,
-v2 queued or started) forms the same cycle with any third row that falls between them.
-Rust's driftsort detects the violation only on some inputs (the merge path for more than
-20 elements). That is why the panic depends on how many title candidates a query
-collects. The comparator dates from `16f86b7d` (feat(ref): reading families in the
-library read model). No other ref comparator mixes per-pair rules. `list::compare_rows`
-and the `apply_supersession` sorts are plain lexicographic chains.
+A<B by rank, B<C by family reading, and C<A by rank, so A<B<C<A. The regression came
+from 16f86b7d ("feat(ref): reading families in the library read model"). Every caller of
+`compare_primary` is exposed: `sort_primary` (exact, URL, path, and name hits),
+`title_candidates` (score first, then primary), and `show::resolve_show`'s
+`exact.sort_by`.
 
 ## Design
 
-Replace the per-pair special case with one lexicographic sort key per row. A reading
-family sorts as one contiguous block, placed where its newest reading would sort on its
-own. Within the block, readings go newest first:
+Replace the pairwise special case with one per-row sort key. Every row then has a fixed
+key, so lexicographic comparison is a total order by construction. A reading family
+sorts as one contiguous block:
 
-```text
+```
 (superseded_by.is_some(), family_rank, family, Reverse(reading), reading_state_rank, path)
 ```
 
-- `family_rank` is a new derived field: the `reading_state_rank` of the family's newest
-  reading. A family of one carries its own rank.
-- `family` is the existing family key (the root member's path). For a family of one,
-  `apply_families` already sets it to the row's own path.
-- For a row outside any family, the key reduces to `(superseded, rank, path)`. That is
-  exactly the old order, so "outside families nothing changes" still holds.
-- Within one family, the order is still newest reading first, then rank, then path. An
-  identity query's first match is still the newest reading, as `docs/ref.md` promises.
-- The key is a pure function of the row, and `path` is unique, so the order is a strict
-  total order by construction.
+- `family_rank` is a new per-row value: the `reading_state_rank` of the family's newest
+  reading (highest reading number). For a family of one it is the row's own rank.
+- `family` is already the root member's path. For a family of one it equals the row's
+  own path.
 
-What changes is where older family members sort relative to unrelated rows. They now
-trail their newest reading instead of being placed by their own state. Any order that
-keeps the within-family rule must give that up, because the cycle above has no other
-consistent resolution. The bead's example orders as A (queued), then B (v3, dropped),
-then C (v1, finished).
+Effects:
 
-Considered and rejected: placing a family at its most-advanced state (the best rank
-among its readings). That moves the newest reading away from the slot its own state
-earns. It also breaks the reading of `find` and `show` that the newest reading is the
-reference's face. Computing anchors per sort call from the hit set would also work. It
-was rejected because the order would then depend on which members matched, and
-`compare_primary` would lose its plain `(left, right)` signature.
+- **Rows outside families:** the key reduces to the old `(superseded, rank, path)`, so
+  their order is unchanged.
+- **Rows inside one family:** the order is the old one: newest reading first, then rank,
+  then path.
+- **Rows from different families:** a family is placed by its newest reading's state,
+  then its root path. The newest reading is the family's primary match (docs/ref.md:
+  "Within one reading family the newest reading is primary"), so its state represents
+  the family. Older readings now sit right after their newest sibling, not at their own
+  rank. That cost is inherent: no total order can keep both the old in-family rule and
+  per-row cross-family ranking.
 
-## Steps
+Precompute `family_rank` in the index rather than per sort. That keeps `compare_primary`
+a plain two-row comparator, usable from all three call sites and from
+`title_candidates`' score-first composite, with no caller changes.
 
-### 1. Derive `family_rank`
+## Changes
 
-- `src/native/ref_library/row.rs`: add `#[serde(skip_serializing)] pub family_rank: u8`
-  next to `family` and `has_later`. Doc it as the reading-state rank of the family's
-  newest reading (own rank for a family of one), kept out of JSON and read only by
-  primary-match order. JSON output must not change.
-- `src/native/ref_library/mod.rs` `build_row`: initialize it to
-  `reading_state_rank(outcome.reading_state)`. Rows that never pass through
-  `apply_families` then behave as families of one.
-- `src/native/ref_library/lineage.rs` `apply_families`: for each component, take the
-  newest member as the last entry of the existing `by_reading` order (reading number,
-  then path). Set every member's `family_rank` to that member's
-  `reading_state_rank(&reading_state)`. Read the rank before the mutation loop to
-  satisfy the borrow checker. `reading_state` is final before `apply_families` runs in
-  both `build_index` and `rows_for_notes`, and nothing reassigns it afterward.
-- Update every other `RefRow { .. }` literal; the compiler lists them. Today they are in
-  `ref_library/{blocked_by,coverage,output,show}.rs` and
-  `highlights_ref/{reference_mutation,source_store}.rs`. Use each fixture's own state
-  rank (or `0` where the state is irrelevant).
+1. **`src/native/ref_library/row.rs`:** add `family_rank: u8` next to `family`, with
+   `#[serde(skip_serializing)]`. Its doc comment says it is the reading-state rank of
+   the family's newest reading, read only by primary-match ordering.
+2. **`src/native/ref_library/mod.rs` `build_row`:** initialize `family_rank` to
+   `status::reading_state_rank(outcome.reading_state)`, the family-of-one value, so rows
+   that never pass through `apply_families` still carry a coherent key.
+3. **`src/native/ref_library/lineage.rs` `apply_families`:** for each component, take
+   the newest member, which is `by_reading.last()` (the sort is ascending by reading
+   number, then path). Compute `reading_state_rank(&rows[newest].reading_state)` once
+   and assign it to every member's `family_rank` in the existing per-member loop.
+   `reading_state` is set in `build_row`, before `apply_families` runs, in both
+   `build_index` and `rows_for_notes`. Fix the stale "Newest-first" comment on
+   `by_reading`: it is ascending.
+4. **`src/native/ref_library/resolve.rs`:**
+   - Add a private
+     `primary_key(row) -> (bool, u8, &str, Reverse<Option<u32>>, u8, &str)`.
+   - Reimplement `compare_primary` as `primary_key(left).cmp(&primary_key(right))`.
+   - Rewrite its doc comment to state the block rule above.
+   - Keep the function name and signature; `show.rs` and `mod.rs` re-export it.
+5. **Hand-built `RefRow` literals:** add `family_rank` to each. Use the row's own state
+   rank, or `4` (unknown) where `reading_state` is a placeholder. The literals are in
+   `highlights_ref/source_store.rs` (~1563), `highlights_ref/reference_mutation.rs`
+   (~560), `ref_library/coverage.rs` (~461), `ref_library/blocked_by.rs` (~579),
+   `ref_library/output.rs` (~1083), and `ref_library/show.rs` (~1942). Let the compiler
+   find any others.
+6. **Unit tests** (`src/native/ref_library/tests.rs`, or a `#[cfg(test)]` module in
+   `resolve.rs`):
+   - **Regression:** build the A/B/C rows above (same family key and `family_rank` = 3
+     for B and C). Assert `compare_primary` orders them A, B, C, and that all three
+     pairwise results agree with that order.
+   - **Property test** (proptest is already a dev-dependency; follow an existing
+     `proptest!` user such as `src/native/albums/walk.rs`):
+     - Generate 3–48 rows with:
+     - arbitrary `superseded_by` presence;
+     - a family key from a small pool, with `family_rank` drawn once per family key (the
+       invariant `apply_families` guarantees);
+     - an `Option<u32>` reading;
+     - a state drawn from `finished/started/queued/dropped/unknown`;
+     - unique paths.
+     - Assert antisymmetry and transitivity over all triples.
+     - Assert `sort_by(compare_primary)` does not panic.
+     - Assert that rows sharing `(superseded, family)` are contiguous in the sorted
+       output and appear in reading-number order, newest first.
+   - **Builder:** add a `RefRow` test builder only if none exists. Reuse an existing
+     sample-row helper where one fits.
+7. **CLI regression** (`tests/cli/ref_library/show.rs`; reuse the `family_vault` pattern
+   from `tests/cli/ref_library/find.rs`):
+   - Build a vault with a two- or three-reading family whose newest reading is `dropped`
+     (or `queued`) and whose root is `finished`.
+   - Add unrelated `queued`/`started` notes whose titles share a token with the family,
+     enough rows (≥ 21) that the title sort can detect the violation. At 20 or fewer
+     elements, std's stable sort uses insertion sort, which never detects order
+     violations.
+   - Run `bob ref show <shared-token query that names no note> -f json`. Assert:
+     - the normal miss error (`no reference note matches ...` with `hint:` candidates);
+     - no `panicked` in stderr;
+     - family members adjacent in the hints whenever several appear.
+   - Before landing, confirm the fixture panics on the pre-fix comparator (temporarily
+     revert `resolve.rs`). If no deterministic fixture reproduces the panic, keep the
+     test as a no-panic guard and say so in its doc comment.
+8. **Existing tests:**
+   - Run the whole ref suite.
+     `find_ranks_the_newest_reading_first_with_reason_aware_also` should still pass
+     unchanged: the family block, ranked `queued` at root path `attention.md`, still
+     sorts before `attention_copy.md`.
+   - If any expectation changes, confirm the new order follows the block rule before
+     updating it. Never weaken an assertion just to make it pass.
+9. **Docs** (`docs/ref.md`):
+   - Before editing, read the docs reference memory with
+     `sase memory read docs.md -r "<why>"`.
+   - Update the `bob ref find` paragraph that defines primary-match order ("Within one
+     reading family the newest reading is primary, ahead of reading state ..."). It must
+     say that a family sorts as one block, placed by its newest reading's state and its
+     root path, newest reading first within the block.
+   - Check the `bob ref show` resolution paragraph for wording that implies the old
+     per-row cross-family rank, and fix it if found.
 
-### 2. Rewrite `compare_primary`
+## Verification
 
-- `src/native/ref_library/resolve.rs`: implement `compare_primary` as
-  `primary_key(left).cmp(&primary_key(right))`. `primary_key` returns the tuple above,
-  using `std::cmp::Reverse`. Keep the `pub(crate)` signature, so `sort_primary`,
-  `title_candidates`, and `show.rs` stay unchanged.
-- Rewrite the doc comment to state the new rule: non-superseded first; each reading
-  family as one block at its newest reading's state, then its root path; readings newest
-  first within the block; rows outside families by state then path.
+- `just check` (fmt, clippy gate, and the full test suite) passes.
+- `cargo test` for the new unit, property, and CLI tests passes. A full `just check` can
+  exceed the default command timeout, so run it with a generous explicit timeout.
+- **Manual smoke check:** in a scratch fixture vault (never the live vault), run the CLI
+  test's query by hand with the workspace build:
+  `cargo run -- ref show <query> -b <fixture> -f json`.
 
-### 3. Tests
+## Out of scope
 
-- **Regression unit test** (`src/native/ref_library/resolve.rs` test module or
-  `src/native/ref_library/tests.rs`): build the bead's three rows, giving B an
-  `earlier:` `Reading` entry for C. Run `lineage::apply_families` over them. It needs no
-  disk for `Reading` entries, so any `bob_dir` works. Assert `compare_primary(A,B)`,
-  `(B,C)` and `(A,C)` are all `Less`, and that sorting any permutation yields
-  `[A, B, C]`. Add the common reread shape too: v1 finished, v2 queued, and an unrelated
-  row X (started). The old comparator cycles here (v1<X<v2<v1). Assert the order is
-  `[X, v2, v1]`: the family block sits at v2's queued rank, behind X's started rank.
-  That pins the newest-anchored block.
-- **Property test** (proptest is already a dev-dependency; follow the `proptest!` style
-  in `src/native/meetings/tests.rs`): generate 2–9 rows with unique paths, random
-  `reading_state` across all five ranks, and random `superseded_by` presence. Link them
-  into random families through `earlier:` `Reading` entries, then run `apply_families`.
-  Assert, over every pair and triple, antisymmetry (`cmp(a,b) == cmp(b,a).reverse()`),
-  `Equal` only for the same row, and transitivity. Also assert the two documented rules.
-  Same-family rows with the same supersession order by higher reading first. Rows that
-  are both families of one order by `(superseded, rank, path)`.
-- **CLI test** (`tests/cli/ref_library/show.rs`, using `inline_vault` and
-  `run_show_json`): build a vault with a v1-finished/v2-dropped family, a dozen or more
-  unrelated queued and started notes, and more than 20 title-scoring notes that share a
-  title token with the query. Assert that
-  `bob ref show <missing_stem_sharing_tokens> -f json` returns the `unknown_reference`
-  error envelope and does not panic. Then stash only the `src/` fix and check whether
-  the test fails against the old comparator. If a modest fixture reproduces the panic,
-  keep that shape. If not, keep the test as a smoke test and say so in the final
-  summary. The unit and property tests are the real guard.
-- Existing ordering tests must pass unchanged, notably
-  `find_ranks_the_newest_reading_first_with_reason_aware_also`,
-  `show_collapses_an_all_one_family_hit_set_to_the_newest`, and the primary-match-order
-  assertions in `tests.rs` and `tests/cli/ref_library/find.rs`. If one fails, it encoded
-  an interleaved family order. Update it only after confirming the new expectation
-  follows the newest-anchored block rule, and name it in the final summary.
-
-### 4. Docs
-
-Read `docs.md` reference memory first (`sase memory read docs.md -r "<why>"`). In
-`docs/ref.md`, rewrite the `bob ref find` paragraph that says "Within one reading family
-the newest reading is primary, ahead of reading state…". It must state that a reading
-family sorts as one block at its newest reading's state, with readings newest first, so
-an identity query's first match is the newest reading. Keep the rest of the paragraph
-(`find` lists every copy, plus the `also` lines). No clap help or generated docs change.
-Run `just docs-check`.
-
-### 5. Verify against the live vault (read-only)
-
-Run `cargo build --locked --bin bob`, then run the workspace binary directly (do not
-`just install`; the global `bob` stays as it is):
-
-```bash
-target/debug/bob ref show bob_sase_delegation_design -f json
-target/debug/bob ref show bob_task_agent_delegation -f json
-target/debug/bob ref find "bob sase delegation design" -f json
-```
-
-Both `show` calls must exit without a panic and print the `unknown_reference` error
-envelope with title candidates. `find` must succeed.
-
-### 6. Re-run the missed captures
-
-> [!decision] recapture = run Only after `just check`, the new tests, and step 5 all
-> pass. Use `/sase_repo` to open bob-cli's `research` sidecar and the `sase` project's
-> research sidecar, and confirm each report path above exists. For each report, from
-> that sidecar's root (the directory the hook uses as its cwd), run the adapter with the
-> workspace build first on `PATH`:
->
-> ```bash
-> PATH="<this checkout>/target/debug:$PATH" SASE_FILE_HOOK_PROJECT=sase \
->   bob_research_capture <sase research root>/202612/bob_sase_delegation_design/bob_sase_delegation_design.md
-> PATH="<this checkout>/target/debug:$PATH" SASE_FILE_HOOK_PROJECT=bob-cli \
->   bob_research_capture <bob-cli research root>/202612/bob_task_agent_delegation/bob_task_agent_delegation.md
-> ```
->
-> Each run should log `mode=first-capture` and exit 0. Then confirm both with
-> `target/debug/bob ref show <stem> -f json`. Per
-> `decisions:references-are-ingested-at-birth`, `bob ref create` files and commits each
-> reference into the vault itself. Do not hand-edit or hand-commit vault files. If a
-> sidecar cannot be opened or a run fails, stop and report the exact command and output
-> instead of retrying with other flags.
-
-> [!decision] recapture = skip Do not touch the vault. End the final summary with both
-> commands above, using `~/.cargo/bin/bob` once a fixed build is installed in place of
-> the `PATH` override.
-
-## Constraints
-
-- `decisions:bob-cli-releases-ride-a-daily-train` and
-  `decisions:release-bumps-merge-back`: do not edit the `Cargo.toml` version or
-  `CHANGELOG.md`, and do not release. The fix ships with the next daily train.
-- This is a bug fix with no CLI or JSON contract break. Use the commit subject
-  `fix(ref): make primary-match order a total order`, with no `!`. Only the order of
-  older family members relative to unrelated rows changes.
-- `decisions:references-are-ingested-at-birth` governs the step 6 captures: the creating
-  host (apollo) files and commits each reference itself.
-- Out of scope: the `bob_research_capture` adapter (chezmoi) and SASE file-hook failure
-  notifications. The adapter already fails loudly on empty `show` output, which is the
-  correct behavior.
-
-## Acceptance
-
-- `just check` passes (fmt, clippy, all tests), as does `just docs-check`.
-- The new regression and property tests fail against the old `compare_primary` and pass
-  with the new one.
-- Step 5's live-vault `show` commands no longer panic.
-- Under `recapture = run`, both research reports have ref notes, and
-  `bob ref show <stem> -f json` resolves them.
+- **Backfill of the missed captures.** Once every Bob host runs a `bob` with this fix
+  (`scripts/dev/bob-host-currency --commit <sha>`), Bryan or a follow-up agent reruns
+  `bob_research_capture <report.md>` for the three reports listed under Problem. That
+  step mutates the live vault and depends on the release train, so it is not part of
+  this change.
+- **Surfacing file-hook failures.** Making file-hook failures visible beyond
+  `~/.sase/file_hooks/runs/*.log` is SASE/chezmoi work and does not belong here.
