@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "reversal_minute",
+      "kind": "choice",
+      "ask": "Should the project-to-task reversal stay date-only instead of stamping the reversal minute as the task's birth?",
+      "why": "Reversal copies `created` from frontmatter, so Bob never witnessed the birth",
+      "choices": [
+        {
+          "key": "date_only",
+          "label": "No companion; the witness table moves the reversal to reconstructions"
+        },
+        {
+          "key": "gesture_clock",
+          "label": "Stamp the reversal minute; the mark shows the reversal time as the birth"
+        }
+      ],
+      "default": "date_only",
+      "effective_default": "date_only",
+      "requested_verified": false
+    }
+  ]
+}
