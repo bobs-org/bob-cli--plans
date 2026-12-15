@@ -1,119 +1,116 @@
 ---
 tier: epic
 title: Requirements carry their birth minute only when it is news
-goal: "A requirement added to a task after the task's own creation session stores one
-  trailing `[created_at:: YYYY-MM-DDTHH:MM]` and renders in Obsidian as a quiet `◇
-  foobar + 12:24` date mark, a sibling of the task's own `+ 12:12`. Requirements born
-  with their task stay plain. Every writer, reader, row key, and JSON surface stays
-  consistent, so the field never leaks into titles, keys, or Mac text.
+goal: 'A requirement added to a task after the task''s own creation session stores
+  one trailing `[created_at:: YYYY-MM-DDTHH:MM]` and renders in Obsidian as a quiet
+  `◇ foobar + 12:24` date mark, a sibling of the task''s own `+ 12:12`. Requirements
+  born with their task stay plain. Every writer, reader, row key, and JSON surface
+  stays consistent, so the field never leaks into titles, keys, or Mac text.
 
-  "
+  '
 phases:
-  - id: req-row-identity
-    title: One semantic key text for req rows
-    depends_on: []
-    size: small
-    description: "req-row-identity: fix the pre-existing close-card vs carry row-key
-      mismatch with one semantic req text in Rust and the JS twins, plus RQ round-trip
-      vectors.
+- id: req-row-identity
+  title: One semantic key text for req rows
+  depends_on: []
+  size: small
+  description: 'req-row-identity: fix the pre-existing close-card vs carry row-key
+    mismatch with one semantic req text in Rust and the JS twins, plus RQ round-trip
+    vectors.
 
-      "
-  - id: req-birth-contract
-    title: Req-mode resolver, gate, vectors, and docs
-    depends_on:
-      - req-row-identity
-    size: medium
-    description: "req-birth-contract: add the req birth-minute resolver, placer, gate,
-      and effective-reference helper in Rust, shared vectors, ReqNode.created_at, and
-      the contract docs; no writer emits yet.
+    '
+- id: req-birth-contract
+  title: Req-mode resolver, gate, vectors, and docs
+  depends_on:
+  - req-row-identity
+  size: medium
+  description: 'req-birth-contract: add the req birth-minute resolver, placer, gate,
+    and effective-reference helper in Rust, shared vectors, ReqNode.created_at, and
+    the contract docs; no writer emits yet.
 
-      "
-  - id: req-birth-readers
-    title: Clean every Rust reader and add additive JSON
-    depends_on:
-      - req-birth-contract
-    size: medium
-    description: "req-birth-readers: optional created_at on req JSON surfaces, semantic
-      text on every title/digest/agenda/snapshot, human-card labels, and bob task tidy
-      req repair.
+    '
+- id: req-birth-readers
+  title: Clean every Rust reader and add additive JSON
+  depends_on:
+  - req-birth-contract
+  size: medium
+  description: 'req-birth-readers: optional created_at on req JSON surfaces, semantic
+    text on every title/digest/agenda/snapshot, human-card labels, and bob task tidy
+    req repair.
 
-      "
-  - id: req-birth-marks
-    title: The Obsidian renderer
-    depends_on:
-      - req-birth-contract
-    size: medium
-    description: "req-birth-marks: twin the resolver and vectors in bob-plugins and
-      render the req plus date mark in Live Preview and Reading view with tooltip,
-      state-aware ink, and repair-flag exemption; sync plugins.
+    '
+- id: req-birth-marks
+  title: The Obsidian renderer
+  depends_on:
+  - req-birth-contract
+  size: medium
+  description: 'req-birth-marks: twin the resolver and vectors in bob-plugins and
+    render the req plus date mark in Live Preview and Reading view with tooltip, state-aware
+    ink, and repair-flag exemption; sync plugins.
 
-      "
-  - id: req-birth-capture
-    title: Rust writers for capture and merge
-    depends_on:
-      - req-birth-readers
-      - req-birth-marks
-    size: medium
-    description: "req-birth-capture: gate inserted req roots in capture (both insert and
-      same-line preview paths) and the merge's new req head, invert the plain-req test,
-      bench the lane, and update capture docs.
+    '
+- id: req-birth-capture
+  title: Rust writers for capture and merge
+  depends_on:
+  - req-birth-readers
+  - req-birth-marks
+  size: medium
+  description: 'req-birth-capture: gate inserted req roots in capture (both insert
+    and same-line preview paths) and the merge''s new req head, invert the plain-req
+    test, bench the lane, and update capture docs.
 
-      "
-  - id: req-birth-obsidian-writers
-    title: o/O scaffold and dash-bracket assist
-    depends_on:
-      - req-birth-readers
-      - req-birth-marks
-    size: medium
-    description: "req-birth-obsidian-writers: gate o/O req scaffolds on flush with the
-      O-chain creation session and idle cap, upgrade the dash-bracket typing assist, and
-      pin the video and rollover scenarios.
+    '
+- id: req-birth-obsidian-writers
+  title: o/O scaffold and dash-bracket assist
+  depends_on:
+  - req-birth-readers
+  - req-birth-marks
+  size: medium
+  description: 'req-birth-obsidian-writers: gate o/O req scaffolds on flush with the
+    O-chain creation session and idle cap, upgrade the dash-bracket typing assist,
+    and pin the video and rollover scenarios.
 
-      "
-  - id: req-birth-toggle-promote
-    title: Ctrl+] translation and promotion strip
-    depends_on:
-      - req-birth-obsidian-writers
-    size: small
-    description: "req-birth-toggle-promote: translate note stamps to and from the req
-      field in toggle_note_req and its JS twins without minting time, and strip the
-      field from promoted project-seed titles.
+    '
+- id: req-birth-toggle-promote
+  title: Ctrl+] translation and promotion strip
+  depends_on:
+  - req-birth-obsidian-writers
+  size: small
+  description: 'req-birth-toggle-promote: translate note stamps to and from the req
+    field in toggle_note_req and its JS twins without minting time, and strip the
+    field from promoted project-seed titles.
 
-      "
+    '
 decisions:
   storage_key:
     ask: Which inline key should store a requirement's birth minute?
     choices:
-      created_at:
-        One vocabulary vault-wide; the task-instants resolver gains a narrow req mode
-      req_added:
-        Separate req-only key; task-instants resolver untouched, second key for one fact
+      created_at: One vocabulary vault-wide; the task-instants resolver gains a narrow
+        req mode
+      req_added: Separate req-only key; task-instants resolver untouched, second key
+        for one fact
     default: created_at
-    why:
-      Same fact, grammar, and glyph as the task mark; Dataview/CSS already key on
-      created_at
+    why: Same fact, grammar, and glyph as the task mark; Dataview/CSS already key
+      on created_at
     answer: created_at
   session_idle_cap:
-    ask:
-      How long may an Obsidian O → ⌃[ → o creation session idle before new reqs stamp?
+    ask: How long may an Obsidian O → ⌃[ → o creation session idle before new reqs
+      stamp?
     choices:
-      two_minutes:
-        Session ends after ~2 min idle, or on blur, leaf/file switch, or leaving the
-        block
-      five_minutes:
-        Longer grace for slow scoping; later additions in that window stay unstamped
+      two_minutes: Session ends after ~2 min idle, or on blur, leaf/file switch, or
+        leaving the block
+      five_minutes: Longer grace for slow scoping; later additions in that window
+        stay unstamped
       no_idle_cap: Only blur, leaf/file switch, or leaving the block ends the session
     default: two_minutes
-    why: Covers the observed 09:26 → 09:28 rollover without hiding genuinely later scope
+    why: Covers the observed 09:26 → 09:28 rollover without hiding genuinely later
+      scope
     answer: two_minutes
   echo_suppression:
-    ask:
-      Should a req mark be hidden on later days when its label matches its reference's
+    ask: Should a req mark be hidden on later days when its label matches its reference's
       label?
     default: false
-    why:
-      Presence is the signal; labels that vanish at midnight surprise. Revisit as a
-      toggle
+    why: Presence is the signal; labels that vanish at midnight surprise. Revisit
+      as a toggle
     answer: false
   carry_stub_keeps_field:
     ask: Should a carried `[>]` stub keep its requirement's `created_at` field?
@@ -121,12 +118,11 @@ decisions:
     why: The owner's scope timeline survives the carry; the stub is still a req row
     answer: true
   memory_req_birth_minutes:
-    ask:
-      Record the req birth-minute rule in memory (new decision record, Task Requirement
+    ask: Record the req birth-minute rule in memory (new decision record, Task Requirement
       glossary)?
     memory:
-      - decisions
-      - glossary:task-requirement
+    - decisions
+    - glossary:task-requirement
     default: false
     answer: true
 proposed_by: bbugyi200.apollo.research.9f.plan
@@ -135,10 +131,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-15 13:16:21
 status: wip
+bead_id: bob-cli-z1
 ---
 
-- **PROMPT:**
-  [prompts/202612/req_birth_minutes.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/req_birth_minutes.md)
+- **PROMPT:** [prompts/202612/req_birth_minutes.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/req_birth_minutes.md)
+- **BEAD:** [bob-cli-z1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-z1/README.md)
 
 <!-- sase:links:start -->
 
