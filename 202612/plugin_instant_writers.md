@@ -1,68 +1,63 @@
 ---
 tier: epic
 title: Plugin writers stamp witnessed births and closes
-goal:
-  Every bob-plugins gesture that births a task or closes one writes the gesture's own
-  minute as `[created_at::]` or `[closed_at::]` beside Tasks' unchanged date, through
-  the bob-ledger-tools `taskInstants` placer, so the date marks show `+ 19:15` / `✓
-  19:42` / `⊘ 08:03`; every reopen strips `closed_at`; recurring lines, other-day
+goal: Every bob-plugins gesture that births a task or closes one writes the gesture's
+  own minute as `[created_at::]` or `[closed_at::]` beside Tasks' unchanged date,
+  through the bob-ledger-tools `taskInstants` placer, so the date marks show `+ 19:15`
+  / `✓ 19:42` / `⊘ 08:03`; every reopen strips `closed_at`; recurring lines, other-day
   writes, and reconstructions stay date-only; then deploy with `bob plugins sync`.
 parent_bead: bob-cli-y6.11
 decisions:
   reversal_minute:
-    ask:
-      Should the project-to-task reversal stay date-only instead of stamping the
+    ask: Should the project-to-task reversal stay date-only instead of stamping the
       reversal minute as the task's birth?
     choices:
       date_only: No companion; the witness table moves the reversal to reconstructions
-      gesture_clock:
-        Stamp the reversal minute; the mark shows the reversal time as the birth
+      gesture_clock: Stamp the reversal minute; the mark shows the reversal time as
+        the birth
     default: date_only
     why: Reversal copies `created` from frontmatter, so Bob never witnessed the birth
     answer: date_only
 phases:
-  - id: plugin-birth-writers
-    title: Plugin births write created_at
-    size: medium
-    depends_on: []
-    description:
-      "plugin-birth-writers: add the shared instant-writer twin and the
-      `api.taskInstants` accessors in the cycler and nav, then write `created_at` from
-      one clock sample at the `O` open line, promote, the `#task` snippet, Task Split,
-      and project seed (child bullets and req seeds), with the reversal per
-      `reversal_minute`; tests, docs, build, deploy."
-  - id: plugin-local-close-writers
-    title: Local close writers write and strip closed_at
-    size: medium
-    depends_on:
-      - plugin-birth-writers
-    description:
-      "plugin-local-close-writers: give the close-field twin its `minute` (strip
-      `closed_at` on every set and clear, place it through the injected placer), then
-      thread one clock through the cycler local fallback, transcluded closes,
-      `completeTaskLineText`, offer close, relation complete, and the nav cancel batch
-      and its callers; tests, docs, build, deploy."
-  - id: plugin-tasks-command-closes
-    title: Tasks-command closes gain closed_at
-    size: medium
-    depends_on:
-      - plugin-local-close-writers
-    description:
-      "plugin-tasks-command-closes: after a Bob gesture runs a Tasks set-status command,
-      add `closed_at` to the one closed occurrence (never a spawned recurrence), strip
-      it on reopen, keep the close verify/settle/finalize chain intact, finish the docs
-      and live checks, and deploy."
+- id: plugin-birth-writers
+  title: Plugin births write created_at
+  size: medium
+  depends_on: []
+  description: 'plugin-birth-writers: add the shared instant-writer twin and the `api.taskInstants`
+    accessors in the cycler and nav, then write `created_at` from one clock sample
+    at the `O` open line, promote, the `#task` snippet, Task Split, and project seed
+    (child bullets and req seeds), with the reversal per `reversal_minute`; tests,
+    docs, build, deploy.'
+- id: plugin-local-close-writers
+  title: Local close writers write and strip closed_at
+  size: medium
+  depends_on:
+  - plugin-birth-writers
+  description: 'plugin-local-close-writers: give the close-field twin its `minute`
+    (strip `closed_at` on every set and clear, place it through the injected placer),
+    then thread one clock through the cycler local fallback, transcluded closes, `completeTaskLineText`,
+    offer close, relation complete, and the nav cancel batch and its callers; tests,
+    docs, build, deploy.'
+- id: plugin-tasks-command-closes
+  title: Tasks-command closes gain closed_at
+  size: medium
+  depends_on:
+  - plugin-local-close-writers
+  description: 'plugin-tasks-command-closes: after a Bob gesture runs a Tasks set-status
+    command, add `closed_at` to the one closed occurrence (never a spawned recurrence),
+    strip it on reopen, keep the close verify/settle/finalize chain intact, finish
+    the docs and live checks, and deploy.'
 proposed_by: bbugyi200.athena.bob-cli-y6.11
 proposed_with: claude/opus
 decided_by: auto
 create_time: 2026-12-15 00:53:28
 status: wip
+bead_id: bob-cli-y6.11.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/plugin_instant_writers.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/plugin_instant_writers.md)
-- **PARENT:**
-  [202612/task_birth_close_minutes.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/task_birth_close_minutes.md)
+- **PROMPT:** [prompts/202612/plugin_instant_writers.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/plugin_instant_writers.md)
+- **PARENT:** [202612/task_birth_close_minutes.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/task_birth_close_minutes.md)
+- **BEAD:** [bob-cli-y6.11.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-y6/bob-cli-y6.11.1.md)
 
 # Plugin writers stamp witnessed births and closes
 
