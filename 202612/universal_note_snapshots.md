@@ -1,254 +1,246 @@
 ---
 tier: epic
-title: "Universal note snapshots: one archive-first engine for every note Bob prints"
-goal: "`gs` (or `bob snapshots keep`) on any eligible note (prose, album, track, record,
+title: 'Universal note snapshots: one archive-first engine for every note Bob prints'
+goal: '`gs` (or `bob snapshots keep`) on any eligible note (prose, album, track, record,
   project, area, notebook, or ordinary note) keeps the exact bytes of everything its
-  print reads before printing a reading copy from those bytes. Every eligible card shows
-  that history in one Snapshots cabinet, and an album keeps one history for its album,
-  track, and record prints.
+  print reads before printing a reading copy from those bytes. Every eligible card
+  shows that history in one Snapshots cabinet, and an album keeps one history for
+  its album, track, and record prints.
 
-  "
+  '
 decisions:
   eligible_kinds:
     ask: Which note kinds should get snapshots in this epic?
     choices:
-      all_eight:
-        Prose, album family, project, area, notebook, ordinary notes; meta and dated
-        kinds refused
-      printed_kinds:
-        Only kinds with dedicated editions; notebooks and ordinary notes refuse for now
+      all_eight: Prose, album family, project, area, notebook, ordinary notes; meta
+        and dated kinds refused
+      printed_kinds: Only kinds with dedicated editions; notebooks and ordinary notes
+        refuse for now
     default: all_eight
-    why:
-      One engine makes notebooks and ordinary notes nearly free; the narrow cut saves
-      little work
+    why: One engine makes notebooks and ordinary notes nearly free; the narrow cut
+      saves little work
     answer: all_eight
   ref_create_keeps:
-    ask:
-      Should every eligible `bob ref create` keep a version before it prints, as prose
-      does today?
+    ask: Should every eligible `bob ref create` keep a version before it prints, as
+      prose does today?
     default: true
-    why:
-      16 of 19 real prints were non-prose terminal prints; explicit-only gives them no
-      history
+    why: 16 of 19 real prints were non-prose terminal prints; explicit-only gives
+      them no history
     answer: true
   cabinet_rank:
     ask: Where should the Snapshots cabinet sit in each card's stack?
     choices:
-      top:
-        First in every stack; no existing -N key moves; the Prose card's order changes
-        once
-      prose_slot:
-        At today's rank 58; cabinets above it renumber when a note's history appears
+      top: First in every stack; no existing -N key moves; the Prose card's order
+        changes once
+      prose_slot: At today's rank 58; cabinets above it renumber when a note's history
+        appears
     default: top
-    why:
-      Cabinets number bottom-up, so only the top slot never moves a key Bryan already
+    why: Cabinets number bottom-up, so only the top slot never moves a key Bryan already
       uses
     answer: top
   memory_glossary_cabinet:
-    ask:
-      Update the Cabinet glossary term for a Snapshots cabinet on every eligible card?
+    ask: Update the Cabinet glossary term for a Snapshots cabinet on every eligible
+      card?
     memory:
-      - glossary:cabinet
+    - glossary:cabinet
     corrects: The Snapshots cabinet lists the note's [[prose-snapshot]]s newest first
     default: true
     answer: true
   memory_snapshot_decisions:
-    ask:
-      Add decision records for note snapshots (an album is one subject) and the
+    ask: Add decision records for note snapshots (an album is one subject) and the
       cabinet's placement?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: true
 phases:
-  - id: git_root_guard
-    title: Vault Git writes never escape to an enclosing repository
-    depends_on: []
-    size: medium
-    description: "git_root_guard: implement and close bead bob-cli-yx. Require the
-      canonical vault root to equal the Git top level before any vault commit, sync, or
-      inline-intake Git operation, and treat a nested non-root vault as local-only.
+- id: git_root_guard
+  title: Vault Git writes never escape to an enclosing repository
+  depends_on: []
+  size: medium
+  description: 'git_root_guard: implement and close bead bob-cli-yx. Require the canonical
+    vault root to equal the Git top level before any vault commit, sync, or inline-intake
+    Git operation, and treat a nested non-root vault as local-only.
 
-      "
-  - id: snapshot_store
-    title: Shared write-once version store with a legacy prose union reader
-    depends_on: []
-    size: medium
-    description: "snapshot_store: extract publish, lock, verify, damage, doctor, and
-      Git-rule code from prose/snapshots.rs into one store module. Add the
-      `.bob/snapshots/<route>.snap/` layout and manifest v2, and read legacy prose
-      versions through one union reader. Prose output stays byte-identical.
+    '
+- id: snapshot_store
+  title: Shared write-once version store with a legacy prose union reader
+  depends_on: []
+  size: medium
+  description: 'snapshot_store: extract publish, lock, verify, damage, doctor, and
+    Git-rule code from prose/snapshots.rs into one store module. Add the `.bob/snapshots/<route>.snap/`
+    layout and manifest v2, and read legacy prose versions through one union reader.
+    Prose output stays byte-identical.
 
-      "
-  - id: queued_names
-    title: A second same-day print never silently replaces a queued PDF
-    depends_on:
-      - git_root_guard
-    size: medium
-    description: "queued_names: implement and close bead bob-cli-y5 using the report's
-      choice. Snapshot prints reserve the next __vN name under the intake allocator
-      lock, and an explicit `ref create -f` replacement says so in its output.
+    '
+- id: queued_names
+  title: A second same-day print never silently replaces a queued PDF
+  depends_on:
+  - git_root_guard
+  size: medium
+  description: 'queued_names: implement and close bead bob-cli-y5 using the report''s
+    choice. Snapshot prints reserve the next __vN name under the intake allocator
+    lock, and an explicit `ref create -f` replacement says so in its output.
 
-      "
-  - id: source_sets
-    title: Source-set capture and kept-source rendering for single-note subjects
-    depends_on: []
-    size: medium
-    description: "source_sets: tag SourceStore reads as content or lookup. Capture a
-      note's source set (the note plus its one-level embeds, with attachments recorded
-      by digest) with a two-read stability rule. Seed a store from kept files only, and
-      add the post-render digest check.
+    '
+- id: source_sets
+  title: Source-set capture and kept-source rendering for single-note subjects
+  depends_on: []
+  size: medium
+  description: 'source_sets: tag SourceStore reads as content or lookup. Capture a
+    note''s source set (the note plus its one-level embeds, with attachments recorded
+    by digest) with a two-read stability rule. Seed a store from kept files only,
+    and add the post-render digest check.
 
-      "
-  - id: album_bundle
-    title: Kept-universe album loader and album-family subjects
-    depends_on:
-      - source_sets
-    size: medium
-    description: "album_bundle: split load_album_edition into live discovery and pure
-      assembly from an AlbumBundle, keep the album note plus every member under the
-      existing composite digest, and resolve track and record gestures to the album
-      subject plus a print target with a per-target content set.
+    '
+- id: album_bundle
+  title: Kept-universe album loader and album-family subjects
+  depends_on:
+  - source_sets
+  size: medium
+  description: 'album_bundle: split load_album_edition into live discovery and pure
+    assembly from an AlbumBundle, keep the album note plus every member under the
+    existing composite digest, and resolve track and record gestures to the album
+    subject plus a print target with a per-target content set.
 
-      "
-  - id: snapshot_history
-    title: Eligibility, derived history, and the read-only bob snapshots commands
-    depends_on:
-      - snapshot_store
-      - album_bundle
-    size: medium
-    description: "snapshot_history: add eligibility with teaching refusals and derived
-      per-subject history (versions, reading copies joined by digest and target,
-      text-not-kept rows, kind measures, per-target change). Add `bob snapshots`,
-      `list`, `show`, and `check` with the snapshots_v1 JSON, plus docs/snapshots.md.
+    '
+- id: snapshot_history
+  title: Eligibility, derived history, and the read-only bob snapshots commands
+  depends_on:
+  - snapshot_store
+  - album_bundle
+  size: medium
+  description: 'snapshot_history: add eligibility with teaching refusals and derived
+    per-subject history (versions, reading copies joined by digest and target, text-not-kept
+    rows, kind measures, per-target change). Add `bob snapshots`, `list`, `show`,
+    and `check` with the snapshots_v1 JSON, plus docs/snapshots.md.
 
-      "
-  - id: reading_copy
-    title: Reading copies printed from any kept version, deduplicated per target
-    depends_on:
-      - snapshot_history
-    size: medium
-    description: "reading_copy: generalize create_prose_reading_copy to print any
-      (version, target, options) from the kept universe through existing intake with the
-      post-render check. Record print options in the source catalog and deduplicate on
-      (version, target, options).
+    '
+- id: reading_copy
+  title: Reading copies printed from any kept version, deduplicated per target
+  depends_on:
+  - snapshot_history
+  size: medium
+  description: 'reading_copy: generalize create_prose_reading_copy to print any (version,
+    target, options) from the kept universe through existing intake with the post-render
+    check. Record print options in the source catalog and deduplicate on (version,
+    target, options).
 
-      "
-  - id: keep_command
-    title: bob snapshots keep
-    depends_on:
-      - git_root_guard
-      - queued_names
-      - reading_copy
-    size: medium
-    description: "keep_command: add `bob snapshots keep NOTE` with preview, -w, and the
-      prose-snapshot option set plus -C and -U. It freezes, publishes, emits
-      version_kept, commits through the guarded VaultGit, prints, returns the
-      snapshot_write_v1 JSON with 0/1/2 exits, and ships the release-gating reliability
-      tests.
+    '
+- id: keep_command
+  title: bob snapshots keep
+  depends_on:
+  - git_root_guard
+  - queued_names
+  - reading_copy
+  size: medium
+  description: 'keep_command: add `bob snapshots keep NOTE` with preview, -w, and
+    the prose-snapshot option set plus -C and -U. It freezes, publishes, emits version_kept,
+    commits through the guarded VaultGit, prints, returns the snapshot_write_v1 JSON
+    with 0/1/2 exits, and ships the release-gating reliability tests.
 
-      "
-  - id: ref_create_keeps
-    title: bob ref create keeps a version first for every eligible kind
-    depends_on:
-      - keep_command
-    size: small
-    description: "ref_create_keeps: add the two vault Git rules for the new store. Per
-      the ref_create_keeps decision, extend the prose keep-first hook in create.rs to
-      every eligible kind, keeping exactly the source set the projection read; -o, -M,
-      and -q are exempt.
+    '
+- id: ref_create_keeps
+  title: bob ref create keeps a version first for every eligible kind
+  depends_on:
+  - keep_command
+  size: small
+  description: 'ref_create_keeps: add the two vault Git rules for the new store. Per
+    the ref_create_keeps decision, extend the prose keep-first hook in create.rs to
+    every eligible kind, keeping exactly the source set the projection read; -o, -M,
+    and -q are exempt.
 
-      "
-  - id: snapshot_diff
-    title: Kind-aware bob snapshots diff
-    depends_on:
-      - snapshot_history
-    size: medium
-    description: "snapshot_diff: add `bob snapshots diff NOTE [FROM] [TO]`, using the
-      prose engine for prose, a word diff for single-file notes, a labelled text diff
-      for projects/areas, and a record-level diff for the album family. Track or record
-      NOTE filters to its target. snapshot_diff_v1 JSON.
+    '
+- id: snapshot_diff
+  title: Kind-aware bob snapshots diff
+  depends_on:
+  - snapshot_history
+  size: medium
+  description: 'snapshot_diff: add `bob snapshots diff NOTE [FROM] [TO]`, using the
+    prose engine for prose, a word diff for single-file notes, a labelled text diff
+    for projects/areas, and a record-level diff for the album family. Track or record
+    NOTE filters to its target. snapshot_diff_v1 JSON.
 
-      "
-  - id: snapshot_recover
-    title: Exact-match vault-Git backfill with bob snapshots recover
-    depends_on:
-      - git_root_guard
-      - snapshot_history
-    size: medium
-    description: "snapshot_recover: add `bob snapshots recover NOTE [-w]`, which keeps
-      the text of text-not-kept reading copies only from exact per-file vault-Git
-      matches. Albums use the per-member SHA list each reading's ref-sources source.md
-      records, and a miss is never guessed.
+    '
+- id: snapshot_recover
+  title: Exact-match vault-Git backfill with bob snapshots recover
+  depends_on:
+  - git_root_guard
+  - snapshot_history
+  size: medium
+  description: 'snapshot_recover: add `bob snapshots recover NOTE [-w]`, which keeps
+    the text of text-not-kept reading copies only from exact per-file vault-Git matches.
+    Albums use the per-member SHA list each reading''s ref-sources source.md records,
+    and a miss is never guessed.
 
-      "
-  - id: snapshot_service
-    title: Shared SnapshotService in bob-ledger-tools
-    depends_on:
-      - keep_command
-    size: medium
-    description: "snapshot_service: move the write service out of bob-articles into a
-      shared SnapshotService fed by one cached background `bob snapshots list -f json`,
-      with capability gating, refresh triggers, album pre-flush, and zero spawns from
-      paint.
+    '
+- id: snapshot_service
+  title: Shared SnapshotService in bob-ledger-tools
+  depends_on:
+  - keep_command
+  size: medium
+  description: 'snapshot_service: move the write service out of bob-articles into
+    a shared SnapshotService fed by one cached background `bob snapshots list -f json`,
+    with capability gating, refresh triggers, album pre-flush, and zero spawns from
+    paint.
 
-      "
-  - id: snapshot_sheet
-    title: Universal gs and the species-aware Snapshot sheet
-    depends_on:
-      - snapshot_service
-    size: medium
-    description: "snapshot_sheet: gs and the open-prose-snapshot command work on every
-      eligible note. The sheet gets Keeps/Version/Prints/Task/Label/Options rows and
-      refused kinds get a teaching notice. bob-project-tasks' two commands route into
-      the sheet, and Command Mode is retitled.
+    '
+- id: snapshot_sheet
+  title: Universal gs and the species-aware Snapshot sheet
+  depends_on:
+  - snapshot_service
+  size: medium
+  description: 'snapshot_sheet: gs and the open-prose-snapshot command work on every
+    eligible note. The sheet gets Keeps/Version/Prints/Task/Label/Options rows and
+    refused kinds get a teaching notice. bob-project-tasks'' two commands route into
+    the sheet, and Command Mode is retitled.
 
-      "
-  - id: snapshots_cabinet
-    title: Snapshots cabinet on every eligible card
-    depends_on:
-      - snapshot_service
-    size: medium
-    description: "snapshots_cabinet: mount the derived cabinet on Prose, Album, Track,
-      Record, Project, Area, and Notebook cards at the decided rank. Kind-native census
-      and rows, per-target reading chips, the abandoned chip fix, and track/record cards
-      showing the album history filtered to their target.
+    '
+- id: snapshots_cabinet
+  title: Snapshots cabinet on every eligible card
+  depends_on:
+  - snapshot_service
+  size: medium
+  description: 'snapshots_cabinet: mount the derived cabinet on Prose, Album, Track,
+    Record, Project, Area, and Notebook cards at the decided rank. Kind-native census
+    and rows, per-target reading chips, the abandoned chip fix, and track/record cards
+    showing the album history filtered to their target.
 
-      "
-  - id: version_sheet
-    title: Contents-first version sheet and the Ref Card Printed-from strip
-    depends_on:
-      - snapshots_cabinet
-      - snapshot_diff
-    size: medium
-    description: 'version_sheet: generalize the prose version sheet (Contents-first for
-      the album family, a frozen outline plus labelled diff for projects/areas, inert
-      rendering of kept bytes) and add the Ref Card "Printed from" strip.
+    '
+- id: version_sheet
+  title: Contents-first version sheet and the Ref Card Printed-from strip
+  depends_on:
+  - snapshots_cabinet
+  - snapshot_diff
+  size: medium
+  description: 'version_sheet: generalize the prose version sheet (Contents-first
+    for the album family, a frozen outline plus labelled diff for projects/areas,
+    inert rendering of kept bytes) and add the Ref Card "Printed from" strip.
 
-      '
-  - id: finish
-    title: Docs, live recovery, live acceptance, and memory
-    depends_on:
-      - ref_create_keeps
-      - snapshot_recover
-      - snapshot_sheet
-      - version_sheet
-    size: medium
-    description:
-      "finish: complete docs and the vocabulary pass, run `bob snapshots recover` on the
-      live blog album, tracks, and project, run the live acceptance loop and a
-      second-host sync check, record budgets, and apply the memory decisions as
-      answered."
+    '
+- id: finish
+  title: Docs, live recovery, live acceptance, and memory
+  depends_on:
+  - ref_create_keeps
+  - snapshot_recover
+  - snapshot_sheet
+  - version_sheet
+  size: medium
+  description: 'finish: complete docs and the vocabulary pass, run `bob snapshots
+    recover` on the live blog album, tracks, and project, run the live acceptance
+    loop and a second-host sync check, record budgets, and apply the memory decisions
+    as answered.'
 proposed_by: bbugyi200.athena.research.6v.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-15 10:32:44
 status: wip
+bead_id: bob-cli-z0
 ---
 
-- **PROMPT:**
-  [prompts/202612/universal_note_snapshots.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/universal_note_snapshots.md)
+- **PROMPT:** [prompts/202612/universal_note_snapshots.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/universal_note_snapshots.md)
+- **BEAD:** [bob-cli-z0](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-z0/README.md)
 
 <!-- sase:links:start -->
 
