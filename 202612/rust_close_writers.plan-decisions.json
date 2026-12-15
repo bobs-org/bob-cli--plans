@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "ref_scan_flips",
+      "kind": "choice",
+      "ask": "Should the `bob ref scan` reading-task checkbox sync stay date-only instead of stamping the scan's minute?",
+      "why": "The scan mirrors a status someone set earlier, so its run time is not the close moment",
+      "choices": [
+        {
+          "key": "date_only",
+          "label": "The flip mirrors a status set earlier; no minute, and the docs list it as a reconstruction"
+        },
+        {
+          "key": "scan_minute",
+          "label": "The flip gets the scan's own minute, so synced closes carry a minute that is not the close moment"
+        }
+      ],
+      "default": "date_only",
+      "effective_default": "date_only",
+      "requested_verified": false
+    },
+    {
+      "id": "past_pomodoro_closes",
+      "kind": "choice",
+      "ask": "Should a past-recorded Pomodoro close leave the tasks it completes date-only?",
+      "why": "The recorded minute closes the session, not the task, and the write is not the moment",
+      "choices": [
+        {
+          "key": "date_only",
+          "label": "Only a live close stamps its tasks; recording an earlier session writes the date alone"
+        },
+        {
+          "key": "recorded_close",
+          "label": "A recording stamps the session's recorded close minute when that minute falls on today"
+        }
+      ],
+      "default": "date_only",
+      "effective_default": "date_only",
+      "requested_verified": false
+    }
+  ]
+}
