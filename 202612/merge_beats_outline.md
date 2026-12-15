@@ -1,137 +1,127 @@
 ---
 tier: epic
 title: Merge Beats into the Outline cabinet, with Align and album links
-goal: "On a bound prose note, one Outline cabinet shows the authored heading tree with
-  album section coverage and beats folded in. It links to its album, and the album links
-  back. `gB` / `bob prose align` lines the album's section choices up with the post's
-  headings in a previewed, undoable write that touches only the album, never the post.
+goal: 'On a bound prose note, one Outline cabinet shows the authored heading tree
+  with album section coverage and beats folded in. It links to its album, and the
+  album links back. `gB` / `bob prose align` lines the album''s section choices up
+  with the post''s headings in a previewed, undoable write that touches only the album,
+  never the post.
 
-  "
+  '
 decisions:
   heading_stubs:
-    ask:
-      Should Align ever insert empty heading stubs into the post, after this album-only
+    ask: Should Align ever insert empty heading stubs into the post, after this album-only
       v1?
     choices:
-      never:
-        v1 and later stay album-only; album-only rows offer a jump and Copy heading
+      never: v1 and later stay album-only; album-only rows offer a jump and Copy heading
         skeleton
-      follow_up:
-        v1 stays album-only; align-sheet proposes a stub task gated on a new decision
-        record
+      follow_up: v1 stays album-only; align-sheet proposes a stub task gated on a
+        new decision record
     default: never
-    why:
-      prose-albums-bind-one-authored-note rejects generated headings; no section lacks
-      one today
+    why: prose-albums-bind-one-authored-note rejects generated headings; no section
+      lacks one today
     answer: never
   retire_beats:
-    ask:
-      Stop mounting the standalone Beats cabinet on hosts that can paint the merged
+    ask: Stop mounting the standalone Beats cabinet on hosts that can paint the merged
       Outline?
     default: true
-    why:
-      painting one spine twice is the bug; gb, the placed pill, and the Beats sheet all
-      stay
+    why: painting one spine twice is the bug; gb, the placed pill, and the Beats sheet
+      all stay
     answer: true
   caret_beats:
-    ask:
-      Should opening Outline auto-expand the caret section's beats instead of a compact
-      TOC?
+    ask: Should opening Outline auto-expand the caret section's beats instead of a
+      compact TOC?
     default: false
-    why:
-      a 10-beat auto-expansion breaks the one-line-per-section scan; rows expand on
-      demand
+    why: a 10-beat auto-expansion breaks the one-line-per-section scan; rows expand
+      on demand
     answer: false
   reorder:
     ask: May v1 Align reorder or reparent existing section choices to follow the post?
     default: false
-    why:
-      reparenting moves track pages; structure changes stay explicit Schema Card
+    why: reparenting moves track pages; structure changes stay explicit Schema Card
       gestures
     answer: true
   glossary_update:
-    ask:
-      Update the Prose Card, Cabinet, and Prose Album glossary notes for the merged
+    ask: Update the Prose Card, Cabinet, and Prose Album glossary notes for the merged
       Outline?
     memory:
-      - glossary:prose-card
-      - glossary:cabinet
-      - glossary:prose-album
+    - glossary:prose-card
+    - glossary:cabinet
+    - glossary:prose-album
     default: false
     answer: true
 phases:
-  - id: align-model
-    title: Align planner and report contract (bob-cli)
-    depends_on: []
-    size: medium
-    description: "align-model: add heading levels to PostOutline, a pure align planner
-      beside match_sections, additive report fields (unmatched_headings, align pending
-      and order drift, missing-section insert lines), and the shared heading-words
-      fixture.
+- id: align-model
+  title: Align planner and report contract (bob-cli)
+  depends_on: []
+  size: medium
+  description: 'align-model: add heading levels to PostOutline, a pure align planner
+    beside match_sections, additive report fields (unmatched_headings, align pending
+    and order drift, missing-section insert lines), and the shared heading-words fixture.
 
-      "
-  - id: align-cli
-    title: bob prose align command and prose_align_v1 (bob-cli)
-    depends_on:
-      - align-model
-    size: medium
-    description: "align-cli: preview-by-default command with per-item action overrides,
-      a guarded album-only write through the existing albums-update transaction, the
-      capability, the Command Mode row, docs, and integration tests including
-      idempotence and unchanged post bytes.
+    '
+- id: align-cli
+  title: bob prose align command and prose_align_v1 (bob-cli)
+  depends_on:
+  - align-model
+  size: medium
+  description: 'align-cli: preview-by-default command with per-item action overrides,
+    a guarded album-only write through the existing albums-update transaction, the
+    capability, the Command Mode row, docs, and integration tests including idempotence
+    and unchanged post bytes.
 
-      "
-  - id: heading-parity
-    title: Plugin heading-words parity (bob-plugins)
-    depends_on:
-      - align-model
-    size: small
-    description: "heading-parity: make beatsHeadingWords byte-identical to Rust
-      heading_words, tested against the fixture copied from bob-cli, and route every
-      plugin heading-to-choice pairing through it.
+    '
+- id: heading-parity
+  title: Plugin heading-words parity (bob-plugins)
+  depends_on:
+  - align-model
+  size: small
+  description: 'heading-parity: make beatsHeadingWords byte-identical to Rust heading_words,
+    tested against the fixture copied from bob-cli, and route every plugin heading-to-choice
+    pairing through it.
 
-      "
-  - id: album-links
-    title: Album link on Outline and the album's way back (bob-plugins)
-    depends_on: []
-    size: small
-    description: "album-links: a Ctrl+L-hintable album link in the Outline cabinet
-      header trail, a linked album title in the Beats sheet header, and an Album Card
-      prose strip linking back to the post, all from existing prose_albums_v1 data.
+    '
+- id: album-links
+  title: Album link on Outline and the album's way back (bob-plugins)
+  depends_on: []
+  size: small
+  description: 'album-links: a Ctrl+L-hintable album link in the Outline cabinet header
+    trail, a linked album title in the Beats sheet header, and an Album Card prose
+    strip linking back to the post, all from existing prose_albums_v1 data.
 
-      "
-  - id: merged-outline
-    title: Merged Outline cabinet (bob-plugins)
-    depends_on:
-      - align-cli
-      - heading-parity
-      - album-links
-    size: medium
-    description: "merged-outline: capability-gated Outline that paints headings,
-      coverage states, and per-row beats in document order, keeps today's layout as the
-      fallback, and retires the Beats cabinet on capable hosts with its config key kept
-      as an alias.
+    '
+- id: merged-outline
+  title: Merged Outline cabinet (bob-plugins)
+  depends_on:
+  - align-cli
+  - heading-parity
+  - album-links
+  size: medium
+  description: 'merged-outline: capability-gated Outline that paints headings, coverage
+    states, and per-row beats in document order, keeps today''s layout as the fallback,
+    and retires the Beats cabinet on capable hosts with its config key kept as an
+    alias.
 
-      "
-  - id: align-sheet
-    title: Align sheet, gB, and Align entry points (bob-plugins + vault vimrc)
-    depends_on:
-      - merged-outline
-    size: medium
-    description:
-      "align-sheet: keyboard-first Align sheet driving bob prose align, the gB mapping,
-      palette and Command Mode entries, the Outline header and Album Card Align chips,
-      Undo through inverse ops, docs, and the e2e extension."
+    '
+- id: align-sheet
+  title: Align sheet, gB, and Align entry points (bob-plugins + vault vimrc)
+  depends_on:
+  - merged-outline
+  size: medium
+  description: 'align-sheet: keyboard-first Align sheet driving bob prose align, the
+    gB mapping, palette and Command Mode entries, the Outline header and Album Card
+    Align chips, Undo through inverse ops, docs, and the e2e extension.'
 proposed_by: bbugyi200.athena.research.6q.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-14 20:28:07
 status: wip
+bead_id: bob-cli-y7
 ---
 
-- **PROMPT:**
-  [prompts/202612/merge_beats_outline.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/merge_beats_outline.md)
+- **PROMPT:** [prompts/202612/merge_beats_outline.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/merge_beats_outline.md)
+- **BEAD:** [bob-cli-y7](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-y7/README.md)
 
 <!-- sase:links:start -->
 
