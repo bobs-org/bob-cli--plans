@@ -1,87 +1,76 @@
 ---
 tier: epic
 title: Rust writers stamp witnessed closes
-goal:
-  "Every witnessed same-day Rust close writes `[closed_at:: YYYY-MM-DDTHH:MM]` beside
-  its `[completion::]` or `[cancelled::]` through the one close-field pair helper
-  (capture closes, Close Card and mail closes, cancel labels, live Pomodoro closes,
-  project-cancel cascades with one shared minute, task merges); every reopen and
-  re-close strips a stale `closed_at`; recurring lines and reconstructions stay
-  date-only; capture lanes stay inside their latency budgets."
+goal: 'Every witnessed same-day Rust close writes `[closed_at:: YYYY-MM-DDTHH:MM]`
+  beside its `[completion::]` or `[cancelled::]` through the one close-field pair
+  helper (capture closes, Close Card and mail closes, cancel labels, live Pomodoro
+  closes, project-cancel cascades with one shared minute, task merges); every reopen
+  and re-close strips a stale `closed_at`; recurring lines and reconstructions stay
+  date-only; capture lanes stay inside their latency budgets.'
 parent_bead: bob-cli-y6.10
 decisions:
   ref_scan_flips:
-    ask:
-      Should the `bob ref scan` reading-task checkbox sync stay date-only instead of
-      stamping the scan's minute?
+    ask: Should the `bob ref scan` reading-task checkbox sync stay date-only instead
+      of stamping the scan's minute?
     choices:
-      date_only:
-        The flip mirrors a status set earlier; no minute, and the docs list it as a
-        reconstruction
-      scan_minute:
-        The flip gets the scan's own minute, so synced closes carry a minute that is not
-        the close moment
+      date_only: The flip mirrors a status set earlier; no minute, and the docs list
+        it as a reconstruction
+      scan_minute: The flip gets the scan's own minute, so synced closes carry a minute
+        that is not the close moment
     default: date_only
-    why:
-      The scan mirrors a status someone set earlier, so its run time is not the close
-      moment
+    why: The scan mirrors a status someone set earlier, so its run time is not the
+      close moment
     answer: date_only
   past_pomodoro_closes:
     ask: Should a past-recorded Pomodoro close leave the tasks it completes date-only?
     choices:
-      date_only:
-        Only a live close stamps its tasks; recording an earlier session writes the date
-        alone
-      recorded_close:
-        A recording stamps the session's recorded close minute when that minute falls on
-        today
+      date_only: Only a live close stamps its tasks; recording an earlier session
+        writes the date alone
+      recorded_close: A recording stamps the session's recorded close minute when
+        that minute falls on today
     default: date_only
-    why:
-      The recorded minute closes the session, not the task, and the write is not the
-      moment
+    why: The recorded minute closes the session, not the task, and the write is not
+      the moment
     answer: date_only
 phases:
-  - id: close-pair-minute
-    title: Close-pair minute, reopen strips, and engine plumbing
-    size: medium
-    depends_on: []
-    description:
-      "close-pair-minute: make the task_close_fields pair helper strip every closed_at
-      on every set and clear and place a witnessed minute behind the witness gates, give
-      every close engine an explicit Option close minute with every caller passing None,
-      fix the PDF dirty guard for a closed_at left of #hide, and correct the witness
-      table."
-  - id: capture-close-minutes
-    title: Capture closes stamp the draft minute
-    size: medium
-    depends_on:
-      - close-pair-minute
-    description:
-      "capture-close-minutes: pass the capture draft clock as the close minute for `!`
-      completes, complete and cancel labels, Close Card / successor-offer / mail closes,
-      and live Pomodoro closes, update every changed expectation and docs/capture.md,
-      add exact-byte CLI tests, and bench capture before and after."
-  - id: project-merge-close-minutes
-    title: Project cascades and merges stamp one minute
-    size: medium
-    depends_on:
-      - capture-close-minutes
-    description:
-      "project-merge-close-minutes: give `bob projects cancel` and every project-cancel
-      cascade one shared closed_at minute, stamp task-merge retirements from `bob task
-      merge` and capture merges, pin reopen and restore stripping end to end, and finish
-      the docs/task-instants.md Rollout."
+- id: close-pair-minute
+  title: Close-pair minute, reopen strips, and engine plumbing
+  size: medium
+  depends_on: []
+  description: 'close-pair-minute: make the task_close_fields pair helper strip every
+    closed_at on every set and clear and place a witnessed minute behind the witness
+    gates, give every close engine an explicit Option close minute with every caller
+    passing None, fix the PDF dirty guard for a closed_at left of #hide, and correct
+    the witness table.'
+- id: capture-close-minutes
+  title: Capture closes stamp the draft minute
+  size: medium
+  depends_on:
+  - close-pair-minute
+  description: 'capture-close-minutes: pass the capture draft clock as the close minute
+    for `!` completes, complete and cancel labels, Close Card / successor-offer /
+    mail closes, and live Pomodoro closes, update every changed expectation and docs/capture.md,
+    add exact-byte CLI tests, and bench capture before and after.'
+- id: project-merge-close-minutes
+  title: Project cascades and merges stamp one minute
+  size: medium
+  depends_on:
+  - capture-close-minutes
+  description: 'project-merge-close-minutes: give `bob projects cancel` and every
+    project-cancel cascade one shared closed_at minute, stamp task-merge retirements
+    from `bob task merge` and capture merges, pin reopen and restore stripping end
+    to end, and finish the docs/task-instants.md Rollout.'
 proposed_by: bbugyi200.athena.bob-cli-y6.10
 proposed_with: claude/opus
 decided_by: auto
 create_time: 2026-12-15 05:08:16
 status: wip
+bead_id: bob-cli-y6.10.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/rust_close_writers.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/rust_close_writers.md)
-- **PARENT:**
-  [202612/task_birth_close_minutes.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/task_birth_close_minutes.md)
+- **PROMPT:** [prompts/202612/rust_close_writers.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/rust_close_writers.md)
+- **PARENT:** [202612/task_birth_close_minutes.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/task_birth_close_minutes.md)
+- **BEAD:** [bob-cli-y6.10.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-y6/bob-cli-y6.10.1.md)
 
 # Rust writers stamp witnessed closes
 
