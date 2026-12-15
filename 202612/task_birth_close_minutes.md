@@ -1,196 +1,176 @@
 ---
 tier: epic
 title: Task birth and close minutes
-goal: "Every task Bob witnesses being born or closed records that minute in an optional,
-  Bob-owned companion field beside Tasks' unchanged date fields; date marks show the
-  minute for today (`+ 19:15`, `✓ 19:42`, `⊘ 08:03`); a note written in its task's
+goal: 'Every task Bob witnesses being born or closed records that minute in an optional,
+  Bob-owned companion field beside Tasks'' unchanged date fields; date marks show
+  the minute for today (`+ 19:15`, `✓ 19:42`, `⊘ 08:03`); a note written in its task''s
   recorded birth minute is no longer stamped; and no history is invented or rewritten.
 
-  "
+  '
 decisions:
   value_shape:
-    ask:
-      Should the companions store the full local datetime `YYYY-MM-DDTHH:MM` rather than
-      a bare time?
+    ask: Should the companions store the full local datetime `YYYY-MM-DDTHH:MM` rather
+      than a bare time?
     choices:
-      datetime:
-        Self-validating against its Tasks date; Dataview types it; +16 source chars per
-        field
-      time_only:
-        "`HH:MM` only; lighter bytes, but a hand-edited date silently re-attaches the
-        time"
+      datetime: Self-validating against its Tasks date; Dataview types it; +16 source
+        chars per field
+      time_only: '`HH:MM` only; lighter bytes, but a hand-edited date silently re-attaches
+        the time'
     default: datetime
-    why:
-      A stale or cross-day companion is detected and dropped instead of telling a
-      confident lie
+    why: A stale or cross-day companion is detected and dropped instead of telling
+      a confident lie
     answer: datetime
   close_keys:
-    ask:
-      Should one `closed_at` key record the close minute for both Done and Cancelled
+    ask: Should one `closed_at` key record the close minute for both Done and Cancelled
       tasks?
     choices:
-      one_key:
-        One `closed_at`; the checkbox says which close it was; cancels gain a minute
-      two_keys:
-        "`completed_at` on Done and `cancelled_at` on Cancelled; more keys, same
-        coverage"
+      one_key: One `closed_at`; the checkbox says which close it was; cancels gain
+        a minute
+      two_keys: '`completed_at` on Done and `cancelled_at` on Cancelled; more keys,
+        same coverage'
       done_only: Only Done gets a minute; blank-reason cancels keep losing theirs
     default: one_key
-    why:
-      Blank-reason cancels currently record no minute anywhere; one key keeps lines
+    why: Blank-reason cancels currently record no minute anywhere; one key keeps lines
       short
     answer: one_key
   note_gate_grace:
-    ask:
-      Should the note-stamp gate suppress a stamp only in the exact recorded birth
+    ask: Should the note-stamp gate suppress a stamp only in the exact recorded birth
       minute?
     choices:
       strict: Same absolute minute only, plus the kept same-gesture exemption
-      one_minute: Also suppress one minute after birth; hides some genuinely later notes
+      one_minute: Also suppress one minute after birth; hides some genuinely later
+        notes
     default: strict
-    why:
-      Literally the filed "iff"; lossless, and the gesture exemption covers minute
+    why: Literally the filed "iff"; lossless, and the gesture exemption covers minute
       rollovers
     answer: strict
   memory_note_bullet:
-    ask:
-      Should the Note Bullet glossary entry say a same-minute note is unstamped once the
-      gate lands?
+    ask: Should the Note Bullet glossary entry say a same-minute note is unstamped
+      once the gate lands?
     memory:
-      - glossary:note-bullet
-    corrects:
-      A note added after its task exists leads with `*YYYY-MM-DD HH:MM* — `, and a note
-      written with the task does not.
+    - glossary:note-bullet
+    corrects: A note added after its task exists leads with `*YYYY-MM-DD HH:MM* —
+      `, and a note written with the task does not.
     default: true
     answer: true
   memory_decision_record:
-    ask:
-      Should the epic record a new decisions strand for task birth/close minute
+    ask: Should the epic record a new decisions strand for task birth/close minute
       companions?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: true
 phases:
-  - id: split-leak
-    title: Stop Task Split and promote leaking inline fields
-    depends_on: []
-    size: small
-    description:
-      "split-leak: fix READY bug bob-cli-xy in the Rust and JS Task Split twins and the
-      promote path so inline fields never reach a new task's title, block ID, or alias,
-      with shared vectors that already include the new companion keys."
-  - id: rust-close-helper
-    title: One Rust close-field pair helper
-    depends_on: []
-    size: medium
-    description:
-      "rust-close-helper: route every Rust writer and remover of
-      `completion`/`cancelled` through one byte-identical pair helper so a later phase
-      can add and strip `closed_at` in exactly one place."
-  - id: js-close-helper
-    title: One JS close-field pair helper
-    depends_on: []
-    size: medium
-    description:
-      "js-close-helper: do the same consolidation in bob-plugins for the status-cycler
-      dispatcher, the nav cancel batch, and their removers, byte-identical today."
-  - id: dql-datetime
-    title: Native DQL datetime typing parity
-    depends_on: []
-    size: medium
-    description:
-      "dql-datetime: make `bob query` treat `YYYY-MM-DDTHH:MM` values as real DateTimes
-      (member access, datetime minus datetime as a Duration, mixed date comparisons) to
-      match Dataview 0.5.68."
-  - id: instant-contract
-    title: Instant contract, shared vectors, and Rust readers
-    depends_on: []
-    size: large
-    description:
-      "instant-contract: write the companion storage/validity/display contract and
-      shared vectors, add the Rust `task_instants` resolver and minute helpers, extend
-      `tasks_suffix_start` and canonical order, and teach every Rust key list about the
-      companions."
-  - id: rust-instant-surfaces
-    title: Rust lints, tidy repair, and additive JSON
-    depends_on:
-      - instant-contract
-    size: medium
-    description:
-      "rust-instant-surfaces: add the companion lints, let `bob task tidy` repair
-      companions on open lines only, expose optional `created_at`/`closed_at` JSON keys,
-      and tie-break the closed picker by `closed_at`."
-  - id: js-instant-readers
-    title: JS instant resolver and placement twin
-    depends_on:
-      - instant-contract
-    size: medium
-    description:
-      "js-instant-readers: add the bob-plugins `taskInstants` twin and companion-aware
-      `freshnessTasksSuffixStart`, copy the shared vectors byte for byte, and teach
-      every JS key list about the companions."
-  - id: date-mark-display
-    title: Date marks show today's minute
-    depends_on:
-      - js-instant-readers
-    size: large
-    description:
-      "date-mark-display: fold each companion into its date's mark so today reads `+
-      19:15` / `✓ 19:42` / `⊘ 08:03`, with exact-minute tooltips, Tasks-result carriers,
-      rollover, repair pills, and accessible names; deploy with `bob plugins sync`."
-  - id: rust-birth-writers
-    title: Rust writers stamp witnessed births
-    depends_on:
-      - split-leak
-      - instant-contract
-      - date-mark-display
-    size: large
-    description:
-      "rust-birth-writers: write `created_at` from one clock per gesture at every
-      gesture-born Rust creation site and from Keep's own instant, never on recurring
-      lines or reconstructions, within capture latency budgets."
-  - id: rust-close-writers
-    title: Rust writers stamp witnessed closes
-    depends_on:
-      - rust-close-helper
-      - rust-birth-writers
-    size: large
-    description:
-      "rust-close-writers: write `closed_at` through the pair helper for every witnessed
-      same-day Rust close, strip it on every reopen, keep it off recurrence clones, and
-      leave sync reconstructions date-only."
-  - id: js-instant-writers
-    title: Plugin writers stamp witnessed births and closes
-    depends_on:
-      - split-leak
-      - js-close-helper
-      - date-mark-display
-    size: large
-    description:
-      "js-instant-writers: apply the same witness rule to every bob-plugins birth and
-      close writer, including Bob gestures that delegate the close to the Tasks command,
-      then deploy with `bob plugins sync`."
-  - id: note-stamp-gate
-    title: Notes in the birth minute stay unstamped
-    depends_on:
-      - rust-birth-writers
-      - js-instant-writers
-    size: medium
-    description:
-      "note-stamp-gate: add one shared gate (Rust + JS twins, shared vectors) so capture
-      and the open-line note scaffold skip the automatic stamp only when the note lands
-      in its task's recorded birth minute."
+- id: split-leak
+  title: Stop Task Split and promote leaking inline fields
+  depends_on: []
+  size: small
+  description: 'split-leak: fix READY bug bob-cli-xy in the Rust and JS Task Split
+    twins and the promote path so inline fields never reach a new task''s title, block
+    ID, or alias, with shared vectors that already include the new companion keys.'
+- id: rust-close-helper
+  title: One Rust close-field pair helper
+  depends_on: []
+  size: medium
+  description: 'rust-close-helper: route every Rust writer and remover of `completion`/`cancelled`
+    through one byte-identical pair helper so a later phase can add and strip `closed_at`
+    in exactly one place.'
+- id: js-close-helper
+  title: One JS close-field pair helper
+  depends_on: []
+  size: medium
+  description: 'js-close-helper: do the same consolidation in bob-plugins for the
+    status-cycler dispatcher, the nav cancel batch, and their removers, byte-identical
+    today.'
+- id: dql-datetime
+  title: Native DQL datetime typing parity
+  depends_on: []
+  size: medium
+  description: 'dql-datetime: make `bob query` treat `YYYY-MM-DDTHH:MM` values as
+    real DateTimes (member access, datetime minus datetime as a Duration, mixed date
+    comparisons) to match Dataview 0.5.68.'
+- id: instant-contract
+  title: Instant contract, shared vectors, and Rust readers
+  depends_on: []
+  size: large
+  description: 'instant-contract: write the companion storage/validity/display contract
+    and shared vectors, add the Rust `task_instants` resolver and minute helpers,
+    extend `tasks_suffix_start` and canonical order, and teach every Rust key list
+    about the companions.'
+- id: rust-instant-surfaces
+  title: Rust lints, tidy repair, and additive JSON
+  depends_on:
+  - instant-contract
+  size: medium
+  description: 'rust-instant-surfaces: add the companion lints, let `bob task tidy`
+    repair companions on open lines only, expose optional `created_at`/`closed_at`
+    JSON keys, and tie-break the closed picker by `closed_at`.'
+- id: js-instant-readers
+  title: JS instant resolver and placement twin
+  depends_on:
+  - instant-contract
+  size: medium
+  description: 'js-instant-readers: add the bob-plugins `taskInstants` twin and companion-aware
+    `freshnessTasksSuffixStart`, copy the shared vectors byte for byte, and teach
+    every JS key list about the companions.'
+- id: date-mark-display
+  title: Date marks show today's minute
+  depends_on:
+  - js-instant-readers
+  size: large
+  description: 'date-mark-display: fold each companion into its date''s mark so today
+    reads `+ 19:15` / `✓ 19:42` / `⊘ 08:03`, with exact-minute tooltips, Tasks-result
+    carriers, rollover, repair pills, and accessible names; deploy with `bob plugins
+    sync`.'
+- id: rust-birth-writers
+  title: Rust writers stamp witnessed births
+  depends_on:
+  - split-leak
+  - instant-contract
+  - date-mark-display
+  size: large
+  description: 'rust-birth-writers: write `created_at` from one clock per gesture
+    at every gesture-born Rust creation site and from Keep''s own instant, never on
+    recurring lines or reconstructions, within capture latency budgets.'
+- id: rust-close-writers
+  title: Rust writers stamp witnessed closes
+  depends_on:
+  - rust-close-helper
+  - rust-birth-writers
+  size: large
+  description: 'rust-close-writers: write `closed_at` through the pair helper for
+    every witnessed same-day Rust close, strip it on every reopen, keep it off recurrence
+    clones, and leave sync reconstructions date-only.'
+- id: js-instant-writers
+  title: Plugin writers stamp witnessed births and closes
+  depends_on:
+  - split-leak
+  - js-close-helper
+  - date-mark-display
+  size: large
+  description: 'js-instant-writers: apply the same witness rule to every bob-plugins
+    birth and close writer, including Bob gestures that delegate the close to the
+    Tasks command, then deploy with `bob plugins sync`.'
+- id: note-stamp-gate
+  title: Notes in the birth minute stay unstamped
+  depends_on:
+  - rust-birth-writers
+  - js-instant-writers
+  size: medium
+  description: 'note-stamp-gate: add one shared gate (Rust + JS twins, shared vectors)
+    so capture and the open-line note scaffold skip the automatic stamp only when
+    the note lands in its task''s recorded birth minute.'
 proposed_by: bbugyi200.athena.research.6r.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-14 20:23:37
 status: wip
+bead_id: bob-cli-y6
 ---
 
-- **PROMPT:**
-  [prompts/202612/task_birth_close_minutes.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/task_birth_close_minutes.md)
+- **PROMPT:** [prompts/202612/task_birth_close_minutes.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/task_birth_close_minutes.md)
+- **BEAD:** [bob-cli-y6](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-y6/README.md)
 
 <!-- sase:links:start -->
 
