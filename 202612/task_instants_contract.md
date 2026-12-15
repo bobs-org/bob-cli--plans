@@ -2,15 +2,13 @@
 tier: tale
 size: medium
 title: Instant contract, shared vectors, and Rust readers
-goal:
-  The created_at/closed_at storage, validity, display, and witness contract is published
-  with shared vectors, and bob-cli reads, places, and tolerates the companions without
-  any writer emitting one yet.
+goal: The created_at/closed_at storage, validity, display, and witness contract is
+  published with shared vectors, and bob-cli reads, places, and tolerates the companions
+  without any writer emitting one yet.
 proposed_by: bbugyi200.athena.bob-cli-y6.5
 proposed_with: claude/opus
 bead: bob-cli-y6.5
-create_time: 2026-12-14 20:56:46
-status: wip
+status: done
 ---
 
 - **PARENT:**
