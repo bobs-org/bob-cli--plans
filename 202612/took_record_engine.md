@@ -1,56 +1,52 @@
 ---
 tier: epic
 title: Record past Pomodoros by task identity in bob-cli
-goal: "The internal Rust planner moves exactly one eligible task's link and child notes
-  to a new past session or consumes the link for zero, preserving all other retirement
-  destinations and ordinary capture and reconcile behavior.
+goal: 'The internal Rust planner moves exactly one eligible task''s link and child
+  notes to a new past session or consumes the link for zero, preserving all other
+  retirement destinations and ordinary capture and reconcile behavior.
 
-  "
+  '
 phases:
-  - id: eligibility
-    title: Recognize a single eligible planned task in staged notes
-    size: medium
-    depends_on: []
-    description:
-      "eligibility: implement the Took predicate, effective type and clock lookup, and
-      the shared Rust and Obsidian eligibility vectors."
-  - id: retirement
-    title: Give one completed identity a separate retirement destination
-    size: medium
-    depends_on: []
-    description:
-      "retirement: extend scoped retirement and its structural planner to return one
-      marked subtree for a fresh row or consume it for zero. Prove unchanged ordinary
-      retirement and reconcile."
-  - id: placement
-    title: Share past placement and chronological insertion with the new row
-    size: medium
-    depends_on: []
-    description:
-      "placement: share past preflight, overlap checks, trims and filing for one parsed
-      member. Pin ordinary x= behavior and clock boundaries in tests."
-  - id: assemble
-    title: Compose and verify the identity-scoped Took planner
-    size: medium
-    depends_on:
-      - eligibility
-      - retirement
-      - placement
-    description:
-      "assemble: compose the staged ledger planner for both task states and both
-      dispositions. Verify the bug fixture, isolation, refusals, reconcile stability and
-      recomputed metrics."
+- id: eligibility
+  title: Recognize a single eligible planned task in staged notes
+  size: medium
+  depends_on: []
+  description: 'eligibility: implement the Took predicate, effective type and clock
+    lookup, and the shared Rust and Obsidian eligibility vectors.'
+- id: retirement
+  title: Give one completed identity a separate retirement destination
+  size: medium
+  depends_on: []
+  description: 'retirement: extend scoped retirement and its structural planner to
+    return one marked subtree for a fresh row or consume it for zero. Prove unchanged
+    ordinary retirement and reconcile.'
+- id: placement
+  title: Share past placement and chronological insertion with the new row
+  size: medium
+  depends_on: []
+  description: 'placement: share past preflight, overlap checks, trims and filing
+    for one parsed member. Pin ordinary x= behavior and clock boundaries in tests.'
+- id: assemble
+  title: Compose and verify the identity-scoped Took planner
+  size: medium
+  depends_on:
+  - eligibility
+  - retirement
+  - placement
+  description: 'assemble: compose the staged ledger planner for both task states and
+    both dispositions. Verify the bug fixture, isolation, refusals, reconcile stability
+    and recomputed metrics.'
 proposed_by: bbugyi200.apollo.bob-cli-109.1
 proposed_with: codex/gpt-6.3-astra
 parent_bead: bob-cli-109.1
 create_time: 2026-12-16 16:06:49
 status: wip
+bead_id: bob-cli-109.1.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/took_record_engine.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/took_record_engine.md)
-- **PARENT:**
-  [202612/took_card.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/took_card.md)
+- **PROMPT:** [prompts/202612/took_record_engine.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/took_record_engine.md)
+- **PARENT:** [202612/took_card.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/took_card.md)
+- **BEAD:** [bob-cli-109.1.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-109/bob-cli-109.1.1.md)
 
 # Record past time for one planned task
 
