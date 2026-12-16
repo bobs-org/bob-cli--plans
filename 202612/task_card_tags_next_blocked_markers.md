@@ -2,9 +2,10 @@
 tier: tale
 size: small
 title: Let Task Card Tags edit Next and Blocked tasks, then land bob-cli-106
-goal: The Task Card Tags stage writes catalog tags on Next `[*]` and Blocked `[?]`
-  task lines in both the Rust contract and its JS twin, pinned by shared vectors,
-  and epic bob-cli-106 is closed with its plan marked done.
+goal:
+  The Task Card Tags stage writes catalog tags on Next `[*]` and Blocked `[?]` task
+  lines in both the Rust contract and its JS twin, pinned by shared vectors, and epic
+  bob-cli-106 is closed with its plan marked done.
 proposed_by: bbugyi200.athena.bob-cli-106.land
 proposed_with: claude/opus
 bead: bob-cli-106
@@ -15,6 +16,11 @@ status: done
   [202612/task_card_tags.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/task_card_tags.md)
 - **BEAD:**
   [bob-cli-106](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-106/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-106.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-106.land.md)
+- **COMMITS:**
+  - [936cd94](https://github.com/bobs-org/bob-plugins/commit/936cd9463fbadbfa2152ef10459a0dfc340ecf0d)
+    — fix(navigation): let Task Card Tags edit Next and Blocked tasks
 
 # Tale: Task Card Tags accept Next `[*]` and Blocked `[?]` lines, then close bob-cli-106
 
