@@ -1,166 +1,147 @@
 ---
 tier: epic
 title: Fix the seventeen highest-impact task beads, one phase at a time
-goal: "Seventeen verified task beads are fixed in ranked order by one agent at a time:
+goal: 'Seventeen verified task beads are fixed in ranked order by one agent at a time:
   the docs-check and proptest gates stop lying, unattended reconcile and direct cancel
-  stop deleting authored text, the brief panic and the broken same-note Task Split are
-  gone, close writers stop losing fields, the json-outputs page has headroom, and the
-  most corroborated test flakes are fixed. The land agent alone verifies every fix on
-  the integrated tree and closes each task bead with failing-before and passing-after
+  stop deleting authored text, the brief panic and the broken same-note Task Split
+  are gone, close writers stop losing fields, the json-outputs page has headroom,
+  and the most corroborated test flakes are fixed. The land agent alone verifies every
+  fix on the integrated tree and closes each task bead with failing-before and passing-after
   evidence, plus the re-checked stale beads.
 
-  "
+  '
 decisions:
   direct_cancel_notes:
-    ask:
-      Should direct cancel, cancel labels, and project cancel keep authored notes, as
-      reconcile does (bob-cli-xa)?
+    ask: Should direct cancel, cancel labels, and project cancel keep authored notes,
+      as reconcile does (bob-cli-xa)?
     default: true
-    why:
-      Direct cancel is the last writer that deletes notes, against the consumption
+    why: Direct cancel is the last writer that deletes notes, against the consumption
       decision
     answer: true
   cancel_clears_completion:
-    ask:
-      Should a Cancelled close strip a stale [completion::] in Rust and both JS twins
-      (bob-cli-yl)?
+    ask: Should a Cancelled close strip a stale [completion::] in Rust and both JS
+      twins (bob-cli-yl)?
     default: true
     why: Tasks and Dataview read the stale field as a done date on a cancelled task
     answer: true
   xd_mixed_line:
-    ask:
-      How should reconcile treat a duplicate completed link inside a line with other
-      text (bob-cli-xd)?
+    ask: How should reconcile treat a duplicate completed link inside a line with
+      other text (bob-cli-xd)?
     choices:
       strike: Strike that link in place; the sentence, other links, and children stay
-      plain_text:
-        Replace that link with the task's display text; the line and children stay
+      plain_text: Replace that link with the task's display text; the line and children
+        stay
       untouched: Leave mixed lines alone; the duplicate link stays live
     default: strike
     why: Keeps the prose and the link target, and still retires the duplicate identity
     answer: strike
   close_stale_beads:
-    ask:
-      May the land agent close the verified-stale beads after re-running each one's
+    ask: May the land agent close the verified-stale beads after re-running each one's
       check on the landing SHA?
     default: true
-    why:
-      Evidence-backed closes stop every research round from re-verifying the same beads
+    why: Evidence-backed closes stop every research round from re-verifying the same
+      beads
     answer: true
   perf_gate_retry:
-    ask:
-      May the shared perf helpers allow one calibration-scaled retry, capped at 2x,
-      before failing?
+    ask: May the shared perf helpers allow one calibration-scaled retry, capped at
+      2x, before failing?
     default: true
     why: Absorbs one-off host load while an injected 3x slowdown still fails
     answer: true
 phases:
-  - id: docs-check-isolation
-    title:
-      Isolate bob-plugins docs-check from the caller's cargo target and from concurrent
-      runs
-    depends_on: []
-    size: small
-    description:
-      "docs-check-isolation: give the managed bob-cli cache clone its own per-run
-      CARGO_TARGET_DIR and serialize or isolate its docs output, fixing bob-cli-wx and
-      bob-cli-zw in bob-plugins scripts/docs-check.sh."
-  - id: prose-rules-seeds
-    title: Fix the albums prose_rules proptest on both saved seeds
-    depends_on:
-      - docs-check-isolation
-    size: medium
-    description:
-      "prose-rules-seeds: replay the HostRequired and HostInvalid seeds of
-      an_accepted_write_breaks_nothing, root-cause the property against
-      ProseRules::check, fix it, and commit both seeds (bob-cli-zc)."
-  - id: reconcile-keeps-prose
-    title:
-      Stop unattended reconcile from deleting prose lines and continuation paragraphs
-    depends_on:
-      - prose-rules-seeds
-    size: medium
-    description:
-      "reconcile-keeps-prose: in task_status_hooks/structure.rs, delete duplicate
-      completed links only on dedicated bullets and keep nonblank indented continuation
-      text as authored notes (bob-cli-xd, bob-cli-xc), with docs and test updates."
-  - id: cancel-keeps-notes
-    title: Fix the cancel prune list-marker bug and make direct cancel keep notes
-    depends_on:
-      - reconcile-keeps-prose
-    size: medium
-    description:
-      "cancel-keeps-notes: stop remove_token_and_normalize_gap from trimming into the
-      list marker (bob-cli-xb) and, per direct_cancel_notes, give prune_daily's cancel
-      callers the reconcile keep-notes rule (bob-cli-xa), syncing the cancel vectors to
-      bob-plugins."
-  - id: brief-char-boundary
-    title: Stop bob periods brief from panicking on multi-byte Work Log leads
-    depends_on:
-      - cancel-keeps-notes
-    size: small
-    description:
-      "brief-char-boundary: replace the byte slices in periods/brief.rs dated_entry_text
-      with stamp parsing that cannot split a char, and audit sibling byte slices
-      (bob-cli-xe)."
-  - id: same-note-split
-    title: Make same-note Task Split resolve its anchor instead of rolling back
-    depends_on:
-      - brief-char-boundary
-    size: small
-    description:
-      "same-note-split: strip the staged task line's line ending with
-      taskSplitStripEnding in applyTaskSplitSameNote and add a full-gesture regression
-      through a settled write (bob-cli-ye)."
-  - id: close-field-twins
-    title: Stop close writers from losing fields on unclosed or stale close fields
-    depends_on:
-      - same-note-split
-    size: medium
-    description:
-      "close-field-twins: fix the unclosed [cancelled:: scan (bob-cli-yk) and, per
-      cancel_clears_completion, clear the stale opposite close field (bob-cli-yl) in
-      Rust task_close_fields and both JS twins with shared vectors."
-  - id: json-outputs-split
-    title:
-      Split the capture and protocol contracts out of the json-outputs reference page
-    depends_on:
-      - close-field-twins
-    size: medium
-    description:
-      "json-outputs-split: move the capture and protocol helper family to its own
-      reference page, keep every inbound anchor working, restore word headroom, and
-      document the two missing capture contracts (bob-cli-s2)."
-  - id: plugin-perf-gates
-    title: Make the ranker CPU seam and dependency-stage growth gates deterministic
-    depends_on:
-      - json-outputs-split
-    size: medium
-    description:
-      "plugin-perf-gates: add one shared warm-up and best-of-N measurement policy to the
-      bob-plugins perf helpers, make the ranker CPU test thread-CPU-aware, and fix the
-      200/400/1000 growth sampler without raising budgets (bob-cli-3w, bob-cli-m1)."
-  - id: rust-test-isolation
-    title:
-      Isolate the flaky bob-cli tests from parallel siblings, ctime ticks, and the
-      production deadline
-    depends_on:
-      - plugin-perf-gates
-    size: medium
-    description:
-      "rust-test-isolation: move highlights_ref test temp dirs to unique tempdirs, make
-      the warm_task_facts rewrite change size or mtime, and route unpinned __complete
-      tests through bob_completion_command (bob-cli-s6, bob-cli-xo, bob-cli-gd)."
+- id: docs-check-isolation
+  title: Isolate bob-plugins docs-check from the caller's cargo target and from concurrent
+    runs
+  depends_on: []
+  size: small
+  description: 'docs-check-isolation: give the managed bob-cli cache clone its own
+    per-run CARGO_TARGET_DIR and serialize or isolate its docs output, fixing bob-cli-wx
+    and bob-cli-zw in bob-plugins scripts/docs-check.sh.'
+- id: prose-rules-seeds
+  title: Fix the albums prose_rules proptest on both saved seeds
+  depends_on:
+  - docs-check-isolation
+  size: medium
+  description: 'prose-rules-seeds: replay the HostRequired and HostInvalid seeds of
+    an_accepted_write_breaks_nothing, root-cause the property against ProseRules::check,
+    fix it, and commit both seeds (bob-cli-zc).'
+- id: reconcile-keeps-prose
+  title: Stop unattended reconcile from deleting prose lines and continuation paragraphs
+  depends_on:
+  - prose-rules-seeds
+  size: medium
+  description: 'reconcile-keeps-prose: in task_status_hooks/structure.rs, delete duplicate
+    completed links only on dedicated bullets and keep nonblank indented continuation
+    text as authored notes (bob-cli-xd, bob-cli-xc), with docs and test updates.'
+- id: cancel-keeps-notes
+  title: Fix the cancel prune list-marker bug and make direct cancel keep notes
+  depends_on:
+  - reconcile-keeps-prose
+  size: medium
+  description: 'cancel-keeps-notes: stop remove_token_and_normalize_gap from trimming
+    into the list marker (bob-cli-xb) and, per direct_cancel_notes, give prune_daily''s
+    cancel callers the reconcile keep-notes rule (bob-cli-xa), syncing the cancel
+    vectors to bob-plugins.'
+- id: brief-char-boundary
+  title: Stop bob periods brief from panicking on multi-byte Work Log leads
+  depends_on:
+  - cancel-keeps-notes
+  size: small
+  description: 'brief-char-boundary: replace the byte slices in periods/brief.rs dated_entry_text
+    with stamp parsing that cannot split a char, and audit sibling byte slices (bob-cli-xe).'
+- id: same-note-split
+  title: Make same-note Task Split resolve its anchor instead of rolling back
+  depends_on:
+  - brief-char-boundary
+  size: small
+  description: 'same-note-split: strip the staged task line''s line ending with taskSplitStripEnding
+    in applyTaskSplitSameNote and add a full-gesture regression through a settled
+    write (bob-cli-ye).'
+- id: close-field-twins
+  title: Stop close writers from losing fields on unclosed or stale close fields
+  depends_on:
+  - same-note-split
+  size: medium
+  description: 'close-field-twins: fix the unclosed [cancelled:: scan (bob-cli-yk)
+    and, per cancel_clears_completion, clear the stale opposite close field (bob-cli-yl)
+    in Rust task_close_fields and both JS twins with shared vectors.'
+- id: json-outputs-split
+  title: Split the capture and protocol contracts out of the json-outputs reference
+    page
+  depends_on:
+  - close-field-twins
+  size: medium
+  description: 'json-outputs-split: move the capture and protocol helper family to
+    its own reference page, keep every inbound anchor working, restore word headroom,
+    and document the two missing capture contracts (bob-cli-s2).'
+- id: plugin-perf-gates
+  title: Make the ranker CPU seam and dependency-stage growth gates deterministic
+  depends_on:
+  - json-outputs-split
+  size: medium
+  description: 'plugin-perf-gates: add one shared warm-up and best-of-N measurement
+    policy to the bob-plugins perf helpers, make the ranker CPU test thread-CPU-aware,
+    and fix the 200/400/1000 growth sampler without raising budgets (bob-cli-3w, bob-cli-m1).'
+- id: rust-test-isolation
+  title: Isolate the flaky bob-cli tests from parallel siblings, ctime ticks, and
+    the production deadline
+  depends_on:
+  - plugin-perf-gates
+  size: medium
+  description: 'rust-test-isolation: move highlights_ref test temp dirs to unique
+    tempdirs, make the warm_task_facts rewrite change size or mtime, and route unpinned
+    __complete tests through bob_completion_command (bob-cli-s6, bob-cli-xo, bob-cli-gd).'
 proposed_by: bbugyi200.athena.research.61.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-16 09:14:34
 status: wip
+bead_id: bob-cli-104
 ---
 
-- **PROMPT:**
-  [prompts/202612/ranked_beads_fix_train.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/ranked_beads_fix_train.md)
+- **PROMPT:** [prompts/202612/ranked_beads_fix_train.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/ranked_beads_fix_train.md)
+- **BEAD:** [bob-cli-104](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-104/README.md)
 
 <!-- sase:links:start -->
 
