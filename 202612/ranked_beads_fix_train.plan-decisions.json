@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "direct_cancel_notes",
+      "kind": "toggle",
+      "ask": "Should direct cancel, cancel labels, and project cancel keep authored notes, as reconcile does (bob-cli-xa)?",
+      "why": "Direct cancel is the last writer that deletes notes, against the consumption decision",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "cancel_clears_completion",
+      "kind": "toggle",
+      "ask": "Should a Cancelled close strip a stale [completion::] in Rust and both JS twins (bob-cli-yl)?",
+      "why": "Tasks and Dataview read the stale field as a done date on a cancelled task",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "xd_mixed_line",
+      "kind": "choice",
+      "ask": "How should reconcile treat a duplicate completed link inside a line with other text (bob-cli-xd)?",
+      "why": "Keeps the prose and the link target, and still retires the duplicate identity",
+      "choices": [
+        {
+          "key": "strike",
+          "label": "Strike that link in place; the sentence, other links, and children stay"
+        },
+        {
+          "key": "plain_text",
+          "label": "Replace that link with the task's display text; the line and children stay"
+        },
+        {
+          "key": "untouched",
+          "label": "Leave mixed lines alone; the duplicate link stays live"
+        }
+      ],
+      "default": "strike",
+      "effective_default": "strike",
+      "requested_verified": false
+    },
+    {
+      "id": "close_stale_beads",
+      "kind": "toggle",
+      "ask": "May the land agent close the verified-stale beads after re-running each one's check on the landing SHA?",
+      "why": "Evidence-backed closes stop every research round from re-verifying the same beads",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "perf_gate_retry",
+      "kind": "toggle",
+      "ask": "May the shared perf helpers allow one calibration-scaled retry, capped at 2x, before failing?",
+      "why": "Absorbs one-off host load while an injected 3x slowdown still fails",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
