@@ -1,13 +1,13 @@
 ---
 tier: epic
 title: Task Card Tags stage for the %o tag catalog
-goal: "From any Task Card, Bryan can add and remove one or more tags from the same
+goal: 'From any Task Card, Bryan can add and remove one or more tags from the same
   closed catalog `%o:` uses. He stages the toggles and commits them with one Enter,
-  which makes one write, one undo, and one notice. Group swaps behave like radio
-  buttons, and tags owned by other writers refuse. The stage shows a byte-exact preview
-  of the line, and shared vectors pin its bytes to capture's.
+  which makes one write, one undo, and one notice. Group swaps behave like radio buttons,
+  and tags owned by other writers refuse. The stage shows a byte-exact preview of
+  the line, and shared vectors pin its bytes to capture''s.
 
-  "
+  '
 decisions:
   card_key:
     ask: Which key should open the Tags stage from the Task Card?
@@ -15,144 +15,137 @@ decisions:
       g: Mnemonic "ta-g", the key Bryan proposed; card letters stay card-local
       o: The %o capture family letter; the card borrows a capture sigil letter
     default: g
-    why:
-      Per-tag accelerators carry capture muscle memory with either key; switching later
-      is one constant
+    why: Per-tag accelerators carry capture muscle memory with either key; switching
+      later is one constant
     answer: g
   batch_scope:
     ask: Should the Tags stage support counted and Task Link batches in v1?
     choices:
-      batches:
-        Every eligible target is edited in one gesture, with tri-state rows and skip
-        lists
-      single:
-        Single-task only; on batches the Tags row is disabled with "one task at a time"
+      batches: Every eligible target is edited in one gesture, with tri-state rows
+        and skip lists
+      single: Single-task only; on batches the Tags row is disabled with "one task
+        at a time"
     default: batches
-    why:
-      The card contract says stages support counted targets; a single-task stage breaks
-      that
+    why: The card contract says stages support counted targets; a single-task stage
+      breaks that
     answer: batches
   hide_on_next:
-    ask: "Allow adding #hide to a Next or WIP task, with a warning clause?"
+    ask: 'Allow adding #hide to a Next or WIP task, with a warning clause?'
     default: true
-    why:
-      A refusal would lecture; the consequence strip already says it skips its daily
-      lane review
+    why: A refusal would lecture; the consequence strip already says it skips its
+      daily lane review
     answer: true
   mixed_cycle:
     ask: How should a mixed batch row cycle when toggled (applies only with batches)?
     choices:
       tristate: some, then all, then none, then leave as is (WAI-ARIA tri-state)
-      unify:
-        The first toggle makes every target match; the row can never return to
+      unify: The first toggle makes every target match; the row can never return to
         leave-as-is
     default: tristate
     why: Only the tri-state cycle can return a row to "leave as is"
     answer: tristate
   decision_record:
-    ask:
-      Add a decisions-web record "Task Card tags toggle the %o catalog on existing
+    ask: Add a decisions-web record "Task Card tags toggle the %o catalog on existing
       tasks"?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: true
 phases:
-  - id: tags-catalog-cli
-    title: bob tags catalog report and capture placement doc fix
-    depends_on: []
-    size: medium
-    description: "tags-catalog-cli: Add a read-only top-level `bob tags` command (bare
-      runs `list`). It renders text and schema_version 1 JSON from capture's own catalog
-      loader and shares capture-complete's accelerator function. Also fix the
-      docs/capture.md sentence on tag placement.
+- id: tags-catalog-cli
+  title: bob tags catalog report and capture placement doc fix
+  depends_on: []
+  size: medium
+  description: 'tags-catalog-cli: Add a read-only top-level `bob tags` command (bare
+    runs `list`). It renders text and schema_version 1 JSON from capture''s own catalog
+    loader and shares capture-complete''s accelerator function. Also fix the docs/capture.md
+    sentence on tag placement.
 
-      "
-  - id: line-contract
-    title: task_line_tags Rust line contract and shared vectors
-    depends_on: []
-    size: medium
-    description: "line-contract: Add a pure Rust contract for catalog tags on one task
-      line: read, apply, and refuse, plus a hide-ownership reader. It comes with
-      tests/fixtures/task_line_tags/vectors.json, including a capture-parity class
-      generated from the real capture writer.
+    '
+- id: line-contract
+  title: task_line_tags Rust line contract and shared vectors
+  depends_on: []
+  size: medium
+  description: 'line-contract: Add a pure Rust contract for catalog tags on one task
+    line: read, apply, and refuse, plus a hide-ownership reader. It comes with tests/fixtures/task_line_tags/vectors.json,
+    including a capture-parity class generated from the real capture writer.
 
-      "
-  - id: ledger-tags-api
-    title: Ledger Tools api.taskTags catalog cache and clock resolver
-    depends_on:
-      - tags-catalog-cli
-    size: small
-    description: "ledger-tags-api: Add the additive `api.taskTags` v1 in
-      bob-ledger-tools. It fetches `bob tags -f json` stale-while-revalidate, persists
-      the last good report, falls back to the reserved five, and exposes the
-      effective-clock resolver for nav.
+    '
+- id: ledger-tags-api
+  title: Ledger Tools api.taskTags catalog cache and clock resolver
+  depends_on:
+  - tags-catalog-cli
+  size: small
+  description: 'ledger-tags-api: Add the additive `api.taskTags` v1 in bob-ledger-tools.
+    It fetches `bob tags -f json` stale-while-revalidate, persists the last good report,
+    falls back to the reserved five, and exposes the effective-clock resolver for
+    nav.
 
-      "
-  - id: nav-twin
-    title: JS twin of the line contract in navigation hotkeys
-    depends_on:
-      - line-contract
-    size: medium
-    description: "nav-twin: Port task_line_tags into a pure JS twin fragment in
-      bob-navigation-hotkeys. Copy the vectors byte-for-byte, and add a parity test that
-      checks them against the bob-cli canonical file and runs every vector group in JS.
+    '
+- id: nav-twin
+  title: JS twin of the line contract in navigation hotkeys
+  depends_on:
+  - line-contract
+  size: medium
+  description: 'nav-twin: Port task_line_tags into a pure JS twin fragment in bob-navigation-hotkeys.
+    Copy the vectors byte-for-byte, and add a parity test that checks them against
+    the bob-cli canonical file and runs every vector group in JS.
 
-      "
-  - id: tags-stage-model
-    title: Pure Tags stage model
-    depends_on:
-      - tags-catalog-cli
-      - nav-twin
-    size: medium
-    description: "tags-stage-model: Build the DOM-free model. It covers rows, draft
-      toggles, radio-like group swaps, tri-state batch rows, writer-owned refusals,
-      accelerator and overtype handling, consequence clauses, diff chips, the line
-      preview, and the per-target edit plan with the walk-resolving flag.
+    '
+- id: tags-stage-model
+  title: Pure Tags stage model
+  depends_on:
+  - tags-catalog-cli
+  - nav-twin
+  size: medium
+  description: 'tags-stage-model: Build the DOM-free model. It covers rows, draft
+    toggles, radio-like group swaps, tri-state batch rows, writer-owned refusals,
+    accelerator and overtype handling, consequence clauses, diff chips, the line preview,
+    and the per-target edit plan with the walk-resolving flag.
 
-      "
-  - id: tags-commit
-    title: Guarded tag commit and walk settlement
-    depends_on:
-      - tags-stage-model
-    size: medium
-    description: "tags-commit: Commit a staged draft as one guarded write per note, with
-      a commit-generation lock, preimage checks, editor transactions or Vault.process,
-      the inbox route gate, and notices. Settle the ]s walk through a new explicit
-      `tags` outcome kind.
+    '
+- id: tags-commit
+  title: Guarded tag commit and walk settlement
+  depends_on:
+  - tags-stage-model
+  size: medium
+  description: 'tags-commit: Commit a staged draft as one guarded write per note,
+    with a commit-generation lock, preimage checks, editor transactions or Vault.process,
+    the inbox route gate, and notices. Settle the ]s walk through a new explicit `tags`
+    outcome kind.
 
-      "
-  - id: tags-stage-ui
-    title: Tags row, key, stage UI, and plugin docs
-    depends_on:
-      - ledger-tags-api
-      - tags-commit
-    size: medium
-    description: "tags-stage-ui: Add the Tags card row and header line, the card key,
-      and the stage UI on the Type stage frame. The UI includes state wells, ghost clock
-      state, diff chips, the consequence strip, the line preview, listbox ARIA, and the
-      mobile fallback. Also update task-card docs, then build and sync.
+    '
+- id: tags-stage-ui
+  title: Tags row, key, stage UI, and plugin docs
+  depends_on:
+  - ledger-tags-api
+  - tags-commit
+  size: medium
+  description: 'tags-stage-ui: Add the Tags card row and header line, the card key,
+    and the stage UI on the Type stage frame. The UI includes state wells, ghost clock
+    state, diff chips, the consequence strip, the line preview, listbox ARIA, and
+    the mobile fallback. Also update task-card docs, then build and sync.
 
-      "
-  - id: teach-copy
-    title: Point capture's existing-task tag refusals at the card
-    depends_on:
-      - tags-stage-ui
-    size: small
-    description:
-      "teach-copy: Once the card ships, change capture's existing-task `%o:` refusal
-      copy to point at the Task Card key. Update the `capture.tags` configuration row
-      and the cross-references in the capture docs."
+    '
+- id: teach-copy
+  title: Point capture's existing-task tag refusals at the card
+  depends_on:
+  - tags-stage-ui
+  size: small
+  description: 'teach-copy: Once the card ships, change capture''s existing-task `%o:`
+    refusal copy to point at the Task Card key. Update the `capture.tags` configuration
+    row and the cross-references in the capture docs.'
 proposed_by: bbugyi200.athena.research.6z.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-16 12:30:21
 status: wip
+bead_id: bob-cli-106
 ---
 
-- **PROMPT:**
-  [prompts/202612/task_card_tags.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/task_card_tags.md)
+- **PROMPT:** [prompts/202612/task_card_tags.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/task_card_tags.md)
+- **BEAD:** [bob-cli-106](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-106/README.md)
 
 # Plan: Task Card Tags stage for the `%o` tag catalog
 
