@@ -1,241 +1,230 @@
 ---
 tier: epic
-title:
-  "Recurring tasks that keep their recipe: Bob writes the next occurrence, the steps
-  travel, last time is one hop away"
-goal: "Every managed close of a recurring task (Obsidian Ctrl+Enter and the walk,
+title: 'Recurring tasks that keep their recipe: Bob writes the next occurrence, the
+  steps travel, last time is one hop away'
+goal: 'Every managed close of a recurring task (Obsidian Ctrl+Enter and the walk,
   Pomodoro and link-based closes, capture `!`, Mac Capture, relation complete labels,
   and the Task Card) goes through one Bob recurrence planner. In one write with one
-  undo, it closes the occurrence and writes the next one, with Tasks' date math and
+  undo, it closes the occurrence and writes the next one, with Tasks'' date math and
   Tasks syntax on disk. It moves the recipe (reqs, named drawers, open subtasks) forward
   and keeps the record (notes, logs, wires, relations) on the closed row. Where the
   chain scope applies, it links the new occurrence back with `recurred from`. No close
-  path ends a series or loses its steps silently. Cancel becomes an honest Skip or Stop.
-  The Task Card gains a Repeat stage.
+  path ends a series or loses its steps silently. Cancel becomes an honest Skip or
+  Stop. The Task Card gains a Repeat stage.
 
-  "
+  '
 decisions:
   recipe_handling:
     ask: How should a recurring task's recipe reach the next occurrence?
     choices:
-      move_roles:
-        Reqs, named drawers except Notes, and open subtasks move; the closed row keeps a
-        lean record
-      copy_roles:
-        The same rows are copied; every closed row keeps a full copy (~20,000 more done/
-        lines a year)
-      pinned_drawer:
-        Only reqs and one `**Pinned**` drawer move; every other drawer stays with the
-        record
+      move_roles: Reqs, named drawers except Notes, and open subtasks move; the closed
+        row keeps a lean record
+      copy_roles: The same rows are copied; every closed row keeps a full copy (~20,000
+        more done/ lines a year)
+      pinned_drawer: Only reqs and one `**Pinned**` drawer move; every other drawer
+        stays with the record
     default: move_roles
-    why:
-      The classifier already knows the recipe rows; moving keeps done/ a record of what
-      happened
+    why: The classifier already knows the recipe rows; moving keeps done/ a record
+      of what happened
     answer: move_roles
   chain_scope:
-    ask:
-      Which new occurrences should link back with `recurred from` (the shipped
+    ask: Which new occurrences should link back with `recurred from` (the shipped
       `recur.auto_link` default)?
     choices:
-      smart:
-        Non-checklist always; PRE/POST rows only when the closed row left a record or
-        has an authored ID
-      all:
-        Every spawn links; about 4,300 IDs and link rows a year, mostly to bare
+      smart: Non-checklist always; PRE/POST rows only when the closed row left a record
+        or has an authored ID
+      all: Every spawn links; about 4,300 IDs and link rows a year, mostly to bare
         checklist lines
-      non_checklist:
-        Non-checklist tasks only; a checklist day that left a note is never linked
+      non_checklist: Non-checklist tasks only; a checklist day that left a note is
+        never linked
       no_chain: No links at all; the recipe still travels
     default: smart
-    why: Links the chores worth reading without minting an ID on every bare daily chore
+    why: Links the chores worth reading without minting an ID on every bare daily
+      chore
     answer: smart
   chain_label:
     ask: What should the chain relation say?
     choices:
-      recurred_from: "`recurred from`, shown inverse `recurred to`"
-      last_time: "`last time`, shown inverse `next time`"
+      recurred_from: '`recurred from`, shown inverse `recurred to`'
+      last_time: '`last time`, shown inverse `next time`'
     default: recurred_from
     why: Matches the two-word relation style; `previous` and `repeats` read ambiguously
     answer: recurred_from
   memory_decision_record:
-    ask:
-      Add a decision record that Bob owns the recurring spawn, superseding the walk
-      record's cancel clause in part?
+    ask: Add a decision record that Bob owns the recurring spawn, superseding the
+      walk record's cancel clause in part?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: true
   memory_glossary_terms:
-    ask:
-      Add glossary terms for the recurring vocabulary (recipe, record, occurrence
+    ask: Add glossary terms for the recurring vocabulary (recipe, record, occurrence
       chain)?
     memory:
-      - glossary
+    - glossary
     default: false
     answer: true
 phases:
-  - id: rule_engine
-    title: A pure recurrence rule engine pinned to Tasks 8.7.0 by golden vectors
-    depends_on: []
-    size: medium
-    description: "rule_engine: add src/native/task_recur/ with rule parsing for Tasks'
-      English grammar, next-date math (due > scheduled > start, offsets kept, `when
-      done` from the gesture day), upcoming runs, plain-English labels, and Bob's
-      shorthand. Pin it with tests/fixtures/task_recur/rule_vectors.json generated from
-      Tasks 8.7.0's own Recurrence. Unparseable and undated rules refuse by name.
+- id: rule_engine
+  title: A pure recurrence rule engine pinned to Tasks 8.7.0 by golden vectors
+  depends_on: []
+  size: medium
+  description: 'rule_engine: add src/native/task_recur/ with rule parsing for Tasks''
+    English grammar, next-date math (due > scheduled > start, offsets kept, `when
+    done` from the gesture day), upcoming runs, plain-English labels, and Bob''s shorthand.
+    Pin it with tests/fixtures/task_recur/rule_vectors.json generated from Tasks 8.7.0''s
+    own Recurrence. Unparseable and undated rules refuse by name.
 
-      "
-  - id: chain_primitives
-    title: The `recurred from` relation pair and occurrence-dated, archive-aware IDs
-    depends_on: []
-    size: small
-    description: "chain_primitives: add the `recurred from`/`recurred to` named inverse
-      pair with vectors and docs, reserve it from suggestions and effect config, extract
-      one note+done/ used-ID collector, add mint_occurrence_block_id, and route every
-      mint onto an existing recurring line through it.
+    '
+- id: chain_primitives
+  title: The `recurred from` relation pair and occurrence-dated, archive-aware IDs
+  depends_on: []
+  size: small
+  description: 'chain_primitives: add the `recurred from`/`recurred to` named inverse
+    pair with vectors and docs, reserve it from suggestions and effect config, extract
+    one note+done/ used-ID collector, add mint_occurrence_block_id, and route every
+    mint onto an existing recurring line through it.
 
-      "
-  - id: spawn_planner
-    title: The recurring close planner, where the recipe travels and the record stays
-    depends_on:
-      - rule_engine
-      - chain_primitives
-    size: medium
-    description: "spawn_planner: add a pure plan_recurring_close for Done over
-      task_block_layout and task_anatomy. It routes child rows by role, applies the
-      spawn line rules, places the spawn above, mints dated IDs, and writes the chain
-      LINKS line and its LINKED FROM mirror in reconcile's canonical form per
-      `recur.auto_link`. Pin it with spawn vectors that bob-plugins copies.
+    '
+- id: spawn_planner
+  title: The recurring close planner, where the recipe travels and the record stays
+  depends_on:
+  - rule_engine
+  - chain_primitives
+  size: medium
+  description: 'spawn_planner: add a pure plan_recurring_close for Done over task_block_layout
+    and task_anatomy. It routes child rows by role, applies the spawn line rules,
+    places the spawn above, mints dated IDs, and writes the chain LINKS line and its
+    LINKED FROM mirror in reconcile''s canonical form per `recur.auto_link`. Pin it
+    with spawn vectors that bob-plugins copies.
 
-      "
-  - id: lifecycle_planner
-    title: Skip, Stop, and the pristine reopen reversal in the same planner
-    depends_on:
-      - spawn_planner
-    size: medium
-    description: "lifecycle_planner: add the Skip (cancel plus spawn) and Stop (cancel
-      plus series-ended log, no spawn) close kinds and plan_reopen_reversal. The
-      reversal removes a pristine spawn and returns its recipe in one write, and leaves
-      an edited spawn alone. Extend the vectors.
+    '
+- id: lifecycle_planner
+  title: Skip, Stop, and the pristine reopen reversal in the same planner
+  depends_on:
+  - spawn_planner
+  size: medium
+  description: 'lifecycle_planner: add the Skip (cancel plus spawn) and Stop (cancel
+    plus series-ended log, no spawn) close kinds and plan_reopen_reversal. The reversal
+    removes a pristine spawn and returns its recipe in one write, and leaves an edited
+    spawn alone. Extend the vectors.
 
-      "
-  - id: rust_surfaces
-    title:
-      Capture `!`, Pomodoro `x`, and relation complete labels spawn through the planner
-    depends_on:
-      - lifecycle_planner
-    size: medium
-    description: "rust_surfaces: route capture `!` and the completable picker, Pomodoro
-      `x`/`=x` linked roots, and relation complete labels through the planner. Leave
-      recurring descendants open under both tree policies. Refuse merges into a
-      recurring task's reqs (A8) and correct every recurring refusal's copy. Contract
-      changes are `!`; no Mac Swift work.
+    '
+- id: rust_surfaces
+  title: Capture `!`, Pomodoro `x`, and relation complete labels spawn through the
+    planner
+  depends_on:
+  - lifecycle_planner
+  size: medium
+  description: 'rust_surfaces: route capture `!` and the completable picker, Pomodoro
+    `x`/`=x` linked roots, and relation complete labels through the planner. Leave
+    recurring descendants open under both tree policies. Refuse merges into a recurring
+    task''s reqs (A8) and correct every recurring refusal''s copy. Contract changes
+    are `!`; no Mac Swift work.
 
-      "
-  - id: recurring_lints
-    title: Recurring lints and tidy stripping of leaked per-occurrence fields
-    depends_on:
-      - spawn_planner
-    size: small
-    description: "recurring_lints: add the recurring_invalid_rule,
-      recurring_stale_fields, and report-only recurring_recipe_stranded freshness
-      warnings, teach bob task tidy to strip leaked fresh/keeps/unblocked/created_at
-      from open recurring rows, and document all of them.
+    '
+- id: recurring_lints
+  title: Recurring lints and tidy stripping of leaked per-occurrence fields
+  depends_on:
+  - spawn_planner
+  size: small
+  description: 'recurring_lints: add the recurring_invalid_rule, recurring_stale_fields,
+    and report-only recurring_recipe_stranded freshness warnings, teach bob task tidy
+    to strip leaked fresh/keeps/unblocked/created_at from open recurring rows, and
+    document all of them.
 
-      "
-  - id: js_twin
-    title: ledger-tools api.taskRecur v1, a byte-for-byte JS twin on the shared vectors
-    depends_on:
-      - lifecycle_planner
-    size: medium
-    description: "js_twin: twin the rule engine, shorthand, labels, ID mint, and
-      spawn/lifecycle planners in bob-ledger-tools. Expose them as api.taskRecur v1 with
-      archive-ID and config readers, add vectors and copy-check tests, add the inverse
-      pair to both JS inverse tables, and keep the reserved label out of suggestion
-      rows.
+    '
+- id: js_twin
+  title: ledger-tools api.taskRecur v1, a byte-for-byte JS twin on the shared vectors
+  depends_on:
+  - lifecycle_planner
+  size: medium
+  description: 'js_twin: twin the rule engine, shorthand, labels, ID mint, and spawn/lifecycle
+    planners in bob-ledger-tools. Expose them as api.taskRecur v1 with archive-ID
+    and config readers, add vectors and copy-check tests, add the inverse pair to
+    both JS inverse tables, and keep the reserved label out of suggestion rows.
 
-      "
-  - id: close_transaction
-    title: One-write, one-undo recurring Done in the active editor
-    depends_on:
-      - js_twin
-    size: medium
-    description: "close_transaction: add api.taskRecur.commitClose, which composes the
-      plan, closed_at, and settle into one CM6 transaction (or a preimage-checked
-      vault.process). Switch every active-editor managed Done on recurring rows away
-      from the Tasks command, and add the close notice, the per-gesture guard, and the
-      reopen reversal.
+    '
+- id: close_transaction
+  title: One-write, one-undo recurring Done in the active editor
+  depends_on:
+  - js_twin
+  size: medium
+  description: 'close_transaction: add api.taskRecur.commitClose, which composes the
+    plan, closed_at, and settle into one CM6 transaction (or a preimage-checked vault.process).
+    Switch every active-editor managed Done on recurring rows away from the Tasks
+    command, and add the close notice, the per-gesture guard, and the reopen reversal.
 
-      "
-  - id: linked_closes
-    title: Link-based, transcluded, Pomodoro, and counted closes never end a series
-    depends_on:
-      - close_transaction
-    size: medium
-    description: "linked_closes: route every rewriteTaskLineForLocalFallback caller and
-      the counted-range and command-missing fallbacks through commitClose for recurring
-      targets, refuse recurring lines in the local writers, refuse cycling a recurring
-      row to `-`, and unlock or correct the successor offer-close.
+    '
+- id: linked_closes
+  title: Link-based, transcluded, Pomodoro, and counted closes never end a series
+  depends_on:
+  - close_transaction
+  size: medium
+  description: 'linked_closes: route every rewriteTaskLineForLocalFallback caller
+    and the counted-range and command-missing fallbacks through commitClose for recurring
+    targets, refuse recurring lines in the local writers, refuse cycling a recurring
+    row to `-`, and unlock or correct the successor offer-close.
 
-      "
-  - id: honest_cancel
-    title: Task Card Skip and Stop and honest recurring copy across navigation hotkeys
-    depends_on:
-      - close_transaction
-    size: medium
-    description: 'honest_cancel: add the Task Card `x` two-mode stage (Skip this
-      occurrence or Stop repeating). Replace every "cancelled with Obsidian Tasks"
-      message, route relation complete effects through commitClose, keep batch and roll
-      paths refusing honestly, and update the RECURRING walk notice.
+    '
+- id: honest_cancel
+  title: Task Card Skip and Stop and honest recurring copy across navigation hotkeys
+  depends_on:
+  - close_transaction
+  size: medium
+  description: 'honest_cancel: add the Task Card `x` two-mode stage (Skip this occurrence
+    or Stop repeating). Replace every "cancelled with Obsidian Tasks" message, route
+    relation complete effects through commitClose, keep batch and roll paths refusing
+    honestly, and update the RECURRING walk notice.
 
-      '
-  - id: chain_display
-    title: Date-anchored chain chips, traveling-drawer marks, and the recurrence header
-    depends_on:
-      - js_twin
-    size: medium
-    description: "chain_display: render `↗ recurred from [✓ Dec 1]` and `↙ recurred to
-      [? Jan 1]` chips with hover detail and archive-safe jumps. Add the repeat notch on
-      traveling drawers and the muted `once` pill, and replace the Task Card recurrence
-      line with `↻ <rule> · next <date> · last ✓ <date>`.
+    '
+- id: chain_display
+  title: Date-anchored chain chips, traveling-drawer marks, and the recurrence header
+  depends_on:
+  - js_twin
+  size: medium
+  description: 'chain_display: render `↗ recurred from [✓ Dec 1]` and `↙ recurred
+    to [? Jan 1]` chips with hover detail and archive-safe jumps. Add the repeat notch
+    on traveling drawers and the muted `once` pill, and replace the Task Card recurrence
+    line with `↻ <rule> · next <date> · last ✓ <date>`.
 
-      "
-  - id: repeat_stage
-    title: Task Card `r` Repeat stage with live preview and skip missed runs
-    depends_on:
-      - honest_cancel
-    size: medium
-    description: "repeat_stage: bind Task Card `r` to a stage with presets, shorthand
-      and full Tasks English input, a live next-three preview, a `when done` toggle,
-      Ctrl+D to stop repeating, and a fast-forward past missed runs for overdue
-      fixed-cadence rows.
+    '
+- id: repeat_stage
+  title: Task Card `r` Repeat stage with live preview and skip missed runs
+  depends_on:
+  - honest_cancel
+  size: medium
+  description: 'repeat_stage: bind Task Card `r` to a stage with presets, shorthand
+    and full Tasks English input, a live next-three preview, a `when done` toggle,
+    Ctrl+D to stop repeating, and a fast-forward past missed runs for overdue fixed-cadence
+    rows.
 
-      "
-  - id: finish
-    title: Cross-surface acceptance, docs, and memory as answered
-    depends_on:
-      - rust_surfaces
-      - recurring_lints
-      - linked_closes
-      - honest_cancel
-      - chain_display
-      - repeat_stage
-    size: small
-    description:
-      "finish: run the end-to-end acceptance on a scratch vault across capture,
-      Pomodoro, and Obsidian paths, archive and repair the chain, report the live-vault
-      lints read-only, complete docs/recurring-tasks.md with the pilot checklist, sync
-      the plugins, and apply the memory decisions as answered."
+    '
+- id: finish
+  title: Cross-surface acceptance, docs, and memory as answered
+  depends_on:
+  - rust_surfaces
+  - recurring_lints
+  - linked_closes
+  - honest_cancel
+  - chain_display
+  - repeat_stage
+  size: small
+  description: 'finish: run the end-to-end acceptance on a scratch vault across capture,
+    Pomodoro, and Obsidian paths, archive and repair the chain, report the live-vault
+    lints read-only, complete docs/recurring-tasks.md with the pilot checklist, sync
+    the plugins, and apply the memory decisions as answered.'
 proposed_by: bbugyi200.apollo.research.9h.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-16 10:41:56
 status: wip
+bead_id: bob-cli-105
 ---
 
-- **PROMPT:**
-  [prompts/202612/recurring_task_continuity.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/recurring_task_continuity.md)
+- **PROMPT:** [prompts/202612/recurring_task_continuity.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/recurring_task_continuity.md)
+- **BEAD:** [bob-cli-105](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-105/README.md)
 
 <!-- sase:links:start -->
 
