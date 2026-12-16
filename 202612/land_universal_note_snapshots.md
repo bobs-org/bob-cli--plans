@@ -1,12 +1,14 @@
 ---
 tier: tale
 size: medium
-title: 'Land universal note snapshots: finish five epic-caused gaps, then close bob-cli-z0'
-goal: A section-limited print never stands in for a full reading copy. Track and record
+title:
+  "Land universal note snapshots: finish five epic-caused gaps, then close bob-cli-z0"
+goal:
+  A section-limited print never stands in for a full reading copy. Track and record
   surfaces say how much their own target changed. Retry after a failed sheet print
   always either prints or says why not. A generated track page opens as a Track. The
-  Prints row never claims "unchanged" from a stale cache. Epic bob-cli-z0 is then
-  closed and its plan marked done.
+  Prints row never claims "unchanged" from a stale cache. Epic bob-cli-z0 is then closed
+  and its plan marked done.
 proposed_by: bbugyi200.athena.bob-cli-z0.land
 proposed_with: claude/opus
 bead: bob-cli-z0
@@ -17,6 +19,12 @@ status: done
   [202612/universal_note_snapshots.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/universal_note_snapshots.md)
 - **BEAD:**
   [bob-cli-z0](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-z0/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-z0.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-z0.land.md)
+- **COMMITS:**
+  - [f029624](https://github.com/bobs-org/bob-cli/commit/f029624b3f22ec54d145a957ffb1bdd9fed9aed2)
+    — feat(snapshots): land universal note snapshots tale (section options, per-target
+    drift)
 
 # Land universal note snapshots
 
