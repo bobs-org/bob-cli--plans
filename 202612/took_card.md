@@ -1,12 +1,12 @@
 ---
 tier: epic
-title: "Took card: closing a planned task records its past Pomodoro"
+title: 'Took card: closing a planned task records its past Pomodoro'
 goal: 'Closing a task whose Task Link is planned under one of today''s untimed Pomodoro
   placeholders (Obsidian Ctrl+Enter, or `!note:id` + Return in Mac capture) asks "How
   long did it take?" before anything is written, and one keystroke records a correctly
   typed, correctly timed past Pomodoro holding only that task''s link. The link never
-  again lands in an unrelated closed session, and every other close behaves exactly as
-  it does today.
+  again lands in an unrelated closed session, and every other close behaves exactly
+  as it does today.
 
   '
 decisions:
@@ -16,120 +16,114 @@ decisions:
       record_5m: Records the highlighted 5m ending now; bob's default answer is 1
       no_time: Closes with no session, like 0; minutes always need a digit
     default: record_5m
-    why:
-      55-68% of real records are 5m, and every eligible task was planned and worked
+    why: 55-68% of real records are 5m, and every eligible task was planned and worked
       today
     answer: record_5m
   digit_commit:
     ask: Should a digit commit the record in one keystroke when its window is clean?
     choices:
-      instant:
-        1-9 commit at once; a dirty window explains first and commits on a second press
-      staged:
-        1-9 only move the highlight; Enter commits, costing one more key every time
+      instant: 1-9 commit at once; a dirty window explains first and commits on a
+        second press
+      staged: 1-9 only move the highlight; Enter commits, costing one more key every
+        time
     default: instant
-    why:
-      One key covers most real closes; take-back and the dirty-window guard keep it safe
+    why: One key covers most real closes; take-back and the dirty-window guard keep
+      it safe
     answer: instant
   zero_disposition:
     ask: Where should the closed task's link go when the answer is 0 (done, no session)?
     choices:
-      consume:
-        Leaves today's plan; its notes stay as text and only an emptied placeholder goes
+      consume: Leaves today's plan; its notes stay as text and only an emptied placeholder
+        goes
       strike_in_place: Stays struck under its placeholder, which keeps it
     default: consume
-    why:
-      The fallback dump was the wrong type 7 of 8 times; consumption matches existing
+    why: The fallback dump was the wrong type 7 of 8 times; consumption matches existing
       writers
     answer: consume
   running_session:
-    ask: Should a close while a different session's timer runs open the Took card in v1?
+    ask: Should a close while a different session's timer runs open the Took card
+      in v1?
     choices:
       no_card: No card; the link joins the running session exactly as today
-      earlier_slots:
-        Card offers only windows that end before the running session started
+      earlier_slots: Card offers only windows that end before the running session
+        started
     default: no_card
-    why: Zero running-row relocations since 2026-11-16; manual x= still covers the case
+    why: Zero running-row relocations since 2026-11-16; manual x= still covers the
+      case
     answer: no_card
   memory_took_decisions:
-    ask:
-      Publish the two new decision records (Took card, identity-scoped record) when this
-      epic lands?
+    ask: Publish the two new decision records (Took card, identity-scoped record)
+      when this epic lands?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: true
 phases:
-  - id: took-planner
-    title: bob-cli identity-scoped past record engine
-    depends_on: []
-    size: large
-    description:
-      "took-planner: add the Rust eligibility predicate with shared vectors, extract an
-      identity-scoped fresh-row mode from the x= past planner, give task_complete
-      retirement a per-identity destination override, and implement 0's link
-      disposition, all proven by tests with no CLI surface yet."
-  - id: took-flag
-    title: bob capture -T/--took answer flag
-    depends_on:
-      - took-planner
-    size: medium
-    description:
-      "took-flag: expose the engine as the additive -T/--took answer on one whole-item
-      !note:id close, covering the open-task close, the already-done ledger-only settle,
-      took_* refusals, the stale-window guard, JSON and human receipts, and
-      capture/JSON/hooks docs."
-  - id: took-offer
-    title: past_record dry-run offer table
-    depends_on:
-      - took-flag
-    size: medium
-    description:
-      "took-offer: add the additive past_record object to !note:id dry runs (capability
-      flag, eligibility reason, slot table with per-digit verdicts, answers, teaching
-      copy, gap annotations, ribbon beads, default, manual draft), golden-test every
-      answer against -T, and bench the dry-run lane."
-  - id: took-card
-    title: bob-ledger-tools Took card component
-    depends_on:
-      - took-offer
-    size: medium
-    description:
-      "took-card: build the Took card in bob-plugins' bob-ledger-tools as a cross-plugin
-      API that renders a past_record offer with the shared day ribbon, keycaps, slot
-      cycling, the dirty-window guard, = raw edit, Esc/q/Ctrl+[ cancel, and
-      accessibility, resolving to an answer or a cancel."
-  - id: took-close
-    title: task-status-cycler Ctrl+Enter integration
-    depends_on:
-      - took-card
-    size: large
-    description:
-      "took-close: wire the card into task-status-cycler's Ctrl+Enter close (ask first,
-      existing pipeline, then one bob capture -T settle), with mirrored eligibility
-      vectors, capability gating, handled cancel, skipped own retirement for the handed
-      identity, failure fallback, take-back, walk and Gap Note chaining, docs, and bob
-      plugins sync."
-  - id: took-mac
-    title: Bob Mac Capture Took step
-    depends_on:
-      - took-offer
-    size: large
-    description:
-      "took-mac: add the preview row, the in-panel Took step before successor offers,
-      the past_record capability gate, and the single -T submit to bob-mac-capture, with
-      protocol docs, a preview-lane bench, and the exact-SHA macOS CI run watched to
-      green."
+- id: took-planner
+  title: bob-cli identity-scoped past record engine
+  depends_on: []
+  size: large
+  description: 'took-planner: add the Rust eligibility predicate with shared vectors,
+    extract an identity-scoped fresh-row mode from the x= past planner, give task_complete
+    retirement a per-identity destination override, and implement 0''s link disposition,
+    all proven by tests with no CLI surface yet.'
+- id: took-flag
+  title: bob capture -T/--took answer flag
+  depends_on:
+  - took-planner
+  size: medium
+  description: 'took-flag: expose the engine as the additive -T/--took answer on one
+    whole-item !note:id close, covering the open-task close, the already-done ledger-only
+    settle, took_* refusals, the stale-window guard, JSON and human receipts, and
+    capture/JSON/hooks docs.'
+- id: took-offer
+  title: past_record dry-run offer table
+  depends_on:
+  - took-flag
+  size: medium
+  description: 'took-offer: add the additive past_record object to !note:id dry runs
+    (capability flag, eligibility reason, slot table with per-digit verdicts, answers,
+    teaching copy, gap annotations, ribbon beads, default, manual draft), golden-test
+    every answer against -T, and bench the dry-run lane.'
+- id: took-card
+  title: bob-ledger-tools Took card component
+  depends_on:
+  - took-offer
+  size: medium
+  description: 'took-card: build the Took card in bob-plugins'' bob-ledger-tools as
+    a cross-plugin API that renders a past_record offer with the shared day ribbon,
+    keycaps, slot cycling, the dirty-window guard, = raw edit, Esc/q/Ctrl+[ cancel,
+    and accessibility, resolving to an answer or a cancel.'
+- id: took-close
+  title: task-status-cycler Ctrl+Enter integration
+  depends_on:
+  - took-card
+  size: large
+  description: 'took-close: wire the card into task-status-cycler''s Ctrl+Enter close
+    (ask first, existing pipeline, then one bob capture -T settle), with mirrored
+    eligibility vectors, capability gating, handled cancel, skipped own retirement
+    for the handed identity, failure fallback, take-back, walk and Gap Note chaining,
+    docs, and bob plugins sync.'
+- id: took-mac
+  title: Bob Mac Capture Took step
+  depends_on:
+  - took-offer
+  size: large
+  description: 'took-mac: add the preview row, the in-panel Took step before successor
+    offers, the past_record capability gate, and the single -T submit to bob-mac-capture,
+    with protocol docs, a preview-lane bench, and the exact-SHA macOS CI run watched
+    to green.'
 proposed_by: bbugyi200.apollo.research.9k.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-16 15:55:57
 status: wip
+bead_id: bob-cli-109
 ---
 
-- **PROMPT:**
-  [prompts/202612/took_card.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/took_card.md)
+- **PROMPT:** [prompts/202612/took_card.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/took_card.md)
+- **BEAD:** [bob-cli-109](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-109/README.md)
 
 <!-- sase:links:start -->
 
