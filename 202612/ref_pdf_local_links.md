@@ -1,142 +1,123 @@
 ---
 tier: epic
 title: Links in bob-rendered PDFs land or print as text
-goal:
-  Every clickable link in a PDF that bob renders opens something useful (a vault file, a
-  reference's PDF, a carried copy, or a web URL), anything bob cannot make open prints
-  as plain text with a create-time warning, and bob ref doctor reports the dead links
-  still in the existing library.
+goal: Every clickable link in a PDF that bob renders opens something useful (a vault
+  file, a reference's PDF, a carried copy, or a web URL), anything bob cannot make
+  open prints as plain text with a create-time warning, and bob ref doctor reports
+  the dead links still in the existing library.
 decisions:
   image_links:
-    ask:
-      Should a link to an image open the original file instead of jumping to the printed
-      figure?
+    ask: Should a link to an image open the original file instead of jumping to the
+      printed figure?
     choices:
-      file_open:
-        Opens the carried PNG/SVG in Obsidian, original bytes one drag away; return
-        links unchanged
-      figure_jump:
-        Jumps to the printed figure with a return pill; swap moves after image_guard; no
-        original
+      file_open: Opens the carried PNG/SVG in Obsidian, original bytes one drag away;
+        return links unchanged
+      figure_jump: Jumps to the printed figure with a return pill; swap moves after
+        image_guard; no original
     default: file_open
-    why:
-      The incident asks the reader to attach the original screenshot; a figure jump
-      cannot give it.
+    why: The incident asks the reader to attach the original screenshot; a figure
+      jump cannot give it.
     answer: file_open
   reference_landing:
-    ask:
-      Should a link to a report that became a reference open its PDF in Highlights
+    ask: Should a link to a report that became a reference open its PDF in Highlights
       rather than its note?
     choices:
-      pdf:
-        Handler calls openReferencePdfPath; reading stays in Highlights, note fallback
+      pdf: Handler calls openReferencePdfPath; reading stays in Highlights, note fallback
         off-Mac
-      note: Handler opens the reference note in Obsidian; the PDF is one more click away
+      note: Handler opens the reference note in Obsidian; the PDF is one more click
+        away
     default: pdf
-    why:
-      The reader clicked inside a PDF; staying in the same reading app is least
+    why: The reader clicked inside a PDF; staying in the same reading app is least
       surprising.
     answer: pdf
   carry_non_markdown:
-    ask:
-      Should images, SVG, PDF, audio, and video targets be carried too, not only
+    ask: Should images, SVG, PDF, audio, and video targets be carried too, not only
       Markdown?
     choices:
-      all_carriable:
-        Carry md plus image, svg, pdf, audio, video; Mac acceptance confirms non-md
-        opens
-      markdown_only:
-        Carry only .md; image and media links print as plain text with a warning
+      all_carriable: Carry md plus image, svg, pdf, audio, video; Mac acceptance confirms
+        non-md opens
+      markdown_only: Carry only .md; image and media links print as plain text with
+        a warning
     default: all_carriable
-    why:
-      49 dead links are images and Obsidian opens attachments natively; acceptance can
-      drop a type.
+    why: 49 dead links are images and Obsidian opens attachments natively; acceptance
+      can drop a type.
     answer: all_carriable
   carried_md_indexing:
-    ask:
-      Should carried Markdown stay indexable by Obsidian plugins (Dataview, Tasks)
+    ask: Should carried Markdown stay indexable by Obsidian plugins (Dataview, Tasks)
       without extra warnings?
     choices:
-      accept:
-        Carried .md stays byte-exact; bob walkers and Obsidian search/graph already skip
-        it
-      warn:
-        Also warn at create time when a carried .md holds '- [ ]' lines; bytes still
-        unchanged
+      accept: Carried .md stays byte-exact; bob walkers and Obsidian search/graph
+        already skip it
+      warn: Also warn at create time when a carried .md holds '- [ ]' lines; bytes
+        still unchanged
     default: accept
-    why:
-      Research reports rarely hold task checkboxes, and _generated/ is already excluded
-      elsewhere.
+    why: Research reports rarely hold task checkboxes, and _generated/ is already
+      excluded elsewhere.
     answer: accept
   decision_record:
-    ask:
-      Publish a decisions record "Links in bob PDFs land or print as text" when the epic
-      lands?
+    ask: Publish a decisions record "Links in bob PDFs land or print as text" when
+      the epic lands?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: false
 phases:
-  - id: bob-ref-uri
-    title: obsidian://bob-ref handler in bob-navigation-hotkeys
-    size: small
-    depends_on: []
-    description:
-      "bob-ref-uri: add a read-only bob-ref protocol handler in bob-plugins that
-      resolves src then id and lands via openReferencePdfPath, with tests, docs, and
-      plugin sync."
-  - id: ladder
-    title: Render-time link ladder for vault paths and plain-text fallbacks
-    size: medium
-    depends_on: []
-    description:
-      "ladder: collect, resolve-in-Rust, and swap local links before code_catalog (rungs
-      0-3 and 6), with the opt-out, files: line, warnings, dry-run, code.json
-      files/source.repo, docs, and fixtures."
-  - id: gate
-    title: Post-render link gate on every bob-rendered PDF
-    size: medium
-    depends_on:
-      - ladder
-    description:
-      "gate: shared lopdf link classifier run on each fresh render before cataloging or
-      filing; strips and warns in production, fails tests, keeps catalog equal to PDF."
-  - id: carry
-    title: Carry linked files into _generated/ref-files
-    size: medium
-    depends_on:
-      - gate
-    description:
-      "carry: rung 5 write-once copies of linked outside-vault files plus one hop of
-      images, under attachment guards, in the source store's lifecycle and intake
-      commit."
-  - id: reference
-    title: Bake obsidian://bob-ref links for references
-    size: medium
-    depends_on:
-      - bob-ref-uri
-      - carry
-    description:
-      "reference: rung 4 unambiguous matching of reference sources by digest,
-      origin/repo path, or stem plus H1, baking bob-ref URIs the gate can validate."
-  - id: audit
-    title: Link audit row in bob ref doctor
-    size: small
-    depends_on:
-      - gate
-    description:
-      "audit: read-only pdf links doctor row classifying every bob-rendered reference
-      PDF with the gate classifier, plus carried-copy drift warnings and docs."
+- id: bob-ref-uri
+  title: obsidian://bob-ref handler in bob-navigation-hotkeys
+  size: small
+  depends_on: []
+  description: 'bob-ref-uri: add a read-only bob-ref protocol handler in bob-plugins
+    that resolves src then id and lands via openReferencePdfPath, with tests, docs,
+    and plugin sync.'
+- id: ladder
+  title: Render-time link ladder for vault paths and plain-text fallbacks
+  size: medium
+  depends_on: []
+  description: 'ladder: collect, resolve-in-Rust, and swap local links before code_catalog
+    (rungs 0-3 and 6), with the opt-out, files: line, warnings, dry-run, code.json
+    files/source.repo, docs, and fixtures.'
+- id: gate
+  title: Post-render link gate on every bob-rendered PDF
+  size: medium
+  depends_on:
+  - ladder
+  description: 'gate: shared lopdf link classifier run on each fresh render before
+    cataloging or filing; strips and warns in production, fails tests, keeps catalog
+    equal to PDF.'
+- id: carry
+  title: Carry linked files into _generated/ref-files
+  size: medium
+  depends_on:
+  - gate
+  description: 'carry: rung 5 write-once copies of linked outside-vault files plus
+    one hop of images, under attachment guards, in the source store''s lifecycle and
+    intake commit.'
+- id: reference
+  title: Bake obsidian://bob-ref links for references
+  size: medium
+  depends_on:
+  - bob-ref-uri
+  - carry
+  description: 'reference: rung 4 unambiguous matching of reference sources by digest,
+    origin/repo path, or stem plus H1, baking bob-ref URIs the gate can validate.'
+- id: audit
+  title: Link audit row in bob ref doctor
+  size: small
+  depends_on:
+  - gate
+  description: 'audit: read-only pdf links doctor row classifying every bob-rendered
+    reference PDF with the gate classifier, plus carried-copy drift warnings and docs.'
 proposed_by: bbugyi200.apollo.research.9j.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-16 16:02:53
 status: wip
+bead_id: bob-cli-10a
 ---
 
-- **PROMPT:**
-  [prompts/202612/ref_pdf_local_links.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/ref_pdf_local_links.md)
+- **PROMPT:** [prompts/202612/ref_pdf_local_links.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/ref_pdf_local_links.md)
+- **BEAD:** [bob-cli-10a](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-10a/README.md)
 
 # Links in bob-rendered PDFs land or print as text
 
