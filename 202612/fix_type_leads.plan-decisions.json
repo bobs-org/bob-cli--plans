@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "route_only",
+      "kind": "choice",
+      "ask": "Should a type lead also start a title before a lone trailing @route?",
+      "why": "A lone @dev would change from title text to a destination when the lead lands.",
+      "choices": [
+        {
+          "key": "preserve",
+          "label": "Keep the existing marker-only result for `#f @dev`"
+        },
+        {
+          "key": "insert",
+          "label": "Allow `#fix Fix @dev` when the inserted lead makes @dev the destination"
+        }
+      ],
+      "default": "preserve",
+      "effective_default": "preserve",
+      "requested_verified": false
+    },
+    {
+      "id": "alias_glossary",
+      "kind": "toggle",
+      "ask": "Update the Capture Alias glossary to cover a separated title after the caret?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:capture-alias"
+        ]
+      },
+      "corrects": "a continuation line or a backslash before title text stays literal.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:capture-alias",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capture Alias",
+            "Capture",
+            "Work Log",
+            "Task Link",
+            "Record Note",
+            "Task Type",
+            "Pomodoro",
+            "Notebook",
+            "Keep Streak",
+            "Task Relation",
+            "Project Note",
+            "Note Bullet",
+            "Area Note",
+            "Root Parent",
+            "Task Freshness",
+            "Task Successor",
+            "Task Drawer",
+            "Task Requirement",
+            "Album Track",
+            "Snoozed Task",
+            "Walker Footer",
+            "Copy Chip",
+            "Chapter Task",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Reference Note",
+            "Gap Time",
+            "Inbox File",
+            "Off-Clock Pomodoro",
+            "Event Task"
+          ]
+        }
+      ]
+    }
+  ]
+}
