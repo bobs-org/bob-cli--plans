@@ -2,15 +2,13 @@
 tier: tale
 size: small
 title: Let Task Card Tags edit Next and Blocked tasks, then land bob-cli-106
-goal:
-  The Task Card Tags stage writes catalog tags on Next `[*]` and Blocked `[?]` task
-  lines in both the Rust contract and its JS twin, pinned by shared vectors, and epic
-  bob-cli-106 is closed with its plan marked done.
+goal: The Task Card Tags stage writes catalog tags on Next `[*]` and Blocked `[?]`
+  task lines in both the Rust contract and its JS twin, pinned by shared vectors,
+  and epic bob-cli-106 is closed with its plan marked done.
 proposed_by: bbugyi200.athena.bob-cli-106.land
 proposed_with: claude/opus
 bead: bob-cli-106
-create_time: 2026-12-16 16:43:35
-status: wip
+status: done
 ---
 
 - **PARENT:**
