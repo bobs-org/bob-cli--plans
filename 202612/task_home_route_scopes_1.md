@@ -129,9 +129,13 @@ bead_id: bob-cli-wm
 
 ## Links
 
-| Relation     | Artifact                                                                | Why                                                                                                                                  |
-| ------------ | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| derives-from | research:202612/task_home_route_scopes/task_home_route_scopes__final.md | The lead research report's BUILD verdict, rulings D1-D8, exact semantics, design, and phasing are this plan's baseline requirements. |
+| Relation | Artifact | Why |
+| --- | --- | --- |
+| derives-from | [research:202612/task_home_route_scopes/task_home_route_scopes__final.md][1] | The lead research report's BUILD verdict, rulings D1-D8, exact semantics, design, and phasing are this plan's baseline requirements. |
+| implements | [bead:bob-cli-wm][2] | derived from the plan's `bead_id:` frontmatter field |
+
+[1]: https://github.com/bobs-org/bob-cli--research/blob/HEAD/202612/task_home_route_scopes/task_home_route_scopes__final.md
+[2]: https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-wm/README.md
 
 <!-- sase:links:end -->
 

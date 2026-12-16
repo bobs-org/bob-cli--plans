@@ -181,9 +181,13 @@ bead_id: bob-cli-xs
 
 ## Links
 
-| Relation     | Artifact                                              | Why                                                                                               |
-| ------------ | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| derives-from | research:202612/zettel_albums/zettel_albums__final.md | The consolidated report whose recommended design and requirement adjustments this epic implements |
+| Relation | Artifact | Why |
+| --- | --- | --- |
+| derives-from | [research:202612/zettel_albums/zettel_albums__final.md][1] | The consolidated report whose recommended design and requirement adjustments this epic implements |
+| implements | [bead:bob-cli-xs][2] | derived from the plan's `bead_id:` frontmatter field |
+
+[1]: https://github.com/bobs-org/bob-cli--research/blob/HEAD/202612/zettel_albums/zettel_albums__final.md
+[2]: https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-xs/README.md
 
 <!-- sase:links:end -->
 

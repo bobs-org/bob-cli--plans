@@ -139,12 +139,13 @@ bead_id: bob-cli-kd
 
 ## Links
 
-| Relation     | Artifact                                                                    | Why                                                                                   |
-| ------------ | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Relation | Artifact | Why |
+| --- | --- | --- |
 | derives-from | [research:202611/bank_daily_acknowledgment/bank_daily_acknowledgment.md][1] | The consolidated bank research report; Bryan accepted every requirement it recommends |
+| implements | [bead:bob-cli-kd][2] | derived from the plan's `bead_id:` frontmatter field |
 
-[1]:
-  https://github.com/bobs-org/bob-cli--research/blob/main/202611/bank_daily_acknowledgment/bank_daily_acknowledgment.md
+[1]: https://github.com/bobs-org/bob-cli--research/blob/HEAD/202611/bank_daily_acknowledgment/bank_daily_acknowledgment.md
+[2]: https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-kd/README.md
 
 <!-- sase:links:end -->
 

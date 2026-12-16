@@ -147,9 +147,15 @@ bead_id: bob-cli-yz
 
 ## Links
 
-| Relation     | Artifact                                                            | Why                                                                                                                                                           |
-| ------------ | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| derives-from | research:202612/percent_o_tag_family/percent_o_tag_family__final.md | Lead synthesis of five research reports for vault task ^o-tag-directive; its recommended solution and requirement adjustments R1-R8 are this plan's baseline. |
+| Relation | Artifact | Why |
+| --- | --- | --- |
+| derives-from | [research:202612/percent_o_tag_family/percent_o_tag_family__final.md][1] | Lead synthesis of five research reports for vault task ^o-tag-directive; its recommended solution and requirement adjustments R1-R8 are this plan's baseline. |
+| implements | [bead:bob-cli-yx][2] | derived from the plan's `bead_id:` frontmatter field |
+| implements | [bead:bob-cli-yz][3] | derived from the plan's `bead_id:` frontmatter field |
+
+[1]: https://github.com/bobs-org/bob-cli--research/blob/HEAD/202612/percent_o_tag_family/percent_o_tag_family__final.md
+[2]: https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-yx/README.md
+[3]: https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-yz/README.md
 
 <!-- sase:links:end -->
 

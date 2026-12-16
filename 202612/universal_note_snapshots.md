@@ -246,9 +246,13 @@ bead_id: bob-cli-z0
 
 ## Links
 
-| Relation     | Artifact                                                                    | Why                                                                                                                          |
-| ------------ | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| derives-from | research:202612/universal_note_snapshots/universal_note_snapshots__final.md | The consolidated swarm report whose BUILD verdict, requirement adjustments, design, and open questions this epic implements. |
+| Relation | Artifact | Why |
+| --- | --- | --- |
+| derives-from | [research:202612/universal_note_snapshots/universal_note_snapshots__final.md][1] | The consolidated swarm report whose BUILD verdict, requirement adjustments, design, and open questions this epic implements. |
+| implements | [bead:bob-cli-z0][2] | derived from the plan's `bead_id:` frontmatter field |
+
+[1]: https://github.com/bobs-org/bob-cli--research/blob/HEAD/202612/universal_note_snapshots/universal_note_snapshots__final.md
+[2]: https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-z0/README.md
 
 <!-- sase:links:end -->
 

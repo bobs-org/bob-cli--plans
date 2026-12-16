@@ -21,14 +21,13 @@ status: done
 
 ## Links
 
-| Relation | Artifact                                            | Why                                                                                                               |
-| -------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| related  | [plan:202609/capture_ctrl_shift_o_line_above.md][1] | Establishes physical-line, exact-modifier, modal-isolation, and caret-scrolling conventions for editor shortcuts. |
+| Relation | Artifact | Why |
+| --- | --- | --- |
+| related | [plan:202609/capture_ctrl_shift_o_line_above.md][3] | Establishes physical-line, exact-modifier, modal-isolation, and caret-scrolling conventions for editor shortcuts. |
 
 _Plus 3 automatic references — see [Referenced By](#referenced-by)._
 
-[1]:
-  https://github.com/bobs-org/bob-cli--plans/blob/main/202609/capture_ctrl_shift_o_line_above.md
+[3]: https://github.com/bobs-org/bob-cli--plans/blob/main/202609/capture_ctrl_shift_o_line_above.md
 
 <!-- sase:links:end -->
 

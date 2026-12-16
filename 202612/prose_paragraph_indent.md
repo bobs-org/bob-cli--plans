@@ -70,9 +70,11 @@ status: wip
 
 ## Links
 
-| Relation     | Artifact                                                                                    | Why                                                                                                                                                                                |
-| ------------ | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| derives-from | research:202612/prose_paragraph_indent_rendering/prose_paragraph_indent_rendering__final.md | Consolidated research verdict (BUILD) and design for display-only first-line paragraph indents in Bob Prose; this plan adopts its recommended solution and requirement adjustments |
+| Relation | Artifact | Why |
+| --- | --- | --- |
+| derives-from | [research:202612/prose_paragraph_indent_rendering/prose_paragraph_indent_rendering__final.md][1] | Consolidated research verdict (BUILD) and design for display-only first-line paragraph indents in Bob Prose; this plan adopts its recommended solution and requirement adjustments |
+
+[1]: https://github.com/bobs-org/bob-cli--research/blob/HEAD/202612/prose_paragraph_indent_rendering/prose_paragraph_indent_rendering__final.md
 
 <!-- sase:links:end -->
 

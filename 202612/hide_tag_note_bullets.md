@@ -128,9 +128,13 @@ bead_id: bob-cli-w1
 
 ## Links
 
-| Relation     | Artifact                                                                      | Why                                                                                                                                    |
-| ------------ | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| derives-from | research:202612/hide_tag_reading_surfaces/hide_tag_reading_surfaces__final.md | The consolidated research report that recommends this design, its requirement adjustments, and its open questions with their defaults. |
+| Relation | Artifact | Why |
+| --- | --- | --- |
+| derives-from | [research:202612/hide_tag_reading_surfaces/hide_tag_reading_surfaces__final.md][1] | The consolidated research report that recommends this design, its requirement adjustments, and its open questions with their defaults. |
+| implements | [bead:bob-cli-w1][2] | derived from the plan's `bead_id:` frontmatter field |
+
+[1]: https://github.com/bobs-org/bob-cli--research/blob/HEAD/202612/hide_tag_reading_surfaces/hide_tag_reading_surfaces__final.md
+[2]: https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-w1/README.md
 
 <!-- sase:links:end -->
 

@@ -157,9 +157,13 @@ bead_id: bob-cli-xt
 
 ## Links
 
-| Relation     | Artifact                                                                  | Why                                                                                                            |
-| ------------ | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| derives-from | research:202612/prose_snapshot_editions/prose_snapshot_editions__final.md | Final swarm report. Its BUILD verdict, archive-first design and recommended defaults are this plan's baseline. |
+| Relation | Artifact | Why |
+| --- | --- | --- |
+| derives-from | [research:202612/prose_snapshot_editions/prose_snapshot_editions__final.md][1] | Final swarm report. Its BUILD verdict, archive-first design and recommended defaults are this plan's baseline. |
+| implements | [bead:bob-cli-xt][2] | derived from the plan's `bead_id:` frontmatter field |
+
+[1]: https://github.com/bobs-org/bob-cli--research/blob/HEAD/202612/prose_snapshot_editions/prose_snapshot_editions__final.md
+[2]: https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-xt/README.md
 
 <!-- sase:links:end -->
 

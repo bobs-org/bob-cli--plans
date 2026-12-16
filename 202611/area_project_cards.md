@@ -154,15 +154,15 @@ bead_id: bob-cli-pl
 
 ## Links
 
-| Relation     | Artifact                                                                        | Why                                                                                |
-| ------------ | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| derives-from | [research:202611/area_project_property_cards/area_project_property_cards.md][1] | Consolidated research whose recommended requirements Bryan accepted for this epic  |
-| related      | [plan:202611/card_owned_frontmatter.md][2]                                      | Builds on bob-cli-pf's foot row, drawer, =+ editor, bob props writer, and takeover |
+| Relation | Artifact | Why |
+| --- | --- | --- |
+| derives-from | [research:202611/area_project_property_cards/area_project_property_cards.md][1] | Consolidated research whose recommended requirements Bryan accepted for this epic |
+| implements | [bead:bob-cli-pl][2] | derived from the plan's `bead_id:` frontmatter field |
+| related | [plan:202611/card_owned_frontmatter.md][3] | Builds on bob-cli-pf's foot row, drawer, =+ editor, bob props writer, and takeover |
 
-[1]:
-  https://github.com/bobs-org/bob-cli--research/blob/main/202611/area_project_property_cards/area_project_property_cards.md
-[2]:
-  https://github.com/bobs-org/bob-cli--plans/blob/main/202611/card_owned_frontmatter.md
+[1]: https://github.com/bobs-org/bob-cli--research/blob/HEAD/202611/area_project_property_cards/area_project_property_cards.md
+[2]: https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-pl/README.md
+[3]: https://github.com/bobs-org/bob-cli--plans/blob/main/202611/card_owned_frontmatter.md
 
 <!-- sase:links:end -->
 

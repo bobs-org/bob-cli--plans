@@ -108,9 +108,13 @@ bead_id: bob-cli-w4
 
 ## Links
 
-| Relation     | Artifact                                                                                      | Why                                                                                                                 |
-| ------------ | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| derives-from | research:202612/property_card_editor_completeness/property_card_editor_completeness__final.md | Lead research verdict (BUILD, narrowed) whose solution, adjustments R1-R6, and open questions this epic implements. |
+| Relation | Artifact | Why |
+| --- | --- | --- |
+| derives-from | [research:202612/property_card_editor_completeness/property_card_editor_completeness__final.md][1] | Lead research verdict (BUILD, narrowed) whose solution, adjustments R1-R6, and open questions this epic implements. |
+| implements | [bead:bob-cli-w4][2] | derived from the plan's `bead_id:` frontmatter field |
+
+[1]: https://github.com/bobs-org/bob-cli--research/blob/HEAD/202612/property_card_editor_completeness/property_card_editor_completeness__final.md
+[2]: https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-w4/README.md
 
 <!-- sase:links:end -->
 

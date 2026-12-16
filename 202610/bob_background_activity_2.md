@@ -32,12 +32,11 @@ status: done
 
 ## Links
 
-| Relation     | Artifact                                                           | Why                                                 |
-| ------------ | ------------------------------------------------------------------ | --------------------------------------------------- |
+| Relation | Artifact | Why |
+| --- | --- | --- |
 | derives-from | [research:202610/macos_bob_background_activity_notification.md][1] | Confirmed BTM cause and the /bin/sh LaunchAgent fix |
 
-[1]:
-  https://github.com/bobs-org/bob-cli--research/blob/main/202610/macos_bob_background_activity_notification.md
+[1]: https://github.com/bobs-org/bob-cli--research/blob/HEAD/202610/macos_bob_background_activity_notification.md
 
 <!-- sase:links:end -->
 

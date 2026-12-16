@@ -119,9 +119,13 @@ bead_id: bob-cli-x2
 
 ## Links
 
-| Relation     | Artifact                                                                  | Why                                                                                                                                                                                                                             |
-| ------------ | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| derives-from | research:202612/record_note_agent_leads/record_note_agent_leads__final.md | The lead researcher's consolidated report (verdict BUILD). It supplies the stored grammar, the config-gated detection, the writer conformance vectors, the reader changes in three repos, and the ship order this epic follows. |
+| Relation | Artifact | Why |
+| --- | --- | --- |
+| derives-from | [research:202612/record_note_agent_leads/record_note_agent_leads__final.md][1] | The lead researcher's consolidated report (verdict BUILD). It supplies the stored grammar, the config-gated detection, the writer conformance vectors, the reader changes in three repos, and the ship order this epic follows. |
+| implements | [bead:bob-cli-x2][2] | derived from the plan's `bead_id:` frontmatter field |
+
+[1]: https://github.com/bobs-org/bob-cli--research/blob/HEAD/202612/record_note_agent_leads/record_note_agent_leads__final.md
+[2]: https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-x2/README.md
 
 <!-- sase:links:end -->
 

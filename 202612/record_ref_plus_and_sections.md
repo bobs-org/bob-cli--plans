@@ -135,12 +135,15 @@ bead_id: bob-cli-wc
 
 ## Links
 
-| Relation     | Artifact                                                                            | Why                                                                                                                                                      |
-| ------------ | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| derives-from | research:202612/record_ref_plus_and_sections/record_ref_plus_and_sections__final.md | Lead report that picked +stem / , for record refs, gave # / / the record H2 section job, and carried over w9's index and cabinet phases with corrections |
-| supersedes   | [plan:202612/record_links.md][1]                                                    | Same feature; + sigil, record H2 routing, tag policies dropped                                                                                           |
+| Relation | Artifact | Why |
+| --- | --- | --- |
+| derives-from | [research:202612/record_ref_plus_and_sections/record_ref_plus_and_sections__final.md][1] | Lead report that picked +stem / , for record refs, gave # / / the record H2 section job, and carried over w9's index and cabinet phases with corrections |
+| implements | [bead:bob-cli-wc][2] | derived from the plan's `bead_id:` frontmatter field |
+| supersedes | [plan:202612/record_links.md][3] | Same feature; + sigil, record H2 routing, tag policies dropped |
 
-[1]: https://github.com/bobs-org/bob-cli--plans/blob/main/202612/record_links.md
+[1]: https://github.com/bobs-org/bob-cli--research/blob/HEAD/202612/record_ref_plus_and_sections/record_ref_plus_and_sections__final.md
+[2]: https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-wc/README.md
+[3]: https://github.com/bobs-org/bob-cli--plans/blob/main/202612/record_links.md
 
 <!-- sase:links:end -->
 

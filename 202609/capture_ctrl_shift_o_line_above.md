@@ -22,15 +22,13 @@ status: done
 
 ## Links
 
-| Relation | Artifact                                         | Why                                                                                                               |
-| -------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| related  | [plan:202609/capture_ctrl_u_previous_line.md][1] | Establishes native NSTextView edit, line-terminator, completion-dismissal, and edge-case test conventions.        |
-| related  | [plan:202609/capture_line_edge_cycling.md][2]    | Establishes physical-line, exact-modifier, modal-isolation, and caret-scrolling conventions for editor shortcuts. |
+| Relation | Artifact | Why |
+| --- | --- | --- |
+| related | [plan:202609/capture_ctrl_u_previous_line.md][1] | Establishes native NSTextView edit, line-terminator, completion-dismissal, and edge-case test conventions. |
+| related | [plan:202609/capture_line_edge_cycling.md][2] | Establishes physical-line, exact-modifier, modal-isolation, and caret-scrolling conventions for editor shortcuts. |
 
-[1]:
-  https://github.com/bobs-org/bob-cli--plans/blob/main/202609/capture_ctrl_u_previous_line.md
-[2]:
-  https://github.com/bobs-org/bob-cli--plans/blob/main/202609/capture_line_edge_cycling.md
+[1]: https://github.com/bobs-org/bob-cli--plans/blob/main/202609/capture_ctrl_u_previous_line.md
+[2]: https://github.com/bobs-org/bob-cli--plans/blob/main/202609/capture_line_edge_cycling.md
 
 <!-- sase:links:end -->
 

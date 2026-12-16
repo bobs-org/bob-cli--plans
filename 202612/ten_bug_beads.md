@@ -134,9 +134,13 @@ bead_id: bob-cli-x9
 
 ## Links
 
-| Relation     | Artifact                                                                | Why                                                                               |
-| ------------ | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| derives-from | research:202612/task_bead_bug_fix_epic/task_bead_bug_fix_epic__final.md | The report ranked and verified the ten beads that this epic fixes, in this order. |
+| Relation | Artifact | Why |
+| --- | --- | --- |
+| derives-from | [research:202612/task_bead_bug_fix_epic/task_bead_bug_fix_epic__final.md][1] | The report ranked and verified the ten beads that this epic fixes, in this order. |
+| implements | [bead:bob-cli-x9][2] | derived from the plan's `bead_id:` frontmatter field |
+
+[1]: https://github.com/bobs-org/bob-cli--research/blob/HEAD/202612/task_bead_bug_fix_epic/task_bead_bug_fix_epic__final.md
+[2]: https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-x9/README.md
 
 <!-- sase:links:end -->
 

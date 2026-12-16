@@ -128,9 +128,13 @@ bead_id: bob-cli-we
 
 ## Links
 
-| Relation     | Artifact                                                                        | Why                                                                                                                |
-| ------------ | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| derives-from | research:202612/capture_digit_route_scopes/capture_digit_route_scopes__final.md | Consolidated BUILD report whose recommended solution, requirement adjustments, and open questions this epic adopts |
+| Relation | Artifact | Why |
+| --- | --- | --- |
+| derives-from | [research:202612/capture_digit_route_scopes/capture_digit_route_scopes__final.md][1] | Consolidated BUILD report whose recommended solution, requirement adjustments, and open questions this epic adopts |
+| implements | [bead:bob-cli-we][2] | derived from the plan's `bead_id:` frontmatter field |
+
+[1]: https://github.com/bobs-org/bob-cli--research/blob/HEAD/202612/capture_digit_route_scopes/capture_digit_route_scopes__final.md
+[2]: https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-we/README.md
 
 <!-- sase:links:end -->
 

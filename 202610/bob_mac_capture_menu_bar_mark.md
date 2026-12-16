@@ -20,9 +20,9 @@ status: done
 
 ## Links
 
-| Relation | Artifact                               | Why                                                               |
-| -------- | -------------------------------------- | ----------------------------------------------------------------- |
-| related  | file:explicit:8fdf10639d359af917318ba6 | Concept sheet rendered from the exact glyph geometry in this plan |
+| Relation | Artifact | Why |
+| --- | --- | --- |
+| related | file:explicit:8fdf10639d359af917318ba6 | Concept sheet rendered from the exact glyph geometry in this plan |
 
 <!-- sase:links:end -->
 

@@ -176,9 +176,13 @@ bead_id: bob-cli-y6
 
 ## Links
 
-| Relation     | Artifact                                                                    | Why                                                                                                                                                                      |
-| ------------ | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| derives-from | research:202612/task_birth_close_minutes/task_birth_close_minutes__final.md | The consolidated swarm report whose build verdict, companion-field design, witness rule, display grammar, note-stamp gate, and phasing this plan adopts as its baseline. |
+| Relation | Artifact | Why |
+| --- | --- | --- |
+| derives-from | [research:202612/task_birth_close_minutes/task_birth_close_minutes__final.md][1] | The consolidated swarm report whose build verdict, companion-field design, witness rule, display grammar, note-stamp gate, and phasing this plan adopts as its baseline. |
+| implements | [bead:bob-cli-y6][2] | derived from the plan's `bead_id:` frontmatter field |
+
+[1]: https://github.com/bobs-org/bob-cli--research/blob/HEAD/202612/task_birth_close_minutes/task_birth_close_minutes__final.md
+[2]: https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-y6/README.md
 
 <!-- sase:links:end -->
 

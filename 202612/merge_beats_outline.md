@@ -127,9 +127,13 @@ bead_id: bob-cli-y7
 
 ## Links
 
-| Relation     | Artifact                                                          | Why                                                                                                                                                             |
-| ------------ | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| derives-from | research:202612/outline_beats_merge/outline_beats_merge__final.md | Consolidated five-report research for bob.md#^merge-beats-outline; its BUILD verdict, requirement reframing, and recommended solution are this plan's baseline. |
+| Relation | Artifact | Why |
+| --- | --- | --- |
+| derives-from | [research:202612/outline_beats_merge/outline_beats_merge__final.md][1] | Consolidated five-report research for bob.md#^merge-beats-outline; its BUILD verdict, requirement reframing, and recommended solution are this plan's baseline. |
+| implements | [bead:bob-cli-y7][2] | derived from the plan's `bead_id:` frontmatter field |
+
+[1]: https://github.com/bobs-org/bob-cli--research/blob/HEAD/202612/outline_beats_merge/outline_beats_merge__final.md
+[2]: https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-y7/README.md
 
 <!-- sase:links:end -->
 

@@ -81,9 +81,11 @@ status: wip
 
 ## Links
 
-| Relation     | Artifact                                                                                | Why                                                                                                                 |
-| ------------ | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| derives-from | research:202612/sase_blog_zettel_rec_note_pass/sase_blog_zettel_rec_note_pass__final.md | Consolidated research verdict, note contract, per-record deltas, and execution runbook this content pass implements |
+| Relation | Artifact | Why |
+| --- | --- | --- |
+| derives-from | [research:202612/sase_blog_zettel_rec_note_pass/sase_blog_zettel_rec_note_pass__final.md][1] | Consolidated research verdict, note contract, per-record deltas, and execution runbook this content pass implements |
+
+[1]: https://github.com/bobs-org/bob-cli--research/blob/HEAD/202612/sase_blog_zettel_rec_note_pass/sase_blog_zettel_rec_note_pass__final.md
 
 <!-- sase:links:end -->
 
