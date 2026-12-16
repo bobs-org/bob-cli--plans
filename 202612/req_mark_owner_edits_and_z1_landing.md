@@ -2,10 +2,11 @@
 tier: tale
 size: small
 title: Req date marks follow owner edits in Live Preview, then land bob-cli-z1
-goal: In Obsidian Live Preview, a requirement's `+` birth-minute mark refreshes when
-  its owner task line or an ancestor line changes, not only when the req line itself
-  is edited. Then epic bob-cli-z1 (requirements carry their birth minute) is closed
-  and its plan is marked done.
+goal:
+  In Obsidian Live Preview, a requirement's `+` birth-minute mark refreshes when its
+  owner task line or an ancestor line changes, not only when the req line itself is
+  edited. Then epic bob-cli-z1 (requirements carry their birth minute) is closed and its
+  plan is marked done.
 proposed_by: bbugyi200.apollo.bob-cli-z1.land
 proposed_with: claude/opus
 bead: bob-cli-z1
@@ -16,6 +17,11 @@ status: done
   [202612/req_birth_minutes.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/req_birth_minutes.md)
 - **BEAD:**
   [bob-cli-z1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-z1/README.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-z1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-z1.land.md)
+- **COMMITS:**
+  - [e1e5cc6](https://github.com/bobs-org/bob-cli--plans/commit/e1e5cc67fe85a486e1f7b3f6c30b36b6b926ad45)
+    — chore(plans): mark req_birth_minutes epic plan done
 
 # Plan: Req date marks follow owner edits in Live Preview, then land bob-cli-z1
 
