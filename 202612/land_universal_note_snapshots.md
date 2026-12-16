@@ -1,19 +1,16 @@
 ---
 tier: tale
 size: medium
-title:
-  "Land universal note snapshots: finish five epic-caused gaps, then close bob-cli-z0"
-goal:
-  A section-limited print never stands in for a full reading copy. Track and record
+title: 'Land universal note snapshots: finish five epic-caused gaps, then close bob-cli-z0'
+goal: A section-limited print never stands in for a full reading copy. Track and record
   surfaces say how much their own target changed. Retry after a failed sheet print
   always either prints or says why not. A generated track page opens as a Track. The
-  Prints row never claims "unchanged" from a stale cache. Epic bob-cli-z0 is then closed
-  and its plan marked done.
+  Prints row never claims "unchanged" from a stale cache. Epic bob-cli-z0 is then
+  closed and its plan marked done.
 proposed_by: bbugyi200.athena.bob-cli-z0.land
 proposed_with: claude/opus
 bead: bob-cli-z0
-create_time: 2026-12-16 08:35:45
-status: wip
+status: done
 ---
 
 - **PARENT:**
