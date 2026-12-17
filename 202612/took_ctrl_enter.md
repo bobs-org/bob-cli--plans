@@ -1,61 +1,55 @@
 ---
 tier: epic
 title: Wire the Took card into Obsidian Ctrl+Enter
-goal:
-  Closing one eligible planned task asks for time before writing, records only that task
-  after successors, and lets a same-day reopen undo an untouched record. Cancel leaves
-  everything open.
+goal: Closing one eligible planned task asks for time before writing, records only
+  that task after successors, and lets a same-day reopen undo an untouched record.
+  Cancel leaves everything open.
 phases:
-  - id: eligibility
-    title: Expose a lossless Today snapshot and mirror Took eligibility
-    size: medium
-    depends_on: []
-    description:
-      "eligibility: add a synchronous ledger-tools snapshot, a cycler predicate and
-      tests against every applicable bob-cli vector."
-  - id: ask
-    title: Connect the Took card to a capability-checked capture preview
-    size: medium
-    depends_on:
-      - eligibility
-    description:
-      "ask: build the desktop capture bridge, read-only buffer checks, preview,
-      cancellation and answer validation with fake-process tests."
-  - id: settle
-    title: Settle one closed identity safely and support same-day take-back
-    size: medium
-    depends_on:
-      - ask
-    description:
-      "settle: implement guarded saves, the ledger-only commit, strike-in-place
-      fallback, receipts and conditional restore with race tests."
-  - id: task_close
-    title: Integrate Ctrl+Enter on task rows with walk and successor ordering
-    size: medium
-    depends_on:
-      - settle
-    description:
-      "task_close: wire command and Vim entry points, scope retirement, consume
-      receipts, defer navigation and chain the supplied Gap Note offer."
-  - id: link_close
-    title: Handle selected Task Links and verify the complete gesture
-    size: medium
-    depends_on:
-      - task_close
-    description:
-      "link_close: cover single-target linked closes and reopens, prevent parent
-      fallback, document the gesture and test with a locally built bob."
+- id: eligibility
+  title: Expose a lossless Today snapshot and mirror Took eligibility
+  size: medium
+  depends_on: []
+  description: 'eligibility: add a synchronous ledger-tools snapshot, a cycler predicate
+    and tests against every applicable bob-cli vector.'
+- id: ask
+  title: Connect the Took card to a capability-checked capture preview
+  size: medium
+  depends_on:
+  - eligibility
+  description: 'ask: build the desktop capture bridge, read-only buffer checks, preview,
+    cancellation and answer validation with fake-process tests.'
+- id: settle
+  title: Settle one closed identity safely and support same-day take-back
+  size: medium
+  depends_on:
+  - ask
+  description: 'settle: implement guarded saves, the ledger-only commit, strike-in-place
+    fallback, receipts and conditional restore with race tests.'
+- id: task_close
+  title: Integrate Ctrl+Enter on task rows with walk and successor ordering
+  size: medium
+  depends_on:
+  - settle
+  description: 'task_close: wire command and Vim entry points, scope retirement, consume
+    receipts, defer navigation and chain the supplied Gap Note offer.'
+- id: link_close
+  title: Handle selected Task Links and verify the complete gesture
+  size: medium
+  depends_on:
+  - task_close
+  description: 'link_close: cover single-target linked closes and reopens, prevent
+    parent fallback, document the gesture and test with a locally built bob.'
 proposed_by: bbugyi200.apollo.bob-cli-109.5
 proposed_with: codex/gpt-6.3-astra
 parent_bead: bob-cli-109.5
 create_time: 2026-12-17 10:53:58
 status: wip
+bead_id: bob-cli-109.5.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/took_ctrl_enter.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/took_ctrl_enter.md)
-- **PARENT:**
-  [202612/took_card.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/took_card.md)
+- **PROMPT:** [prompts/202612/took_ctrl_enter.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/took_ctrl_enter.md)
+- **PARENT:** [202612/took_card.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/took_card.md)
+- **BEAD:** [bob-cli-109.5.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-109/bob-cli-109.5.1.md)
 
 # Ask how long a planned task took on Ctrl+Enter
 
