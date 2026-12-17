@@ -1,7 +1,8 @@
 ---
 tier: tale
 title: Fix Took desktop bob resolution, unnamed row receipts, and land bob-cli-109.5.1
-goal: Took Ctrl+Enter finds bob on macOS GUI Obsidian, accepts unnamed recorded rows
+goal:
+  Took Ctrl+Enter finds bob on macOS GUI Obsidian, accepts unnamed recorded rows
   cleanly, and closes epic bob-cli-109.5.1 plus parent phase bob-cli-109.5.
 size: small
 proposed_by: bbugyi200.apollo.bob-cli-109.5.1.land
@@ -14,6 +15,11 @@ status: done
   [202612/took_ctrl_enter.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/took_ctrl_enter.md)
 - **BEAD:**
   [bob-cli-109.5.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-109/bob-cli-109.5.1.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-109.5.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-109.5.1.land.md)
+- **COMMITS:**
+  - [b44661e](https://github.com/bobs-org/bob-plugins/commit/b44661ec945db389c91e0107d18701e0e7b8d96f)
+    — fix(task-status-cycler): accept unnamed Took receipts
 
 # Finish Took Ctrl+Enter desktop binary discovery, unnamed row receipts, and closeout
 
