@@ -1,146 +1,127 @@
 ---
 tier: epic
 title: Open the producing agent from a Bob reference and its PDF
-goal:
-  One click in Obsidian or Highlights opens the synthesis agent's hosted page, with a
-  readable name when no page exists.
+goal: One click in Obsidian or Highlights opens the synthesis agent's hosted page,
+  with a readable name when no page exists.
 decisions:
   capture_cli:
-    ask:
-      Which short flags should bob ref create use, and should it reject a URL without an
-      agent name?
+    ask: Which short flags should bob ref create use, and should it reject a URL without
+      an agent name?
     choices:
       lower_strict: Use -g and -u and exit 2 for a lone URL
       upper_strict: Use -G and -u and exit 2 for a lone URL
       lower_warn: Use -g and -u and warn and discard a lone URL
       upper_warn: Use -G and -u and warn and discard a lone URL
     default: lower_strict
-    why:
-      Both lowercase flags are free. A required name catches broken callers before they
-      write.
+    why: Both lowercase flags are free. A required name catches broken callers before
+      they write.
     answer: lower_strict
   pdf_credit:
     ask: How should the agent appear below the PDF title?
     choices:
-      pill:
-        Use the soft blue return-link palette and a vector robot with a generous tap
-        target
+      pill: Use the soft blue return-link palette and a vector robot with a generous
+        tap target
       text: Use a centered line of type without a border or icon
     default: pill
-    why:
-      A familiar shape makes the page easy to open in Highlights without adding a
-      repeated footer.
+    why: A familiar shape makes the page easy to open in Highlights without adding
+      a repeated footer.
     answer: pill
   mac_refs:
     ask: Include Bob Refs on Mac as the last phase?
     default: true
-    why:
-      The same optional fields support Inspector, Open and Copy without delaying the two
-      main surfaces.
+    why: The same optional fields support Inspector, Open and Copy without delaying
+      the two main surfaces.
     answer: true
   history:
     ask: Should this release include a preview of historical backfill?
     choices:
-      prospective:
-        Leave existing references alone and credit new captures and recaptures
-      preview:
-        Also provide an opt-in, read-only preview of possible credits for older chat
-        references
+      prospective: Leave existing references alone and credit new captures and recaptures
+      preview: Also provide an opt-in, read-only preview of possible credits for older
+        chat references
     default: prospective
-    why:
-      Old reports need reliable attribution evidence. Rewriting saved PDFs risks
+    why: Old reports need reliable attribution evidence. Rewriting saved PDFs risks
       existing annotations.
     answer: prospective
   delegation:
-    ask:
-      Add a local Agent Note chip or propose the immutable report_artifact flag here for
-      sase-1yx.8?
+    ask: Add a local Agent Note chip or propose the immutable report_artifact flag
+      here for sase-1yx.8?
     choices:
       separate: Defer the local chip and leave the flag to sase-1yx.8
       local: Show a chip for an exact cached note match and leave the flag to sase-1yx.8
-      contract:
-        Defer the chip and propose the flag contract here for handoff to sase-1yx.8
+      contract: Defer the chip and propose the flag contract here for handoff to sase-1yx.8
       both: Show an exact-match chip and propose the flag contract here for handoff
     default: separate
-    why:
-      Hosted links work independently of delegation. The delivery workflow owns
+    why: Hosted links work independently of delegation. The delivery workflow owns
       immutable report identity.
     answer: separate
 phases:
-  - id: producer
-    title: Preserve the producer pair through sync and expose it to readers
-    depends_on: []
-    size: medium
-    description:
-      "producer: Own Bob's validated producer model, marker and note projection, derived
-      roles and library JSON."
-  - id: hosted
-    title: Resolve hosted agent pages in SASE and export them to hooks
-    depends_on: []
-    size: medium
-    description:
-      "hosted: Share local resolution between file hook dispatch and the agent url
-      command. Test replay and session identity."
-  - id: create
-    title: Carry the effective producer through every reference creation route
-    depends_on:
-      - producer
-    size: medium
-    description:
-      "create: Wire both CLI inputs, inheritance, replacement, previews, marker
-      composition and history in bob-cli."
-  - id: card
-    title: Make the producer a readable, accessible Ref Card byline
-    depends_on:
-      - producer
-    size: medium
-    description:
-      "card: Update the bob-plugins model, DOM, styles, Managed drawer, fixtures and
-      mounted documentation."
-  - id: pdf
-    title: Render the page-one credit and preserve authored link positions
-    depends_on:
-      - create
-    size: medium
-    description:
-      "pdf: Use the resolved pair in both Markdown render paths. Verify real PDFs and
-      catalog fallback."
-  - id: hook
-    title: Credit the synthesis lead when the research hook publishes a report
-    depends_on:
-      - hosted
-      - pdf
-    size: small
-    description:
-      "hook: Unify the chezmoi adapter's create arguments and handle missing metadata
-      and mixed host versions."
-  - id: acceptance
-    title: Verify publication through capture and both reading surfaces
-    depends_on:
-      - hook
-      - card
-    size: medium
-    description:
-      "acceptance: Add a repeatable scratch-vault acceptance case and verify the
-      integrated behavior and rollout."
-  - id: mac
-    title: Finish the Bob Refs compatibility check and optional Mac interface
-    depends_on:
-      - acceptance
-    size: medium
-    description:
-      "mac: Add JSON compatibility fixtures and, by default, implement and test the Mac
-      actions."
+- id: producer
+  title: Preserve the producer pair through sync and expose it to readers
+  depends_on: []
+  size: medium
+  description: 'producer: Own Bob''s validated producer model, marker and note projection,
+    derived roles and library JSON.'
+- id: hosted
+  title: Resolve hosted agent pages in SASE and export them to hooks
+  depends_on: []
+  size: medium
+  description: 'hosted: Share local resolution between file hook dispatch and the
+    agent url command. Test replay and session identity.'
+- id: create
+  title: Carry the effective producer through every reference creation route
+  depends_on:
+  - producer
+  size: medium
+  description: 'create: Wire both CLI inputs, inheritance, replacement, previews,
+    marker composition and history in bob-cli.'
+- id: card
+  title: Make the producer a readable, accessible Ref Card byline
+  depends_on:
+  - producer
+  size: medium
+  description: 'card: Update the bob-plugins model, DOM, styles, Managed drawer, fixtures
+    and mounted documentation.'
+- id: pdf
+  title: Render the page-one credit and preserve authored link positions
+  depends_on:
+  - create
+  size: medium
+  description: 'pdf: Use the resolved pair in both Markdown render paths. Verify real
+    PDFs and catalog fallback.'
+- id: hook
+  title: Credit the synthesis lead when the research hook publishes a report
+  depends_on:
+  - hosted
+  - pdf
+  size: small
+  description: 'hook: Unify the chezmoi adapter''s create arguments and handle missing
+    metadata and mixed host versions.'
+- id: acceptance
+  title: Verify publication through capture and both reading surfaces
+  depends_on:
+  - hook
+  - card
+  size: medium
+  description: 'acceptance: Add a repeatable scratch-vault acceptance case and verify
+    the integrated behavior and rollout.'
+- id: mac
+  title: Finish the Bob Refs compatibility check and optional Mac interface
+  depends_on:
+  - acceptance
+  size: medium
+  description: 'mac: Add JSON compatibility fixtures and, by default, implement and
+    test the Mac actions.'
 proposed_by: bbugyi200.apollo.research.9n.plan
 proposed_with: codex/gpt-6.3-astra
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-17 10:21:20
 status: wip
+bead_id: bob-cli-10k
 ---
 
-- **PROMPT:**
-  [prompts/202612/ref_agent_sidecar_links.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/ref_agent_sidecar_links.md)
+- **PROMPT:** [prompts/202612/ref_agent_sidecar_links.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/ref_agent_sidecar_links.md)
+- **BEAD:** [bob-cli-10k](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-10k/README.md)
 
 <!-- sase:links:start -->
 
