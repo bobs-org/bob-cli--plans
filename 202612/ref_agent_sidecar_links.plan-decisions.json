@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "capture_cli",
+      "kind": "choice",
+      "ask": "Which short flags should bob ref create use, and should it reject a URL without an agent name?",
+      "why": "Both lowercase flags are free. A required name catches broken callers before they write.",
+      "choices": [
+        {
+          "key": "lower_strict",
+          "label": "Use -g and -u and exit 2 for a lone URL"
+        },
+        {
+          "key": "upper_strict",
+          "label": "Use -G and -u and exit 2 for a lone URL"
+        },
+        {
+          "key": "lower_warn",
+          "label": "Use -g and -u and warn and discard a lone URL"
+        },
+        {
+          "key": "upper_warn",
+          "label": "Use -G and -u and warn and discard a lone URL"
+        }
+      ],
+      "default": "lower_strict",
+      "effective_default": "lower_strict",
+      "requested_verified": false
+    },
+    {
+      "id": "pdf_credit",
+      "kind": "choice",
+      "ask": "How should the agent appear below the PDF title?",
+      "why": "A familiar shape makes the page easy to open in Highlights without adding a repeated footer.",
+      "choices": [
+        {
+          "key": "pill",
+          "label": "Use the soft blue return-link palette and a vector robot with a generous tap target"
+        },
+        {
+          "key": "text",
+          "label": "Use a centered line of type without a border or icon"
+        }
+      ],
+      "default": "pill",
+      "effective_default": "pill",
+      "requested_verified": false
+    },
+    {
+      "id": "mac_refs",
+      "kind": "toggle",
+      "ask": "Include Bob Refs on Mac as the last phase?",
+      "why": "The same optional fields support Inspector, Open and Copy without delaying the two main surfaces.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "history",
+      "kind": "choice",
+      "ask": "Should this release include a preview of historical backfill?",
+      "why": "Old reports need reliable attribution evidence. Rewriting saved PDFs risks existing annotations.",
+      "choices": [
+        {
+          "key": "prospective",
+          "label": "Leave existing references alone and credit new captures and recaptures"
+        },
+        {
+          "key": "preview",
+          "label": "Also provide an opt-in, read-only preview of possible credits for older chat references"
+        }
+      ],
+      "default": "prospective",
+      "effective_default": "prospective",
+      "requested_verified": false
+    },
+    {
+      "id": "delegation",
+      "kind": "choice",
+      "ask": "Add a local Agent Note chip or propose the immutable report_artifact flag here for sase-1yx.8?",
+      "why": "Hosted links work independently of delegation. The delivery workflow owns immutable report identity.",
+      "choices": [
+        {
+          "key": "separate",
+          "label": "Defer the local chip and leave the flag to sase-1yx.8"
+        },
+        {
+          "key": "local",
+          "label": "Show a chip for an exact cached note match and leave the flag to sase-1yx.8"
+        },
+        {
+          "key": "contract",
+          "label": "Defer the chip and propose the flag contract here for handoff to sase-1yx.8"
+        },
+        {
+          "key": "both",
+          "label": "Show an exact-match chip and propose the flag contract here for handoff"
+        }
+      ],
+      "default": "separate",
+      "effective_default": "separate",
+      "requested_verified": false
+    }
+  ]
+}
