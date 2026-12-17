@@ -112,7 +112,7 @@ proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-16 16:02:53
-status: wip
+status: done
 bead_id: bob-cli-10a
 ---
 
