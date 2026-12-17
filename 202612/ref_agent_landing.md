@@ -1,9 +1,10 @@
 ---
 tier: tale
 title: Fix Ref Card narrow elision and chezmoi hook verification, then land bob-cli-10k
-goal: Complete the two remaining bob-cli-10k epic gaps (Ref Card narrow middle elision
-  in bob-plugins and capture hook probe, validation, and bashunit tests in chezmoi)
-  and close out epic bob-cli-10k cleanly.
+goal:
+  Complete the two remaining bob-cli-10k epic gaps (Ref Card narrow middle elision in
+  bob-plugins and capture hook probe, validation, and bashunit tests in chezmoi) and
+  close out epic bob-cli-10k cleanly.
 size: small
 proposed_by: bbugyi200.apollo.bob-cli-10k.land
 proposed_with: agy/gemini-4-neon-xhigh
@@ -15,6 +16,11 @@ status: done
   [202612/ref_agent_sidecar_links.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/ref_agent_sidecar_links.md)
 - **BEAD:**
   [bob-cli-10k](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-10k/README.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-10k.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-10k.land.md)
+- **COMMITS:**
+  - [e7490a4](https://github.com/bobs-org/bob-cli--plans/commit/e7490a4cf93ab9289b3d384373ddc38c7e6ed004)
+    — docs(plans): mark ref_agent_sidecar_links epic plan done
 
 # Finish Ref Card narrow middle elision and capture hook verification for bob-cli-10k
 
