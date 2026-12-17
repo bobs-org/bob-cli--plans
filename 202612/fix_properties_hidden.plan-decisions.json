@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "repair_example",
+      "kind": "choice",
+      "ask": "Should the implementation also correct the field order on the one open task shown in the screenshot?",
+      "why": "The existing row can keep showing repair pills even after Bob tidies it.",
+      "choices": [
+        {
+          "key": "repair",
+          "label": "Move the existing tokens on that row only if the known misplaced sequence is still present"
+        },
+        {
+          "key": "leave",
+          "label": "Prevent future bad insertions and keep all vault notes untouched"
+        }
+      ],
+      "default": "repair",
+      "effective_default": "repair",
+      "requested_verified": false
+    }
+  ]
+}
