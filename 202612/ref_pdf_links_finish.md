@@ -1,68 +1,62 @@
 ---
 tier: epic
-title:
-  Finish links in bob-rendered PDFs — bob-ref handler contract and link-gate, ladder,
-  carry, and audit fixes
-goal:
-  The remaining bob-cli-10a work is done. obsidian://bob-ref links open the right
-  reference PDF on the Mac through a handler that honors its documented contract. The
-  post-render gate stops stripping links that work (the listen Play link, hand-written
-  Obsidian links) and stops touching third-party PDFs, while it covers every
-  bob-rendered route. Carry and the ladder have no panics or silent under-matches. The
-  doctor audit reports live, uncached link health. Every bob-cli-10a phase's planned
-  tests and docs exist.
+title: Finish links in bob-rendered PDFs — bob-ref handler contract and link-gate,
+  ladder, carry, and audit fixes
+goal: The remaining bob-cli-10a work is done. obsidian://bob-ref links open the right
+  reference PDF on the Mac through a handler that honors its documented contract.
+  The post-render gate stops stripping links that work (the listen Play link, hand-written
+  Obsidian links) and stops touching third-party PDFs, while it covers every bob-rendered
+  route. Carry and the ladder have no panics or silent under-matches. The doctor audit
+  reports live, uncached link health. Every bob-cli-10a phase's planned tests and
+  docs exist.
 phases:
-  - id: bob-ref-handler
-    title: bob-ref protocol handler honors its contract (bob-plugins)
-    size: medium
-    depends_on: []
-    description:
-      "bob-ref-handler: rewrite openBobRefUri to resolve src through source_markdown,
-      validate params, pass page through, and open the note when there is no PDF. Fix
-      the two protocol-registration tests, add handler tests and docs/bob-ref-uri.md,
-      then build, test, and sync."
-  - id: gate-fixes
-    title: Link gate keeps working links and covers every bob-rendered route
-    size: medium
-    depends_on: []
-    description:
-      "gate-fixes: expect the listen Play link, skip direct third-party PDFs, resolve
-      hand-written obsidian://open links the way Obsidian does, URI-tolerant catalog
-      filtering, gate web collections and ingest captures, turn the gate on in render
-      tests, and prove that stamping keeps link annotations."
-  - id: ladder-carry-fixes
-    title: Ladder and carry correctness and their missing tests
-    size: medium
-    depends_on:
-      - gate-fixes
-    description:
-      "ladder-carry-fixes: fix the carry index panic, reference-style link prescan,
-      silent collect failure, dot-path disagreements, non-ASCII check-ignore, honest
-      unlink reasons, and dry-run behavior. Retire dead-code allowances and add the
-      ladder, carry, and reference tests the parent plan required."
-  - id: audit-and-docs
-    title:
-      Live doctor link audit, audit tests, measured backfill proposal, and docs links
-    size: small
-    depends_on:
-      - bob-ref-handler
-      - gate-fixes
-      - ladder-carry-fixes
-    description:
-      "audit-and-docs: re-classify vault-dependent link classes on every doctor run, add
-      the missing audit fixtures, measure the real library read-only, propose the relink
-      backfill with counts, and link the plugin bob-ref-uri doc."
+- id: bob-ref-handler
+  title: bob-ref protocol handler honors its contract (bob-plugins)
+  size: medium
+  depends_on: []
+  description: 'bob-ref-handler: rewrite openBobRefUri to resolve src through source_markdown,
+    validate params, pass page through, and open the note when there is no PDF. Fix
+    the two protocol-registration tests, add handler tests and docs/bob-ref-uri.md,
+    then build, test, and sync.'
+- id: gate-fixes
+  title: Link gate keeps working links and covers every bob-rendered route
+  size: medium
+  depends_on: []
+  description: 'gate-fixes: expect the listen Play link, skip direct third-party PDFs,
+    resolve hand-written obsidian://open links the way Obsidian does, URI-tolerant
+    catalog filtering, gate web collections and ingest captures, turn the gate on
+    in render tests, and prove that stamping keeps link annotations.'
+- id: ladder-carry-fixes
+  title: Ladder and carry correctness and their missing tests
+  size: medium
+  depends_on:
+  - gate-fixes
+  description: 'ladder-carry-fixes: fix the carry index panic, reference-style link
+    prescan, silent collect failure, dot-path disagreements, non-ASCII check-ignore,
+    honest unlink reasons, and dry-run behavior. Retire dead-code allowances and add
+    the ladder, carry, and reference tests the parent plan required.'
+- id: audit-and-docs
+  title: Live doctor link audit, audit tests, measured backfill proposal, and docs
+    links
+  size: small
+  depends_on:
+  - bob-ref-handler
+  - gate-fixes
+  - ladder-carry-fixes
+  description: 'audit-and-docs: re-classify vault-dependent link classes on every
+    doctor run, add the missing audit fixtures, measure the real library read-only,
+    propose the relink backfill with counts, and link the plugin bob-ref-uri doc.'
 proposed_by: bbugyi200.apollo.bob-cli-10a.land
 proposed_with: claude/opus
 parent_bead: bob-cli-10a
 create_time: 2026-12-17 00:36:32
 status: wip
+bead_id: bob-cli-10a.7
 ---
 
-- **PROMPT:**
-  [prompts/202612/ref_pdf_links_finish.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/ref_pdf_links_finish.md)
-- **PARENT:**
-  [202612/ref_pdf_local_links.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/ref_pdf_local_links.md)
+- **PROMPT:** [prompts/202612/ref_pdf_links_finish.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/ref_pdf_links_finish.md)
+- **PARENT:** [202612/ref_pdf_local_links.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/ref_pdf_local_links.md)
+- **BEAD:** [bob-cli-10a.7](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-10a/bob-cli-10a.7.md)
 
 # Finish links in bob-rendered PDFs
 
