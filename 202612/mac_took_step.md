@@ -1,59 +1,55 @@
 ---
 tier: epic
 title: Ask how long a planned task took in Bob Mac Capture
-goal: "Preview Bob's offer, let the user choose a duration or skip, and carry that
+goal: 'Preview Bob''s offer, let the user choose a duration or skip, and carry that
   choice through successor and route decisions into one guarded capture. An old Bob
   keeps its current behavior and canceling leaves the task open.
 
-  "
+  '
 phases:
-  - id: protocol
-    title: Decode Took offers and protect the capture arguments
-    size: medium
-    depends_on: []
-    description:
-      "protocol: record the Mac preview baseline, generate real fixtures, decode
-      per-item offers and receipts and guard -T and ordered windows in CaptureCore. Run
-      the shared Swift and exact-SHA gates."
-  - id: card
-    title: Build the Took card and its keyboard interaction
-    size: medium
-    depends_on:
-      - protocol
-    description:
-      "card: implement the standalone selection state, key mapping, raw editor,
-      accessible card and reusable ribbon with fixture and interaction tests. Run the
-      shared Swift and exact-SHA gates."
-  - id: submission
-    title: Preserve Took through every capture choice
-    size: medium
-    depends_on:
-      - protocol
-    description:
-      "submission: bind a Took answer to a fresh preview, validate raw edits with Bob
-      and thread the guarded answer through downstream choices and refusals. Test the
-      model before activation and run the shared Swift and exact-SHA gates."
-  - id: panel
-    title: Connect the preview and live panel and verify the full close
-    size: medium
-    depends_on:
-      - card
-      - submission
-    description:
-      "panel: activate the preview and modal step together, test through the hosted
-      panel, update protocol and key docs, compare Mac signposts with baseline and
-      verify the integrated Swift tree through exact-SHA CI."
+- id: protocol
+  title: Decode Took offers and protect the capture arguments
+  size: medium
+  depends_on: []
+  description: 'protocol: record the Mac preview baseline, generate real fixtures,
+    decode per-item offers and receipts and guard -T and ordered windows in CaptureCore.
+    Run the shared Swift and exact-SHA gates.'
+- id: card
+  title: Build the Took card and its keyboard interaction
+  size: medium
+  depends_on:
+  - protocol
+  description: 'card: implement the standalone selection state, key mapping, raw editor,
+    accessible card and reusable ribbon with fixture and interaction tests. Run the
+    shared Swift and exact-SHA gates.'
+- id: submission
+  title: Preserve Took through every capture choice
+  size: medium
+  depends_on:
+  - protocol
+  description: 'submission: bind a Took answer to a fresh preview, validate raw edits
+    with Bob and thread the guarded answer through downstream choices and refusals.
+    Test the model before activation and run the shared Swift and exact-SHA gates.'
+- id: panel
+  title: Connect the preview and live panel and verify the full close
+  size: medium
+  depends_on:
+  - card
+  - submission
+  description: 'panel: activate the preview and modal step together, test through
+    the hosted panel, update protocol and key docs, compare Mac signposts with baseline
+    and verify the integrated Swift tree through exact-SHA CI.'
 proposed_by: bbugyi200.apollo.bob-cli-109.6
 proposed_with: codex/gpt-6.3-astra
 parent_bead: bob-cli-109.6
 create_time: 2026-12-17 10:05:39
 status: wip
+bead_id: bob-cli-109.6.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/mac_took_step.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/mac_took_step.md)
-- **PARENT:**
-  [202612/took_card.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/took_card.md)
+- **PROMPT:** [prompts/202612/mac_took_step.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/mac_took_step.md)
+- **PARENT:** [202612/took_card.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/took_card.md)
+- **BEAD:** [bob-cli-109.6.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-109/bob-cli-109.6.1.md)
 
 # Ask how long a planned task took in Bob Mac Capture
 
