@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "update_tag_expansion_decision",
+      "kind": "toggle",
+      "ask": "Mark `decisions:task-tags-expand-unique-matches` superseded in part for existing-task tag expansion?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:task-tags-expand-unique-matches"
+        ]
+      },
+      "corrects": "reparse keeps the item's mode, adds no diagnostic, leaves no `task_tag` need, and names",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:task-tags-expand-unique-matches",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Task Tags Expand Unique Matches"
+          ]
+        }
+      ]
+    }
+  ]
+}
