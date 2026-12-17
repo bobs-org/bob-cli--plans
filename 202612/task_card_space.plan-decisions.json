@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "other_editors",
+      "kind": "choice",
+      "ask": "Should Space also open the note editors that the Task Card command falls back to?",
+      "why": "Daily notes mix tasks and prose. Moving through prose should not open the Intention editor.",
+      "choices": [
+        {
+          "key": "native",
+          "label": "Keep Vim movement there and use = or the palette for those editors"
+        },
+        {
+          "key": "editors",
+          "label": "Open Schema, Record or Intention wherever the uncounted command already does"
+        }
+      ],
+      "default": "native",
+      "effective_default": "native",
+      "requested_verified": false
+    },
+    {
+      "id": "glossary_key",
+      "kind": "toggle",
+      "ask": "Correct the Task Card shortcut in the Inbox File, Schedule Log and Task Dependency Link glossary entries?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:inbox-file",
+          "glossary:schedule-log",
+          "glossary:task-dependency-link"
+        ]
+      },
+      "corrects": "Add or remove dep links with Ctrl+Shift+P \u2192 Depends on",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:inbox-file",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Inbox File",
+            "Capture",
+            "Event Task",
+            "Pomodoro",
+            "Task Type",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Task Link",
+            "Record",
+            "Keep Streak",
+            "Note Bullet",
+            "Area Note",
+            "Root Parent",
+            "Task Relation",
+            "Recipe",
+            "Task Requirement",
+            "Task Drawer",
+            "Album Track",
+            "Task Freshness",
+            "Task Successor",
+            "Copy Chip",
+            "Chapter Task",
+            "Snoozed Task",
+            "Walker Footer",
+            "Reference Note",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Gap Time",
+            "Off-Clock Pomodoro"
+          ]
+        },
+        {
+          "selector": "glossary:schedule-log",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Schedule Log",
+            "Task Type",
+            "Pomodoro",
+            "Task Link",
+            "Task Relation",
+            "Capture",
+            "Task Freshness",
+            "Record",
+            "Task Successor",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Snoozed Task",
+            "Walker Footer",
+            "Recipe",
+            "Note Bullet",
+            "Task Requirement",
+            "Keep Streak",
+            "Area Note",
+            "Root Parent",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Task Drawer",
+            "Album Track",
+            "Copy Chip",
+            "Gap Time",
+            "Chapter Task",
+            "Off-Clock Pomodoro",
+            "Reference Note",
+            "Event Task",
+            "Inbox File"
+          ]
+        },
+        {
+          "selector": "glossary:task-dependency-link",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Task Dependency Link",
+            "Keep Streak",
+            "Task Link",
+            "Pomodoro",
+            "Task Relation",
+            "Capture",
+            "Task Freshness",
+            "Record",
+            "Task Successor",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Snoozed Task",
+            "Walker Footer",
+            "Recipe",
+            "Note Bullet",
+            "Task Requirement",
+            "Task Type",
+            "Area Note",
+            "Root Parent",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Task Drawer",
+            "Album Track",
+            "Copy Chip",
+            "Gap Time",
+            "Chapter Task",
+            "Off-Clock Pomodoro",
+            "Reference Note",
+            "Event Task",
+            "Inbox File"
+          ]
+        }
+      ]
+    }
+  ]
+}
