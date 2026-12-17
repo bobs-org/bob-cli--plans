@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Keep carried files in reference intake and finish the PDF link landing
-goal:
-  Each new carried file ships with its PDF, every render gate rejects bad links in
-  tests, and the saved files and previews match what readers can open.
+goal: Each new carried file ships with its PDF, every render gate rejects bad links
+  in tests, and the saved files and previews match what readers can open.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-10a.7.land
 proposed_with: codex/gpt-6.3-astra
 bead: bob-cli-10a.7
-create_time: 2026-12-17 04:45:40
-status: wip
+status: done
 ---
 
 - **PARENT:**
