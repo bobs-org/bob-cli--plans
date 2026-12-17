@@ -116,7 +116,7 @@ proposed_with: codex/gpt-6.3-astra
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-17 10:21:20
-status: wip
+status: done
 bead_id: bob-cli-10k
 ---
 
