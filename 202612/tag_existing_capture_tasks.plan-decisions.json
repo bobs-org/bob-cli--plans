@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "replace_group",
+      "kind": "choice",
+      "ask": "Should a requested agent or clock tag replace a different member already on the task?",
+      "why": "A request to add a tag should not silently change an existing agent request or clock choice.",
+      "choices": [
+        {
+          "key": "refuse",
+          "label": "Show the conflict and leave the whole capture unwritten"
+        },
+        {
+          "key": "replace",
+          "label": "Show the swap in preview and apply the Task Card\u2019s group replacement on submit"
+        }
+      ],
+      "default": "refuse",
+      "effective_default": "refuse",
+      "requested_verified": false
+    },
+    {
+      "id": "memory_existing_tags",
+      "kind": "toggle",
+      "ask": "Record the plus-target exception and mark both earlier %o decisions partly superseded?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:capture-percent-o-writes-off",
+          "decisions:capture-percent-o-tags-tasks",
+          "decisions:capture-tags-existing-tasks"
+        ]
+      },
+      "corrects": "The new-task-only and existing-clock-tag clauses stand.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:capture-percent-o-writes-off",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capture Percent O Writes Off"
+          ]
+        },
+        {
+          "selector": "decisions:capture-percent-o-tags-tasks",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capture Percent O Tags Tasks"
+          ]
+        },
+        {
+          "selector": "decisions:capture-tags-existing-tasks",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/capture-tags-existing-tasks.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
