@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Fix Took desktop bob resolution, unnamed row receipts, and land bob-cli-109.5.1
-goal:
-  Took Ctrl+Enter finds bob on macOS GUI Obsidian, accepts unnamed recorded rows
+goal: Took Ctrl+Enter finds bob on macOS GUI Obsidian, accepts unnamed recorded rows
   cleanly, and closes epic bob-cli-109.5.1 plus parent phase bob-cli-109.5.
 size: small
 proposed_by: bbugyi200.apollo.bob-cli-109.5.1.land
 proposed_with: agy/gemini-4-neon-xhigh
 bead: bob-cli-109.5.1
-create_time: 2026-12-17 15:07:18
-status: wip
+status: done
 ---
 
 - **PARENT:**
