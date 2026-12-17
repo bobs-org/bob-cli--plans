@@ -1,16 +1,14 @@
 ---
 tier: tale
 title: Fix Ref Card narrow elision and chezmoi hook verification, then land bob-cli-10k
-goal:
-  Complete the two remaining bob-cli-10k epic gaps (Ref Card narrow middle elision in
-  bob-plugins and capture hook probe, validation, and bashunit tests in chezmoi) and
-  close out epic bob-cli-10k cleanly.
+goal: Complete the two remaining bob-cli-10k epic gaps (Ref Card narrow middle elision
+  in bob-plugins and capture hook probe, validation, and bashunit tests in chezmoi)
+  and close out epic bob-cli-10k cleanly.
 size: small
 proposed_by: bbugyi200.apollo.bob-cli-10k.land
 proposed_with: agy/gemini-4-neon-xhigh
 bead: bob-cli-10k
-create_time: 2026-12-17 18:12:40
-status: wip
+status: done
 ---
 
 - **PARENT:**
