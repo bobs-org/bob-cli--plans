@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Keep carried files in reference intake and finish the PDF link landing
-goal: Each new carried file ships with its PDF, every render gate rejects bad links
-  in tests, and the saved files and previews match what readers can open.
+goal:
+  Each new carried file ships with its PDF, every render gate rejects bad links in
+  tests, and the saved files and previews match what readers can open.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-10a.7.land
 proposed_with: codex/gpt-6.3-astra
@@ -14,6 +15,11 @@ status: done
   [202612/ref_pdf_links_finish.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/ref_pdf_links_finish.md)
 - **BEAD:**
   [bob-cli-10a.7](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-10a/bob-cli-10a.7.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-10a.7.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-10a.7.land.md)
+- **COMMITS:**
+  - [e192f01](https://github.com/bobs-org/bob-cli--plans/commit/e192f0173dc8cccb65ed38333292b9bbd9abc32d)
+    — docs(plans): mark the ref PDF link epics done
 
 # Keep carried files in reference intake and finish the PDF link landing
 
