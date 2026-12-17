@@ -1,12 +1,13 @@
 ---
 tier: tale
 size: medium
-title: Finish landing bob-cli-104 — isolate the docs-check cache build dir, prove
-  same-note Task Split in real Obsidian, and close the epic
-goal: The bob-plugins docs-check cache clone never writes into the caller's cargo
-  build dir, a same-note Task Split is confirmed once in real Obsidian, bob-cli-wx
-  and bob-cli-ye close with evidence, and epic bob-cli-104 closes with its plan marked
-  done.
+title:
+  Finish landing bob-cli-104 — isolate the docs-check cache build dir, prove same-note
+  Task Split in real Obsidian, and close the epic
+goal:
+  The bob-plugins docs-check cache clone never writes into the caller's cargo build dir,
+  a same-note Task Split is confirmed once in real Obsidian, bob-cli-wx and bob-cli-ye
+  close with evidence, and epic bob-cli-104 closes with its plan marked done.
 proposed_by: bbugyi200.athena.bob-cli-104.land
 proposed_with: claude/opus
 bead: bob-cli-104
@@ -17,6 +18,11 @@ status: done
   [202612/ranked_beads_fix_train.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/ranked_beads_fix_train.md)
 - **BEAD:**
   [bob-cli-104](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-104/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-104.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-104.land.md)
+- **COMMITS:**
+  - [fa90292](https://github.com/bobs-org/bob-cli--plans/commit/fa902925525e7aa9ee34fde9c7091cb06e92761b)
+    — chore(plans): mark ranked_beads_fix_train done
 
 # Finish landing bob-cli-104
 
