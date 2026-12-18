@@ -1,26 +1,24 @@
 ---
 tier: epic
 title: Automatic task type expansion in Obsidian Task Card Type stage
-goal: "Obsidian's Task Card Type stage expands configured task-type accelerators and
-  unique configured-type prefixes cleanly in 0 ms using Bob's catalog rules, while
-  preserving Enter as the explicit commit gate before writing [type:: ...] and
+goal: 'Obsidian''s Task Card Type stage expands configured task-type accelerators
+  and unique configured-type prefixes cleanly in 0 ms using Bob''s catalog rules,
+  while preserving Enter as the explicit commit gate before writing [type:: ...] and
   relocating live Pomodoro Task Links.
 
-  "
+  '
 decisions:
   input_expansion_mode:
-    ask:
-      Rewrite the search input on expansion, or keep the literal query with a side pill?
+    ask: Rewrite the search input on expansion, or keep the literal query with a side
+      pill?
     choices:
-      rewrite:
-        Replace input with CLEAN via shadow-literal redirect, 1-key peel, and 1-row
-        confirmation
-      side_pill:
-        Keep literal query with a trailing -> CLEAN pill while selecting CLEAN at row 0
+      rewrite: Replace input with CLEAN via shadow-literal redirect, 1-key peel, and
+        1-row confirmation
+      side_pill: Keep literal query with a trailing -> CLEAN pill while selecting
+        CLEAN at row 0
     default: rewrite
-    why:
-      Fulfills expansion at the caret, hides noisy rows, and handles cl, full-word, and
-      peel cleanly
+    why: Fulfills expansion at the caret, hides noisy rows, and handles cl, full-word,
+      and peel cleanly
     answer: rewrite
   closed_vocab_new_type:
     ask: Suppress New type rows for unconfigured names in configured types vaults?
@@ -30,13 +28,12 @@ decisions:
   non_expanding_selection:
     ask: Select the top ranked row on non-expanding multi-row or pasted queries?
     choices:
-      first_row:
-        Highlight row 0 when ranked rows match; leave empty state inert on Enter
-      manual_arrow:
-        Leave no row active until expansion proves one target or the user arrows down
+      first_row: Highlight row 0 when ranked rows match; leave empty state inert on
+        Enter
+      manual_arrow: Leave no row active until expansion proves one target or the user
+        arrows down
     default: first_row
-    why:
-      Empty unmatched queries stay safe while multi-row menus keep standard Obsidian
+    why: Empty unmatched queries stay safe while multi-row menus keep standard Obsidian
       picker Enter
     answer: first_row
   top_anchor_modal:
@@ -47,46 +44,44 @@ decisions:
   memory_decision_record:
     ask: Record a new SASE decision strand for Task Card Type expansion?
     memory:
-      - decisions:task-card-type-expands-configured-types
+    - decisions:task-card-type-expands-configured-types
     default: false
     answer: false
 phases:
-  - id: cli-type-expand-vectors
-    title: Shared Rust type-expansion helpers and vectors
-    depends_on: []
-    size: small
-    description:
-      "cli-type-expand-vectors: extract pure configured-type expansion and accelerator
-      helpers out of capture_complete into pomodoro_themes, pin them with vectors.json
-      tests, and handle the optional decision strand."
-  - id: ledger-tools-type-expand-api
-    title: Ledger Tools JS mirror, persisted cache, and api.themes helpers
-    depends_on:
-      - cli-type-expand-vectors
-    size: medium
-    description:
-      "ledger-tools-type-expand-api: decode accelerator in bob-ledger-tools, persist the
-      last-good themes report, implement the vectors-pinned JS mirror, expose additive
-      api.themes v1 methods, test, and sync."
-  - id: nav-task-card-type-expansion
-    title: Task Card Type-stage expansion, ranking, polish, and docs
-    depends_on:
-      - ledger-tools-type-expand-api
-    size: medium
-    description:
-      "nav-task-card-type-expansion: wire the Type-stage expansion state machine,
-      single-pass identity ranker, closed-vocabulary New type gate, batch link summary,
-      visual/ARIA polish, docs, tests, and sync."
+- id: cli-type-expand-vectors
+  title: Shared Rust type-expansion helpers and vectors
+  depends_on: []
+  size: small
+  description: 'cli-type-expand-vectors: extract pure configured-type expansion and
+    accelerator helpers out of capture_complete into pomodoro_themes, pin them with
+    vectors.json tests, and handle the optional decision strand.'
+- id: ledger-tools-type-expand-api
+  title: Ledger Tools JS mirror, persisted cache, and api.themes helpers
+  depends_on:
+  - cli-type-expand-vectors
+  size: medium
+  description: 'ledger-tools-type-expand-api: decode accelerator in bob-ledger-tools,
+    persist the last-good themes report, implement the vectors-pinned JS mirror, expose
+    additive api.themes v1 methods, test, and sync.'
+- id: nav-task-card-type-expansion
+  title: Task Card Type-stage expansion, ranking, polish, and docs
+  depends_on:
+  - ledger-tools-type-expand-api
+  size: medium
+  description: 'nav-task-card-type-expansion: wire the Type-stage expansion state
+    machine, single-pass identity ranker, closed-vocabulary New type gate, batch link
+    summary, visual/ARIA polish, docs, tests, and sync.'
 proposed_by: bbugyi200.apollo.research.9q.plan
 proposed_with: agy/gemini-4-neon-xhigh
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-18 14:10:13
 status: wip
+bead_id: bob-cli-10t
 ---
 
-- **PROMPT:**
-  [prompts/202612/obsidian_task_type_expansion.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/obsidian_task_type_expansion.md)
+- **PROMPT:** [prompts/202612/obsidian_task_type_expansion.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/obsidian_task_type_expansion.md)
+- **BEAD:** [bob-cli-10t](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-10t/README.md)
 
 <!-- sase:links:start -->
 
