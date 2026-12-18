@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "parent",
+      "kind": "choice",
+      "ask": "Which area or project should own the [[question]] album?",
+      "why": "dev is a permanent top-level area, owns bob, and already hosts cross-topic podcasts",
+      "choices": [
+        {
+          "key": "dev",
+          "label": "Hang under [[dev]], matching [[podcasts]] and the parent area of [[bob]]"
+        },
+        {
+          "key": "gtd",
+          "label": "Hang under [[gtd]], keeping cross-area questions under the personal systems area"
+        },
+        {
+          "key": "job",
+          "label": "Hang under [[job]], scoping the album to job-search and interview prep"
+        },
+        {
+          "key": "bob",
+          "label": "Hang directly under the [[bob]] project where this task lives"
+        }
+      ],
+      "default": "dev",
+      "effective_default": "dev",
+      "requested_verified": false
+    },
+    {
+      "id": "starter_topics",
+      "kind": "choice",
+      "ask": "Which starter topic choices should seed the topic field?",
+      "why": "Matches your existing vault taxonomy and lets you nest subtracks under any area later",
+      "choices": [
+        {
+          "key": "vault_areas",
+          "label": "Seven choices mirroring root.md areas plus ideas (dev, job, gtd, cash, body, love, ideas)"
+        },
+        {
+          "key": "minimal",
+          "label": "Three starter choices (dev, job, ideas) with fewer empty tracks upfront"
+        },
+        {
+          "key": "interview",
+          "label": "Five interview-prep topics (story, technical, behavioral, company, closing)"
+        }
+      ],
+      "default": "vault_areas",
+      "effective_default": "vault_areas",
+      "requested_verified": false
+    },
+    {
+      "id": "topic_required",
+      "kind": "toggle",
+      "ask": "Require topic on every question record?",
+      "why": "Every existing walk_by album requires its walk field so each record lands in a named group",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
