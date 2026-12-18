@@ -1,151 +1,133 @@
 ---
 tier: epic
 title: Choice-Field Rules and Root Albums
-goal:
-  Ship choice-field rules (`album_choice_rules_v1`), `FieldKind::Area`
-  (`album_area_field_v1`), and root albums (`root_albums_v1`) across `bob-cli`,
-  `bob-plugins`, `bob-mac-capture`, documentation, host-currency probes, and approved
-  glossary strands.
+goal: Ship choice-field rules (`album_choice_rules_v1`), `FieldKind::Area` (`album_area_field_v1`),
+  and root albums (`root_albums_v1`) across `bob-cli`, `bob-plugins`, `bob-mac-capture`,
+  documentation, host-currency probes, and approved glossary strands.
 decisions:
   area_field_root_only:
-    ask:
-      "Should `values: area` exclude inbox notes and stay restricted strictly to root
-      albums in v1?"
+    ask: 'Should `values: area` exclude inbox notes and stay restricted strictly to
+      root albums in v1?'
     choices:
-      strict_root_only:
-        "Exclude inboxes and refuse `values: area` on non-root albums
-        (`album_area_needs_root`)"
-      allow_non_root:
-        "Exclude inboxes and allow `values: area` on non-root albums while requiring it
-        on root albums"
+      strict_root_only: 'Exclude inboxes and refuse `values: area` on non-root albums
+        (`album_area_needs_root`)'
+      allow_non_root: 'Exclude inboxes and allow `values: area` on non-root albums
+        while requiring it on root albums'
     default: strict_root_only
-    why:
-      Matches the literal task contract and keeps relaxing onto non-root albums purely
-      additive.
+    why: Matches the literal task contract and keeps relaxing onto non-root albums
+      purely additive.
     answer: strict_root_only
   root_album_area_tracks:
-    ask:
-      Should root albums generate stored Area Track pages
-      (`<album>/tracks/area/<area>.md`) in v1?
+    ask: Should root albums generate stored Area Track pages (`<album>/tracks/area/<area>.md`)
+      in v1?
     choices:
-      choices_only_tracks:
-        Keep `tracks:` Choices-only; Area Card title opens the album and slice chip
-        opens first record
-      generate_area_tracks:
-        Mint `<album>/tracks/area/<area>.md` pages in `AreaGraph` pre-order when tracks
-        are enabled
+      choices_only_tracks: Keep `tracks:` Choices-only; Area Card title opens the
+        album and slice chip opens first record
+      generate_area_tracks: Mint `<album>/tracks/area/<area>.md` pages in `AreaGraph`
+        pre-order when tracks are enabled
     default: choices_only_tracks
-    why:
-      Avoids duplicating records into area track pages before chapter-style reading
+    why: Avoids duplicating records into area track pages before chapter-style reading
       pages are wanted.
     answer: choices_only_tracks
   memory_glossary_root_album:
     ask: Add `glossary:root-album` strand (listed in `bob.md#^root-albums`)?
     memory:
-      - glossary:root-album
+    - glossary:root-album
     default: false
     answer: true
   memory_glossary_album_note:
-    ask:
-      Update `glossary:album-note` for vault-root album parents and choice-field rules?
+    ask: Update `glossary:album-note` for vault-root album parents and choice-field
+      rules?
     memory:
-      - glossary:album-note
-    corrects:
-      Its `parent` names an area or project, and its `summary` describes the collection.
+    - glossary:album-note
+    corrects: Its `parent` names an area or project, and its `summary` describes the
+      collection.
     default: true
     answer: true
   memory_decision_records:
-    ask:
-      Add `decisions:album-choice-field-rules` and
-      `decisions:root-albums-hang-from-vault-root`?
+    ask: Add `decisions:album-choice-field-rules` and `decisions:root-albums-hang-from-vault-root`?
     memory:
-      - decisions:album-choice-field-rules
-      - decisions:root-albums-hang-from-vault-root
+    - decisions:album-choice-field-rules
+    - decisions:root-albums-hang-from-vault-root
     default: false
     answer: true
 phases:
-  - id: choice-rules-schema-eval
-    title: Parse, validate, and evaluate choice-field rules in bob-cli
-    size: medium
-    depends_on: []
-    description:
-      "choice-rules-schema-eval: add schema keys, static invariants, pure rules
-      evaluator, record planning/update/check/show wiring, and editor coverage parity."
-  - id: choice-rules-capture-and-album-ops
-    title: Wire choice rules into capture, completion, and album update ops
-    size: medium
-    depends_on:
-      - choice-rules-schema-eval
-    description:
-      "choice-rules-capture-and-album-ops: emit backward-compatible rule metadata in
-      capture, run hypothetical evaluation in completion, extend album update ops with
-      dry-run impact, and advertise album_choice_rules_v1."
-  - id: root-albums-area-field-and-identity
-    title: Add FieldKind::Area, root-album identity, create, and completion
-    size: medium
-    depends_on:
-      - choice-rules-capture-and-album-ops
-    description:
-      "root-albums-area-field-and-identity: implement values: area validation, root.md
-      parent invariants, bob albums create root scaffolding, area locks, and
-      hierarchical area completion."
-  - id: root-albums-walk-slices-and-probes
-    title: Add automatic area walks, slice reports, CLI filters, and currency probes
-    size: medium
-    depends_on:
-      - root-albums-area-field-and-identity
-    description:
-      "root-albums-walk-slices-and-probes: support walk_by: false and AreaGraph default
-      walks, per-area JSON slices, Root CLI grouping with --area, capabilities, and
-      bob-host-currency probes."
-  - id: plugins-schema-and-record-cards
-    title: Add choice rules, area picker, and area walks to Schema and Record Cards
-    size: medium
-    depends_on:
-      - root-albums-walk-slices-and-probes
-    description:
-      "plugins-schema-and-record-cards: add Schema Card rule builder and always_sets
-      controls, Record Card 1-digit area picker and rule cascade/lock/require flows, and
-      area walk-group support in bob-ledger-tools."
-  - id: plugins-area-cabinet-and-docs
-    title: Add render-time ROOT album slices to Area Cards, marker, and plugin docs
-    size: medium
-    depends_on:
-      - plugins-schema-and-record-cards
-    description:
-      "plugins-area-cabinet-and-docs: mount render-time ROOT slice rows in Area Card
-      Albums cabinets, verify Root Card Branches, embed the host-currency plugin marker,
-      and update plugin reference docs."
-  - id: mac-capture-rules-and-area-ui
-    title: Render rule-set fields and area candidates in Bob Mac Capture
-    size: medium
-    depends_on:
-      - root-albums-walk-slices-and-probes
-    description:
-      "mac-capture-rules-and-area-ui: tolerantly decode rule_by and area candidate
-      metadata in CaptureCore, render rule/area UI in RecordCardView, update fixtures,
-      and pass latency and macOS CI gates."
-  - id: cli-docs-and-memory
-    title: Update bob-cli documentation and approved memory notes
-    size: small
-    depends_on:
-      - root-albums-walk-slices-and-probes
-      - plugins-area-cabinet-and-docs
-      - mac-capture-rules-and-area-ui
-    description:
-      "cli-docs-and-memory: update docs/records.md, docs/capture.md, and docs/areas.md,
-      apply approved memory decisions with sase memory init, and verify just docs-gen
-      and just docs-check."
+- id: choice-rules-schema-eval
+  title: Parse, validate, and evaluate choice-field rules in bob-cli
+  size: medium
+  depends_on: []
+  description: 'choice-rules-schema-eval: add schema keys, static invariants, pure
+    rules evaluator, record planning/update/check/show wiring, and editor coverage
+    parity.'
+- id: choice-rules-capture-and-album-ops
+  title: Wire choice rules into capture, completion, and album update ops
+  size: medium
+  depends_on:
+  - choice-rules-schema-eval
+  description: 'choice-rules-capture-and-album-ops: emit backward-compatible rule
+    metadata in capture, run hypothetical evaluation in completion, extend album update
+    ops with dry-run impact, and advertise album_choice_rules_v1.'
+- id: root-albums-area-field-and-identity
+  title: Add FieldKind::Area, root-album identity, create, and completion
+  size: medium
+  depends_on:
+  - choice-rules-capture-and-album-ops
+  description: 'root-albums-area-field-and-identity: implement values: area validation,
+    root.md parent invariants, bob albums create root scaffolding, area locks, and
+    hierarchical area completion.'
+- id: root-albums-walk-slices-and-probes
+  title: Add automatic area walks, slice reports, CLI filters, and currency probes
+  size: medium
+  depends_on:
+  - root-albums-area-field-and-identity
+  description: 'root-albums-walk-slices-and-probes: support walk_by: false and AreaGraph
+    default walks, per-area JSON slices, Root CLI grouping with --area, capabilities,
+    and bob-host-currency probes.'
+- id: plugins-schema-and-record-cards
+  title: Add choice rules, area picker, and area walks to Schema and Record Cards
+  size: medium
+  depends_on:
+  - root-albums-walk-slices-and-probes
+  description: 'plugins-schema-and-record-cards: add Schema Card rule builder and
+    always_sets controls, Record Card 1-digit area picker and rule cascade/lock/require
+    flows, and area walk-group support in bob-ledger-tools.'
+- id: plugins-area-cabinet-and-docs
+  title: Add render-time ROOT album slices to Area Cards, marker, and plugin docs
+  size: medium
+  depends_on:
+  - plugins-schema-and-record-cards
+  description: 'plugins-area-cabinet-and-docs: mount render-time ROOT slice rows in
+    Area Card Albums cabinets, verify Root Card Branches, embed the host-currency
+    plugin marker, and update plugin reference docs.'
+- id: mac-capture-rules-and-area-ui
+  title: Render rule-set fields and area candidates in Bob Mac Capture
+  size: medium
+  depends_on:
+  - root-albums-walk-slices-and-probes
+  description: 'mac-capture-rules-and-area-ui: tolerantly decode rule_by and area
+    candidate metadata in CaptureCore, render rule/area UI in RecordCardView, update
+    fixtures, and pass latency and macOS CI gates.'
+- id: cli-docs-and-memory
+  title: Update bob-cli documentation and approved memory notes
+  size: small
+  depends_on:
+  - root-albums-walk-slices-and-probes
+  - plugins-area-cabinet-and-docs
+  - mac-capture-rules-and-area-ui
+  description: 'cli-docs-and-memory: update docs/records.md, docs/capture.md, and
+    docs/areas.md, apply approved memory decisions with sase memory init, and verify
+    just docs-gen and just docs-check.'
 proposed_by: bbugyi200.apollo.research.9r.plan
 proposed_with: agy/gemini-4-neon-xhigh
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-18 16:13:53
 status: wip
+bead_id: bob-cli-10v
 ---
 
-- **PROMPT:**
-  [prompts/202612/choice_field_rules_and_root_albums.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/choice_field_rules_and_root_albums.md)
+- **PROMPT:** [prompts/202612/choice_field_rules_and_root_albums.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/choice_field_rules_and_root_albums.md)
+- **BEAD:** [bob-cli-10v](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-10v/README.md)
 
 <!-- sase:links:start -->
 
