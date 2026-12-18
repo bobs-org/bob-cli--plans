@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Finish Mac Took batch selection, preview and launch checks
-goal: Offer Took only for a single whole-item close, keep the mixed preview accurate,
-  and prevent stale executable launches before closing bob-cli-109.6.1 and bob-cli-109.6.
+goal:
+  Offer Took only for a single whole-item close, keep the mixed preview accurate, and
+  prevent stale executable launches before closing bob-cli-109.6.1 and bob-cli-109.6.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-109.6.1.land
 proposed_with: codex/gpt-6.3-astra
@@ -14,6 +15,11 @@ status: done
   [202612/mac_took_step.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/mac_took_step.md)
 - **BEAD:**
   [bob-cli-109.6.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-109/bob-cli-109.6.1.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-109.6.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-109.6.1.land.md)
+- **COMMITS:**
+  - [96957a8](https://github.com/bobs-org/bob-mac-capture/commit/96957a81cf0255dd4213edde08a04e78d990b674)
+    — fix(took): guard multi-close batches, mixed previews, and pre-launch identity
 
 # Finish the Mac Took batch and executable checks
 
