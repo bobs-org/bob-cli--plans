@@ -1,152 +1,130 @@
 ---
 tier: epic
 title: Link hints (f / F) and background Chrome tabs for Highlights
-goal: "Pressing f or F while reading a PDF in Highlights displays high-contrast dark
+goal: 'Pressing f or F while reading a PDF in Highlights displays high-contrast dark
   keycap link hints over visible PDFKit link annotations without interfering with
   Hammerspoon or text input, opens chosen targets via foreground/GoTo/inactive Chrome
   tab transports, and confirms background tabs with a silent Liquid Glass toast.
 
-  "
+  '
 decisions:
   target_scope:
     ask: Should f hint all openable visible links while F hints only HTTP(S) web links?
     choices:
-      mode_aware:
-        f hints HTTP(S), app, GoTo, and GoToR links; F hints HTTP(S) only; broken links
-        omitted
-      web_only:
-        Both f and F hint only HTTP(S) web links; internal GoTo and app links are
-        excluded
+      mode_aware: f hints HTTP(S), app, GoTo, and GoToR links; F hints HTTP(S) only;
+        broken links omitted
+      web_only: Both f and F hint only HTTP(S) web links; internal GoTo and app links
+        are excluded
     default: mode_aware
-    why:
-      Unlocks 76.8% GoTo and obsidian:// links on f while keeping F single-letter on 91%
-      of pages
+    why: Unlocks 76.8% GoTo and obsidian:// links on f while keeping F single-letter
+      on 91% of pages
     answer: mode_aware
   single_link:
     ask: Should f and F still show the [S] badge when only one eligible link is visible?
     choices:
-      show_badge:
-        Paint the single [S] badge and destination preview capsule, confirmed via S or
-        Return
+      show_badge: Paint the single [S] badge and destination preview capsule, confirmed
+        via S or Return
       auto_jump: Dispatch the lone visible link immediately without painting an overlay
     default: show_badge
-    why:
-      Prevents an accidental bare f or F press next to g from launching a browser
+    why: Prevents an accidental bare f or F press next to g from launching a browser
       unexpectedly
     answer: show_badge
   chrome_active_tab:
     ask: Should F preserve Chrome's selected tab when opening a background tab?
     choices:
-      preserve_tab:
-        Append at the end of Chrome's frontmost normal window and restore active tab
-        index
-      select_new_tab:
-        Append without activating Chrome, letting Chrome switch its own selected tab
+      preserve_tab: Append at the end of Chrome's frontmost normal window and restore
+        active tab index
+      select_new_tab: Append without activating Chrome, letting Chrome switch its
+        own selected tab
     default: preserve_tab
-    why:
-      Matches Vimium F and keeps Chrome's visible tab intact on a second display or
-      sidebar
+    why: Matches Vimium F and keeps Chrome's visible tab intact on a second display
+      or sidebar
     answer: preserve_tab
   chrome_cold_behavior:
     ask: How should F handle the link when Chrome is quit or has no normal window?
     choices:
-      open_non_activating:
-        Open via non-activating NSWorkspace (activates = false) with an "Opened in
-        Chrome" toast
-      refuse_with_toast:
-        Refuse without launching Chrome and show an amber "Open a Chrome window to use
-        ⇧F" toast
+      open_non_activating: Open via non-activating NSWorkspace (activates = false)
+        with an "Opened in Chrome" toast
+      refuse_with_toast: Refuse without launching Chrome and show an amber "Open a
+        Chrome window to use ⇧F" toast
     default: open_non_activating
-    why:
-      Honors a deliberate two-key gesture without claiming a silent background tab when
-      cold
+    why: Honors a deliberate two-key gesture without claiming a silent background
+      tab when cold
     answer: open_non_activating
   goto_transport:
-    ask:
-      Should cross-page internal PDF GoTo jumps on f delegate to Hammerspoon when
+    ask: Should cross-page internal PDF GoTo jumps on f delegate to Hammerspoon when
       running?
     choices:
-      hammerspoon_fallback:
-        Use hammerspoon://bob-highlights-page when running for ⌃O history, else
-        AXScrollBar
-      ax_scrollbar_only:
-        Always position Highlights' vertical AXScrollBar directly without calling
-        Hammerspoon
+      hammerspoon_fallback: Use hammerspoon://bob-highlights-page when running for
+        ⌃O history, else AXScrollBar
+      ax_scrollbar_only: Always position Highlights' vertical AXScrollBar directly
+        without calling Hammerspoon
     default: hammerspoon_fallback
-    why:
-      Preserves ⌃O/⌃I back-jump muscle memory with zero chezmoi edits or hard dependency
+    why: Preserves ⌃O/⌃I back-jump muscle memory with zero chezmoi edits or hard dependency
     answer: hammerspoon_fallback
 phases:
-  - id: core-engine
-    title: Build portable RefsCore link-hints engine and Linux test suite
-    size: medium
-    depends_on: []
-    description:
-      "core-engine: implement the OS-independent Highlights link-hints coding,
-      cropBox/rotation projection, URL hygiene, wrap coalescing, 2D collision layout,
-      session state machine, and burst-toast model in bob-mac-capture's RefsCore with
-      exhaustive Linux-runnable tests."
-  - id: mac-spike-packaging
-    title:
-      Run Mac coexistence/Chrome spike, add Apple Events entitlements, and extend glass
-      toast primitives
-    size: small
-    depends_on: []
-    description:
-      "mac-spike-packaging: execute the live Mac verification spike for non-activating
-      panel Hammerspoon AX coexistence and Chrome AppleScript background tabs, add
-      Hardened Runtime Apple Events packaging/CI checks, expose
-      SettingsWindowController.isVisible, and add bottom-center backgroundTab toast
-      support to GlassPanelHost and RefsGlassToastController."
-  - id: reader-tap
-    title:
-      Implement Highlights AX/PDFKit viewport reader and tail-append CGEventTap monitor
-    size: medium
-    depends_on:
-      - core-engine
-    description:
-      "reader-tap: build HighlightsLinkHintsReader (fail-closed two-layer focus guard,
-      bounded 16-entry PDFDocument LRU cache, background PDFKit prewarm, commit-time
-      freshness revalidator, AXScrollBar fallback) and HighlightsLinkHintsKeyMonitor
-      (Highlights-frontmost tail-append CGEventTap) with unit tests behind protocol
-      seams."
-  - id: overlay-dispatch
-    title:
-      Build link-hints keycap overlay, multi-transport dispatcher, Settings toggle, and
-      AppDelegate wiring
-    size: medium
-    depends_on:
-      - core-engine
-      - mac-spike-packaging
-      - reader-tap
-    description:
-      "overlay-dispatch: build HighlightsLinkHintsPanel (Accessibility first responder,
-      dark semantic keycap badges, target washes, Liquid Glass mode capsule, local key +
-      global mouse/scroll monitors), HighlightsLinkHintsDispatcher (foreground, GoTo,
-      Chrome osascript argv, burst glass toasts), Settings toggle, AppDelegate wiring,
-      and tests/render fixtures."
-  - id: docs-and-accept
-    title:
-      Update Mac Capture reference docs and run final docs, CI, and live Mac acceptance
-      verification
-    size: small
-    depends_on:
-      - overlay-dispatch
-    description:
-      "docs-and-accept: update keyboard, refs, permissions, and settings docs in
-      bob-mac-capture, pass just docs-check and just check-scripts, verify exact-SHA
-      macOS CI via Scripts/macos-ci-check, and run the live Mac acceptance matrix on
-      Highlights."
+- id: core-engine
+  title: Build portable RefsCore link-hints engine and Linux test suite
+  size: medium
+  depends_on: []
+  description: 'core-engine: implement the OS-independent Highlights link-hints coding,
+    cropBox/rotation projection, URL hygiene, wrap coalescing, 2D collision layout,
+    session state machine, and burst-toast model in bob-mac-capture''s RefsCore with
+    exhaustive Linux-runnable tests.'
+- id: mac-spike-packaging
+  title: Run Mac coexistence/Chrome spike, add Apple Events entitlements, and extend
+    glass toast primitives
+  size: small
+  depends_on: []
+  description: 'mac-spike-packaging: execute the live Mac verification spike for non-activating
+    panel Hammerspoon AX coexistence and Chrome AppleScript background tabs, add Hardened
+    Runtime Apple Events packaging/CI checks, expose SettingsWindowController.isVisible,
+    and add bottom-center backgroundTab toast support to GlassPanelHost and RefsGlassToastController.'
+- id: reader-tap
+  title: Implement Highlights AX/PDFKit viewport reader and tail-append CGEventTap
+    monitor
+  size: medium
+  depends_on:
+  - core-engine
+  description: 'reader-tap: build HighlightsLinkHintsReader (fail-closed two-layer
+    focus guard, bounded 16-entry PDFDocument LRU cache, background PDFKit prewarm,
+    commit-time freshness revalidator, AXScrollBar fallback) and HighlightsLinkHintsKeyMonitor
+    (Highlights-frontmost tail-append CGEventTap) with unit tests behind protocol
+    seams.'
+- id: overlay-dispatch
+  title: Build link-hints keycap overlay, multi-transport dispatcher, Settings toggle,
+    and AppDelegate wiring
+  size: medium
+  depends_on:
+  - core-engine
+  - mac-spike-packaging
+  - reader-tap
+  description: 'overlay-dispatch: build HighlightsLinkHintsPanel (Accessibility first
+    responder, dark semantic keycap badges, target washes, Liquid Glass mode capsule,
+    local key + global mouse/scroll monitors), HighlightsLinkHintsDispatcher (foreground,
+    GoTo, Chrome osascript argv, burst glass toasts), Settings toggle, AppDelegate
+    wiring, and tests/render fixtures.'
+- id: docs-and-accept
+  title: Update Mac Capture reference docs and run final docs, CI, and live Mac acceptance
+    verification
+  size: small
+  depends_on:
+  - overlay-dispatch
+  description: 'docs-and-accept: update keyboard, refs, permissions, and settings
+    docs in bob-mac-capture, pass just docs-check and just check-scripts, verify exact-SHA
+    macOS CI via Scripts/macos-ci-check, and run the live Mac acceptance matrix on
+    Highlights.'
 proposed_by: bbugyi200.apollo.research.9o.plan
 proposed_with: agy/gemini-4-neon-xhigh
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-18 07:58:09
 status: wip
+bead_id: bob-cli-10s
 ---
 
-- **PROMPT:**
-  [prompts/202612/highlights_link_hints.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/highlights_link_hints.md)
+- **PROMPT:** [prompts/202612/highlights_link_hints.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/highlights_link_hints.md)
+- **BEAD:** [bob-cli-10s](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-10s/README.md)
 
 <!-- sase:links:start -->
 
