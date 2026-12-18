@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "area_field_root_only",
+      "kind": "choice",
+      "ask": "Should `values: area` exclude inbox notes and stay restricted strictly to root albums in v1?",
+      "why": "Matches the literal task contract and keeps relaxing onto non-root albums purely additive.",
+      "choices": [
+        {
+          "key": "strict_root_only",
+          "label": "Exclude inboxes and refuse `values: area` on non-root albums (`album_area_needs_root`)"
+        },
+        {
+          "key": "allow_non_root",
+          "label": "Exclude inboxes and allow `values: area` on non-root albums while requiring it on root albums"
+        }
+      ],
+      "default": "strict_root_only",
+      "effective_default": "strict_root_only",
+      "requested_verified": false
+    },
+    {
+      "id": "root_album_area_tracks",
+      "kind": "choice",
+      "ask": "Should root albums generate stored Area Track pages (`<album>/tracks/area/<area>.md`) in v1?",
+      "why": "Avoids duplicating records into area track pages before chapter-style reading pages are wanted.",
+      "choices": [
+        {
+          "key": "choices_only_tracks",
+          "label": "Keep `tracks:` Choices-only; Area Card title opens the album and slice chip opens first record"
+        },
+        {
+          "key": "generate_area_tracks",
+          "label": "Mint `<album>/tracks/area/<area>.md` pages in `AreaGraph` pre-order when tracks are enabled"
+        }
+      ],
+      "default": "choices_only_tracks",
+      "effective_default": "choices_only_tracks",
+      "requested_verified": false
+    },
+    {
+      "id": "memory_glossary_root_album",
+      "kind": "toggle",
+      "ask": "Add `glossary:root-album` strand (listed in `bob.md#^root-albums`)?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "glossary:root-album"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "glossary:root-album",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/glossary/root-album.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "memory_glossary_album_note",
+      "kind": "toggle",
+      "ask": "Update `glossary:album-note` for vault-root album parents and choice-field rules?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:album-note"
+        ]
+      },
+      "corrects": "Its `parent` names an area or project, and its `summary` describes the collection.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:album-note",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Album Note",
+            "Record",
+            "Capture",
+            "Notebook",
+            "Task Type",
+            "Root Parent",
+            "Record Note",
+            "Recipe",
+            "Note Bullet",
+            "Task Relation",
+            "Task Requirement",
+            "Keep Streak",
+            "Project Note",
+            "Pomodoro",
+            "Area Note",
+            "Task Link",
+            "Task Drawer",
+            "Album Track",
+            "Task Freshness",
+            "Task Successor",
+            "Copy Chip",
+            "Chapter Task",
+            "Snoozed Task",
+            "Walker Footer",
+            "Reference Note",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Inbox File",
+            "Gap Time",
+            "Event Task",
+            "Off-Clock Pomodoro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memory_decision_records",
+      "kind": "toggle",
+      "ask": "Add `decisions:album-choice-field-rules` and `decisions:root-albums-hang-from-vault-root`?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:album-choice-field-rules",
+          "decisions:root-albums-hang-from-vault-root"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:album-choice-field-rules",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/album-choice-field-rules.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:root-albums-hang-from-vault-root",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/root-albums-hang-from-vault-root.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
