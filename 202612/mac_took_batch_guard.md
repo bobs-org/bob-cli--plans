@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish Mac Took batch selection, preview and launch checks
-goal:
-  Offer Took only for a single whole-item close, keep the mixed preview accurate, and
-  prevent stale executable launches before closing bob-cli-109.6.1 and bob-cli-109.6.
+goal: Offer Took only for a single whole-item close, keep the mixed preview accurate,
+  and prevent stale executable launches before closing bob-cli-109.6.1 and bob-cli-109.6.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-109.6.1.land
 proposed_with: codex/gpt-6.3-astra
 bead: bob-cli-109.6.1
-create_time: 2026-12-17 22:37:59
-status: wip
+status: done
 ---
 
 - **PARENT:**
