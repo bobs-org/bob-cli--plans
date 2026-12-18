@@ -1,9 +1,10 @@
 ---
 tier: tale
 size: small
-title: 'Land Took card: standalone Gap Note offers and reconcile test isolation'
-goal: Restore standalone -T/--took Gap Note offers with x= parity, isolate XDG_STATE_HOME
-  in settled_day_survives_production_reconcile_twice, verify with just check and just
+title: "Land Took card: standalone Gap Note offers and reconcile test isolation"
+goal:
+  Restore standalone -T/--took Gap Note offers with x= parity, isolate XDG_STATE_HOME in
+  settled_day_survives_production_reconcile_twice, verify with just check and just
   docs-check, then close bob-cli-109 and mark plan:202612/took_card.md done.
 proposed_by: bbugyi200.apollo.bob-cli-109.land
 proposed_with: agy/gemini-4-neon-xhigh
@@ -13,6 +14,11 @@ status: done
 
 - **BEAD:**
   [bob-cli-109](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-109/README.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-109.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-109.land.md)
+- **COMMITS:**
+  - [9a1e348](https://github.com/bobs-org/bob-cli--plans/commit/9a1e34841a3e54fe903ff26c9380d07e2cf58bf6)
+    — docs(plans): mark took_card plan done
 
 # Plan: Land Took card (`bob-cli-109`)
 
