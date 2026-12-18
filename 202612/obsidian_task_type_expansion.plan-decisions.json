@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "input_expansion_mode",
+      "kind": "choice",
+      "ask": "Rewrite the search input on expansion, or keep the literal query with a side pill?",
+      "why": "Fulfills expansion at the caret, hides noisy rows, and handles cl, full-word, and peel cleanly",
+      "choices": [
+        {
+          "key": "rewrite",
+          "label": "Replace input with CLEAN via shadow-literal redirect, 1-key peel, and 1-row confirmation"
+        },
+        {
+          "key": "side_pill",
+          "label": "Keep literal query with a trailing -> CLEAN pill while selecting CLEAN at row 0"
+        }
+      ],
+      "default": "rewrite",
+      "effective_default": "rewrite",
+      "requested_verified": false
+    },
+    {
+      "id": "closed_vocab_new_type",
+      "kind": "toggle",
+      "ask": "Suppress New type rows for unconfigured names in configured types vaults?",
+      "why": "Matches Pomodoro pickers under decisions:pomodoro-names-are-configured-types",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "non_expanding_selection",
+      "kind": "choice",
+      "ask": "Select the top ranked row on non-expanding multi-row or pasted queries?",
+      "why": "Empty unmatched queries stay safe while multi-row menus keep standard Obsidian picker Enter",
+      "choices": [
+        {
+          "key": "first_row",
+          "label": "Highlight row 0 when ranked rows match; leave empty state inert on Enter"
+        },
+        {
+          "key": "manual_arrow",
+          "label": "Leave no row active until expansion proves one target or the user arrows down"
+        }
+      ],
+      "default": "first_row",
+      "effective_default": "first_row",
+      "requested_verified": false
+    },
+    {
+      "id": "top_anchor_modal",
+      "kind": "toggle",
+      "ask": "Top-anchor the Task Card modal while the Type stage is open?",
+      "why": "Prevents vertical input jump when visible rows collapse from ten to one",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "memory_decision_record",
+      "kind": "toggle",
+      "ask": "Record a new SASE decision strand for Task Card Type expansion?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:task-card-type-expands-configured-types"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:task-card-type-expands-configured-types",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/task-card-type-expands-configured-types.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
