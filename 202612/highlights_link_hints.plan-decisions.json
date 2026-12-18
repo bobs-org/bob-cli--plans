@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "target_scope",
+      "kind": "choice",
+      "ask": "Should f hint all openable visible links while F hints only HTTP(S) web links?",
+      "why": "Unlocks 76.8% GoTo and obsidian:// links on f while keeping F single-letter on 91% of pages",
+      "choices": [
+        {
+          "key": "mode_aware",
+          "label": "f hints HTTP(S), app, GoTo, and GoToR links; F hints HTTP(S) only; broken links omitted"
+        },
+        {
+          "key": "web_only",
+          "label": "Both f and F hint only HTTP(S) web links; internal GoTo and app links are excluded"
+        }
+      ],
+      "default": "mode_aware",
+      "effective_default": "mode_aware",
+      "requested_verified": false
+    },
+    {
+      "id": "single_link",
+      "kind": "choice",
+      "ask": "Should f and F still show the [S] badge when only one eligible link is visible?",
+      "why": "Prevents an accidental bare f or F press next to g from launching a browser unexpectedly",
+      "choices": [
+        {
+          "key": "show_badge",
+          "label": "Paint the single [S] badge and destination preview capsule, confirmed via S or Return"
+        },
+        {
+          "key": "auto_jump",
+          "label": "Dispatch the lone visible link immediately without painting an overlay"
+        }
+      ],
+      "default": "show_badge",
+      "effective_default": "show_badge",
+      "requested_verified": false
+    },
+    {
+      "id": "chrome_active_tab",
+      "kind": "choice",
+      "ask": "Should F preserve Chrome's selected tab when opening a background tab?",
+      "why": "Matches Vimium F and keeps Chrome's visible tab intact on a second display or sidebar",
+      "choices": [
+        {
+          "key": "preserve_tab",
+          "label": "Append at the end of Chrome's frontmost normal window and restore active tab index"
+        },
+        {
+          "key": "select_new_tab",
+          "label": "Append without activating Chrome, letting Chrome switch its own selected tab"
+        }
+      ],
+      "default": "preserve_tab",
+      "effective_default": "preserve_tab",
+      "requested_verified": false
+    },
+    {
+      "id": "chrome_cold_behavior",
+      "kind": "choice",
+      "ask": "How should F handle the link when Chrome is quit or has no normal window?",
+      "why": "Honors a deliberate two-key gesture without claiming a silent background tab when cold",
+      "choices": [
+        {
+          "key": "open_non_activating",
+          "label": "Open via non-activating NSWorkspace (activates = false) with an \"Opened in Chrome\" toast"
+        },
+        {
+          "key": "refuse_with_toast",
+          "label": "Refuse without launching Chrome and show an amber \"Open a Chrome window to use \u21e7F\" toast"
+        }
+      ],
+      "default": "open_non_activating",
+      "effective_default": "open_non_activating",
+      "requested_verified": false
+    },
+    {
+      "id": "goto_transport",
+      "kind": "choice",
+      "ask": "Should cross-page internal PDF GoTo jumps on f delegate to Hammerspoon when running?",
+      "why": "Preserves \u2303O/\u2303I back-jump muscle memory with zero chezmoi edits or hard dependency",
+      "choices": [
+        {
+          "key": "hammerspoon_fallback",
+          "label": "Use hammerspoon://bob-highlights-page when running for \u2303O history, else AXScrollBar"
+        },
+        {
+          "key": "ax_scrollbar_only",
+          "label": "Always position Highlights' vertical AXScrollBar directly without calling Hammerspoon"
+        }
+      ],
+      "default": "hammerspoon_fallback",
+      "effective_default": "hammerspoon_fallback",
+      "requested_verified": false
+    }
+  ]
+}
