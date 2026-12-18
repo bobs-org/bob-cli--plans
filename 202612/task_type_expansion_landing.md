@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish Task Card type expansion and land bob-cli-10t
-goal:
-  Share Rust and JavaScript matching tests, prevent stale type commits, correct the
-  picker and batch previews, and close bob-cli-10t.
+goal: Share Rust and JavaScript matching tests, prevent stale type commits, correct
+  the picker and batch previews, and close bob-cli-10t.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-10t.land
 proposed_with: codex/gpt-6.3-astra
 bead: bob-cli-10t
-create_time: 2026-12-18 16:10:31
-status: wip
+status: done
 ---
 
 - **PARENT:**
