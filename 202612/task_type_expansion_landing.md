@@ -1,9 +1,8 @@
 ---
 tier: tale
 title: Finish Task Card type expansion and land bob-cli-10t
-goal:
-  Share Rust and JavaScript matching tests, prevent stale type commits, correct the
-  picker and batch previews, and close bob-cli-10t.
+goal: Share Rust and JavaScript matching tests, prevent stale type commits, correct
+  the picker and batch previews, and close bob-cli-10t.
 size: medium
 proposed_by: bbugyi200.apollo.bob-cli-10t.land
 proposed_with: codex/gpt-6.3-astra
@@ -15,11 +14,6 @@ status: done
   [202612/obsidian_task_type_expansion.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/obsidian_task_type_expansion.md)
 - **BEAD:**
   [bob-cli-10t](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-10t/README.md)
-- **AGENTS:**
-  - [bbugyi200.apollo.bob-cli-10t.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-10t.land.md)
-- **COMMITS:**
-  - [e6c9a30](https://github.com/bobs-org/bob-cli/commit/e6c9a303f4a7c2348d68e202d03b8cbb6c59c4a5)
-    — feat(pomodoro-themes): finish configured type expansion with shared vectors
 
 # Finish configured type expansion and land bob-cli-10t
 
