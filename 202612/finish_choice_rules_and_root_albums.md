@@ -1,9 +1,11 @@
 ---
 tier: tale
 size: medium
-title: Finish Choice-Field Rules and Root Albums cross-repo defects and close bob-cli-10v
-goal: Fix the remaining cross-repo contract and UI defects uncovered during bob-cli-10v
-  land verification in bob-plugins and bob-mac-capture, verify both repositories (including
+title:
+  Finish Choice-Field Rules and Root Albums cross-repo defects and close bob-cli-10v
+goal:
+  Fix the remaining cross-repo contract and UI defects uncovered during bob-cli-10v land
+  verification in bob-plugins and bob-mac-capture, verify both repositories (including
   pre-commit macOS CI), deploy bob-ledger-tools, and close out epic bob-cli-10v.
 proposed_by: bbugyi200.apollo.bob-cli-10v.land
 proposed_with: agy/gemini-4-neon-xhigh
@@ -15,6 +17,11 @@ status: done
   [202612/choice_field_rules_and_root_albums.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/choice_field_rules_and_root_albums.md)
 - **BEAD:**
   [bob-cli-10v](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-10v/README.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-10v.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-10v.land.md)
+- **COMMITS:**
+  - [8b00f3a](https://github.com/bobs-org/bob-mac-capture/commit/8b00f3aa2bb6bf78d9fef67c1be90c367c20592d)
+    — fix(record-card): require-pill only missing rule-filled fields
 
 # Finish Choice-Field Rules and Root Albums (`bob-cli-10v` Closeout)
 
