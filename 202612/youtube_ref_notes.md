@@ -1,144 +1,131 @@
 ---
 tier: epic
 title: YouTube Video References (ref_type videos)
-goal: "Support YouTube single-video links as first-class, PDF-backed ref_type: videos
-  dossiers across bob-cli, Google Keep sync, Obsidian Ref Card / Reading Board, Bob Mac
-  Capture / Bob Refs, and migrate the two 2026-12-18 Keep video shares.
+goal: 'Support YouTube single-video links as first-class, PDF-backed ref_type: videos
+  dossiers across bob-cli, Google Keep sync, Obsidian Ref Card / Reading Board, Bob
+  Mac Capture / Bob Refs, and migrate the two 2026-12-18 Keep video shares.
 
-  "
+  '
 decisions:
   youtube_metadata_tier:
     ask: Should YouTube capture work zero-config without a YouTube Data API v3 key?
     choices:
-      zero_config:
-        Use oEmbed, ytInitialData, and /shorts/<ID> out of the box; auto-use Data API v3
-        key when set
-      require_api_key:
-        Require highlights.youtube.api_key or BOB_YOUTUBE_API_KEY before clipping
-        YouTube URLs
+      zero_config: Use oEmbed, ytInitialData, and /shorts/<ID> out of the box; auto-use
+        Data API v3 key when set
+      require_api_key: Require highlights.youtube.api_key or BOB_YOUTUBE_API_KEY before
+        clipping YouTube URLs
     default: zero_config
-    why:
-      Zero-config probes worked 4/4 on Linux; optional API key upgrades long-form
+    why: Zero-config probes worked 4/4 on Linux; optional API key upgrades long-form
       duration later
     answer: zero_config
   keep_repeat_timestamp:
-    ask:
-      How should bob gkeep pull handle a repeat share of a filed video with a new ?t=?
+    ask: How should bob gkeep pull handle a repeat share of a filed video with a new
+      ?t=?
     choices:
-      file_task:
-        Create an ordinary task linking [[ref/videos/<stem>]] and the timestamped URL
-      archive_duplicate:
-        Collapse the repeat share as AlreadyInLibrary and archive the Keep note without
-        a task
+      file_task: Create an ordinary task linking [[ref/videos/<stem>]] and the timestamped
+        URL
+      archive_duplicate: Collapse the repeat share as AlreadyInLibrary and archive
+        the Keep note without a task
     default: file_task
-    why:
-      Preserves newly shared timestamps without mutating authored ref notes in the
-      background
+    why: Preserves newly shared timestamps without mutating authored ref notes in
+      the background
     answer: file_task
   music_youtube_routing:
-    ask: Should music.youtube.com links stay ordinary tasks instead of videos ref notes?
+    ask: Should music.youtube.com links stay ordinary tasks instead of videos ref
+      notes?
     choices:
-      exclude_music:
-        Keep music.youtube.com/* as tasks; route only youtube.com, youtu.be,
+      exclude_music: Keep music.youtube.com/* as tasks; route only youtube.com, youtu.be,
         youtube-nocookie
-      admit_music:
-        Route music.youtube.com/watch?v=<ID> links into ref/videos/ as video references
+      admit_music: Route music.youtube.com/watch?v=<ID> links into ref/videos/ as
+        video references
     default: exclude_music
-    why: Matches Spotify's exclusion of music tracks so songs never enter reading queues
+    why: Matches Spotify's exclusion of music tracks so songs never enter reading
+      queues
     answer: exclude_music
   unfiltered_library_visibility:
     ask: Should videos appear in unfiltered Reading Boards and Bob Refs All?
     choices:
-      show_in_all:
-        Show videos in unfiltered Reading Boards (Video/Short badge) and Bob Refs All
-      opt_in_only:
-        Hide videos from unfiltered Reading Boards and Bob Refs All unless explicitly
-        filtered
+      show_in_all: Show videos in unfiltered Reading Boards (Video/Short badge) and
+        Bob Refs All
+      opt_in_only: Hide videos from unfiltered Reading Boards and Bob Refs All unless
+        explicitly filtered
     default: show_in_all
-    why: "Matches books and podcasts while keeping Reading Boards filterable via type:"
+    why: 'Matches books and podcasts while keeping Reading Boards filterable via type:'
     answer: show_in_all
   two_share_migration:
     ask: How should the two 2026-12-18 Keep video shares be migrated to ref/videos/?
     choices:
-      bob_and_read:
-        File Goku in bob.md (open) and Grim Reaper in kelly.md as read linked from
-        ^grim-reaper-video
-      inbox_and_read:
-        File Goku in gkeep_inbox.md (open) and Grim Reaper in kelly.md as read linked
-        from ^grim-reaper
-      bob_and_open:
-        File Goku in bob.md (open) and Grim Reaper in kelly.md with an open ready task
-        plus wikilink
+      bob_and_read: File Goku in bob.md (open) and Grim Reaper in kelly.md as read
+        linked from ^grim-reaper-video
+      inbox_and_read: File Goku in gkeep_inbox.md (open) and Grim Reaper in kelly.md
+        as read linked from ^grim-reaper
+      bob_and_open: File Goku in bob.md (open) and Grim Reaper in kelly.md with an
+        open ready task plus wikilink
     default: bob_and_read
-    why:
-      Keeps Goku in bob.md (movable with Ctrl+Shift+M) and avoids duplicating Kelly's
+    why: Keeps Goku in bob.md (movable with Ctrl+Shift+M) and avoids duplicating Kelly's
       errand
     answer: bob_and_read
 phases:
-  - id: youtube-url-identity-routing
-    title: YouTube URL grammar, policy, identity, and capture lane
-    depends_on: []
-    size: medium
-    description:
-      "youtube-url-identity-routing: implement synchronous YouTubeLink parsing,
-      exclusion policy, youtube:<ID> lookup, config, derived frontmatter/marker fields,
-      and capture %l lane with latency bench."
-  - id: youtube-metadata-dossier-render
-    title: Bot-gate-resilient metadata ladder, PDF dossiers, and video.json store
-    depends_on:
-      - youtube-url-identity-routing
-    size: medium
-    description:
-      "youtube-metadata-dossier-render: build 4-tier metadata/chapter/poster extraction,
-      Short Poster and Long-Form Dossier PDF templates, and write-once video.json
-      source-store persistence."
-  - id: youtube-create-ingest-gkeep
-    title: Ref create, background ingest, Google Keep verification, and docs
-    depends_on:
-      - youtube-metadata-dossier-render
-    size: medium
-    description:
-      "youtube-create-ingest-gkeep: wire bob ref create, ingest_url, Keep titled-video
-      oEmbed verification and repeat timestamps, CLI help, and reference documentation."
-  - id: obsidian-video-ref-card
-    title: Obsidian videos Ref Card, Reading Board, and Copy Moment modal
-    depends_on:
-      - youtube-create-ingest-gkeep
-    size: medium
-    description:
-      "obsidian-video-ref-card: add videos vocabulary, sub-minute durations, Watch
-      chips, Copy Moment modal, and Reading Board support in bob-plugins and deploy via
-      bob plugins sync."
-  - id: mac-refs-video-support
-    title: Bob Mac Capture preview fix and Bob Refs video support
-    depends_on:
-      - youtube-create-ingest-gkeep
-    size: medium
-    description:
-      "mac-refs-video-support: fix CaptureRefPresentation %l ordering, add
-      RefKind.video, red tint, thumbnail, channel captions, search synonyms,
-      Shift-Return watch, and Copy Moment in bob-mac-capture."
-  - id: vault-refs-base-and-migration
-    title: Update refs.base and migrate the two 2026-12-18 Keep video shares
-    depends_on:
-      - obsidian-video-ref-card
-      - mac-refs-video-support
-    size: small
-    expect_commit: false
-    description:
-      "vault-refs-base-and-migration: add videos to ~/bob/refs.base and migrate
-      CikQoscoTsQ and zASe_52Wtfw in the live vault without changing bob-cli source, so
-      no bob-cli commit is expected."
+- id: youtube-url-identity-routing
+  title: YouTube URL grammar, policy, identity, and capture lane
+  depends_on: []
+  size: medium
+  description: 'youtube-url-identity-routing: implement synchronous YouTubeLink parsing,
+    exclusion policy, youtube:<ID> lookup, config, derived frontmatter/marker fields,
+    and capture %l lane with latency bench.'
+- id: youtube-metadata-dossier-render
+  title: Bot-gate-resilient metadata ladder, PDF dossiers, and video.json store
+  depends_on:
+  - youtube-url-identity-routing
+  size: medium
+  description: 'youtube-metadata-dossier-render: build 4-tier metadata/chapter/poster
+    extraction, Short Poster and Long-Form Dossier PDF templates, and write-once video.json
+    source-store persistence.'
+- id: youtube-create-ingest-gkeep
+  title: Ref create, background ingest, Google Keep verification, and docs
+  depends_on:
+  - youtube-metadata-dossier-render
+  size: medium
+  description: 'youtube-create-ingest-gkeep: wire bob ref create, ingest_url, Keep
+    titled-video oEmbed verification and repeat timestamps, CLI help, and reference
+    documentation.'
+- id: obsidian-video-ref-card
+  title: Obsidian videos Ref Card, Reading Board, and Copy Moment modal
+  depends_on:
+  - youtube-create-ingest-gkeep
+  size: medium
+  description: 'obsidian-video-ref-card: add videos vocabulary, sub-minute durations,
+    Watch chips, Copy Moment modal, and Reading Board support in bob-plugins and deploy
+    via bob plugins sync.'
+- id: mac-refs-video-support
+  title: Bob Mac Capture preview fix and Bob Refs video support
+  depends_on:
+  - youtube-create-ingest-gkeep
+  size: medium
+  description: 'mac-refs-video-support: fix CaptureRefPresentation %l ordering, add
+    RefKind.video, red tint, thumbnail, channel captions, search synonyms, Shift-Return
+    watch, and Copy Moment in bob-mac-capture.'
+- id: vault-refs-base-and-migration
+  title: Update refs.base and migrate the two 2026-12-18 Keep video shares
+  depends_on:
+  - obsidian-video-ref-card
+  - mac-refs-video-support
+  size: small
+  expect_commit: false
+  description: 'vault-refs-base-and-migration: add videos to ~/bob/refs.base and migrate
+    CikQoscoTsQ and zASe_52Wtfw in the live vault without changing bob-cli source,
+    so no bob-cli commit is expected.'
 proposed_by: bbugyi200.apollo.research.9t.plan
 proposed_with: agy/gemini-4-neon-xhigh
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-19 06:52:13
 status: wip
+bead_id: bob-cli-113
 ---
 
-- **PROMPT:**
-  [prompts/202612/youtube_ref_notes.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/youtube_ref_notes.md)
+- **PROMPT:** [prompts/202612/youtube_ref_notes.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/youtube_ref_notes.md)
+- **BEAD:** [bob-cli-113](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-113/README.md)
 
 <!-- sase:links:start -->
 
