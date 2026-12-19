@@ -2,11 +2,12 @@
 tier: tale
 size: medium
 title: Finish Today Walk footer, notice, and group-jump gaps and land bob-cli-112
-goal: Close the remaining Today Walk (bob-cli-112) implementation gaps in bob-plugins
-  (complete the t walker footer panel to match plan:202612/today_walk.md and daily_pomodoro_origin
-  = dive, fix five bob-navigation-hotkeys group-jump and landing-toast bugs, update
-  tests, Chromium preview, docs, and vault sync) and finish closing out epic bead
-  bob-cli-112.
+goal:
+  Close the remaining Today Walk (bob-cli-112) implementation gaps in bob-plugins
+  (complete the t walker footer panel to match plan:202612/today_walk.md and
+  daily_pomodoro_origin = dive, fix five bob-navigation-hotkeys group-jump and
+  landing-toast bugs, update tests, Chromium preview, docs, and vault sync) and finish
+  closing out epic bead bob-cli-112.
 proposed_by: bbugyi200.apollo.bob-cli-112.land
 proposed_with: agy/gemini-4-neon-high
 bead: bob-cli-112
@@ -17,6 +18,11 @@ status: done
   [202612/today_walk.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/today_walk.md)
 - **BEAD:**
   [bob-cli-112](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-112/README.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-112.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-112.land.md)
+- **COMMITS:**
+  - [f0cc130](https://github.com/bobs-org/bob-plugins/commit/f0cc1302c13d0287e6816c109ad923a8b2502ea0)
+    — feat(today-walk): complete footer and navigation
 
 # Finish Today Walk (`bob-cli-112`) Gaps and Land Epic
 
