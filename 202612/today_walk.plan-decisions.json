@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "running_behavior",
+      "kind": "choice",
+      "ask": "How should an open running Pomodoro affect ]t ordering and cold-start entry?",
+      "why": "Enters live timed work immediately without permuting ledger ranks or bob plan parity",
+      "choices": [
+        {
+          "key": "running_entry",
+          "label": "Keep ledger order; cold forward ]t/]T enters the running Pomodoro first"
+        },
+        {
+          "key": "pure_ledger",
+          "label": "Keep ledger order and always cold-start at the first planned task"
+        },
+        {
+          "key": "hoist_running",
+          "label": "Hoist the running Pomodoro to the top of the walk ring"
+        }
+      ],
+      "default": "running_entry",
+      "effective_default": "running_entry",
+      "requested_verified": false
+    },
+    {
+      "id": "daily_pomodoro_origin",
+      "kind": "choice",
+      "ask": "How should ]t / [t behave when the cursor sits inside today's ## Pomodoros?",
+      "why": "Pressing ]t on a link or Pomodoro header dives straight into that task's home note",
+      "choices": [
+        {
+          "key": "dive",
+          "label": "Open the linked task (or Pomodoro's first/last task) directly from today's plan"
+        },
+        {
+          "key": "step_past",
+          "label": "Step past a Task Link line to the next task; headers still enter the Pomodoro"
+        },
+        {
+          "key": "ignore",
+          "label": "Ignore ## Pomodoros cursor lines and use the anchor or cold start instead"
+        }
+      ],
+      "default": "dive",
+      "effective_default": "dive",
+      "requested_verified": false
+    },
+    {
+      "id": "memory_glossary_today_walk",
+      "kind": "toggle",
+      "ask": "Add the new glossary:today-walk memory strand and run sase memory init?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:today-walk"
+        ]
+      },
+      "requested": "I want to work the ^today-walk task in the ~/bob/bob.md file.",
+      "provenance": "asked",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:today-walk",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/glossary/today-walk.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "memory_glossary_walker_footer",
+      "kind": "toggle",
+      "ask": "Update glossary:walker-footer for five bracket walks (s/t/w/n/b)?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:walker-footer"
+        ]
+      },
+      "corrects": "Exactly one member shows at a time, chosen by the persisted bracket family (`s` / `w` / `n` / `b`) \u2014 never by cursor, timer, or remaining work. The four members are",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:walker-footer",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Walker Footer",
+            "Record",
+            "Notebook",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Recipe",
+            "Note Bullet",
+            "Task Relation",
+            "Task Requirement",
+            "Keep Streak",
+            "Pomodoro",
+            "Task Type",
+            "Area Note",
+            "Project Note",
+            "Root Parent",
+            "Capture",
+            "Record Note",
+            "Gap Time",
+            "Task Drawer",
+            "Album Track",
+            "Task Link",
+            "Task Freshness",
+            "Task Successor",
+            "Copy Chip",
+            "Off-Clock Pomodoro",
+            "Chapter Task",
+            "Snoozed Task",
+            "Event Task",
+            "Reference Note",
+            "Inbox File"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memory_decision_today_walk",
+      "kind": "toggle",
+      "ask": "Author a new decisions:today-walk-is-ledger-navigation decision strand?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:today-walk-is-ledger-navigation"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:today-walk-is-ledger-navigation",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/today-walk-is-ledger-navigation.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
