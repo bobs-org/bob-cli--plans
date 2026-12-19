@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "english_word_direct_tab",
+      "kind": "choice",
+      "ask": "How should direct Tab handle the 12 common English-word triggers (`as`, `can`, `fix`, `tab`, \u2026)?",
+      "why": "Keeps day-1 Capture/TUI parity while Vim-Insert gating, 1-step Undo, and Settings protect prose.",
+      "choices": [
+        {
+          "key": "follow_snipstop",
+          "label": "Honor snipstop's direct_tab with an empty denylist and 1-step Undo; tune locally in Settings."
+        },
+        {
+          "key": "denylist_english",
+          "label": "Pre-seed all 12 English words into directTabDenylist so they expand via the Picker only."
+        },
+        {
+          "key": "suffix_only",
+          "label": "Default Direct Tab mode to suffix-and-allowlist so word triggers use the Picker."
+        }
+      ],
+      "default": "follow_snipstop",
+      "effective_default": "follow_snipstop",
+      "requested_verified": false
+    },
+    {
+      "id": "ctrl_g_leader",
+      "kind": "choice",
+      "ask": "Enable the Ctrl+G S two-key Scope leader for the Snippet Picker by default?",
+      "why": "Matches Bob Mac Capture's Ctrl+G S muscle memory with zero conflicts in vault hotkeys or plugins.",
+      "choices": [
+        {
+          "key": "enabled",
+          "label": "Arm Ctrl+G \u2192 S/R in Markdown Insert/Normal modes (never Visual/modals); toggleable in Settings."
+        },
+        {
+          "key": "disabled",
+          "label": "Leave Ctrl+G off by default; open the Picker via command palette or a custom hotkey."
+        }
+      ],
+      "default": "enabled",
+      "effective_default": "enabled",
+      "requested_verified": false
+    },
+    {
+      "id": "em_dash_coexistence",
+      "kind": "choice",
+      "ask": "Keep bob-ledger-tools lone `-` and bob-snippets attached `word--` both active on direct Tab?",
+      "why": "Zero parser overlap between isolated `-` and attached `word--`, preserving daily-note habits.",
+      "choices": [
+        {
+          "key": "coexist",
+          "label": "Ledger keeps lone `-` \u2192 `\u2014 ` (Prec.highest); bob-snippets expands `word--` \u2192 `word\u2014` (Prec.high)."
+        },
+        {
+          "key": "ledger_only",
+          "label": "Pre-seed `--` into directTabDenylist so direct Tab keeps lone `-` and `--` lives in the Picker."
+        }
+      ],
+      "default": "coexist",
+      "effective_default": "coexist",
+      "requested_verified": false
+    },
+    {
+      "id": "reload_failure_policy",
+      "kind": "choice",
+      "ask": "Retain the last-good snapshot on reload errors and serve `--` \u2192 `\u2014` when snipstop is missing?",
+      "why": "Prevents half-saved snippets.yml edits from breaking Tab mid-sentence while surfacing status.",
+      "choices": [
+        {
+          "key": "retain_and_fallback",
+          "label": "Keep last-good snapshot marked Stale on reload failure; serve built-in `--` \u2192 `\u2014` if CLI missing."
+        },
+        {
+          "key": "disable_on_error",
+          "label": "Clear the catalog on strict-check/export failure and omit the built-in `--` fallback."
+        }
+      ],
+      "default": "retain_and_fallback",
+      "effective_default": "retain_and_fallback",
+      "requested_verified": false
+    },
+    {
+      "id": "record_obsidian_decision",
+      "kind": "toggle",
+      "ask": "Create a bob-cli decisions memory strand for Obsidian's warm snapshot and Prec.high Tab boundary?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:obsidian-snippets-use-warm-snipstop-snapshots"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:obsidian-snippets-use-warm-snipstop-snapshots",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/obsidian-snippets-use-warm-snipstop-snapshots.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
