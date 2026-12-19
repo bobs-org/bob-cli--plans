@@ -1,122 +1,113 @@
 ---
 tier: epic
 title: Flagged bank row groups
-goal: "Mark one or more bank rows across the bank month editor and Category Card, flag
-  them in one atomic guarded `bob bank flag` write into an unstamped `NEW`
-  morning-review task with bidirectional `|⚑` wikilinks, and derive resolved flag state
-  at read time with zero rewrites back to `bank/YYYY-MM.md`.
+goal: 'Mark one or more bank rows across the bank month editor and Category Card,
+  flag them in one atomic guarded `bob bank flag` write into an unstamped `NEW` morning-review
+  task with bidirectional `|⚑` wikilinks, and derive resolved flag state at read time
+  with zero rewrites back to `bank/YYYY-MM.md`.
 
-  "
+  '
 decisions:
   editor_trigger_key:
     ask: Which keymap should trigger the Bank Flag Card from the editor?
     choices:
-      alt_f:
-        Delegate Alt+F on bank notes via api.bank v3, paired with Alt+M mark and
-        Category Card !
-      alt_shift_f:
-        Bind standalone Alt+Shift+F only, leaving Alt+F untouched on bank notes
-      vim_gf:
-        Bind gm and gF in obsidian_vimrc.md (Normal mode only; unavailable in Visual
-        mode)
+      alt_f: Delegate Alt+F on bank notes via api.bank v3, paired with Alt+M mark
+        and Category Card !
+      alt_shift_f: Bind standalone Alt+Shift+F only, leaving Alt+F untouched on bank
+        notes
+      vim_gf: Bind gm and gF in obsidian_vimrc.md (Normal mode only; unavailable in
+        Visual mode)
     default: alt_f
-    why:
-      Pairs with Alt+M, reuses macOS-safe KeyF capture, and mirrors Ctrl+Enter
+    why: Pairs with Alt+M, reuses macOS-safe KeyF capture, and mirrors Ctrl+Enter
       delegation.
     answer: alt_f
   default_destination_home:
     ask: How should the Bank Flag Card choose the initial destination task home?
     choices:
-      fixed_cash:
-        Always default to cash (bank.md parent) with kelly and recent homes one Tab away
-      remember_last:
-        Persist the last-used flag destination across sessions as the default on Enter
+      fixed_cash: Always default to cash (bank.md parent) with kelly and recent homes
+        one Tab away
+      remember_last: Persist the last-used flag destination across sessions as the
+        default on Enter
     default: fixed_cash
-    why: Keeps fast Enter deterministic on cash while keeping kelly one Tab press away.
+    why: Keeps fast Enter deterministic on cash while keeping kelly one Tab press
+      away.
     answer: fixed_cash
   overlap_policy:
     ask: How should flagging handle a bank row already linked to an open inquiry task?
     choices:
-      warn_allow_second:
-        Refuse same-task duplicates; warn in Flag Card and allow a separate second
-        inquiry if confirmed
-      hard_refuse:
-        Refuse marking or flagging any row that already belongs to an open inquiry task
+      warn_allow_second: Refuse same-task duplicates; warn in Flag Card and allow
+        a separate second inquiry if confirmed
+      hard_refuse: Refuse marking or flagging any row that already belongs to an open
+        inquiry task
     default: warn_allow_second
     why: Prevents double-flagging without trapping rows needing two distinct follow-ups.
     answer: warn_allow_second
   update_glossary_bank_row:
     ask: Update glossary:bank-row to document bob bank flag as a bounded row edit?
     memory:
-      - glossary:bank-row
-    corrects:
-      Bob later only ticks a waiting row (`ack`) or appends `^bank-<hex>` to a typed row
-      it matched.
+    - glossary:bank-row
+    corrects: Bob later only ticks a waiting row (`ack`) or appends `^bank-<hex>`
+      to a typed row it matched.
     default: true
     answer: true
   add_flagged_bank_row_decision:
-    ask:
-      Add a decisions strand documenting the bidirectional read-time flagged bank row
-      design?
+    ask: Add a decisions strand documenting the bidirectional read-time flagged bank
+      row design?
     memory:
-      - decisions:flagged-bank-rows-link-to-flag-tasks
+    - decisions:flagged-bank-rows-link-to-flag-tasks
     default: false
     answer: true
 phases:
-  - id: cli-read-and-import-guard
-    title: Bank flag grammar, read-time task resolution, and import guard
-    depends_on: []
-    size: medium
-    description:
-      "cli-read-and-import-guard: exclude block and flag links from import learning,
-      parse |⚑ links, resolve flag task status boundedly, add flag_tasks JSON, list -F,
-      report navigation.flagged, and check lints."
-  - id: cli-flag-writer
-    title: Atomic bob bank flag writer and CLI command
-    depends_on:
-      - cli-read-and-import-guard
-    size: medium
-    description:
-      "cli-flag-writer: implement bob bank flag with new-task and -a append planning,
-      duplicate-ID and route guards, round-trip validation, guarded vault-locked writes,
-      diffs, and undo write_images JSON."
-  - id: plugin-basket-card-chips
-    title: Session mark basket, Bank Flag Card, and live flag chips
-    depends_on:
-      - cli-flag-writer
-    size: medium
-    description:
-      "plugin-basket-card-chips: add bob-ledger-tools session basket, Alt+M marking,
-      cursor-persistent amber gutter rail, floating pill, BankFlagCardModal with guarded
-      Undo, live/reading flag chips, and task-link-marks exclusion."
-  - id: plugin-card-nav-and-cards
-    title: Category Card marking, api.bank v3 Alt+F delegation, and bank cards
-    depends_on:
-      - plugin-basket-card-chips
-    size: medium
-    description:
-      "plugin-card-nav-and-cards: wire Category Card ! marking and Alt+F handoff,
-      api.bank v3 and bob-navigation-hotkeys Alt+F delegation, interactive Month/Queue
-      Card flag affordances, and b Walker Footer marked hint."
-  - id: docs-memory-e2e
-    title: Documentation, accepted memory updates, and end-to-end verification
-    depends_on:
-      - cli-flag-writer
-      - plugin-card-nav-and-cards
-    size: small
-    description:
-      "docs-memory-e2e: update bob-cli and bob-plugins docs, apply any accepted memory
-      decisions, and run all cross-repo end-to-end acceptance gates."
+- id: cli-read-and-import-guard
+  title: Bank flag grammar, read-time task resolution, and import guard
+  depends_on: []
+  size: medium
+  description: 'cli-read-and-import-guard: exclude block and flag links from import
+    learning, parse |⚑ links, resolve flag task status boundedly, add flag_tasks JSON,
+    list -F, report navigation.flagged, and check lints.'
+- id: cli-flag-writer
+  title: Atomic bob bank flag writer and CLI command
+  depends_on:
+  - cli-read-and-import-guard
+  size: medium
+  description: 'cli-flag-writer: implement bob bank flag with new-task and -a append
+    planning, duplicate-ID and route guards, round-trip validation, guarded vault-locked
+    writes, diffs, and undo write_images JSON.'
+- id: plugin-basket-card-chips
+  title: Session mark basket, Bank Flag Card, and live flag chips
+  depends_on:
+  - cli-flag-writer
+  size: medium
+  description: 'plugin-basket-card-chips: add bob-ledger-tools session basket, Alt+M
+    marking, cursor-persistent amber gutter rail, floating pill, BankFlagCardModal
+    with guarded Undo, live/reading flag chips, and task-link-marks exclusion.'
+- id: plugin-card-nav-and-cards
+  title: Category Card marking, api.bank v3 Alt+F delegation, and bank cards
+  depends_on:
+  - plugin-basket-card-chips
+  size: medium
+  description: 'plugin-card-nav-and-cards: wire Category Card ! marking and Alt+F
+    handoff, api.bank v3 and bob-navigation-hotkeys Alt+F delegation, interactive
+    Month/Queue Card flag affordances, and b Walker Footer marked hint.'
+- id: docs-memory-e2e
+  title: Documentation, accepted memory updates, and end-to-end verification
+  depends_on:
+  - cli-flag-writer
+  - plugin-card-nav-and-cards
+  size: small
+  description: 'docs-memory-e2e: update bob-cli and bob-plugins docs, apply any accepted
+    memory decisions, and run all cross-repo end-to-end acceptance gates.'
 proposed_by: bbugyi200.apollo.research.9s.plan
 proposed_with: agy/gemini-4-neon-xhigh
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-18 20:44:07
 status: wip
+bead_id: bob-cli-10y
 ---
 
-- **PROMPT:**
-  [prompts/202612/flagged_bank_row_groups.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/flagged_bank_row_groups.md)
+- **PROMPT:** [prompts/202612/flagged_bank_row_groups.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/flagged_bank_row_groups.md)
+- **BEAD:** [bob-cli-10y](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-10y/README.md)
 
 <!-- sase:links:start -->
 
