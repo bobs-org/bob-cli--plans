@@ -2,9 +2,10 @@
 tier: tale
 size: medium
 title: Fix flagged bank row bugs, add missing tests, and land bob-cli-10y
-goal: Resolve the remaining bugs and test gaps discovered during bob-cli-10y land
-  verification across bob-cli and bob-plugins, rebuild and sync plugins, run verification
-  gates, and close out epic bead bob-cli-10y cleanly.
+goal:
+  Resolve the remaining bugs and test gaps discovered during bob-cli-10y land
+  verification across bob-cli and bob-plugins, rebuild and sync plugins, run
+  verification gates, and close out epic bead bob-cli-10y cleanly.
 proposed_by: bbugyi200.apollo.bob-cli-10y.land
 proposed_with: agy/gemini-4-neon-xhigh
 bead: bob-cli-10y
@@ -15,6 +16,12 @@ status: done
   [202612/flagged_bank_row_groups.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/flagged_bank_row_groups.md)
 - **BEAD:**
   [bob-cli-10y](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-10y/README.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-10y.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-10y.land.md)
+- **COMMITS:**
+  - [345dbd2](https://github.com/bobs-org/bob-plugins/commit/345dbd24f442ac615c76465aff08eb7a8f85f395)
+    — fix(ledger-tools): guard Alt+F bank claims, Category Card repaint, and footer
+    refresh
 
 # Plan: Fix Flagged Bank Row Bugs, Add Missing Tests, and Land `bob-cli-10y`
 
