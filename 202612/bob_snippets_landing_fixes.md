@@ -1,7 +1,8 @@
 ---
 tier: tale
 title: Fix bob-snippets landing defects and close epic bob-cli-114
-goal: Fix the Snippet Picker Scope keydown/close-key/scrolling bugs, Settings refresh,
+goal:
+  Fix the Snippet Picker Scope keydown/close-key/scrolling bugs, Settings refresh,
   real-Obsidian E2E gaps, API doc drift, and generated decisions.md drift, then deploy
   and close epic bob-cli-114.
 size: medium
@@ -15,6 +16,11 @@ status: done
   [202612/bob_snippets_obsidian.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/bob_snippets_obsidian.md)
 - **BEAD:**
   [bob-cli-114](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-114/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-114.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-114.land.md)
+- **COMMITS:**
+  - [dc4bc82](https://github.com/bobs-org/bob-cli--plans/commit/dc4bc821632663ee66353275379546670b2055a6)
+    — docs(plans): mark the Obsidian snippets epic done
 
 # Plan: Fix `bob-snippets` landing defects and close epic `bob-cli-114`
 
