@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "youtube_metadata_tier",
+      "kind": "choice",
+      "ask": "Should YouTube capture work zero-config without a YouTube Data API v3 key?",
+      "why": "Zero-config probes worked 4/4 on Linux; optional API key upgrades long-form duration later",
+      "choices": [
+        {
+          "key": "zero_config",
+          "label": "Use oEmbed, ytInitialData, and /shorts/<ID> out of the box; auto-use Data API v3 key when set"
+        },
+        {
+          "key": "require_api_key",
+          "label": "Require highlights.youtube.api_key or BOB_YOUTUBE_API_KEY before clipping YouTube URLs"
+        }
+      ],
+      "default": "zero_config",
+      "effective_default": "zero_config",
+      "requested_verified": false
+    },
+    {
+      "id": "keep_repeat_timestamp",
+      "kind": "choice",
+      "ask": "How should bob gkeep pull handle a repeat share of a filed video with a new ?t=?",
+      "why": "Preserves newly shared timestamps without mutating authored ref notes in the background",
+      "choices": [
+        {
+          "key": "file_task",
+          "label": "Create an ordinary task linking [[ref/videos/<stem>]] and the timestamped URL"
+        },
+        {
+          "key": "archive_duplicate",
+          "label": "Collapse the repeat share as AlreadyInLibrary and archive the Keep note without a task"
+        }
+      ],
+      "default": "file_task",
+      "effective_default": "file_task",
+      "requested_verified": false
+    },
+    {
+      "id": "music_youtube_routing",
+      "kind": "choice",
+      "ask": "Should music.youtube.com links stay ordinary tasks instead of videos ref notes?",
+      "why": "Matches Spotify's exclusion of music tracks so songs never enter reading queues",
+      "choices": [
+        {
+          "key": "exclude_music",
+          "label": "Keep music.youtube.com/* as tasks; route only youtube.com, youtu.be, youtube-nocookie"
+        },
+        {
+          "key": "admit_music",
+          "label": "Route music.youtube.com/watch?v=<ID> links into ref/videos/ as video references"
+        }
+      ],
+      "default": "exclude_music",
+      "effective_default": "exclude_music",
+      "requested_verified": false
+    },
+    {
+      "id": "unfiltered_library_visibility",
+      "kind": "choice",
+      "ask": "Should videos appear in unfiltered Reading Boards and Bob Refs All?",
+      "why": "Matches books and podcasts while keeping Reading Boards filterable via type:",
+      "choices": [
+        {
+          "key": "show_in_all",
+          "label": "Show videos in unfiltered Reading Boards (Video/Short badge) and Bob Refs All"
+        },
+        {
+          "key": "opt_in_only",
+          "label": "Hide videos from unfiltered Reading Boards and Bob Refs All unless explicitly filtered"
+        }
+      ],
+      "default": "show_in_all",
+      "effective_default": "show_in_all",
+      "requested_verified": false
+    },
+    {
+      "id": "two_share_migration",
+      "kind": "choice",
+      "ask": "How should the two 2026-12-18 Keep video shares be migrated to ref/videos/?",
+      "why": "Keeps Goku in bob.md (movable with Ctrl+Shift+M) and avoids duplicating Kelly's errand",
+      "choices": [
+        {
+          "key": "bob_and_read",
+          "label": "File Goku in bob.md (open) and Grim Reaper in kelly.md as read linked from ^grim-reaper-video"
+        },
+        {
+          "key": "inbox_and_read",
+          "label": "File Goku in gkeep_inbox.md (open) and Grim Reaper in kelly.md as read linked from ^grim-reaper"
+        },
+        {
+          "key": "bob_and_open",
+          "label": "File Goku in bob.md (open) and Grim Reaper in kelly.md with an open ready task plus wikilink"
+        }
+      ],
+      "default": "bob_and_read",
+      "effective_default": "bob_and_read",
+      "requested_verified": false
+    }
+  ]
+}
