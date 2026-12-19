@@ -1,17 +1,14 @@
 ---
 tier: tale
 size: medium
-title:
-  Finish Choice-Field Rules and Root Albums cross-repo defects and close bob-cli-10v
-goal:
-  Fix the remaining cross-repo contract and UI defects uncovered during bob-cli-10v land
-  verification in bob-plugins and bob-mac-capture, verify both repositories (including
+title: Finish Choice-Field Rules and Root Albums cross-repo defects and close bob-cli-10v
+goal: Fix the remaining cross-repo contract and UI defects uncovered during bob-cli-10v
+  land verification in bob-plugins and bob-mac-capture, verify both repositories (including
   pre-commit macOS CI), deploy bob-ledger-tools, and close out epic bob-cli-10v.
 proposed_by: bbugyi200.apollo.bob-cli-10v.land
 proposed_with: agy/gemini-4-neon-xhigh
 bead: bob-cli-10v
-create_time: 2026-12-19 05:29:19
-status: wip
+status: done
 ---
 
 - **PARENT:**
