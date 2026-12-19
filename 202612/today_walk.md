@@ -1,107 +1,101 @@
 ---
 tier: epic
 title: Today Walk (]t) in Obsidian
-goal: "Add Today Walk (t) as a first-class, read-only, attention-free fifth bracket-walk
-  family in Obsidian across bob-ledger-tools and bob-navigation-hotkeys, complete with
-  api.todayWalk v1, the t walker footer, Pomodoro-hue landing toasts, [[ s t w n b ]]
-  selector (walkMode v8), TW1-TW16 verification, docs, vimrc bindings, and authorized
-  SASE memory updates.
+goal: 'Add Today Walk (t) as a first-class, read-only, attention-free fifth bracket-walk
+  family in Obsidian across bob-ledger-tools and bob-navigation-hotkeys, complete
+  with api.todayWalk v1, the t walker footer, Pomodoro-hue landing toasts, [[ s t
+  w n b ]] selector (walkMode v8), TW1-TW16 verification, docs, vimrc bindings, and
+  authorized SASE memory updates.
 
-  "
+  '
 decisions:
   running_behavior:
     ask: How should an open running Pomodoro affect ]t ordering and cold-start entry?
     choices:
-      running_entry:
-        Keep ledger order; cold forward ]t/]T enters the running Pomodoro first
+      running_entry: Keep ledger order; cold forward ]t/]T enters the running Pomodoro
+        first
       pure_ledger: Keep ledger order and always cold-start at the first planned task
       hoist_running: Hoist the running Pomodoro to the top of the walk ring
     default: running_entry
-    why:
-      Enters live timed work immediately without permuting ledger ranks or bob plan
-      parity
+    why: Enters live timed work immediately without permuting ledger ranks or bob
+      plan parity
     answer: running_entry
   daily_pomodoro_origin:
-    ask: "How should ]t / [t behave when the cursor sits inside today's ## Pomodoros?"
+    ask: 'How should ]t / [t behave when the cursor sits inside today''s ## Pomodoros?'
     choices:
-      dive:
-        Open the linked task (or Pomodoro's first/last task) directly from today's plan
-      step_past:
-        Step past a Task Link line to the next task; headers still enter the Pomodoro
-      ignore:
-        "Ignore ## Pomodoros cursor lines and use the anchor or cold start instead"
+      dive: Open the linked task (or Pomodoro's first/last task) directly from today's
+        plan
+      step_past: Step past a Task Link line to the next task; headers still enter
+        the Pomodoro
+      ignore: 'Ignore ## Pomodoros cursor lines and use the anchor or cold start instead'
     default: dive
-    why:
-      Pressing ]t on a link or Pomodoro header dives straight into that task's home note
+    why: Pressing ]t on a link or Pomodoro header dives straight into that task's
+      home note
     answer: dive
   memory_glossary_today_walk:
     ask: Add the new glossary:today-walk memory strand and run sase memory init?
     memory:
-      - glossary:today-walk
+    - glossary:today-walk
     requested: I want to work the ^today-walk task in the ~/bob/bob.md file.
     default: true
     answer: true
   memory_glossary_walker_footer:
     ask: Update glossary:walker-footer for five bracket walks (s/t/w/n/b)?
     memory:
-      - glossary:walker-footer
-    corrects:
-      Exactly one member shows at a time, chosen by the persisted bracket family (`s` /
-      `w` / `n` / `b`) — never by cursor, timer, or remaining work. The four members are
+    - glossary:walker-footer
+    corrects: Exactly one member shows at a time, chosen by the persisted bracket
+      family (`s` / `w` / `n` / `b`) — never by cursor, timer, or remaining work.
+      The four members are
     default: true
     answer: true
   memory_decision_today_walk:
     ask: Author a new decisions:today-walk-is-ledger-navigation decision strand?
     memory:
-      - decisions:today-walk-is-ledger-navigation
+    - decisions:today-walk-is-ledger-navigation
     default: false
     answer: false
 phases:
-  - id: today-walk-queue-api
-    title: bob-ledger-tools Today Walk queue engine and api.todayWalk v1
-    depends_on: []
-    size: medium
-    description:
-      "today-walk-queue-api: enrich todayCache metadata, build pure
-      todayWalkQueueFromTasks, expose memoized api.todayWalk v1, and add TW1-TW6 oracle
-      parity tests."
-  - id: today-walker-footer
-    title: bob-ledger-tools t walker footer panel and OKLCH hue styling
-    depends_on:
-      - today-walk-queue-api
-    size: medium
-    description:
-      "today-walker-footer: add todayWalkerFooterView, wire the walker-footer host and
-      painter for mode t, add OKLCH hue/contrast CSS, and add footer unit tests."
-  - id: today-walk-nav-and-selector
-    title: bob-navigation-hotkeys ]t/]T walk, toast, and 5-family selector
-    depends_on:
-      - today-walk-queue-api
-      - today-walker-footer
-    size: medium
-    description:
-      "today-walk-nav-and-selector: implement 5-tier origin and anchor-gap planning,
-      Pomodoro-hue toast, runtime mixin, 4 commands, [[ s t w n b ]] selector (walkMode
-      v8), and TW7-TW15 tests."
-  - id: today-walk-preview-docs-and-rollout
-    title: Chromium preview, docs, bundle budgets, sync, vimrc, and memory
-    depends_on:
-      - today-walk-nav-and-selector
-    size: medium
-    description:
-      "today-walk-preview-docs-and-rollout: verify TW16 Chromium light/dark contrast,
-      update manifests, bundle budgets, bob-plugins and bob-cli docs, sync plugins, bind
-      obsidian_vimrc.md, and apply accepted memory decisions."
+- id: today-walk-queue-api
+  title: bob-ledger-tools Today Walk queue engine and api.todayWalk v1
+  depends_on: []
+  size: medium
+  description: 'today-walk-queue-api: enrich todayCache metadata, build pure todayWalkQueueFromTasks,
+    expose memoized api.todayWalk v1, and add TW1-TW6 oracle parity tests.'
+- id: today-walker-footer
+  title: bob-ledger-tools t walker footer panel and OKLCH hue styling
+  depends_on:
+  - today-walk-queue-api
+  size: medium
+  description: 'today-walker-footer: add todayWalkerFooterView, wire the walker-footer
+    host and painter for mode t, add OKLCH hue/contrast CSS, and add footer unit tests.'
+- id: today-walk-nav-and-selector
+  title: bob-navigation-hotkeys ]t/]T walk, toast, and 5-family selector
+  depends_on:
+  - today-walk-queue-api
+  - today-walker-footer
+  size: medium
+  description: 'today-walk-nav-and-selector: implement 5-tier origin and anchor-gap
+    planning, Pomodoro-hue toast, runtime mixin, 4 commands, [[ s t w n b ]] selector
+    (walkMode v8), and TW7-TW15 tests.'
+- id: today-walk-preview-docs-and-rollout
+  title: Chromium preview, docs, bundle budgets, sync, vimrc, and memory
+  depends_on:
+  - today-walk-nav-and-selector
+  size: medium
+  description: 'today-walk-preview-docs-and-rollout: verify TW16 Chromium light/dark
+    contrast, update manifests, bundle budgets, bob-plugins and bob-cli docs, sync
+    plugins, bind obsidian_vimrc.md, and apply accepted memory decisions.'
 proposed_by: bbugyi200.apollo.research.9u.plan
 proposed_with: agy/gemini-4-neon-xhigh
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-19 06:49:38
 status: wip
+bead_id: bob-cli-112
 ---
 
-- **PROMPT:**
-  [prompts/202612/today_walk.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/today_walk.md)
+- **PROMPT:** [prompts/202612/today_walk.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/today_walk.md)
+- **BEAD:** [bob-cli-112](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-112/README.md)
 
 <!-- sase:links:start -->
 
