@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "editor_trigger_key",
+      "kind": "choice",
+      "ask": "Which keymap should trigger the Bank Flag Card from the editor?",
+      "why": "Pairs with Alt+M, reuses macOS-safe KeyF capture, and mirrors Ctrl+Enter delegation.",
+      "choices": [
+        {
+          "key": "alt_f",
+          "label": "Delegate Alt+F on bank notes via api.bank v3, paired with Alt+M mark and Category Card !"
+        },
+        {
+          "key": "alt_shift_f",
+          "label": "Bind standalone Alt+Shift+F only, leaving Alt+F untouched on bank notes"
+        },
+        {
+          "key": "vim_gf",
+          "label": "Bind gm and gF in obsidian_vimrc.md (Normal mode only; unavailable in Visual mode)"
+        }
+      ],
+      "default": "alt_f",
+      "effective_default": "alt_f",
+      "requested_verified": false
+    },
+    {
+      "id": "default_destination_home",
+      "kind": "choice",
+      "ask": "How should the Bank Flag Card choose the initial destination task home?",
+      "why": "Keeps fast Enter deterministic on cash while keeping kelly one Tab press away.",
+      "choices": [
+        {
+          "key": "fixed_cash",
+          "label": "Always default to cash (bank.md parent) with kelly and recent homes one Tab away"
+        },
+        {
+          "key": "remember_last",
+          "label": "Persist the last-used flag destination across sessions as the default on Enter"
+        }
+      ],
+      "default": "fixed_cash",
+      "effective_default": "fixed_cash",
+      "requested_verified": false
+    },
+    {
+      "id": "overlap_policy",
+      "kind": "choice",
+      "ask": "How should flagging handle a bank row already linked to an open inquiry task?",
+      "why": "Prevents double-flagging without trapping rows needing two distinct follow-ups.",
+      "choices": [
+        {
+          "key": "warn_allow_second",
+          "label": "Refuse same-task duplicates; warn in Flag Card and allow a separate second inquiry if confirmed"
+        },
+        {
+          "key": "hard_refuse",
+          "label": "Refuse marking or flagging any row that already belongs to an open inquiry task"
+        }
+      ],
+      "default": "warn_allow_second",
+      "effective_default": "warn_allow_second",
+      "requested_verified": false
+    },
+    {
+      "id": "update_glossary_bank_row",
+      "kind": "toggle",
+      "ask": "Update glossary:bank-row to document bob bank flag as a bounded row edit?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:bank-row"
+        ]
+      },
+      "corrects": "Bob later only ticks a waiting row (`ack`) or appends `^bank-<hex>` to a typed row it matched.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:bank-row",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Bank Row",
+            "Record Note",
+            "Record",
+            "Capture",
+            "Notebook",
+            "Recipe",
+            "Note Bullet",
+            "Task Relation",
+            "Task Requirement",
+            "Keep Streak",
+            "Project Note",
+            "Pomodoro",
+            "Task Type",
+            "Area Note",
+            "Root Parent",
+            "Task Drawer",
+            "Album Track",
+            "Task Link",
+            "Task Freshness",
+            "Task Successor",
+            "Copy Chip",
+            "Chapter Task",
+            "Snoozed Task",
+            "Walker Footer",
+            "Reference Note",
+            "Prose Note",
+            "Stats Strip",
+            "Inbox File",
+            "Gap Time",
+            "Event Task",
+            "Off-Clock Pomodoro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "add_flagged_bank_row_decision",
+      "kind": "toggle",
+      "ask": "Add a decisions strand documenting the bidirectional read-time flagged bank row design?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:flagged-bank-rows-link-to-flag-tasks"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:flagged-bank-rows-link-to-flag-tasks",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/flagged-bank-rows-link-to-flag-tasks.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
