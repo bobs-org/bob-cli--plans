@@ -1,141 +1,120 @@
 ---
 tier: epic
 title: Ship bob-snippets for Snipstop snippets in Obsidian
-goal:
-  Expand Snipstop snippets with nested tabstops, a Prose Guard, a searchable Picker, and
-  zero-I/O Tab lookup in desktop Obsidian via a standalone bob-snippets plugin.
+goal: Expand Snipstop snippets with nested tabstops, a Prose Guard, a searchable Picker,
+  and zero-I/O Tab lookup in desktop Obsidian via a standalone bob-snippets plugin.
 decisions:
   english_word_direct_tab:
-    ask:
-      How should direct Tab handle the 12 common English-word triggers (`as`, `can`,
+    ask: How should direct Tab handle the 12 common English-word triggers (`as`, `can`,
       `fix`, `tab`, …)?
     choices:
-      follow_snipstop:
-        Honor snipstop's direct_tab with an empty denylist and 1-step Undo; tune locally
-        in Settings.
-      denylist_english:
-        Pre-seed all 12 English words into directTabDenylist so they expand via the
-        Picker only.
-      suffix_only:
-        Default Direct Tab mode to suffix-and-allowlist so word triggers use the Picker.
+      follow_snipstop: Honor snipstop's direct_tab with an empty denylist and 1-step
+        Undo; tune locally in Settings.
+      denylist_english: Pre-seed all 12 English words into directTabDenylist so they
+        expand via the Picker only.
+      suffix_only: Default Direct Tab mode to suffix-and-allowlist so word triggers
+        use the Picker.
     default: follow_snipstop
-    why:
-      Keeps day-1 Capture/TUI parity while Vim-Insert gating, 1-step Undo, and Settings
-      protect prose.
+    why: Keeps day-1 Capture/TUI parity while Vim-Insert gating, 1-step Undo, and
+      Settings protect prose.
     answer: follow_snipstop
   ctrl_g_leader:
     ask: Enable the Ctrl+G S two-key Scope leader for the Snippet Picker by default?
     choices:
-      enabled:
-        Arm Ctrl+G → S/R in Markdown Insert/Normal modes (never Visual/modals);
+      enabled: Arm Ctrl+G → S/R in Markdown Insert/Normal modes (never Visual/modals);
         toggleable in Settings.
-      disabled:
-        Leave Ctrl+G off by default; open the Picker via command palette or a custom
-        hotkey.
+      disabled: Leave Ctrl+G off by default; open the Picker via command palette or
+        a custom hotkey.
     default: enabled
-    why:
-      Matches Bob Mac Capture's Ctrl+G S muscle memory with zero conflicts in vault
+    why: Matches Bob Mac Capture's Ctrl+G S muscle memory with zero conflicts in vault
       hotkeys or plugins.
     answer: enabled
   em_dash_coexistence:
-    ask:
-      Keep bob-ledger-tools lone `-` and bob-snippets attached `word--` both active on
-      direct Tab?
+    ask: Keep bob-ledger-tools lone `-` and bob-snippets attached `word--` both active
+      on direct Tab?
     choices:
-      coexist:
-        Ledger keeps lone `-` → `— ` (Prec.highest); bob-snippets expands `word--` →
-        `word—` (Prec.high).
-      ledger_only:
-        Pre-seed `--` into directTabDenylist so direct Tab keeps lone `-` and `--` lives
-        in the Picker.
+      coexist: Ledger keeps lone `-` → `— ` (Prec.highest); bob-snippets expands `word--`
+        → `word—` (Prec.high).
+      ledger_only: Pre-seed `--` into directTabDenylist so direct Tab keeps lone `-`
+        and `--` lives in the Picker.
     default: coexist
-    why:
-      Zero parser overlap between isolated `-` and attached `word--`, preserving
+    why: Zero parser overlap between isolated `-` and attached `word--`, preserving
       daily-note habits.
     answer: coexist
   reload_failure_policy:
-    ask:
-      Retain the last-good snapshot on reload errors and serve `--` → `—` when snipstop
-      is missing?
+    ask: Retain the last-good snapshot on reload errors and serve `--` → `—` when
+      snipstop is missing?
     choices:
-      retain_and_fallback:
-        Keep last-good snapshot marked Stale on reload failure; serve built-in `--` →
-        `—` if CLI missing.
-      disable_on_error:
-        Clear the catalog on strict-check/export failure and omit the built-in `--`
-        fallback.
+      retain_and_fallback: Keep last-good snapshot marked Stale on reload failure;
+        serve built-in `--` → `—` if CLI missing.
+      disable_on_error: Clear the catalog on strict-check/export failure and omit
+        the built-in `--` fallback.
     default: retain_and_fallback
-    why:
-      Prevents half-saved snippets.yml edits from breaking Tab mid-sentence while
+    why: Prevents half-saved snippets.yml edits from breaking Tab mid-sentence while
       surfacing status.
     answer: retain_and_fallback
   record_obsidian_decision:
-    ask:
-      Create a bob-cli decisions memory strand for Obsidian's warm snapshot and
+    ask: Create a bob-cli decisions memory strand for Obsidian's warm snapshot and
       Prec.high Tab boundary?
     memory:
-      - decisions:obsidian-snippets-use-warm-snipstop-snapshots
+    - decisions:obsidian-snippets-use-warm-snipstop-snapshots
     default: false
     answer: true
 phases:
-  - id: core-engine
-    title: Core catalog, session, Prose Guard, and snapshot store
-    size: medium
-    depends_on: []
-    description:
-      "core-engine: scaffold plugins/bob-snippets in bob-plugins and build the pure
-      catalog model, UTF-16 nested session engine, Prose Guard, async strict snipstop
-      snapshot store, vendored golden-vector suite, unit tests, initial bundle budget,
-      and generated docs inventory."
-  - id: cm6-editor-and-pill
-    title: CodeMirror 6 Tab/Vim extension, decorations, and status pill
-    size: medium
-    depends_on:
-      - core-engine
-    description:
-      "cm6-editor-and-pill: implement the CodeMirror 6 Prec.high Tab/Shift-Tab
-      extension, Vim Insert/Normal two-stage Esc lifecycle with 1-char stepback grace,
-      zero-shift tabstop decorations, expansion shimmer, idle-hidden status-bar capsule,
-      and CM6 + bob-ledger-tools coexistence tests."
-  - id: picker-settings-api
-    title: Snippet Picker modal, Ctrl+G leader, Settings, and api.snippets v1
-    size: medium
-    depends_on:
-      - cm6-editor-and-pill
-    description:
-      "picker-settings-api: build the fixed 5-row Snippet Picker modal with plain-DOM
-      preview well and q/Ctrl+[ close parity, toggleable Ctrl+G S Scope leader, Settings
-      tab, literal palette commands, frozen api.snippets v1 surface, and unit tests."
-  - id: obsidian-e2e
-    title: Headless Obsidian CDP E2E and startup smoke verification
-    size: medium
-    depends_on:
-      - picker-settings-api
-    description:
-      "obsidian-e2e: add and run the headless real-Obsidian CDP E2E suite (Source & Live
-      Preview, vimMode true/false, CM-Vim ranged default selection, bob-ledger-tools &
-      bob-emoji coexistence, Ctrl+G S Picker) and startup smoke verification, fixing any
-      real-Obsidian integration issues found."
-  - id: docs-and-rollout
-    title: Documentation, chezmoi sync config, and vault rollout
-    size: small
-    depends_on:
-      - obsidian-e2e
-    description:
-      "docs-and-rollout: finish bob-plugins reference and developer docs, pass npm run
-      docs:check, add bob-snippets to chezmoi plugins.sync and ~/bob
-      gitignore/community-plugins, deploy via bob plugins sync, and apply the memory
-      decision if enabled."
+- id: core-engine
+  title: Core catalog, session, Prose Guard, and snapshot store
+  size: medium
+  depends_on: []
+  description: 'core-engine: scaffold plugins/bob-snippets in bob-plugins and build
+    the pure catalog model, UTF-16 nested session engine, Prose Guard, async strict
+    snipstop snapshot store, vendored golden-vector suite, unit tests, initial bundle
+    budget, and generated docs inventory.'
+- id: cm6-editor-and-pill
+  title: CodeMirror 6 Tab/Vim extension, decorations, and status pill
+  size: medium
+  depends_on:
+  - core-engine
+  description: 'cm6-editor-and-pill: implement the CodeMirror 6 Prec.high Tab/Shift-Tab
+    extension, Vim Insert/Normal two-stage Esc lifecycle with 1-char stepback grace,
+    zero-shift tabstop decorations, expansion shimmer, idle-hidden status-bar capsule,
+    and CM6 + bob-ledger-tools coexistence tests.'
+- id: picker-settings-api
+  title: Snippet Picker modal, Ctrl+G leader, Settings, and api.snippets v1
+  size: medium
+  depends_on:
+  - cm6-editor-and-pill
+  description: 'picker-settings-api: build the fixed 5-row Snippet Picker modal with
+    plain-DOM preview well and q/Ctrl+[ close parity, toggleable Ctrl+G S Scope leader,
+    Settings tab, literal palette commands, frozen api.snippets v1 surface, and unit
+    tests.'
+- id: obsidian-e2e
+  title: Headless Obsidian CDP E2E and startup smoke verification
+  size: medium
+  depends_on:
+  - picker-settings-api
+  description: 'obsidian-e2e: add and run the headless real-Obsidian CDP E2E suite
+    (Source & Live Preview, vimMode true/false, CM-Vim ranged default selection, bob-ledger-tools
+    & bob-emoji coexistence, Ctrl+G S Picker) and startup smoke verification, fixing
+    any real-Obsidian integration issues found.'
+- id: docs-and-rollout
+  title: Documentation, chezmoi sync config, and vault rollout
+  size: small
+  depends_on:
+  - obsidian-e2e
+  description: 'docs-and-rollout: finish bob-plugins reference and developer docs,
+    pass npm run docs:check, add bob-snippets to chezmoi plugins.sync and ~/bob gitignore/community-plugins,
+    deploy via bob plugins sync, and apply the memory decision if enabled.'
 proposed_by: bbugyi200.athena.research.7a.plan
 proposed_with: agy/gemini-4-neon-xhigh
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-19 10:25:27
 status: wip
+bead_id: bob-cli-114
 ---
 
-- **PROMPT:**
-  [prompts/202612/bob_snippets_obsidian.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/bob_snippets_obsidian.md)
+- **PROMPT:** [prompts/202612/bob_snippets_obsidian.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/bob_snippets_obsidian.md)
+- **BEAD:** [bob-cli-114](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-114/README.md)
 
 <!-- sase:links:start -->
 
