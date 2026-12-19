@@ -1,16 +1,14 @@
 ---
 tier: tale
 title: Fix bob-snippets landing defects and close epic bob-cli-114
-goal:
-  Fix the Snippet Picker Scope keydown/close-key/scrolling bugs, Settings refresh,
+goal: Fix the Snippet Picker Scope keydown/close-key/scrolling bugs, Settings refresh,
   real-Obsidian E2E gaps, API doc drift, and generated decisions.md drift, then deploy
   and close epic bob-cli-114.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-114.land
 proposed_with: agy/gemini-4-neon-xhigh
 bead: bob-cli-114
-create_time: 2026-12-19 16:00:37
-status: wip
+status: done
 ---
 
 - **PARENT:**
