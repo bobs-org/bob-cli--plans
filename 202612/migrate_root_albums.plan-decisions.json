@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "question_topic_policy",
+      "kind": "choice",
+      "ask": "Keep topic required with walk_by: topic on question.md, or make topic optional with area walk?",
+      "why": "Keeps the current topic walk and fills area from every required topic without an extra prompt",
+      "choices": [
+        {
+          "key": "required_topic_walk",
+          "label": "Require a topic and walk by topic. Only Paperclip is available until another topic is defined"
+        },
+        {
+          "key": "optional_area_walk",
+          "label": "Allow questions without topics. Prompt for area when needed and walk by area"
+        }
+      ],
+      "default": "required_topic_walk",
+      "effective_default": "required_topic_walk",
+      "requested_verified": false
+    },
+    {
+      "id": "ted_radio_hour_area",
+      "kind": "choice",
+      "ask": "Which life area should podcasts/ted_radio_hour.md (category: ideas) map to?",
+      "why": "Groups general-interest ideas listening under leisure (Love \u203a Fun) alongside comedy",
+      "choices": [
+        {
+          "key": "fun",
+          "label": "Assign [[fun]] alongside the_pete_and_sebastian_show (dev: 11, gtd: 2, fun: 2)"
+        },
+        {
+          "key": "dev",
+          "label": "Assign [[dev]] (dev: 12, gtd: 2, fun: 1)"
+        },
+        {
+          "key": "love",
+          "label": "Assign [[love]] (dev: 11, gtd: 2, love: 1, fun: 1)"
+        }
+      ],
+      "default": "fun",
+      "effective_default": "fun",
+      "requested_verified": false
+    },
+    {
+      "id": "include_sase_blog_zettel",
+      "kind": "toggle",
+      "ask": "Also add the three choice-field require rules to sase_blog_zettel.md and close bob-cli-111?",
+      "why": "Finishes all of bob-cli-111 in one pass with 0 invalid across all 76 live zettels",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
