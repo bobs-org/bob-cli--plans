@@ -1,48 +1,44 @@
 ---
 tier: epic
 title: Bob beads become intent-complete, fail-closed mirrors of their Obsidian task
-goal: "A bead drafted from a Bob task by dispatch, redo, or claim carries all of the
-  task's authored content: structure, requirements, notes, drawers, checklists, code,
-  links, relations, metadata, and every embedded attachment, video included. Each item
-  is rendered by meaning or shown as a labelled placeholder. Anything the bridge cannot
-  mirror safely holds the request with a typed reason instead of shipping a silent `·`.
+goal: 'A bead drafted from a Bob task by dispatch, redo, or claim carries all of the
+  task''s authored content: structure, requirements, notes, drawers, checklists, code,
+  links, relations, metadata, and every embedded attachment, video included. Each
+  item is rendered by meaning or shown as a labelled placeholder. Anything the bridge
+  cannot mirror safely holds the request with a typed reason instead of shipping a
+  silent `·`.
 
-  "
+  '
 decisions:
   mirror_audience:
-    ask:
-      Should agent claims publish mirror attachments publicly on public_ok public
+    ask: Should agent claims publish mirror attachments publicly on public_ok public
       stores, with no gate?
     choices:
-      public_ok:
-        Mirror attachments follow bead-store visibility for dispatch, redo, and claim
-      host_only:
-        Only host dispatch and redo publish; claims stay private with 117.1's publish
-        gate
+      public_ok: Mirror attachments follow bead-store visibility for dispatch, redo,
+        and claim
+      host_only: Only host dispatch and redo publish; claims stay private with 117.1's
+        publish gate
     default: public_ok
     why: Bryan's 10:19 task note asks for automatic public attachments with no gate
     answer: public_ok
   link_policy:
-    ask:
-      Should public bead mirrors keep link text, vetted https URLs, bead rewrites, and
-      the task locator?
+    ask: Should public bead mirrors keep link text, vetted https URLs, bead rewrites,
+      and the task locator?
     choices:
-      surgical:
-        Keep display text, vetted https URLs, bead:<id> rewrites, locator; withhold the
-        rest
-      strip:
-        Keep today's blanket stripping; relations and locator stay off beads (counts
-        only)
+      surgical: Keep display text, vetted https URLs, bead:<id> rewrites, locator;
+        withhold the rest
+      strip: Keep today's blanket stripping; relations and locator stay off beads
+        (counts only)
     default: surgical
-    why:
-      Stripping deletes sentence meaning, and the local macro prompt already shows more
+    why: Stripping deletes sentence meaning, and the local macro prompt already shows
+      more
     answer: surgical
   over_cap_media:
-    ask:
-      Should a file over the public size cap hold the request instead of attaching
+    ask: Should a file over the public size cap hold the request instead of attaching
       privately?
     choices:
-      hold: Request waits with a typed reason; nothing attaches until the file is fixed
+      hold: Request waits with a typed reason; nothing attaches until the file is
+        fixed
       private: That one file attaches privately with a note; the rest stays public
     default: hold
     why: No current vault file is over cap, and a hold is honest about the miss
@@ -56,9 +52,8 @@ decisions:
     why: Retired scope stays visible without looking like active scope
     answer: stubs
   media_scope:
-    ask:
-      Should audio and PDF embeds mirror in this epic alongside images, video, and
-      clips?
+    ask: Should audio and PDF embeds mirror in this epic alongside images, video,
+      and clips?
     choices:
       all: Images, video, audio, PDF, and clips all mirror when this epic lands
       video_clips_first: Audio and PDF hold attachment_unsupported until a follow-up
@@ -66,110 +61,101 @@ decisions:
     why: The importer supports them once video lands, and the renderer is kind-generic
     answer: all
 phases:
-  - id: core-media-policy
-    title:
-      "sase-core: ISOBMFF/MP3 classification and the task-attachment import decision"
-    depends_on: []
-    size: medium
-    description:
-      "core-media-policy: in sase-core, route HEIC/HEIF/AVIF/M4A brands correctly in
-      classify_magic, add MP3 magic, and add a Rust
-      task_attachment_import_audience_decision (plus Python binding) that admits
-      verified image, video, audio, PDF, and scan-Clean text for task mirrors. The
-      trusted-host image table stays byte-identical."
-  - id: bob-requests-rows
-    title:
-      "bob-cli: ordered rows, inline parts, attachments, and metadata in agents requests"
-    depends_on: []
-    size: medium
-    description:
-      "bob-requests-rows: add additive schema-2 fields to `bob agents requests`
-      (snapshot.title_parts, rows, attachments, metadata) built from the existing
-      anatomy classifier. Managed rows and the SASE fence stay excluded, and legacy
-      title/reqs/notes/images stay byte-identical. Docs land in the same commit; no `!`
-      and no version or CHANGELOG edits."
-  - id: sase-attachment-import
-    title: "sase: generalized task-attachment import entrypoints"
-    depends_on:
-      - core-media-policy
-    size: medium
-    description:
-      "sase-attachment-import: add host and agent prepare_task_attachment_import
-      entrypoints with per-class content verification (no new runtime dependency),
-      core-decided audience, and synchronous remote confirmation. Move the sase-core CI
-      pin. Existing image entrypoints stay strict and unchanged."
-  - id: bob-requests-export
-    title: "bob-cli: managed relations and guarded --attachment-index export"
-    depends_on:
-      - bob-requests-rows
-    size: medium
-    description:
-      "bob-requests-export: add snapshot.relations (managed link lines with resolved
-      target facts) and `--attachment-index/-a N`, which carries the same writer-pin,
-      digest, path-safety, TOCTOU, and 16 MiB guards as `--image-index`. Update
-      completion, generated CLI docs, and the JSON reference."
-  - id: bob-sase-renderer
-    title: "sase-bob: one canonical fail-closed renderer for every task projection"
-    depends_on:
-      - bob-requests-rows
-    size: medium
-    description:
-      "bob-sase-renderer: parse the new bob fields and add one
-      render_task_mirror(request, policy). Dispatch, redo, claim, and the #bob macro
-      prompt all use it. Rows render in source order with req-owned notes, drawers,
-      checklists, code, metadata, and attachment labels, with caps removed. Typed holds
-      replace every silent drop, and a parity-oracle test proves nothing reported is
-      lost. Link handling stays as today until bob-sase-links."
-  - id: bob-sase-media
-    title:
-      "sase-bob: attachment lane through the generalized import, audience = bead store"
-    depends_on:
-      - bob-sase-renderer
-      - sase-attachment-import
-      - bob-requests-export
-    size: medium
-    description:
-      "bob-sase-media: export every attachment through `--attachment-index` and import
-      it through the new sase entrypoints. Host and agent uploaders take their audience
-      from bead-store visibility under the mirror_audience decision. Retire the claim
-      publish-gate reminder for mirror attachments, drop the Python MIME guessing and
-      its image/png default, and scope draft_manifest_matches to the mirror's initial
-      note."
-  - id: bob-sase-links
-    title:
-      "sase-bob: link policy, Related section, locator header, and harvest leak trip"
-    depends_on:
-      - bob-sase-media
-      - bob-requests-export
-    size: medium
-    description:
-      "bob-sase-links: implement the link_policy decision across inline link parts and
-      snapshot.relations. That covers display text, vetted https URLs, bead:<id>
-      rewrites, labelled withheld placeholders, a Related section, and the locator plus
-      residence header. Narrow harvest's privacy-leak trip to raw vault syntax and
-      forbidden schemes."
-  - id: mirror-tooling-proofs
-    title:
-      "sase-bob: sase bob mirror preview, persisted mirror digest, E2E proofs, and docs"
-    depends_on:
-      - bob-sase-links
-    size: medium
-    description:
-      "mirror-tooling-proofs: add the read-only `sase bob mirror <locator>` preview with
-      a parity report, and persist a per-request mirror digest for future sync. Prove
-      the sase-21q reproduction and every policy edge end to end with a debug bob and
-      real stores, rewrite the worker-facing docs, and record PROPOSED FOLLOW-UP notes
-      for live sync and open-bead refresh."
+- id: core-media-policy
+  title: 'sase-core: ISOBMFF/MP3 classification and the task-attachment import decision'
+  depends_on: []
+  size: medium
+  description: 'core-media-policy: in sase-core, route HEIC/HEIF/AVIF/M4A brands correctly
+    in classify_magic, add MP3 magic, and add a Rust task_attachment_import_audience_decision
+    (plus Python binding) that admits verified image, video, audio, PDF, and scan-Clean
+    text for task mirrors. The trusted-host image table stays byte-identical.'
+- id: bob-requests-rows
+  title: 'bob-cli: ordered rows, inline parts, attachments, and metadata in agents
+    requests'
+  depends_on: []
+  size: medium
+  description: 'bob-requests-rows: add additive schema-2 fields to `bob agents requests`
+    (snapshot.title_parts, rows, attachments, metadata) built from the existing anatomy
+    classifier. Managed rows and the SASE fence stay excluded, and legacy title/reqs/notes/images
+    stay byte-identical. Docs land in the same commit; no `!` and no version or CHANGELOG
+    edits.'
+- id: sase-attachment-import
+  title: 'sase: generalized task-attachment import entrypoints'
+  depends_on:
+  - core-media-policy
+  size: medium
+  description: 'sase-attachment-import: add host and agent prepare_task_attachment_import
+    entrypoints with per-class content verification (no new runtime dependency), core-decided
+    audience, and synchronous remote confirmation. Move the sase-core CI pin. Existing
+    image entrypoints stay strict and unchanged.'
+- id: bob-requests-export
+  title: 'bob-cli: managed relations and guarded --attachment-index export'
+  depends_on:
+  - bob-requests-rows
+  size: medium
+  description: 'bob-requests-export: add snapshot.relations (managed link lines with
+    resolved target facts) and `--attachment-index/-a N`, which carries the same writer-pin,
+    digest, path-safety, TOCTOU, and 16 MiB guards as `--image-index`. Update completion,
+    generated CLI docs, and the JSON reference.'
+- id: bob-sase-renderer
+  title: 'sase-bob: one canonical fail-closed renderer for every task projection'
+  depends_on:
+  - bob-requests-rows
+  size: medium
+  description: 'bob-sase-renderer: parse the new bob fields and add one render_task_mirror(request,
+    policy). Dispatch, redo, claim, and the #bob macro prompt all use it. Rows render
+    in source order with req-owned notes, drawers, checklists, code, metadata, and
+    attachment labels, with caps removed. Typed holds replace every silent drop, and
+    a parity-oracle test proves nothing reported is lost. Link handling stays as today
+    until bob-sase-links.'
+- id: bob-sase-media
+  title: 'sase-bob: attachment lane through the generalized import, audience = bead
+    store'
+  depends_on:
+  - bob-sase-renderer
+  - sase-attachment-import
+  - bob-requests-export
+  size: medium
+  description: 'bob-sase-media: export every attachment through `--attachment-index`
+    and import it through the new sase entrypoints. Host and agent uploaders take
+    their audience from bead-store visibility under the mirror_audience decision.
+    Retire the claim publish-gate reminder for mirror attachments, drop the Python
+    MIME guessing and its image/png default, and scope draft_manifest_matches to the
+    mirror''s initial note.'
+- id: bob-sase-links
+  title: 'sase-bob: link policy, Related section, locator header, and harvest leak
+    trip'
+  depends_on:
+  - bob-sase-media
+  - bob-requests-export
+  size: medium
+  description: 'bob-sase-links: implement the link_policy decision across inline link
+    parts and snapshot.relations. That covers display text, vetted https URLs, bead:<id>
+    rewrites, labelled withheld placeholders, a Related section, and the locator plus
+    residence header. Narrow harvest''s privacy-leak trip to raw vault syntax and
+    forbidden schemes.'
+- id: mirror-tooling-proofs
+  title: 'sase-bob: sase bob mirror preview, persisted mirror digest, E2E proofs,
+    and docs'
+  depends_on:
+  - bob-sase-links
+  size: medium
+  description: 'mirror-tooling-proofs: add the read-only `sase bob mirror <locator>`
+    preview with a parity report, and persist a per-request mirror digest for future
+    sync. Prove the sase-21q reproduction and every policy edge end to end with a
+    debug bob and real stores, rewrite the worker-facing docs, and record PROPOSED
+    FOLLOW-UP notes for live sync and open-bead refresh.'
 proposed_by: bbugyi200.athena.research.7d.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-20 11:01:33
 status: wip
+bead_id: bob-cli-11d
 ---
 
-- **PROMPT:**
-  [prompts/202612/bob_bead_task_mirror.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/bob_bead_task_mirror.md)
+- **PROMPT:** [prompts/202612/bob_bead_task_mirror.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/bob_bead_task_mirror.md)
+- **BEAD:** [bob-cli-11d](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-11d/README.md)
 
 <!-- sase:links:start -->
 
