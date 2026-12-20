@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "claim_image_publish",
+      "kind": "choice",
+      "ask": "Should image claims on public bead stores in public_ok offer a publish gate?",
+      "why": "The private copy completes the claim without interrupting work for a publish decision",
+      "choices": [
+        {
+          "key": "private",
+          "label": "Keep images private and let you request publication separately"
+        },
+        {
+          "key": "gate",
+          "label": "Ask the agent to offer publication through /sase_gate after attaching privately"
+        }
+      ],
+      "default": "private",
+      "effective_default": "private",
+      "requested_verified": false
+    }
+  ]
+}
