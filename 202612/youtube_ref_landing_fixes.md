@@ -1,13 +1,16 @@
 ---
 tier: tale
 size: medium
-title: Fix YouTube Ref Tier-2 Metadata, Chapters, Glued Hashtags, Short Poster PDF
-  Layout, and Reading Board Short Badges
-goal: 'Fix epic-caused defects uncovered during bob-cli-113 landing verification:
-  non-redirecting Shorts probe and live-sized HTML caps, real ytInitialData chapter/date/channel
-  extraction, glued trailing hashtag stripping, Short Poster and Long-Form Video Dossier
-  CSS + chapter segment durations, video_format in bob ref list JSON, re-render the
-  two migrated live Shorts on 1 page, and close out epic bob-cli-113.'
+title:
+  Fix YouTube Ref Tier-2 Metadata, Chapters, Glued Hashtags, Short Poster PDF Layout,
+  and Reading Board Short Badges
+goal:
+  "Fix epic-caused defects uncovered during bob-cli-113 landing verification:
+  non-redirecting Shorts probe and live-sized HTML caps, real ytInitialData
+  chapter/date/channel extraction, glued trailing hashtag stripping, Short Poster and
+  Long-Form Video Dossier CSS + chapter segment durations, video_format in bob ref list
+  JSON, re-render the two migrated live Shorts on 1 page, and close out epic
+  bob-cli-113."
 proposed_by: bbugyi200.apollo.bob-cli-113.land
 proposed_with: agy/gemini-4-neon-xhigh
 bead: bob-cli-113
@@ -18,6 +21,11 @@ status: done
   [202612/youtube_ref_notes.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/youtube_ref_notes.md)
 - **BEAD:**
   [bob-cli-113](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-113/README.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-113.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-113.land.md)
+- **COMMITS:**
+  - [aacd347](https://github.com/bobs-org/bob-cli--plans/commit/aacd3472998201110b74358c98facdb2d1969255)
+    — docs(plans): mark youtube_ref_notes and landing fixes done for bob-cli-113
 
 # Plan: YouTube Video References (`bob-cli-113`) Landing Fixes & Closeout
 
