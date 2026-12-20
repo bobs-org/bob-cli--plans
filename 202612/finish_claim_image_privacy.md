@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish image-claim privacy checks and land bob-cli-117.1
-goal:
-  Preserve the authorized store visibility through claim recovery and offer only the
-  assigned worker a gate for publishing mirrored task images.
+goal: Preserve the authorized store visibility through claim recovery and offer only
+  the assigned worker a gate for publishing mirrored task images.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-117.1.land
 proposed_with: codex/gpt-6.3-astra
 bead: bob-cli-117.1
-create_time: 2026-12-20 10:42:58
-status: wip
+status: done
 ---
 
 - **PARENT:**
