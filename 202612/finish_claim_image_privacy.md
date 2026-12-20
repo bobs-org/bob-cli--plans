@@ -1,9 +1,8 @@
 ---
 tier: tale
 title: Finish image-claim privacy checks and land bob-cli-117.1
-goal:
-  Preserve the authorized store visibility through claim recovery and offer only the
-  assigned worker a gate for publishing mirrored task images.
+goal: Preserve the authorized store visibility through claim recovery and offer only
+  the assigned worker a gate for publishing mirrored task images.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-117.1.land
 proposed_with: codex/gpt-6.3-astra
@@ -15,11 +14,6 @@ status: done
   [202612/claim_private_image_mirror.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/claim_private_image_mirror.md)
 - **BEAD:**
   [bob-cli-117.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-117/bob-cli-117.1.md)
-- **AGENTS:**
-  - [bbugyi200.athena.bob-cli-117.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-117.1.land.md)
-- **COMMITS:**
-  - [94d0d9a](https://github.com/bobs-org/sase-bob/commit/94d0d9a49f60be2b4dbeaf39f02d5e06624ef26c)
-    — fix(claim): enforce authorized visibility and worker-only publish gate
 
 # Finish image-claim privacy checks and land bob-cli-117.1
 
