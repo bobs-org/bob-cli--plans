@@ -1,18 +1,16 @@
 ---
 tier: tale
 size: medium
-title:
-  Land bob-cli-11d — prove the Bob task mirror in sase-bob's unit and real-binary
+title: Land bob-cli-11d — prove the Bob task mirror in sase-bob's unit and real-binary
   suites, then close the epic
-goal:
-  sase-bob's source-backed check and real-binary E2E suite pass on the epic's final
-  behavior, with the sase-21q video mirroring publicly and every privacy proof matching
-  link_policy = surgical, and epic bob-cli-11d is closed with its plan marked done.
+goal: sase-bob's source-backed check and real-binary E2E suite pass on the epic's
+  final behavior, with the sase-21q video mirroring publicly and every privacy proof
+  matching link_policy = surgical, and epic bob-cli-11d is closed with its plan marked
+  done.
 proposed_by: bbugyi200.athena.bob-cli-11d.land
 proposed_with: claude/opus
 bead: bob-cli-11d
-create_time: 2026-12-20 15:28:38
-status: wip
+status: done
 ---
 
 - **PARENT:**
