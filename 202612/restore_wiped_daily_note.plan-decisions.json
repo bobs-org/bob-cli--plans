@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "guard_scope",
+      "kind": "choice",
+      "ask": "Should the emptied-file guard also cover tracked `.obsidian/**/*.json` config and plugin data files?",
+      "why": "Both lasting losses were notes; the zeroed linter data.json commits healed within 90 s",
+      "choices": [
+        {
+          "key": "markdown",
+          "label": "Notes only; zeroed plugin data.json files keep committing and heal on the plugin's next save"
+        },
+        {
+          "key": "with_obsidian_json",
+          "label": "Also restore zeroed .obsidian JSON from HEAD, risking a race with a live plugin's save"
+        }
+      ],
+      "default": "markdown",
+      "effective_default": "markdown",
+      "requested_verified": false
+    }
+  ]
+}
