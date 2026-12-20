@@ -1,12 +1,13 @@
 ---
 tier: tale
 size: medium
-title: Land bob-cli-11d — prove the Bob task mirror in sase-bob's unit and real-binary
+title:
+  Land bob-cli-11d — prove the Bob task mirror in sase-bob's unit and real-binary
   suites, then close the epic
-goal: sase-bob's source-backed check and real-binary E2E suite pass on the epic's
-  final behavior, with the sase-21q video mirroring publicly and every privacy proof
-  matching link_policy = surgical, and epic bob-cli-11d is closed with its plan marked
-  done.
+goal:
+  sase-bob's source-backed check and real-binary E2E suite pass on the epic's final
+  behavior, with the sase-21q video mirroring publicly and every privacy proof matching
+  link_policy = surgical, and epic bob-cli-11d is closed with its plan marked done.
 proposed_by: bbugyi200.athena.bob-cli-11d.land
 proposed_with: claude/opus
 bead: bob-cli-11d
@@ -17,6 +18,11 @@ status: done
   [202612/bob_bead_task_mirror.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/bob_bead_task_mirror.md)
 - **BEAD:**
   [bob-cli-11d](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-11d/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-11d.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-11d.land.md)
+- **COMMITS:**
+  - [f61013d](https://github.com/bobs-org/bob-cli--plans/commit/f61013d96f572383ec50b8647b926ce0c11c5b4b)
+    — docs(plans): mark the Bob task mirror epic done
 
 # Land bob-cli-11d: make sase-bob's suites prove the task mirror, then close the epic
 
