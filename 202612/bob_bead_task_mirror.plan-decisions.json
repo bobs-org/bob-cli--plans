@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "mirror_audience",
+      "kind": "choice",
+      "ask": "Should agent claims publish mirror attachments publicly on public_ok public stores, with no gate?",
+      "why": "Bryan's 10:19 task note asks for automatic public attachments with no gate",
+      "choices": [
+        {
+          "key": "public_ok",
+          "label": "Mirror attachments follow bead-store visibility for dispatch, redo, and claim"
+        },
+        {
+          "key": "host_only",
+          "label": "Only host dispatch and redo publish; claims stay private with 117.1's publish gate"
+        }
+      ],
+      "default": "public_ok",
+      "effective_default": "public_ok",
+      "requested_verified": false
+    },
+    {
+      "id": "link_policy",
+      "kind": "choice",
+      "ask": "Should public bead mirrors keep link text, vetted https URLs, bead rewrites, and the task locator?",
+      "why": "Stripping deletes sentence meaning, and the local macro prompt already shows more",
+      "choices": [
+        {
+          "key": "surgical",
+          "label": "Keep display text, vetted https URLs, bead:<id> rewrites, locator; withhold the rest"
+        },
+        {
+          "key": "strip",
+          "label": "Keep today's blanket stripping; relations and locator stay off beads (counts only)"
+        }
+      ],
+      "default": "surgical",
+      "effective_default": "surgical",
+      "requested_verified": false
+    },
+    {
+      "id": "over_cap_media",
+      "kind": "choice",
+      "ask": "Should a file over the public size cap hold the request instead of attaching privately?",
+      "why": "No current vault file is over cap, and a hold is honest about the miss",
+      "choices": [
+        {
+          "key": "hold",
+          "label": "Request waits with a typed reason; nothing attaches until the file is fixed"
+        },
+        {
+          "key": "private",
+          "label": "That one file attaches privately with a note; the rest stays public"
+        }
+      ],
+      "default": "hold",
+      "effective_default": "hold",
+      "requested_verified": false
+    },
+    {
+      "id": "retired_reqs",
+      "kind": "choice",
+      "ask": "How should dropped, carried, met, and moot requirements appear in the mirror?",
+      "why": "Retired scope stays visible without looking like active scope",
+      "choices": [
+        {
+          "key": "stubs",
+          "label": "One marked historical line each under a Retired requirements heading"
+        },
+        {
+          "key": "count",
+          "label": "One count line only, such as \"2 retired requirements omitted\""
+        }
+      ],
+      "default": "stubs",
+      "effective_default": "stubs",
+      "requested_verified": false
+    },
+    {
+      "id": "media_scope",
+      "kind": "choice",
+      "ask": "Should audio and PDF embeds mirror in this epic alongside images, video, and clips?",
+      "why": "The importer supports them once video lands, and the renderer is kind-generic",
+      "choices": [
+        {
+          "key": "all",
+          "label": "Images, video, audio, PDF, and clips all mirror when this epic lands"
+        },
+        {
+          "key": "video_clips_first",
+          "label": "Audio and PDF hold attachment_unsupported until a follow-up"
+        }
+      ],
+      "default": "all",
+      "effective_default": "all",
+      "requested_verified": false
+    }
+  ]
+}
