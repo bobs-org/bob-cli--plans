@@ -1,13 +1,12 @@
 ---
 tier: tale
 size: medium
-title:
-  Finish bob gcal ack's b key so a just-saved slip is fixable, then land bob-cli-11c
-goal: "In `bob gcal ack`, `b` reopens the card you just answered, showing its saved
-  note, so a slip like a bare `love` bullet is fixed in place with `n @love`. The epic
-  bob-cli-11c then closes.
+title: Finish bob gcal ack's b key so a just-saved slip is fixable, then land bob-cli-11c
+goal: 'In `bob gcal ack`, `b` reopens the card you just answered, showing its saved
+  note, so a slip like a bare `love` bullet is fixed in place with `n @love`. The
+  epic bob-cli-11c then closes.
 
-  "
+  '
 proposed_by: bbugyi200.apollo.bob-cli-11c.land
 proposed_with: claude/opus
 bead: bob-cli-11c
@@ -18,11 +17,6 @@ status: done
   [202612/gcal_private_note_editing.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/gcal_private_note_editing.md)
 - **BEAD:**
   [bob-cli-11c](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-11c/README.md)
-- **AGENTS:**
-  - [bbugyi200.apollo.bob-cli-11c.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-11c.land.md)
-- **COMMITS:**
-  - [12682e3](https://github.com/bobs-org/bob-cli/commit/12682e39a40b907fd6a17181406385dbde64318b)
-    — fix(gcal): let b reopen an answered ack card to fix its note
 
 # Finish the ack `b` key, then land epic bob-cli-11c
 
