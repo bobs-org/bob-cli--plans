@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "glossary_sase_block",
+      "kind": "toggle",
+      "ask": "Add the originally requested `glossary:sase-block` strand defining the shipped SASE Block (see Step 1 quote)?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "glossary:sase-block"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "glossary:sase-block",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/glossary/sase-block.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "sase_block_decision_records",
+      "kind": "toggle",
+      "ask": "Publish the two successor SASE decision records and mark their two predecessors as superseded in part?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:task-block-anatomy",
+          "decisions:task-owned-sase-blocks",
+          "decisions:capture-tags-existing-tasks",
+          "decisions:capture-edits-sase-blocks"
+        ]
+      },
+      "corrects": "Direct children sit in six zones",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:task-block-anatomy",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "A Task Block Has One Anatomy, And Only Notes Wear The Dot"
+          ]
+        },
+        {
+          "selector": "decisions:task-owned-sase-blocks",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/task-owned-sase-blocks.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:capture-tags-existing-tasks",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capture Tags Existing Tasks"
+          ]
+        },
+        {
+          "selector": "decisions:capture-edits-sase-blocks",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/capture-edits-sase-blocks.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
