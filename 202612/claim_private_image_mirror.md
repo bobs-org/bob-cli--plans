@@ -1,40 +1,35 @@
 ---
 tier: epic
 title: Let `sase bob claim` mirror task images as private bead attachments
-goal:
-  "`sase bob claim` on a Bob task that embeds images attaches a bead that carries every
-  image (as private attachments) instead of refusing with `image_refused`."
+goal: '`sase bob claim` on a Bob task that embeds images attaches a bead that carries
+  every image (as private attachments) instead of refusing with `image_refused`.'
 phases:
-  - id: agent-private-import
-    title: "sase: agent-safe private task-image import"
-    size: small
-    depends_on: []
-    description:
-      "agent-private-import: In the sase repo, add a supported
-      `prepare_agent_task_image_import` entrypoint that imports one verified task image
-      into the destination's private attachment stores only, gated by the existing core
-      attachment audience decision, so an agent process can mirror task images without
-      the trusted-host table."
-  - id: claim-private-mirror
-    title: "sase-bob: claim mirrors images through the agent-private import"
-    size: medium
-    depends_on:
-      - agent-private-import
-    description:
-      "claim-private-mirror: In the sase-bob repo, make every `sase bob claim` image
-      mirror use an agent uploader backed by the new sase entrypoint, separate image
-      audience from bead-store visibility, add a real-sase regression for the 1oz
-      failure, and fix the bob_claim skill's locator wording."
+- id: agent-private-import
+  title: 'sase: agent-safe private task-image import'
+  size: small
+  depends_on: []
+  description: 'agent-private-import: In the sase repo, add a supported `prepare_agent_task_image_import`
+    entrypoint that imports one verified task image into the destination''s private
+    attachment stores only, gated by the existing core attachment audience decision,
+    so an agent process can mirror task images without the trusted-host table.'
+- id: claim-private-mirror
+  title: 'sase-bob: claim mirrors images through the agent-private import'
+  size: medium
+  depends_on:
+  - agent-private-import
+  description: 'claim-private-mirror: In the sase-bob repo, make every `sase bob claim`
+    image mirror use an agent uploader backed by the new sase entrypoint, separate
+    image audience from bead-store visibility, add a real-sase regression for the
+    1oz failure, and fix the bob_claim skill''s locator wording.'
 decisions:
   claim_image_publish:
     ask: Should image claims on public bead stores in public_ok offer a publish gate?
     choices:
       private: Keep images private and let you request publication separately
-      gate:
-        Ask the agent to offer publication through /sase_gate after attaching privately
+      gate: Ask the agent to offer publication through /sase_gate after attaching
+        privately
     default: private
-    why:
-      The private copy completes the claim without interrupting work for a publish
+    why: The private copy completes the claim without interrupting work for a publish
       decision
     answer: gate
 proposed_by: bbugyi200.athena.1p1--review
@@ -44,10 +39,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-20 08:37:15
 status: wip
+bead_id: bob-cli-117.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/claim_private_image_mirror.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/claim_private_image_mirror.md)
+- **PROMPT:** [prompts/202612/claim_private_image_mirror.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/claim_private_image_mirror.md)
+- **BEAD:** [bob-cli-117.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-117/bob-cli-117.1.md)
 
 # Let `sase bob claim` mirror task images as private bead attachments
 
