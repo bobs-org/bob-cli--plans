@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "reload_hook",
+      "kind": "choice",
+      "ask": "Should Bob take over Obsidian's own `app:reload` command so that Cmd+R and the palette entry both save before reloading?",
+      "why": "It protects every route to the reload without a vault config edit.",
+      "choices": [
+        {
+          "key": "wrap_core",
+          "label": "Cmd+R, the palette entry and any caller save first; hotkeys.json is untouched"
+        },
+        {
+          "key": "bob_command",
+          "label": "New Bob command takes over Mod+R in hotkeys.json; the core palette entry stays unsafe"
+        }
+      ],
+      "default": "wrap_core",
+      "effective_default": "wrap_core",
+      "requested_verified": false
+    }
+  ]
+}
