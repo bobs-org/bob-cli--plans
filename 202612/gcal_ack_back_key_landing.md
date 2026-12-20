@@ -1,18 +1,16 @@
 ---
 tier: tale
 size: medium
-title:
-  Finish bob gcal ack's b key so a just-saved slip is fixable, then land bob-cli-11c
-goal: "In `bob gcal ack`, `b` reopens the card you just answered, showing its saved
-  note, so a slip like a bare `love` bullet is fixed in place with `n @love`. The epic
-  bob-cli-11c then closes.
+title: Finish bob gcal ack's b key so a just-saved slip is fixable, then land bob-cli-11c
+goal: 'In `bob gcal ack`, `b` reopens the card you just answered, showing its saved
+  note, so a slip like a bare `love` bullet is fixed in place with `n @love`. The
+  epic bob-cli-11c then closes.
 
-  "
+  '
 proposed_by: bbugyi200.apollo.bob-cli-11c.land
 proposed_with: claude/opus
 bead: bob-cli-11c
-create_time: 2026-12-20 17:10:58
-status: wip
+status: done
 ---
 
 - **PARENT:**
