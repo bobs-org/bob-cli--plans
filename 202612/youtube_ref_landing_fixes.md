@@ -1,21 +1,17 @@
 ---
 tier: tale
 size: medium
-title:
-  Fix YouTube Ref Tier-2 Metadata, Chapters, Glued Hashtags, Short Poster PDF Layout,
-  and Reading Board Short Badges
-goal:
-  "Fix epic-caused defects uncovered during bob-cli-113 landing verification:
-  non-redirecting Shorts probe and live-sized HTML caps, real ytInitialData
-  chapter/date/channel extraction, glued trailing hashtag stripping, Short Poster and
-  Long-Form Video Dossier CSS + chapter segment durations, video_format in bob ref list
-  JSON, re-render the two migrated live Shorts on 1 page, and close out epic
-  bob-cli-113."
+title: Fix YouTube Ref Tier-2 Metadata, Chapters, Glued Hashtags, Short Poster PDF
+  Layout, and Reading Board Short Badges
+goal: 'Fix epic-caused defects uncovered during bob-cli-113 landing verification:
+  non-redirecting Shorts probe and live-sized HTML caps, real ytInitialData chapter/date/channel
+  extraction, glued trailing hashtag stripping, Short Poster and Long-Form Video Dossier
+  CSS + chapter segment durations, video_format in bob ref list JSON, re-render the
+  two migrated live Shorts on 1 page, and close out epic bob-cli-113.'
 proposed_by: bbugyi200.apollo.bob-cli-113.land
 proposed_with: agy/gemini-4-neon-xhigh
 bead: bob-cli-113
-create_time: 2026-12-19 18:14:48
-status: wip
+status: done
 ---
 
 - **PARENT:**
