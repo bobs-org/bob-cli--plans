@@ -1,136 +1,124 @@
 ---
 tier: epic
 title: Edit private event notes from bob gcal — slip guard, -e picker, browse walk
-goal: "Fixing or adding a private event note from `bob gcal` takes seconds on any
+goal: 'Fixing or adding a private event note from `bob gcal` takes seconds on any
   eligible event — acked, noted, unacked, owned, or orphaned. A bare route word like
   `love` can no longer silently become a bullet, and every save says what the note
   actually did.
 
-  "
+  '
 decisions:
   bare_note_tty:
-    ask:
-      Should bare `bob gcal note` on a TTY open the edit picker instead of printing the
-      static list?
+    ask: Should bare `bob gcal note` on a TTY open the edit picker instead of printing
+      the static list?
     default: false
-    why:
-      The bare form is the documented glance; the session lives on the -e flag Bryan
-      already typed
+    why: The bare form is the documented glance; the session lives on the -e flag
+      Bryan already typed
     answer: false
   browse_n:
     ask: In the browse card, how should `n` treat a scope that already has a note?
     choices:
-      append:
-        Adds one line to the existing note; footer reads `n add a line`; `e` rewrites
-      replace:
-        Replaces the scope's note like ack's `n`, warning first that N lines will go
+      append: Adds one line to the existing note; footer reads `n add a line`; `e`
+        rewrites
+      replace: Replaces the scope's note like ack's `n`, warning first that N lines
+        will go
     default: append
-    why:
-      A return visit must not silently wipe a root and buffer because one more line was
-      typed
+    why: A return visit must not silently wipe a root and buffer because one more
+      line was typed
     answer: append
   via_field:
-    ask:
-      Should new gcal.note journal records carry an additive `via` field naming the
-      surface that wrote them?
+    ask: Should new gcal.note journal records carry an additive `via` field naming
+      the surface that wrote them?
     default: true
-    why:
-      The next forensic pass can tell picker, browse, ack, and JSON writes apart;
+    why: The next forensic pass can tell picker, browse, ack, and JSON writes apart;
       readers ignore it
     answer: true
   decision_record:
-    ask:
-      Add a decisions record "Interactive note surfaces ask before a route name becomes
-      prose"?
+    ask: Add a decisions record "Interactive note surfaces ask before a route name
+      becomes prose"?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: true
 phases:
-  - id: lookalike-guard
-    title: Route-lookalike guard and the effect line
-    depends_on: []
-    size: medium
-    description:
-      "lookalike-guard: add the route_lookalike warning and shared [Y/n/e] TTY confirm
-      on every interactive write surface, print an effect line naming the resulting root
-      after every save, and make save_session_note forward grammar warnings and the real
-      sync status."
-  - id: note-truth
-    title: Honest seeds, honest lists, honest orphans
-    depends_on: []
-    size: small
-    description:
-      "note-truth: propagate journal read errors on every seed/compare/write path (warn
-      on read-only paths), fix the -a list header and unnoted scope label, and rewrite
-      lookup_orphans over the folded NoteBook with latest-record-wins."
-  - id: edit-picker
-    title: bob gcal note -e with no selector opens a picker
-    depends_on:
-      - lookalike-guard
-      - note-truth
-    size: medium
-    description:
-      "edit-picker: on a TTY, -e without QUERY/-i/URL opens a day-grouped numbered
-      picker (cooked input, identity carried to the writer, scope ruling 5), fixes the
-      wrong-occurrence and EOF-chooses-row-1 bugs, adds unchanged/emptied-note editor
-      guards, and adds discovery hints, help, and docs."
-  - id: ack-keys
-    title: Ack session repairs
-    depends_on:
-      - lookalike-guard
-    size: small
-    description:
-      "ack-keys: parse escape sequences so arrows no longer quit bob gcal ack, add b to
-      return to the previous card, a teach line above the Note prompt, and updated keys
-      help and docs."
-  - id: session-extract
-    title: Shared session module, behavior-frozen
-    depends_on:
-      - ack-keys
-    size: medium
-    description:
-      "session-extract: move the raw-key guards, input/key parsing, card renderer,
-      prompts, and note persistence helpers out of ack.rs into gcal/session.rs with no
-      output change, under the existing ack and PTY tests."
-  - id: edit-guards
-    title: Stale-write guard, enriched scissors, truthful receipts
-    depends_on:
-      - edit-picker
-      - session-extract
-    size: medium
-    description:
-      "edit-guards: refuse stale appends by comparing the seed snapshot before append,
-      enrich the editor template below the unchanged scissors line, make clear and sync
-      receipts truthful, and add the via journal field when that decision is yes."
-  - id: browse-walk
-    title: One card, two walks
-    depends_on:
-      - session-extract
-      - edit-guards
-    size: medium
-    description:
-      "browse-walk: turn the -e picker list into a browse walk whose raw-key card layer
-      reuses the shared ack card plus a note block, with e/n/c/S/a/A/o/j/k/back/help
-      keys and an effect line then a refreshed list after each write."
-  - id: browse-undo-orphans
-    title: Undo and orphan cards
-    depends_on:
-      - browse-walk
-    size: small
-    description:
-      "browse-undo-orphans: add single-step u undo through the guarded write path, a
-      final orphans group with clear-only cards, and the full browse-walk docs."
+- id: lookalike-guard
+  title: Route-lookalike guard and the effect line
+  depends_on: []
+  size: medium
+  description: 'lookalike-guard: add the route_lookalike warning and shared [Y/n/e]
+    TTY confirm on every interactive write surface, print an effect line naming the
+    resulting root after every save, and make save_session_note forward grammar warnings
+    and the real sync status.'
+- id: note-truth
+  title: Honest seeds, honest lists, honest orphans
+  depends_on: []
+  size: small
+  description: 'note-truth: propagate journal read errors on every seed/compare/write
+    path (warn on read-only paths), fix the -a list header and unnoted scope label,
+    and rewrite lookup_orphans over the folded NoteBook with latest-record-wins.'
+- id: edit-picker
+  title: bob gcal note -e with no selector opens a picker
+  depends_on:
+  - lookalike-guard
+  - note-truth
+  size: medium
+  description: 'edit-picker: on a TTY, -e without QUERY/-i/URL opens a day-grouped
+    numbered picker (cooked input, identity carried to the writer, scope ruling 5),
+    fixes the wrong-occurrence and EOF-chooses-row-1 bugs, adds unchanged/emptied-note
+    editor guards, and adds discovery hints, help, and docs.'
+- id: ack-keys
+  title: Ack session repairs
+  depends_on:
+  - lookalike-guard
+  size: small
+  description: 'ack-keys: parse escape sequences so arrows no longer quit bob gcal
+    ack, add b to return to the previous card, a teach line above the Note prompt,
+    and updated keys help and docs.'
+- id: session-extract
+  title: Shared session module, behavior-frozen
+  depends_on:
+  - ack-keys
+  size: medium
+  description: 'session-extract: move the raw-key guards, input/key parsing, card
+    renderer, prompts, and note persistence helpers out of ack.rs into gcal/session.rs
+    with no output change, under the existing ack and PTY tests.'
+- id: edit-guards
+  title: Stale-write guard, enriched scissors, truthful receipts
+  depends_on:
+  - edit-picker
+  - session-extract
+  size: medium
+  description: 'edit-guards: refuse stale appends by comparing the seed snapshot before
+    append, enrich the editor template below the unchanged scissors line, make clear
+    and sync receipts truthful, and add the via journal field when that decision is
+    yes.'
+- id: browse-walk
+  title: One card, two walks
+  depends_on:
+  - session-extract
+  - edit-guards
+  size: medium
+  description: 'browse-walk: turn the -e picker list into a browse walk whose raw-key
+    card layer reuses the shared ack card plus a note block, with e/n/c/S/a/A/o/j/k/back/help
+    keys and an effect line then a refreshed list after each write.'
+- id: browse-undo-orphans
+  title: Undo and orphan cards
+  depends_on:
+  - browse-walk
+  size: small
+  description: 'browse-undo-orphans: add single-step u undo through the guarded write
+    path, a final orphans group with clear-only cards, and the full browse-walk docs.'
 proposed_by: bbugyi200.apollo.research.9v.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-20 10:56:32
 status: wip
+bead_id: bob-cli-11c
 ---
 
-- **PROMPT:**
-  [prompts/202612/gcal_private_note_editing.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/gcal_private_note_editing.md)
+- **PROMPT:** [prompts/202612/gcal_private_note_editing.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/gcal_private_note_editing.md)
+- **BEAD:** [bob-cli-11c](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-11c/README.md)
 
 <!-- sase:links:start -->
 
