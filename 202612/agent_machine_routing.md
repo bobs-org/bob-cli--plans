@@ -1,19 +1,18 @@
 ---
 tier: epic
 title: Send Bob agent tasks to a chosen machine
-goal: "Bryan can address a Bob `#agent` task to athena or apollo while capturing it,
+goal: 'Bryan can address a Bob `#agent` task to athena or apollo while capturing it,
   exactly that machine claims and runs it, and every surface shows where it will run.
 
-  "
+  '
 decisions:
   apollo_authority:
     ask: How much may apollo launch on its own?
     choices:
-      match:
-        Same as athena. Public projects are allowed and tagged tasks launch without a
-        gate
-      private_only:
-        No gate, but tasks in public projects such as bob-cli refuse on apollo
+      match: Same as athena. Public projects are allowed and tagged tasks launch without
+        a gate
+      private_only: No gate, but tasks in public projects such as bob-cli refuse on
+        apollo
       gated: Public projects are allowed, but every launch waits for your approval
     default: match
     why: Apollo is only useful if it can take the same tasks athena takes
@@ -21,8 +20,8 @@ decisions:
   envelope:
     ask: How should a task's recipe fence name its machine?
     choices:
-      at: "`sase @apollo`: short, and `@` already means where in capture"
-      attr: "`sase machine=apollo`: self-explanatory, with room for more attributes"
+      at: '`sase @apollo`: short, and `@` already means where in capture'
+      attr: '`sase machine=apollo`: self-explanatory, with room for more attributes'
     default: at
     why: It matches capture's own rule, and `sase` stays the first word either way
     answer: at
@@ -47,116 +46,110 @@ decisions:
     ask: Record machine ownership in the decision and glossary memory?
     default: false
     memory:
-      - decisions:task-owned-sase-blocks
-      - decisions:capture-edits-sase-blocks
-      - decisions
-      - glossary
+    - decisions:task-owned-sase-blocks
+    - decisions:capture-edits-sase-blocks
+    - decisions
+    - glossary
     answer: true
 phases:
-  - id: envelope
-    title: Read and write a machine on the recipe fence
-    depends_on: []
-    size: medium
-    description:
-      "envelope: add the agents.machines config, one shared parser for the sase fence
-      opener, and machine-preserving writes in every bob-cli path that touches a recipe."
-  - id: ownership
-    title: Give every request one owning machine
-    depends_on:
-      - envelope
-    size: medium
-    description:
-      "ownership: report each request's owner in bob agents requests schema 3, limit
-      dispatch writes to the owner, and stamp the claiming machine on the agent note."
-  - id: bridge
-    title: Make sase-bob work only on its own machine's tasks
-    depends_on:
-      - ownership
-    size: medium
-    description:
-      "bridge: require schema 3, skip other machines' requests at intake, drop requests
-      that move before launch, and refuse unknown machines and %dispatch with a fix."
-  - id: plugins
-    title: Keep and show the machine in Obsidian
-    depends_on:
-      - envelope
-    size: medium
-    description:
-      "plugins: teach every fence twin and recipe writer the machine name, then show the
-      machine pill on the opener row, the recipe card, and the Delegate view."
-  - id: grammar
-    title: Accept a machine in the capture recipe marker
-    depends_on:
-      - envelope
-    size: medium
-    description:
-      "grammar: read %sase:<machine> as grammar 54 on new and existing tasks, with
-      re-addressing, teaching refusals, a sase_machine span, and dry-run facts."
-  - id: completion
-    title: Offer the machine menu while typing
-    depends_on:
-      - grammar
-    size: medium
-    description:
-      "completion: add the MACHINE menu with one-key names, stop %sa at the colon, and
-      chain %o:a into the menu, all inside the capture latency budgets."
-  - id: rollout
-    title: Install everywhere and turn on routing
-    depends_on:
-      - ownership
-      - bridge
-      - plugins
-    size: small
-    description:
-      "rollout: confirm that all three hosts run the new builds, then commit the chezmoi
-      change that configures both machines and enables intake on apollo."
-  - id: smoke
-    title: Prove one task runs on apollo
-    depends_on:
-      - rollout
-    size: small
-    expect_commit: false
-    description:
-      "smoke: apply the config in order and follow a hand-typed apollo task from tag to
-      return. It only deploys and observes, so it ends without a commit."
-  - id: agent_card
-    title: Follow and answer apollo runs from Obsidian
-    depends_on:
-      - ownership
-      - plugins
-    size: medium
-    description:
-      "agent_card: name the machine on agent chips and the Agent Card, and send gate
-      answers to that machine's gateway with one pairing per gateway."
-  - id: mac
-    title: Bring the machine menu to Bob Mac Capture
-    depends_on:
-      - completion
-      - smoke
-    size: medium
-    description:
-      "mac: render Bob's MACHINE menu, machine color, and typed chain, and read marker
-      bounds from Bob so recipe editing keeps working."
-  - id: acceptance
-    title: Check the whole flow on both machines
-    depends_on:
-      - agent_card
-      - mac
-    size: small
-    expect_commit: false
-    description:
-      "acceptance: run the capture, re-address, swarm, gate, and sync-failure drills
-      with Bryan. It only verifies live behavior, so it ends without a commit."
+- id: envelope
+  title: Read and write a machine on the recipe fence
+  depends_on: []
+  size: medium
+  description: 'envelope: add the agents.machines config, one shared parser for the
+    sase fence opener, and machine-preserving writes in every bob-cli path that touches
+    a recipe.'
+- id: ownership
+  title: Give every request one owning machine
+  depends_on:
+  - envelope
+  size: medium
+  description: 'ownership: report each request''s owner in bob agents requests schema
+    3, limit dispatch writes to the owner, and stamp the claiming machine on the agent
+    note.'
+- id: bridge
+  title: Make sase-bob work only on its own machine's tasks
+  depends_on:
+  - ownership
+  size: medium
+  description: 'bridge: require schema 3, skip other machines'' requests at intake,
+    drop requests that move before launch, and refuse unknown machines and %dispatch
+    with a fix.'
+- id: plugins
+  title: Keep and show the machine in Obsidian
+  depends_on:
+  - envelope
+  size: medium
+  description: 'plugins: teach every fence twin and recipe writer the machine name,
+    then show the machine pill on the opener row, the recipe card, and the Delegate
+    view.'
+- id: grammar
+  title: Accept a machine in the capture recipe marker
+  depends_on:
+  - envelope
+  size: medium
+  description: 'grammar: read %sase:<machine> as grammar 54 on new and existing tasks,
+    with re-addressing, teaching refusals, a sase_machine span, and dry-run facts.'
+- id: completion
+  title: Offer the machine menu while typing
+  depends_on:
+  - grammar
+  size: medium
+  description: 'completion: add the MACHINE menu with one-key names, stop %sa at the
+    colon, and chain %o:a into the menu, all inside the capture latency budgets.'
+- id: rollout
+  title: Install everywhere and turn on routing
+  depends_on:
+  - ownership
+  - bridge
+  - plugins
+  size: small
+  description: 'rollout: confirm that all three hosts run the new builds, then commit
+    the chezmoi change that configures both machines and enables intake on apollo.'
+- id: smoke
+  title: Prove one task runs on apollo
+  depends_on:
+  - rollout
+  size: small
+  expect_commit: false
+  description: 'smoke: apply the config in order and follow a hand-typed apollo task
+    from tag to return. It only deploys and observes, so it ends without a commit.'
+- id: agent_card
+  title: Follow and answer apollo runs from Obsidian
+  depends_on:
+  - ownership
+  - plugins
+  size: medium
+  description: 'agent_card: name the machine on agent chips and the Agent Card, and
+    send gate answers to that machine''s gateway with one pairing per gateway.'
+- id: mac
+  title: Bring the machine menu to Bob Mac Capture
+  depends_on:
+  - completion
+  - smoke
+  size: medium
+  description: 'mac: render Bob''s MACHINE menu, machine color, and typed chain, and
+    read marker bounds from Bob so recipe editing keeps working.'
+- id: acceptance
+  title: Check the whole flow on both machines
+  depends_on:
+  - agent_card
+  - mac
+  size: small
+  expect_commit: false
+  description: 'acceptance: run the capture, re-address, swarm, gate, and sync-failure
+    drills with Bryan. It only verifies live behavior, so it ends without a commit.'
 proposed_by: bbugyi200.apollo.research.a1.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-21 16:10:10
 status: wip
+bead_id: bob-cli-122
 ---
 
-- **PROMPT:**
-  [prompts/202612/agent_machine_routing.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/agent_machine_routing.md)
+- **PROMPT:** [prompts/202612/agent_machine_routing.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/agent_machine_routing.md)
+- **BEAD:** [bob-cli-122](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-122/README.md)
 
 <!-- sase:links:start -->
 
