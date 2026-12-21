@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "album_stem",
+      "kind": "choice",
+      "ask": "Should the album be a new plural `quotes` note, with `quote.md` retired to a pointer stub?",
+      "why": "Clean scaffold, meaningful backlinks, and the exact word_of_day stub precedent.",
+      "choices": [
+        {
+          "key": "quotes_stub",
+          "label": "New quotes.md album with route @quotes/; quote.md becomes a stub so its 134 marker links resolve"
+        },
+        {
+          "key": "quote_in_place",
+          "label": "Convert quote.md in place with route @quote/; its backlinks absorb the 134 zorg marker links"
+        }
+      ],
+      "default": "quotes_stub",
+      "effective_default": "quotes_stub",
+      "requested_verified": false
+    },
+    {
+      "id": "home_area",
+      "kind": "choice",
+      "ask": "Should a `home` area also be added in this change?",
+      "why": "Researchers split 2-2, and the sub-task says to add an area only when confident.",
+      "choices": [
+        {
+          "key": "follow_up",
+          "label": "Skip home now; capture one CLEAN follow-up task in bob.md carrying the evidence list"
+        },
+        {
+          "key": "now",
+          "label": "Also promote home.md to an area and move ~8 misfiled household tasks; roughly doubles the change"
+        }
+      ],
+      "default": "follow_up",
+      "effective_default": "follow_up",
+      "requested_verified": false
+    },
+    {
+      "id": "flagged_filings",
+      "kind": "choice",
+      "ask": "Should the coder confirm the 11 flagged (\u2691) theme/area filings with Bryan before the bulk capture?",
+      "why": "A refile is one cheap command, and no answer changes the schema.",
+      "choices": [
+        {
+          "key": "table",
+          "label": "File every row as the table says; Bryan refiles any cell later with one bob records update"
+        },
+        {
+          "key": "confirm_first",
+          "label": "Ask Bryan about the 11 flagged rows via /sase_questions before the bulk capture"
+        }
+      ],
+      "default": "table",
+      "effective_default": "table",
+      "requested_verified": false
+    },
+    {
+      "id": "spelling_fixes",
+      "kind": "choice",
+      "ask": "Should the two transcription typos (\"titantic\", \"Excercise\") be corrected during migration?",
+      "why": "Neither line is valued for its spelling; every other word stays verbatim.",
+      "choices": [
+        {
+          "key": "both",
+          "label": "Write \"Titanic\" and \"Exercise\""
+        },
+        {
+          "key": "titanic_only",
+          "label": "Fix only titantic, Bryan's typo of a spoken line; keep Excercise as the comment wrote it"
+        },
+        {
+          "key": "none",
+          "label": "Keep both spellings verbatim"
+        }
+      ],
+      "default": "both",
+      "effective_default": "both",
+      "requested_verified": false
+    },
+    {
+      "id": "migrated_note_leads",
+      "kind": "choice",
+      "ask": "Should migrated commentary notes be written without an agent signature?",
+      "why": "The commentary is Bryan's words being moved, and bob keeps pre-formed leads verbatim.",
+      "choices": [
+        {
+          "key": "unsigned",
+          "label": "Pre-form unsigned date-minute leads so bob keeps them and the notes read as Bryan's own"
+        },
+        {
+          "key": "signed",
+          "label": "Let bob sign each migrated note with the agent's name, as if the agent wrote the commentary"
+        }
+      ],
+      "default": "unsigned",
+      "effective_default": "unsigned",
+      "requested_verified": false
+    }
+  ]
+}
