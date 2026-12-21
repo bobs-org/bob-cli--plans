@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "ref_panel_glossary",
+      "kind": "toggle",
+      "ask": "Update the Ref Panel glossary entry and its generated documentation to show Command-/?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:ref-panel"
+        ]
+      },
+      "corrects": "Control-Shift-Command-O or `Command-]` toggles",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:ref-panel",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Ref Panel"
+          ]
+        }
+      ]
+    }
+  ]
+}
