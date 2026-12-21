@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "depends_on_scope",
+      "kind": "choice",
+      "ask": "Which scope should Depends On pickers (Mac `&`, Obsidian `b`) offer?",
+      "why": "DEPENDS ON models live blockers; a closed prerequisite never blocks",
+      "choices": [
+        {
+          "key": "open_only",
+          "label": "Both stay open-only with no \u2318X; `~` and `l` own links to history"
+        },
+        {
+          "key": "cmd_x_both",
+          "label": "Both gain the \u2318X Closed scope too; adds work to three phases"
+        }
+      ],
+      "default": "open_only",
+      "effective_default": "open_only",
+      "requested_verified": false
+    },
+    {
+      "id": "scope_copy",
+      "kind": "choice",
+      "ask": "Which word should task-scope chrome use for Done plus Cancelled history?",
+      "why": "15% of closed tasks are Cancelled, so Completed mislabels them",
+      "choices": [
+        {
+          "key": "closed",
+          "label": "Closed / Open everywhere; row badges still say Done or Cancelled"
+        },
+        {
+          "key": "completed",
+          "label": "Keep Completed on Mac `/` and `((`, and use Completed in Obsidian"
+        }
+      ],
+      "default": "closed",
+      "effective_default": "closed",
+      "requested_verified": false
+    },
+    {
+      "id": "linked_from_archives",
+      "kind": "choice",
+      "ask": "How should Linked From Closed scope treat read-only done/ and daily-note sources?",
+      "why": "Matches Obsidian \u21e7L today; they can never take a LINKS line",
+      "choices": [
+        {
+          "key": "omit",
+          "label": "Omit them; the zero-match state explains archived tasks are read-only"
+        },
+        {
+          "key": "disabled",
+          "label": "List them disabled below editable rows (~5,000 dead rows on the Mac)"
+        }
+      ],
+      "default": "omit",
+      "effective_default": "omit",
+      "requested_verified": false
+    },
+    {
+      "id": "cut_on_selection",
+      "kind": "toggle",
+      "ask": "Should \u2318X / Mod+X do a native Cut instead of toggling while filter text is highlighted?",
+      "why": "Typing keeps the caret collapsed, so \u2318X still toggles; Cut never breaks",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "record_scope_decision",
+      "kind": "toggle",
+      "ask": "Record the Open \u21c4 Closed picker contract as a new decisions web strand?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:task-pickers-toggle-closed-with-cmd-x"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:task-pickers-toggle-closed-with-cmd-x",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/task-pickers-toggle-closed-with-cmd-x.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
