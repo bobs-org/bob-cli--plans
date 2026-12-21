@@ -1,147 +1,136 @@
 ---
 tier: epic
 title: Same-capture dependencies with &- and &^id
-goal: "One bulk capture can wire dependencies and relations between the tasks it
-  creates: `&-` for the previous task and `&^id` for a named task in either direction.
-  Mac Capture gets a draft-aware `In this capture` picker. Errors fail closed with
-  teaching messages, previews show the final state, and the vault format stays
-  unchanged.
+goal: 'One bulk capture can wire dependencies and relations between the tasks it creates:
+  `&-` for the previous task and `&^id` for a named task in either direction. Mac
+  Capture gets a draft-aware `In this capture` picker. Errors fail closed with teaching
+  messages, previews show the final state, and the vault format stays unchanged.
 
-  "
+  '
 decisions:
   previous_token:
     ask: Which token should mean "the previous task in this capture"?
     choices:
-      dash: "&- *- ~- ~~-; a bare &^ stays an incomplete, draft-only picker query"
-      caret:
-        "&^; one key shorter, but backspacing &^api to &^ silently binds the previous
-        task"
+      dash: '&- *- ~- ~~-; a bare &^ stays an incomplete, draft-only picker query'
+      caret: '&^; one key shorter, but backspacing &^api to &^ silently binds the
+        previous task'
     default: dash
     why: one symbol per concept, so no prefix of &^id ever means something else
     answer: dash
   blank_line_ids:
-    ask:
-      Let a standalone blank-line task take a trailing ^id (feat(capture)!, grammar 53)?
+    ask: Let a standalone blank-line task take a trailing ^id (feat(capture)!, grammar
+      53)?
     default: true
-    why:
-      blank-line and @@route drafts then name tasks like list bullets; today ^id lands
-      as prose
+    why: blank-line and @@route drafts then name tasks like list bullets; today ^id
+      lands as prose
     answer: true
   unnamed_pick:
     ask: What should picking a non-adjacent draft task that has no ^id do?
     choices:
-      splice: Append a suggested ^id to that task and insert &^id, as one undoable edit
-      confirm: Show both edits on a confirm card first; Return applies them as one undo
-      named_only:
-        Disable the row ("name it with ^id first"); only &- and named rows insert
+      splice: Append a suggested ^id to that task and insert &^id, as one undoable
+        edit
+      confirm: Show both edits on a confirm card first; Return applies them as one
+        undo
+      named_only: Disable the row ("name it with ^id first"); only &- and named rows
+        insert
     default: splice
-    why:
-      the draft is unsaved text, so the edit is free to undo; a modal costs a key per
-      pick
+    why: the draft is unsaved text, so the edit is free to undo; a modal costs a key
+      per pick
     answer: splice
   all_relation_sigils:
     ask: Ship draft-local targets for ~ and ~~ relations alongside & and *?
     default: true
-    why:
-      all four share one picker and mirrored scanners; without ~, = stays blind to draft
-      tasks
+    why: all four share one picker and mirrored scanners; without ~, = stays blind
+      to draft tasks
     answer: true
   decision_record:
     ask: Record this design as a new decisions:same-capture-dependencies strand?
     memory:
-      - decisions:same-capture-dependencies
+    - decisions:same-capture-dependencies
     default: false
     answer: true
 phases:
-  - id: list-directives
-    title: Fail closed on list-bullet directive errors
-    depends_on: []
-    size: small
-    description:
-      "list-directives: fix bead bob-cli-11u. Unknown, unfinished, and repeated item
-      directives on @route list bullets must refuse in capture-parse, dry-run, and real
-      capture alike."
-  - id: born-together
-    title: Born-together correctness and graph caching
-    depends_on: []
-    size: medium
-    description:
-      "born-together: make three fixes that need no new grammar. Newborn tasks are never
-      fresh-stamped by * or dependency drops. Earlier preview cards show the settled
-      end-of-batch state. DependencyGraph reads the vault once per capture, not once per
-      dependency item."
-  - id: draft-grammar
-    title: Draft-local tokens, blank-line ^id, and draft diagnostics
-    depends_on:
-      - list-directives
-    size: medium
-    description:
-      "draft-grammar: lex &- / &^id (plus *, ~, ~~ forms), allow a trailing ^id on
-      standalone tasks, and build the DraftTargetTable with every local_ref_* diagnostic
-      and the cycle check. Add the capture-parse draft_ref JSON, bump grammar to 53, and
-      keep capture execution fail-closed for now."
-  - id: backward-edges
-    title: Execute backward draft edges
-    depends_on:
-      - draft-grammar
-      - born-together
-    size: medium
-    description:
-      "backward-edges: wire the DraftTargetTable into the batch planner. Reserve
-      explicit IDs early, mint IDs for referenced tasks, and record each item's staged
-      identity. Run backward edges through the unchanged writers, add the no-vault fast
-      path and preview JSON, and prove byte-equivalence to explicit locators."
-  - id: draft-complete
-    title: Draft-aware capture-complete
-    depends_on:
-      - draft-grammar
-    size: medium
-    description:
-      "draft-complete: add --draft-candidates. In this capture rows come first, with &-
-      / &^id inserts and reparse-verified two-edit splices. Rows that would add a
-      duplicate or a cycle show as disabled. &^ narrows the picker to draft rows only.
-      Single-edit rows serve older clients and shell completion."
-  - id: forward-edges
-    title: Forward draft edges, link deferral, and user docs
-    depends_on:
-      - backward-edges
-    size: medium
-    description:
-      "forward-edges: add Pass 2 for forward edges, defer Pomodoro links for
-      forward-blocked :id items through the §13.5 guard, and remove the temporary
-      forward refusal. Run the full 64-graph oracle and write the user-facing docs."
-  - id: mac-picker
-    title: Mac In this capture picker, single-undo splice, spans, previews
-    depends_on:
-      - draft-complete
-      - forward-edges
-    size: medium
-    description:
-      "mac-picker: in bob-mac-capture, add a grammar-53 gate for --draft-candidates and
-      an In this capture section with above/below badges and a ^ filter. Apply
-      draft_edits as one native undo, add draft_ref capsule spans and endpoint
-      underlines, and show a this capture preview pill. The macOS CI run on the exact
-      SHA must be green."
-  - id: project-bullets
-    title: Project-note bullet dependency parity
-    depends_on:
-      - forward-edges
-      - draft-complete
-    size: large
-    description:
-      "project-bullets: plan, then implement, &, *, ~, and ~~ on @area^slug@
-      project-note bullets. This covers vault locators and draft-local &- / &^id, keeps
-      the ^prj guards, and adds project bullets to the draft table and picker rows."
+- id: list-directives
+  title: Fail closed on list-bullet directive errors
+  depends_on: []
+  size: small
+  description: 'list-directives: fix bead bob-cli-11u. Unknown, unfinished, and repeated
+    item directives on @route list bullets must refuse in capture-parse, dry-run,
+    and real capture alike.'
+- id: born-together
+  title: Born-together correctness and graph caching
+  depends_on: []
+  size: medium
+  description: 'born-together: make three fixes that need no new grammar. Newborn
+    tasks are never fresh-stamped by * or dependency drops. Earlier preview cards
+    show the settled end-of-batch state. DependencyGraph reads the vault once per
+    capture, not once per dependency item.'
+- id: draft-grammar
+  title: Draft-local tokens, blank-line ^id, and draft diagnostics
+  depends_on:
+  - list-directives
+  size: medium
+  description: 'draft-grammar: lex &- / &^id (plus *, ~, ~~ forms), allow a trailing
+    ^id on standalone tasks, and build the DraftTargetTable with every local_ref_*
+    diagnostic and the cycle check. Add the capture-parse draft_ref JSON, bump grammar
+    to 53, and keep capture execution fail-closed for now.'
+- id: backward-edges
+  title: Execute backward draft edges
+  depends_on:
+  - draft-grammar
+  - born-together
+  size: medium
+  description: 'backward-edges: wire the DraftTargetTable into the batch planner.
+    Reserve explicit IDs early, mint IDs for referenced tasks, and record each item''s
+    staged identity. Run backward edges through the unchanged writers, add the no-vault
+    fast path and preview JSON, and prove byte-equivalence to explicit locators.'
+- id: draft-complete
+  title: Draft-aware capture-complete
+  depends_on:
+  - draft-grammar
+  size: medium
+  description: 'draft-complete: add --draft-candidates. In this capture rows come
+    first, with &- / &^id inserts and reparse-verified two-edit splices. Rows that
+    would add a duplicate or a cycle show as disabled. &^ narrows the picker to draft
+    rows only. Single-edit rows serve older clients and shell completion.'
+- id: forward-edges
+  title: Forward draft edges, link deferral, and user docs
+  depends_on:
+  - backward-edges
+  size: medium
+  description: 'forward-edges: add Pass 2 for forward edges, defer Pomodoro links
+    for forward-blocked :id items through the §13.5 guard, and remove the temporary
+    forward refusal. Run the full 64-graph oracle and write the user-facing docs.'
+- id: mac-picker
+  title: Mac In this capture picker, single-undo splice, spans, previews
+  depends_on:
+  - draft-complete
+  - forward-edges
+  size: medium
+  description: 'mac-picker: in bob-mac-capture, add a grammar-53 gate for --draft-candidates
+    and an In this capture section with above/below badges and a ^ filter. Apply draft_edits
+    as one native undo, add draft_ref capsule spans and endpoint underlines, and show
+    a this capture preview pill. The macOS CI run on the exact SHA must be green.'
+- id: project-bullets
+  title: Project-note bullet dependency parity
+  depends_on:
+  - forward-edges
+  - draft-complete
+  size: large
+  description: 'project-bullets: plan, then implement, &, *, ~, and ~~ on @area^slug@
+    project-note bullets. This covers vault locators and draft-local &- / &^id, keeps
+    the ^prj guards, and adds project bullets to the draft table and picker rows.'
 proposed_by: bbugyi200.athena.research.7f.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-21 08:39:29
 status: wip
+bead_id: bob-cli-11x
 ---
 
-- **PROMPT:**
-  [prompts/202612/same_capture_dependencies.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/same_capture_dependencies.md)
+- **PROMPT:** [prompts/202612/same_capture_dependencies.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/same_capture_dependencies.md)
+- **BEAD:** [bob-cli-11x](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-11x/README.md)
 
 <!-- sase:links:start -->
 
