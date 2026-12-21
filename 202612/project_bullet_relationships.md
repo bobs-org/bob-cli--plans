@@ -1,75 +1,68 @@
 ---
 tier: epic
 title: Dependencies and relations on project-note task bullets
-goal:
-  Project tasks can depend on, block or relate to vault tasks and tasks in the same
-  capture. The picker, parse result, preview and atomic write agree on the exact task,
-  and blocked residents stay out of today's Pomodoros.
+goal: Project tasks can depend on, block or relate to vault tasks and tasks in the
+  same capture. The picker, parse result, preview and atomic write agree on the exact
+  task, and blocked residents stay out of today's Pomodoros.
 phases:
-  - id: owners
-    title: Identify the project task that owns each modifier
-    size: medium
-    depends_on: []
-    description:
-      "owners: Keep the four relationship families on their first-level project task
-      rows in both parsers. Share the renderer’s eligibility and source coordinates.
-      Cover structural exclusions, diagnostics and unchanged drafts."
-  - id: targets
-    title: Resolve project rows in the shared draft graph
-    size: medium
-    depends_on:
-      - owners
-    description:
-      "targets: Give residents stable occurrences alongside top-level items. Resolve
-      adjacency, anchors, cycles and spans in editor and execution. Expose additive
-      parse metadata and keep unimplemented writes fail-closed."
-  - id: dependencies
-    title: Stage project residents and write dependency edges
-    size: medium
-    depends_on:
-      - targets
-    description:
-      "dependencies: Reserve and mint resident IDs, register staged identities, and
-      execute vault and draft & and * in both directions through the shared writers.
-      Prove project guards, freshness, rollback and graph costs."
-  - id: links
-    title: Settle individual project links, offers and previews
-    size: medium
-    depends_on:
-      - dependencies
-    description:
-      "links: Integrate resident edges with colon links, both project forms, moves,
-      promotion, selection and final reporting. Test mixed outcomes and prepare the
-      guarded dependency path for the picker rollout."
-  - id: relations
-    title: Apply project task relations and their label effects
-    size: medium
-    depends_on:
-      - links
-    description:
-      "relations: Apply vault and local ~ and ~~ through the relation pipeline for each
-      resident, including forward targets, mirrors, effects and overlap rules. Verify
-      atomic mixed drafts through the batch planner."
-  - id: picker
-    title: Complete project relationships and publish the contract
-    size: medium
-    depends_on:
-      - relations
-    description:
-      "picker: Use the shared occurrences for cursor ownership, vault guards, draft rows
-      and verified two-edit splices. Exercise all four contexts, enable the complete
-      flow, document it and verify the CLI end to end."
+- id: owners
+  title: Identify the project task that owns each modifier
+  size: medium
+  depends_on: []
+  description: 'owners: Keep the four relationship families on their first-level project
+    task rows in both parsers. Share the renderer’s eligibility and source coordinates.
+    Cover structural exclusions, diagnostics and unchanged drafts.'
+- id: targets
+  title: Resolve project rows in the shared draft graph
+  size: medium
+  depends_on:
+  - owners
+  description: 'targets: Give residents stable occurrences alongside top-level items.
+    Resolve adjacency, anchors, cycles and spans in editor and execution. Expose additive
+    parse metadata and keep unimplemented writes fail-closed.'
+- id: dependencies
+  title: Stage project residents and write dependency edges
+  size: medium
+  depends_on:
+  - targets
+  description: 'dependencies: Reserve and mint resident IDs, register staged identities,
+    and execute vault and draft & and * in both directions through the shared writers.
+    Prove project guards, freshness, rollback and graph costs.'
+- id: links
+  title: Settle individual project links, offers and previews
+  size: medium
+  depends_on:
+  - dependencies
+  description: 'links: Integrate resident edges with colon links, both project forms,
+    moves, promotion, selection and final reporting. Test mixed outcomes and prepare
+    the guarded dependency path for the picker rollout.'
+- id: relations
+  title: Apply project task relations and their label effects
+  size: medium
+  depends_on:
+  - links
+  description: 'relations: Apply vault and local ~ and ~~ through the relation pipeline
+    for each resident, including forward targets, mirrors, effects and overlap rules.
+    Verify atomic mixed drafts through the batch planner.'
+- id: picker
+  title: Complete project relationships and publish the contract
+  size: medium
+  depends_on:
+  - relations
+  description: 'picker: Use the shared occurrences for cursor ownership, vault guards,
+    draft rows and verified two-edit splices. Exercise all four contexts, enable the
+    complete flow, document it and verify the CLI end to end.'
 proposed_by: bbugyi200.athena.bob-cli-11x.8
 proposed_with: codex/gpt-6.3-astra
 parent_bead: bob-cli-11x.8
 create_time: 2026-12-21 18:48:24
 status: wip
+bead_id: bob-cli-11x.8.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/project_bullet_relationships.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/project_bullet_relationships.md)
-- **PARENT:**
-  [202612/same_capture_dependencies.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/same_capture_dependencies.md)
+- **PROMPT:** [prompts/202612/project_bullet_relationships.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/project_bullet_relationships.md)
+- **PARENT:** [202612/same_capture_dependencies.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/same_capture_dependencies.md)
+- **BEAD:** [bob-cli-11x.8.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-11x/bob-cli-11x.8.1.md)
 
 # Project task relationships in one capture
 
