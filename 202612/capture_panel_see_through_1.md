@@ -1,102 +1,90 @@
 ---
 tier: epic
-title: "Capture panel see-through: frost always, Peek on demand"
-goal:
-  The capture panel hides as little of the screen as possible while its contents stay at
-  least as readable as today. A behind-window frost is always on and reverts to opaque
-  under Reduce Transparency. A self-reverting hold-Option Peek makes the page behind
-  readable on demand. Geometry, eye line, hotkeys, focus, and latency budgets are
-  unchanged.
+title: 'Capture panel see-through: frost always, Peek on demand'
+goal: The capture panel hides as little of the screen as possible while its contents
+  stay at least as readable as today. A behind-window frost is always on and reverts
+  to opaque under Reduce Transparency. A self-reverting hold-Option Peek makes the
+  page behind readable on demand. Geometry, eye line, hotkeys, focus, and latency
+  budgets are unchanged.
 decisions:
   ship_peek:
-    ask:
-      Ship hold-Option Peek as phase 2, so the page behind the panel is readable on
-      demand?
+    ask: Ship hold-Option Peek as phase 2, so the page behind the panel is readable
+      on demand?
     default: true
-    why:
-      Blur can't make covered text readable. Peek costs no lane time, and its toggle
+    why: Blur can't make covered text readable. Peek costs no lane time, and its toggle
       undoes it
     answer: true
   default_backdrop:
     ask: Which behind-window backdrop should ship as the default?
     choices:
-      popover:
-        NSVisualEffectView .popover, pinned active. Lightest frost; avoids the macOS 26
-        glass bugs
-      hud_window:
-        NSVisualEffectView .hudWindow. Darker, more separation; looks like a dark HUD in
-        light mode
-      glass:
-        NSGlassEffectView, like Refs. Closest family match; exposed to the stale and
-        foggy glass bugs
+      popover: NSVisualEffectView .popover, pinned active. Lightest frost; avoids
+        the macOS 26 glass bugs
+      hud_window: NSVisualEffectView .hudWindow. Darker, more separation; looks like
+        a dark HUD in light mode
+      glass: NSGlassEffectView, like Refs. Closest family match; exposed to the stale
+        and foggy glass bugs
     default: popover
-    why:
-      Capture stays visible while not key and re-frames often, where Tahoe glass
+    why: Capture stays visible while not key and re-frames often, where Tahoe glass
       misbehaves
     answer: popover
   settings_toggles:
-    ask:
-      Add a Settings Appearance section with Translucent background and Hold Option to
-      peek toggles?
+    ask: Add a Settings Appearance section with Translucent background and Hold Option
+      to peek toggles?
     default: true
-    why:
-      "Cheap insurance: a failing backdrop becomes a switch flip instead of a revert. No
-      slider"
+    why: 'Cheap insurance: a failing backdrop becomes a switch flip instead of a revert.
+      No slider'
     answer: true
   peek_feel:
     ask: How should Peek arm and look?
     choices:
-      glance:
-        Option alone for 300 ms, fade to alpha 0.12 in about 140 ms, back in about 90 ms
-      deliberate:
-        Option alone for 450 ms, fade to alpha 0.2. Fewer accidental peeks; feels slower
+      glance: Option alone for 300 ms, fade to alpha 0.12 in about 140 ms, back in
+        about 90 ms
+      deliberate: Option alone for 450 ms, fade to alpha 0.2. Fewer accidental peeks;
+        feels slower
     default: glance
-    why:
-      Option chords press their second key well under 300 ms, and bare Option is unbound
-      on your Mac
+    why: Option chords press their second key well under 300 ms, and bare Option is
+      unbound on your Mac
     answer: glance
   record_frosted_decision:
-    ask:
-      "Record a decisions strand: the capture panel is frosted, and see-through is a
-      quasimode?"
+    ask: 'Record a decisions strand: the capture panel is frosted, and see-through
+      is a quasimode?'
     memory:
-      - decisions
+    - decisions
     default: false
     answer: false
 phases:
-  - id: frost
-    title: Frosted capture panel shell with accessibility fallbacks
-    size: medium
-    depends_on: []
-    description:
-      "frost: In bob-mac-capture, replace the capture panel's opaque window background
-      with a behind-window frosted backdrop. It is installed as a SwiftUI background
-      representable at the CapturePanelView root and never re-parents panel.contentView.
-      It also adds the live Reduce Transparency and Increase Contrast fallbacks, 0.5 pt
-      well hairlines, shadow tracking on height changes, the Translucent background
-      toggle, the hidden backdrop key, docs, hosted tests, and the lane-cost statement."
-  - id: peek
-    title: Hold-Option Peek quasimode
-    size: medium
-    depends_on:
-      - frost
-    description:
-      "peek: In bob-mac-capture, add a pure CapturePeekPolicy state machine in
-      CaptureCore, testable on Linux. The controller wires it through the existing local
-      event monitor so that holding Option alone fades the capture panel to a ghost, and
-      every exit restores the panel instantly and idempotently. Also adds the Hold
-      Option to peek toggle, Reduce Motion handling, keyboard and panel docs, and the
-      conditional decision record."
+- id: frost
+  title: Frosted capture panel shell with accessibility fallbacks
+  size: medium
+  depends_on: []
+  description: 'frost: In bob-mac-capture, replace the capture panel''s opaque window
+    background with a behind-window frosted backdrop. It is installed as a SwiftUI
+    background representable at the CapturePanelView root and never re-parents panel.contentView.
+    It also adds the live Reduce Transparency and Increase Contrast fallbacks, 0.5
+    pt well hairlines, shadow tracking on height changes, the Translucent background
+    toggle, the hidden backdrop key, docs, hosted tests, and the lane-cost statement.'
+- id: peek
+  title: Hold-Option Peek quasimode
+  size: medium
+  depends_on:
+  - frost
+  description: 'peek: In bob-mac-capture, add a pure CapturePeekPolicy state machine
+    in CaptureCore, testable on Linux. The controller wires it through the existing
+    local event monitor so that holding Option alone fades the capture panel to a
+    ghost, and every exit restores the panel instantly and idempotently. Also adds
+    the Hold Option to peek toggle, Reduce Motion handling, keyboard and panel docs,
+    and the conditional decision record.'
 proposed_by: bbugyi200.apollo.research.9z.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-21 15:29:42
 status: wip
+bead_id: bob-cli-121
 ---
 
-- **PROMPT:**
-  [prompts/202612/capture_panel_see_through_1.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_panel_see_through_1.md)
+- **PROMPT:** [prompts/202612/capture_panel_see_through_1.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_panel_see_through_1.md)
+- **BEAD:** [bob-cli-121](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-121/README.md)
 
 # Capture panel see-through: frost always, Peek on demand
 
