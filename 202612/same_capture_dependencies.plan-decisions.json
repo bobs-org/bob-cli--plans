@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "previous_token",
+      "kind": "choice",
+      "ask": "Which token should mean \"the previous task in this capture\"?",
+      "why": "one symbol per concept, so no prefix of &^id ever means something else",
+      "choices": [
+        {
+          "key": "dash",
+          "label": "&- *- ~- ~~-; a bare &^ stays an incomplete, draft-only picker query"
+        },
+        {
+          "key": "caret",
+          "label": "&^; one key shorter, but backspacing &^api to &^ silently binds the previous task"
+        }
+      ],
+      "default": "dash",
+      "effective_default": "dash",
+      "requested_verified": false
+    },
+    {
+      "id": "blank_line_ids",
+      "kind": "toggle",
+      "ask": "Let a standalone blank-line task take a trailing ^id (feat(capture)!, grammar 53)?",
+      "why": "blank-line and @@route drafts then name tasks like list bullets; today ^id lands as prose",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "unnamed_pick",
+      "kind": "choice",
+      "ask": "What should picking a non-adjacent draft task that has no ^id do?",
+      "why": "the draft is unsaved text, so the edit is free to undo; a modal costs a key per pick",
+      "choices": [
+        {
+          "key": "splice",
+          "label": "Append a suggested ^id to that task and insert &^id, as one undoable edit"
+        },
+        {
+          "key": "confirm",
+          "label": "Show both edits on a confirm card first; Return applies them as one undo"
+        },
+        {
+          "key": "named_only",
+          "label": "Disable the row (\"name it with ^id first\"); only &- and named rows insert"
+        }
+      ],
+      "default": "splice",
+      "effective_default": "splice",
+      "requested_verified": false
+    },
+    {
+      "id": "all_relation_sigils",
+      "kind": "toggle",
+      "ask": "Ship draft-local targets for ~ and ~~ relations alongside & and *?",
+      "why": "all four share one picker and mirrored scanners; without ~, = stays blind to draft tasks",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "decision_record",
+      "kind": "toggle",
+      "ask": "Record this design as a new decisions:same-capture-dependencies strand?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:same-capture-dependencies"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:same-capture-dependencies",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/same-capture-dependencies.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
