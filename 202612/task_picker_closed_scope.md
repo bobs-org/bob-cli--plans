@@ -1,95 +1,94 @@
 ---
 tier: epic
-title: "Open by default, Closed on ⌘X: one scope contract for every Bob task picker"
-goal: "Every closed-capable Bob task picker in Obsidian and Mac Capture opens on open
-  tasks only and switches to newest-first closed history (Done, Cancelled, done/) with
-  one ⌘X / Mod+X. Pickers never merge history in silently, every surface uses the same
-  copy and visual cue, and the verified `~~` / relation scope bugs are fixed.
+title: 'Open by default, Closed on ⌘X: one scope contract for every Bob task picker'
+goal: 'Every closed-capable Bob task picker in Obsidian and Mac Capture opens on open
+  tasks only and switches to newest-first closed history (Done, Cancelled, done/)
+  with one ⌘X / Mod+X. Pickers never merge history in silently, every surface uses
+  the same copy and visual cue, and the verified `~~` / relation scope bugs are fixed.
 
-  "
+  '
 phases:
-  - id: cli-relation-closed
-    title: bob-cli relation closed scope, vectors, and contract docs
-    depends_on: []
-    size: medium
-    description: "cli-relation-closed: `~` / `~~` `-C` order newest close first with
-      additive `closed` / `closed_at`. `~~ -C` admits editable closed living-note
-      sources. Add closed-scope parity vectors, the Task picker scope docs section, and
-      bench.
+- id: cli-relation-closed
+  title: bob-cli relation closed scope, vectors, and contract docs
+  depends_on: []
+  size: medium
+  description: 'cli-relation-closed: `~` / `~~` `-C` order newest close first with
+    additive `closed` / `closed_at`. `~~ -C` admits editable closed living-note sources.
+    Add closed-scope parity vectors, the Task picker scope docs section, and bench.
 
-      "
-  - id: obsidian-scope-core
-    title: Shared JS scope helpers, the (( modal, and api.taskLinks v2
-    depends_on:
-      - cli-relation-closed
-    size: medium
-    description: "obsidian-scope-core: add a twin fragment of pure scope, date, and
-      Mod+X helpers, and mirror the vectors. Give the Obsidian `((` modal its Open ⇄
-      Closed scope, and add `api.taskLinks` v2 `scope` ranking.
+    '
+- id: obsidian-scope-core
+  title: Shared JS scope helpers, the (( modal, and api.taskLinks v2
+  depends_on:
+  - cli-relation-closed
+  size: medium
+  description: 'obsidian-scope-core: add a twin fragment of pure scope, date, and
+    Mod+X helpers, and mirror the vectors. Give the Obsidian `((` modal its Open ⇄
+    Closed scope, and add `api.taskLinks` v2 `scope` ranking.
 
-      "
-  - id: obsidian-links-stage
-    title: Task Card Links to / Linked from scope
-    depends_on:
-      - obsidian-scope-core
-    size: medium
-    description: "obsidian-links-stage: add Open ⇄ Closed scope to `l` / `⇧L` with
-      invariant CURRENT, scoped RESULTS and TIED rows, and preserved marks and flips.
-      Linked from Closed offers editable closed sources. Add the LG vectors.
+    '
+- id: obsidian-links-stage
+  title: Task Card Links to / Linked from scope
+  depends_on:
+  - obsidian-scope-core
+  size: medium
+  description: 'obsidian-links-stage: add Open ⇄ Closed scope to `l` / `⇧L` with invariant
+    CURRENT, scoped RESULTS and TIED rows, and preserved marks and flips. Linked from
+    Closed offers editable closed sources. Add the LG vectors.
 
-      "
-  - id: obsidian-prose-band
-    title: (( LINK band scope for every proseField host
-    depends_on:
-      - obsidian-links-stage
-    size: small
-    description: "obsidian-prose-band: give each prose `((` token its own Open ⇄ Closed
-      scope through `api.taskLinks` v2, with the band header, pill, keycap, and empty
-      copy, falling back cleanly on v1.
+    '
+- id: obsidian-prose-band
+  title: (( LINK band scope for every proseField host
+  depends_on:
+  - obsidian-links-stage
+  size: small
+  description: 'obsidian-prose-band: give each prose `((` token its own Open ⇄ Closed
+    scope through `api.taskLinks` v2, with the band header, pill, keycap, and empty
+    copy, falling back cleanly on v1.
 
-      "
-  - id: mac-relation-scope
-    title: Strict ⌘X for ((, ~, ~~; silent merge deleted; scope bugs fixed
-    depends_on:
-      - cli-relation-closed
-    size: medium
-    description: "mac-relation-scope: delete the silent zero-match merge, extend ⌘X to
-      `~` / `~~`, gate ⌘X on a collapsed selection, and fix the fetch, index, flip,
-      chip-reopen, and `.relation` allowClosed bugs. Add close badges and
-      zero-subprocess empty states.
+    '
+- id: mac-relation-scope
+  title: Strict ⌘X for ((, ~, ~~; silent merge deleted; scope bugs fixed
+  depends_on:
+  - cli-relation-closed
+  size: medium
+  description: 'mac-relation-scope: delete the silent zero-match merge, extend ⌘X
+    to `~` / `~~`, gate ⌘X on a collapsed selection, and fix the fetch, index, flip,
+    chip-reopen, and `.relation` allowClosed bugs. Add close badges and zero-subprocess
+    empty states.
 
-      "
-  - id: mac-scope-presentation
-    title: Unified copy, Closed capsule, and the session snapshot cache
-    depends_on:
-      - mac-relation-scope
-    size: medium
-    description: "mac-scope-presentation: Closed / Open copy and Done / Cancelled
-      badges, the amber archivebox capsule button, a session snapshot cache for 0 ms
-      return toggles, failure states, and VoiceOver announcements.
+    '
+- id: mac-scope-presentation
+  title: Unified copy, Closed capsule, and the session snapshot cache
+  depends_on:
+  - mac-relation-scope
+  size: medium
+  description: 'mac-scope-presentation: Closed / Open copy and Done / Cancelled badges,
+    the amber archivebox capsule button, a session snapshot cache for 0 ms return
+    toggles, failure states, and VoiceOver announcements.
 
-      "
-  - id: mac-pullin-scope
-    title: "Pull-In reason (( band: Open by default, ⌘X for Closed"
-    depends_on:
-      - mac-scope-presentation
-    size: small
-    description: "mac-pullin-scope: the Pull-In `((` band fetches `-O` by default and
-      toggles `-C` with ⌘X per token, resetting when the caret leaves the token, with an
-      old-bob fallback and a payload bench.
+    '
+- id: mac-pullin-scope
+  title: 'Pull-In reason (( band: Open by default, ⌘X for Closed'
+  depends_on:
+  - mac-scope-presentation
+  size: small
+  description: 'mac-pullin-scope: the Pull-In `((` band fetches `-O` by default and
+    toggles `-C` with ⌘X per token, resetting when the caret leaves the token, with
+    an old-bob fallback and a payload bench.
 
-      "
-  - id: scope-contract-sweep
-    title: Cross-surface copy and docs reconciliation
-    depends_on:
-      - obsidian-prose-band
-      - mac-pullin-scope
-    size: small
-    description: "scope-contract-sweep: walk CS1–CS10 against the shipped docs in all
-      three repos, fix copy drift, run every docs gate, and handle the optional decision
-      record per record_scope_decision.
+    '
+- id: scope-contract-sweep
+  title: Cross-surface copy and docs reconciliation
+  depends_on:
+  - obsidian-prose-band
+  - mac-pullin-scope
+  size: small
+  description: 'scope-contract-sweep: walk CS1–CS10 against the shipped docs in all
+    three repos, fix copy drift, run every docs gate, and handle the optional decision
+    record per record_scope_decision.
 
-      "
+    '
 decisions:
   depends_on_scope:
     ask: Which scope should Depends On pickers (Mac `&`, Obsidian `b`) offer?
@@ -108,8 +107,8 @@ decisions:
     why: 15% of closed tasks are Cancelled, so Completed mislabels them
     answer: closed
   linked_from_archives:
-    ask:
-      How should Linked From Closed scope treat read-only done/ and daily-note sources?
+    ask: How should Linked From Closed scope treat read-only done/ and daily-note
+      sources?
     choices:
       omit: Omit them; the zero-match state explains archived tasks are read-only
       disabled: List them disabled below editable rows (~5,000 dead rows on the Mac)
@@ -117,8 +116,7 @@ decisions:
     why: Matches Obsidian ⇧L today; they can never take a LINKS line
     answer: omit
   cut_on_selection:
-    ask:
-      Should ⌘X / Mod+X do a native Cut instead of toggling while filter text is
+    ask: Should ⌘X / Mod+X do a native Cut instead of toggling while filter text is
       highlighted?
     default: true
     why: Typing keeps the caret collapsed, so ⌘X still toggles; Cut never breaks
@@ -126,7 +124,7 @@ decisions:
   record_scope_decision:
     ask: Record the Open ⇄ Closed picker contract as a new decisions web strand?
     memory:
-      - decisions:task-pickers-toggle-closed-with-cmd-x
+    - decisions:task-pickers-toggle-closed-with-cmd-x
     default: false
     answer: true
 proposed_by: bbugyi200.apollo.research.9y.plan
@@ -135,10 +133,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-21 10:35:35
 status: wip
+bead_id: bob-cli-11y
 ---
 
-- **PROMPT:**
-  [prompts/202612/task_picker_closed_scope.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/task_picker_closed_scope.md)
+- **PROMPT:** [prompts/202612/task_picker_closed_scope.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/task_picker_closed_scope.md)
+- **BEAD:** [bob-cli-11y](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-11y/README.md)
 
 <!-- sase:links:start -->
 
