@@ -2,9 +2,9 @@
 tier: tale
 size: medium
 title: Finish machine routing for agent tasks and close bob-cli-122
-goal: A task moved to another machine before its agent starts is dropped once and
-  never runs twice, the Live Preview speed regression is gone, and epic bob-cli-122
-  is closed.
+goal:
+  A task moved to another machine before its agent starts is dropped once and never runs
+  twice, the Live Preview speed regression is gone, and epic bob-cli-122 is closed.
 proposed_by: bbugyi200.apollo.bob-cli-122.land
 proposed_with: claude/opus
 bead: bob-cli-122
@@ -15,6 +15,11 @@ status: done
   [202612/agent_machine_routing.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/agent_machine_routing.md)
 - **BEAD:**
   [bob-cli-122](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-122/README.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-122.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-122.land.md)
+- **COMMITS:**
+  - [6dc12af](https://github.com/bobs-org/bob-cli--plans/commit/6dc12afe9b190b4a86f8023ed93540a5f02a3b6d)
+    — chore(plans): mark the agent machine routing plan done
 
 # Finish machine routing for agent tasks and close bob-cli-122
 
