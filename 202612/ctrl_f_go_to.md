@@ -1,9 +1,9 @@
 ---
 tier: epic
 title: Ctrl-F Go To search and one-meaning slash and backslash aliases
-goal:
-  Ctrl-F searches tasks from any capture draft, a second Ctrl-F flips to notes and back,
-  and `/` always means `#` while `\` always means `%`, including at the start of a line.
+goal: Ctrl-F searches tasks from any capture draft, a second Ctrl-F flips to notes
+  and back, and `/` always means `#` while `\` always means `%`, including at the
+  start of a line.
 decisions:
   backslash_start:
     ask: What should `\` type at an empty item start once `/` types `#` there?
@@ -11,52 +11,48 @@ decisions:
       percent: '`\` opens the `%` directive menu, the same as everywhere else'
       hash: '`\` keeps typing `#` there, so two keys open the type menu'
     default: percent
-    why:
-      The note asks for `%` "like it does elsewhere", and only `\` types `%` elsewhere
+    why: The note asks for `%` "like it does elsewhere", and only `\` types `%` elsewhere
     answer: percent
   memory_glossary:
-    ask:
-      Correct the Capture Alias, Capture Panel, and Capture glossary strands for the new
-      keys?
+    ask: Correct the Capture Alias, Capture Panel, and Capture glossary strands for
+      the new keys?
     default: true
     memory:
-      - glossary:capture-alias
-      - glossary:capture-panel
-      - glossary:capture
+    - glossary:capture-alias
+    - glossary:capture-panel
+    - glossary:capture
     corrects: '`\` → `#` at an empty item start wherever a bare `#` opens the task-type'
     answer: true
   memory_goto_decision:
     ask: Record a new decision that Go To is an app gesture and not capture grammar?
     default: false
     memory:
-      - decisions
+    - decisions
     answer: false
 phases:
-  - id: goto-flag
-    title: Serve Go To rows through an explicit capture-complete flag
-    depends_on: []
-    size: medium
-    description:
-      "goto-flag: Add `bob capture-complete -g/--goto tasks|notes` in bob-cli. It serves
-      the existing Go To rows for a plain query, with no draft grammar. Purely additive."
-  - id: mac-ctrl-f
-    title: Open Go To with Ctrl-F over the untouched draft
-    depends_on:
-      - goto-flag
-    size: medium
-    description:
-      "mac-ctrl-f: In bob-mac-capture, make Ctrl-F open Go To Tasks over any draft and
-      toggle Tasks and Notes, using `--goto`. Remove the slash-token entry, swap, and
-      peel paths."
-  - id: alias-flip
-    title: Make slash always hash and backslash always percent
-    depends_on:
-      - mac-ctrl-f
-    size: medium
-    description:
-      "alias-flip: In bob-cli, remove the `/` and `//` Go To grammar and the line-start
-      alias exceptions, bump the grammar to 55, and update Mac fixtures, docs, and
-      accepted memory."
+- id: goto-flag
+  title: Serve Go To rows through an explicit capture-complete flag
+  depends_on: []
+  size: medium
+  description: 'goto-flag: Add `bob capture-complete -g/--goto tasks|notes` in bob-cli.
+    It serves the existing Go To rows for a plain query, with no draft grammar. Purely
+    additive.'
+- id: mac-ctrl-f
+  title: Open Go To with Ctrl-F over the untouched draft
+  depends_on:
+  - goto-flag
+  size: medium
+  description: 'mac-ctrl-f: In bob-mac-capture, make Ctrl-F open Go To Tasks over
+    any draft and toggle Tasks and Notes, using `--goto`. Remove the slash-token entry,
+    swap, and peel paths.'
+- id: alias-flip
+  title: Make slash always hash and backslash always percent
+  depends_on:
+  - mac-ctrl-f
+  size: medium
+  description: 'alias-flip: In bob-cli, remove the `/` and `//` Go To grammar and
+    the line-start alias exceptions, bump the grammar to 55, and update Mac fixtures,
+    docs, and accepted memory.'
 proposed_by: bbugyi200.athena.bob-cli-12c
 proposed_with: claude/opus
 parent_bead: bob-cli-12c
@@ -64,10 +60,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-21 22:15:43
 status: wip
+bead_id: bob-cli-12c.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/ctrl_f_go_to.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/ctrl_f_go_to.md)
+- **PROMPT:** [prompts/202612/ctrl_f_go_to.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/ctrl_f_go_to.md)
+- **BEAD:** [bob-cli-12c.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-12c/bob-cli-12c.1.md)
 
 # Ctrl-F Go To search and one-meaning slash and backslash aliases
 
