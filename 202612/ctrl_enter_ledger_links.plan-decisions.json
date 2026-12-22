@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "link_destination",
+      "kind": "choice",
+      "ask": "Where should a placeholder's task link go when an open timed session can take it?",
+      "why": "Joining the session matches the accepted Took decision and the 18:47 capture replay",
+      "choices": [
+        {
+          "key": "join_session",
+          "label": "Move it to the open session and strike it, as Mac Capture and reconcile do"
+        },
+        {
+          "key": "remove",
+          "label": "Drop the planned link and keep its notes under plain task text"
+        }
+      ],
+      "default": "join_session",
+      "effective_default": "join_session",
+      "requested_verified": false
+    }
+  ]
+}
