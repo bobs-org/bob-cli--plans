@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "failed_download",
+      "kind": "choice",
+      "ask": "If the CI lookup, download, or verification fails, what should just install do?",
+      "why": "a network blip should not start the compile this work exists to avoid",
+      "choices": [
+        {
+          "key": "stop",
+          "label": "Keep the installed bob, exit 1, and print the command that compiles here"
+        },
+        {
+          "key": "compile",
+          "label": "Start the 8 to 43 minute compile on the Mac without asking"
+        }
+      ],
+      "default": "stop",
+      "effective_default": "stop",
+      "requested_verified": false
+    },
+    {
+      "id": "train_record",
+      "kind": "toggle",
+      "ask": "Should the decision records say that per-commit Mac builds are not versions?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:bob-cli-releases-ride-a-daily-train",
+          "decisions:mac-bob-comes-from-ci-builds"
+        ]
+      },
+      "corrects": "bob-cli ships only through the scheduled release train",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:bob-cli-releases-ride-a-daily-train",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Bob Cli Releases Ride A Daily Train"
+          ]
+        },
+        {
+          "selector": "decisions:mac-bob-comes-from-ci-builds",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/mac-bob-comes-from-ci-builds.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
