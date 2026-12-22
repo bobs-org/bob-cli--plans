@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "due_segment",
+      "kind": "choice",
+      "ask": "What should the second, due-again count include?",
+      "why": "It matches the dash ROTTEN chip, and a due follow-up is email work for today",
+      "choices": [
+        {
+          "key": "resurfaced_and_rotten",
+          "label": "Stale tasks plus follow-ups and deferrals that came due"
+        },
+        {
+          "key": "rotten_only",
+          "label": "Stale tasks only; due follow-ups show only in the review footer"
+        }
+      ],
+      "default": "resurfaced_and_rotten",
+      "effective_default": "resurfaced_and_rotten",
+      "requested_verified": false
+    },
+    {
+      "id": "blocked_replies",
+      "kind": "toggle",
+      "ask": "Should a Blocked email task light the envelope when a newer reply arrives?",
+      "why": "The row already wears its reply badge, and Alt+F clears both",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "news_hue",
+      "kind": "choice",
+      "ask": "What color should the new-or-replied envelope be?",
+      "why": "Blue already has a different meaning in this strip",
+      "choices": [
+        {
+          "key": "red",
+          "label": "Same hue as the NEW review tier beside it"
+        },
+        {
+          "key": "blue",
+          "label": "The usual unread-mail color, but it means TICKLER and READY in this bar"
+        }
+      ],
+      "default": "red",
+      "effective_default": "red",
+      "requested_verified": false
+    },
+    {
+      "id": "due_icon",
+      "kind": "choice",
+      "ask": "Which icon should mark the due-again count?",
+      "why": "The existing rotten glyph draws as a healthy sprout, so it cannot be reused",
+      "choices": [
+        {
+          "key": "open_envelope",
+          "label": "An opened envelope, so the count still reads as email when alone"
+        },
+        {
+          "key": "wilted_flower",
+          "label": "A newly drawn wilted flower; says rotten but not email"
+        }
+      ],
+      "default": "open_envelope",
+      "effective_default": "open_envelope",
+      "requested_verified": false
+    },
+    {
+      "id": "lane_reply_followup",
+      "kind": "toggle",
+      "ask": "File a task bead for same-day replies on Next and In Progress email tasks?",
+      "why": "The gap is real, and a bead keeps it visible without changing sync now",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
