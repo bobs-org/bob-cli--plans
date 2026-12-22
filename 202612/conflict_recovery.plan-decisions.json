@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "sync_note",
+      "kind": "toggle",
+      "ask": "Correct the vault note's conflict bullet to describe block merges and bob conflicts?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "obsidian.md"
+        ]
+      },
+      "corrects": "supported conflicts keep the remote version in place and preserve local copies under",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "obsidian.md",
+          "kind": "note",
+          "scope": "home",
+          "path": "obsidian.md",
+          "type": "reference",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "id": "queue_record",
+      "kind": "toggle",
+      "ask": "Record that servers queue note changes, and mark the ingest-at-birth record partly superseded?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:servers-queue-note-writes",
+          "decisions:references-are-ingested-at-birth"
+        ]
+      },
+      "corrects": "Agents' creates commit to the vault, and parent-note merges rely on",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:servers-queue-note-writes",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/servers-queue-note-writes.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:references-are-ingested-at-birth",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "References Are Ingested At Birth"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conflict_record",
+      "kind": "toggle",
+      "ask": "Add decision records for block merges and for conflicts staying lit until answered?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:sync-merges-task-blocks",
+          "decisions:conflicts-stay-lit-until-answered"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:sync-merges-task-blocks",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/sync-merges-task-blocks.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:conflicts-stay-lit-until-answered",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/conflicts-stay-lit-until-answered.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "conflict_glossary",
+      "kind": "toggle",
+      "ask": "Define Conflict, Conflict Card and Note Queue in the glossary?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "glossary:conflict",
+          "glossary:conflict-card",
+          "glossary:note-queue"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "glossary:conflict",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/glossary/conflict.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "glossary:conflict-card",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/glossary/conflict-card.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "glossary:note-queue",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/glossary/note-queue.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
