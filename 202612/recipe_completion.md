@@ -1,86 +1,77 @@
 ---
 tier: epic
-title:
-  Make SASE completion appear, hold still and accept correctly in Obsidian and Capture
-goal:
-  Typing a letter after `#`, or typing `%`, inside a SASE recipe reliably shows the
-  right sase lsp rows in both Obsidian and the Bob Mac Capture panel, including after
-  `%m:<model>` on the same line and for input typed during startup. The menu stays
-  steady while narrowing, skips prose fallbacks, applies only current edits, and leaves
-  Return available on finished text.
+title: Make SASE completion appear, hold still and accept correctly in Obsidian and
+  Capture
+goal: Typing a letter after `#`, or typing `%`, inside a SASE recipe reliably shows
+  the right sase lsp rows in both Obsidian and the Bob Mac Capture panel, including
+  after `%m:<model>` on the same line and for input typed during startup. The menu
+  stays steady while narrowing, skips prose fallbacks, applies only current edits,
+  and leaves Return available on finished text.
 phases:
-  - id: server-context
-    title: Fix sase-core completion after a directive value and quiet recipe prose
-    size: small
-    depends_on: []
-    description:
-      "server-context: In gh:sase-org/sase-core, stop a colon directive from claiming
-      the caret after its value ends, apply the existing directive left-boundary rule to
-      completion, and return no file-history or snippet rows for automatic requests in
-      bob_block recipe documents. Cover both client URI forms."
-  - id: obsidian-engine
-    title: Implement the shared completion contract in the Bob SASE plugin
-    size: medium
-    depends_on: []
-    description:
-      "obsidian-engine: In bob-plugins, separate the completion session from requests
-      and key ownership. Implement the shared fixture, stable popup, safe acceptance,
-      startup and rebind handling, and opt-in server checks."
-  - id: obsidian-menu
-    title: Redesign and verify the Obsidian recipe menu
-    size: medium
-    depends_on:
-      - obsidian-engine
-    description:
-      "obsidian-menu: In bob-plugins, style and bound the list, pin help and hints, and
-      verify real editor typing, key routing and light and dark rendering. Diagnose the
-      existing real Obsidian startup timeout first."
-  - id: obsidian-blocks
-    title: Open new task recipes ready to type
-    size: small
-    depends_on:
-      - obsidian-menu
-    description:
-      "obsidian-blocks: In bob-plugins, handle Enter on a verified new task recipe
-      opener. Test native pairing, Vim, indentation, undo and the first typed completion
-      in the editor harness from obsidian-menu."
-  - id: mac-core
-    title: Make CaptureCore completion decisions and edits reliable
-    size: medium
-    depends_on: []
-    description:
-      "mac-core: In bob-mac-capture, add the shared fixture and pure decisions, edit
-      validation, ranking, row presentation data and request context. Extend the
-      portable opt-in session tests and capture the Mac baseline."
-  - id: mac-completion
-    title: Connect Capture panel typing, key routing and menu to CaptureCore
-    size: medium
-    depends_on:
-      - mac-core
-    description:
-      "mac-completion: In bob-mac-capture, track recipe keystrokes, sync and accept
-      against current snapshots, implement startup and the pinned menu, verify real
-      panel routing in hosted tests and measure the menu on Mac."
-  - id: acceptance
-    title: Prove both surfaces against the fixed server and reconcile docs
-    size: small
-    depends_on:
-      - server-context
-      - obsidian-blocks
-      - mac-completion
-    description:
-      "acceptance: Run both opt-in suites against landed sase-core, compare fixtures
-      byte for byte, report latency before and after, reconcile bob-cli docs, apply the
-      optional decision record and list the remaining installation steps."
+- id: server-context
+  title: Fix sase-core completion after a directive value and quiet recipe prose
+  size: small
+  depends_on: []
+  description: 'server-context: In gh:sase-org/sase-core, stop a colon directive from
+    claiming the caret after its value ends, apply the existing directive left-boundary
+    rule to completion, and return no file-history or snippet rows for automatic requests
+    in bob_block recipe documents. Cover both client URI forms.'
+- id: obsidian-engine
+  title: Implement the shared completion contract in the Bob SASE plugin
+  size: medium
+  depends_on: []
+  description: 'obsidian-engine: In bob-plugins, separate the completion session from
+    requests and key ownership. Implement the shared fixture, stable popup, safe acceptance,
+    startup and rebind handling, and opt-in server checks.'
+- id: obsidian-menu
+  title: Redesign and verify the Obsidian recipe menu
+  size: medium
+  depends_on:
+  - obsidian-engine
+  description: 'obsidian-menu: In bob-plugins, style and bound the list, pin help
+    and hints, and verify real editor typing, key routing and light and dark rendering.
+    Diagnose the existing real Obsidian startup timeout first.'
+- id: obsidian-blocks
+  title: Open new task recipes ready to type
+  size: small
+  depends_on:
+  - obsidian-menu
+  description: 'obsidian-blocks: In bob-plugins, handle Enter on a verified new task
+    recipe opener. Test native pairing, Vim, indentation, undo and the first typed
+    completion in the editor harness from obsidian-menu.'
+- id: mac-core
+  title: Make CaptureCore completion decisions and edits reliable
+  size: medium
+  depends_on: []
+  description: 'mac-core: In bob-mac-capture, add the shared fixture and pure decisions,
+    edit validation, ranking, row presentation data and request context. Extend the
+    portable opt-in session tests and capture the Mac baseline.'
+- id: mac-completion
+  title: Connect Capture panel typing, key routing and menu to CaptureCore
+  size: medium
+  depends_on:
+  - mac-core
+  description: 'mac-completion: In bob-mac-capture, track recipe keystrokes, sync
+    and accept against current snapshots, implement startup and the pinned menu, verify
+    real panel routing in hosted tests and measure the menu on Mac.'
+- id: acceptance
+  title: Prove both surfaces against the fixed server and reconcile docs
+  size: small
+  depends_on:
+  - server-context
+  - obsidian-blocks
+  - mac-completion
+  description: 'acceptance: Run both opt-in suites against landed sase-core, compare
+    fixtures byte for byte, report latency before and after, reconcile bob-cli docs,
+    apply the optional decision record and list the remaining installation steps.'
 decisions:
   warm_start:
     ask: When should each app start the SASE server?
     choices:
-      idle:
-        Start after launch settles to reduce the first wait (about 17 MB per server on
-        athena)
-      first_recipe:
-        Start on the first recipe as today, with a cold wait of about 2 to 4 seconds
+      idle: Start after launch settles to reduce the first wait (about 17 MB per server
+        on athena)
+      first_recipe: Start on the first recipe as today, with a cold wait of about
+        2 to 4 seconds
     default: idle
     why: Starting early avoids most first-use delays for the cost of an idle server
     answer: idle
@@ -88,7 +79,7 @@ decisions:
     ask: Add a decisions record for the completion contract both clients follow?
     default: false
     memory:
-      - decisions
+    - decisions
     answer: true
 proposed_by: bbugyi200.athena.bob-cli-133--review
 proposed_with: codex/gpt-6.3-astra
@@ -97,10 +88,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-22 12:06:45
 status: wip
+bead_id: bob-cli-133.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/recipe_completion.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/recipe_completion.md)
+- **PROMPT:** [prompts/202612/recipe_completion.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/recipe_completion.md)
+- **BEAD:** [bob-cli-133.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-133/bob-cli-133.1.md)
 
 # Make SASE completion appear, hold still and accept correctly
 
