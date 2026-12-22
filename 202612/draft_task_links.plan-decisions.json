@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "decision_record",
+      "kind": "toggle",
+      "ask": "Record this design as a new decisions:draft-task-links-are-plain strand?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:draft-task-links-are-plain"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:draft-task-links-are-plain",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/draft-task-links-are-plain.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
