@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "create_row",
+      "kind": "toggle",
+      "ask": "Should the capture `#` menu also offer a \"new section\" row when no heading matches?",
+      "why": "The preview already shows the new heading, and the row needs a Mac change to read as new.",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    }
+  ]
+}
