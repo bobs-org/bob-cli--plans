@@ -1,91 +1,88 @@
 ---
 tier: epic
 title: Cut the time agents spend waiting on CI
-goal: "A Bob Mac Capture gate answers in about 17 minutes instead of 35, bob-cli pushes
+goal: 'A Bob Mac Capture gate answers in about 17 minutes instead of 35, bob-cli pushes
   get a real Linux verdict in about 12 minutes instead of being cancelled, dead macOS
-  runners are retried without an agent turn, and agents avoid repeat waits for the same
-  files.
+  runners are retried without an agent turn, and agents avoid repeat waits for the
+  same files.
 
-  "
+  '
 decisions:
   landed_check:
     ask: When may an agent stop watching the run after landing on Mac Capture master?
     choices:
-      tree: Stop on a verified file match, leaving the landed bundle stamp to master CI
-      clean_rebase: Stop after any conflict-free rebase, even if the landed files differ
+      tree: Stop on a verified file match, leaving the landed bundle stamp to master
+        CI
+      clean_rebase: Stop after any conflict-free rebase, even if the landed files
+        differ
     default: tree
-    why:
-      A clean rebase can change the files. Even with matching files, 2 of 19 master runs
-      failed.
+    why: A clean rebase can change the files. Even with matching files, 2 of 19 master
+      runs failed.
     answer: tree
   bobcli_macos:
     ask: How often should bob-cli run its macOS tests outside the release train?
     choices:
-      coalesced: One run at a time on the newest master commit; older waiting ones drop
-      train_only:
-        Drop the master trigger. Keep the train, pull requests and explicit gates
+      coalesced: One run at a time on the newest master commit; older waiting ones
+        drop
+      train_only: Drop the master trigger. Keep the train, pull requests and explicit
+        gates
     default: coalesced
     why: An active master run can finish while newer pushes share one waiting spot
     answer: coalesced
   sase_full_ci:
     ask: Should this epic also speed up SASE's Full CI, the other wait you circled?
     default: true
-    why: That one agent has waited 20 hours, and none of the Bob changes would help it
+    why: That one agent has waited 20 hours, and none of the Bob changes would help
+      it
     answer: true
   bob_cli_rule:
     ask: Change the "watch every push" rule in sase.yml, which regenerates AGENTS.md?
     default: true
-    why:
-      The old rule would tell every bob-cli agent to wait for runs that are not needed
+    why: The old rule would tell every bob-cli agent to wait for runs that are not
+      needed
     answer: true
 phases:
-  - id: green
-    title: Make bob-cli CI able to pass again
-    depends_on: []
-    size: medium
-    description:
-      "green: get the package under the cap and fix the failing macOS fixtures, agent
-      tests and stale expectations."
-  - id: gate
-    title: Teach macos-ci-check to retry dead runners and reuse green trees
-    depends_on: []
-    size: medium
-    description:
-      "gate: give each repo its own check list, retry confirmed runner misses and verify
-      green runs before reusing them."
-  - id: mac-lanes
-    title: Split Mac Capture CI into parallel jobs
-    depends_on:
-      - gate
-    size: medium
-    description:
-      "mac-lanes: run two test shards and the bundle and install checks side by side,
-      with proof that every test still runs once."
-  - id: bob-lanes
-    title: Split bob-cli CI by compiler memory and give macOS its own lane
-    depends_on:
-      - green
-      - gate
-    size: medium
-    description:
-      "bob-lanes: keep the two large library builds from overlapping, stop cancelling
-      Linux runs, and give macOS a separate workflow."
-  - id: sase-full-ci
-    title: Shorten SASE Full CI and clarify when a manual run counts
-    depends_on: []
-    size: large
-    description:
-      "sase-full-ci: plan the SASE change that shards the slow test legs and lets a
-      dispatched exact-commit run count as Full CI evidence."
-  - id: settle
-    title: Update the agent rules and record before and after times
-    depends_on:
-      - mac-lanes
-      - bob-lanes
-    size: small
-    description:
-      "settle: change the wait instructions agents read, measure the new times, and
-      close the older CI beads this work resolves."
+- id: green
+  title: Make bob-cli CI able to pass again
+  depends_on: []
+  size: medium
+  description: 'green: get the package under the cap and fix the failing macOS fixtures,
+    agent tests and stale expectations.'
+- id: gate
+  title: Teach macos-ci-check to retry dead runners and reuse green trees
+  depends_on: []
+  size: medium
+  description: 'gate: give each repo its own check list, retry confirmed runner misses
+    and verify green runs before reusing them.'
+- id: mac-lanes
+  title: Split Mac Capture CI into parallel jobs
+  depends_on:
+  - gate
+  size: medium
+  description: 'mac-lanes: run two test shards and the bundle and install checks side
+    by side, with proof that every test still runs once.'
+- id: bob-lanes
+  title: Split bob-cli CI by compiler memory and give macOS its own lane
+  depends_on:
+  - green
+  - gate
+  size: medium
+  description: 'bob-lanes: keep the two large library builds from overlapping, stop
+    cancelling Linux runs, and give macOS a separate workflow.'
+- id: sase-full-ci
+  title: Shorten SASE Full CI and clarify when a manual run counts
+  depends_on: []
+  size: large
+  description: 'sase-full-ci: plan the SASE change that shards the slow test legs
+    and lets a dispatched exact-commit run count as Full CI evidence.'
+- id: settle
+  title: Update the agent rules and record before and after times
+  depends_on:
+  - mac-lanes
+  - bob-lanes
+  size: small
+  description: 'settle: change the wait instructions agents read, measure the new
+    times, and close the older CI beads this work resolves.'
 proposed_by: bbugyi200.athena.bob-cli-125--review
 proposed_with: codex/gpt-6.3-astra
 parent_bead: bob-cli-125
@@ -93,10 +90,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-21 21:02:42
 status: wip
+bead_id: bob-cli-125.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/shorter_ci_waits.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/shorter_ci_waits.md)
+- **PROMPT:** [prompts/202612/shorter_ci_waits.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/shorter_ci_waits.md)
+- **BEAD:** [bob-cli-125.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-125/bob-cli-125.1.md)
 
 # Cut the time agents spend waiting on CI
 
