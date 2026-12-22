@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Name the task on each relationship line of a project preview
-goal:
-  The terminal preview of a new project says which of its tasks each dependency and
-  relation line belongs to, and epic bob-cli-11x.8.1 is closed.
+goal: The terminal preview of a new project says which of its tasks each dependency
+  and relation line belongs to, and epic bob-cli-11x.8.1 is closed.
 size: small
 proposed_by: bbugyi200.athena.bob-cli-11x.8.1.land
 proposed_with: claude/opus
 bead: bob-cli-11x.8.1
-create_time: 2026-12-22 05:50:04
-status: wip
+status: done
 ---
 
 - **PARENT:**
