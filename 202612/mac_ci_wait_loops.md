@@ -1,26 +1,24 @@
 ---
 tier: epic
 title: Stop Mac Capture agents from waiting hours on CI
-goal: "A Mac Capture change normally needs one precommit check and one landing check,
-  each close to the real 35-minute run time plus the wait for one Mac, and no check is
-  lost to a spent GitHub quota, a deadline that counts queueing, or a clean rebase.
+goal: 'A Mac Capture change normally needs one precommit check and one landing check,
+  each close to the real 35-minute run time plus the wait for one Mac, and no check
+  is lost to a spent GitHub quota, a deadline that counts queueing, or a clean rebase.
   Every test and package check that runs today still runs.
 
-  "
+  '
 decisions:
   intel_precommit:
     ask: Run precommit checks on GitHub's Intel Macs if a five-run trial passes?
     default: true
-    why:
-      Almost no queue in the report's sample. Apple-silicon-only failures show later, on
-      master
+    why: Almost no queue in the report's sample. Apple-silicon-only failures show
+      later, on master
     answer: true
   clean_rebase:
     ask: Should a green precommit check still count after a conflict-free rebase?
     default: true
-    why:
-      Repeat checks cost one agent 9.8 hours. The landing check still tests the merged
-      files
+    why: Repeat checks cost one agent 9.8 hours. The landing check still tests the
+      merged files
     answer: true
   speedup_task:
     ask: Should the landing agent file a task to make the Mac tests themselves faster?
@@ -28,64 +26,60 @@ decisions:
     why: The tests take 17 of the 35 minutes, but fixing that touches 116 test files
     answer: true
   mac_hardware:
-    ask:
-      Should the landing agent also file a task to plan a dedicated Mac for these
+    ask: Should the landing agent also file a task to plan a dedicated Mac for these
       checks?
     default: false
     why: Try the free fixes first; revisit if waits stay above 30 minutes
     answer: false
   rule_text:
-    ask:
-      Also write the clean-rebase and docs-only rules into sase.yml and the Mac
+    ask: Also write the clean-rebase and docs-only rules into sase.yml and the Mac
       AGENTS.md?
     default: false
-    why:
-      The script applies the clean-rebase rule itself, so agents behave correctly either
-      way
+    why: The script applies the clean-rebase rule itself, so agents behave correctly
+      either way
     answer: false
 phases:
-  - id: one-mac
-    title: Run Mac Capture CI on one Mac instead of three
-    depends_on: []
-    size: medium
-    description:
-      "one-mac: put the build, both test shards, and the package checks in one macos-26
-      job, move the script tests to Linux, and update the gate file and docs."
-  - id: gate-wait
-    title: Make macos-ci-check survive quota limits and long queues
-    depends_on: []
-    size: medium
-    description:
-      "gate-wait: wait out GitHub rate limits, poll with free conditional requests, time
-      queueing and running separately, and keep the branch when a cancel fails."
-  - id: gate-reuse
-    title: Stop macos-ci-check from repeating finished work
-    depends_on:
-      - one-mac
-      - gate-wait
-    size: medium
-    description:
-      "gate-reuse: rerun only the jobs that missed a Mac, join a run already testing the
-      same files, and accept a green check after a clean rebase."
-  - id: intel
-    title: Try Intel Macs for precommit checks
-    depends_on:
-      - one-mac
-      - gate-wait
-    size: small
-    description:
-      "intel: run five fresh checks on macos-26-intel, adopt it for precommit checks
-      only if they meet the bar, and record the numbers either way."
+- id: one-mac
+  title: Run Mac Capture CI on one Mac instead of three
+  depends_on: []
+  size: medium
+  description: 'one-mac: put the build, both test shards, and the package checks in
+    one macos-26 job, move the script tests to Linux, and update the gate file and
+    docs.'
+- id: gate-wait
+  title: Make macos-ci-check survive quota limits and long queues
+  depends_on: []
+  size: medium
+  description: 'gate-wait: wait out GitHub rate limits, poll with free conditional
+    requests, time queueing and running separately, and keep the branch when a cancel
+    fails.'
+- id: gate-reuse
+  title: Stop macos-ci-check from repeating finished work
+  depends_on:
+  - one-mac
+  - gate-wait
+  size: medium
+  description: 'gate-reuse: rerun only the jobs that missed a Mac, join a run already
+    testing the same files, and accept a green check after a clean rebase.'
+- id: intel
+  title: Try Intel Macs for precommit checks
+  depends_on:
+  - one-mac
+  - gate-wait
+  size: small
+  description: 'intel: run five fresh checks on macos-26-intel, adopt it for precommit
+    checks only if they meet the bar, and record the numbers either way.'
 proposed_by: bbugyi200.apollo.research.bob-cli-13a.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-22 13:25:18
 status: wip
+bead_id: bob-cli-13b
 ---
 
-- **PROMPT:**
-  [prompts/202612/mac_ci_wait_loops.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/mac_ci_wait_loops.md)
+- **PROMPT:** [prompts/202612/mac_ci_wait_loops.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/mac_ci_wait_loops.md)
+- **BEAD:** [bob-cli-13b](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-13b/README.md)
 
 <!-- sase:links:start -->
 
