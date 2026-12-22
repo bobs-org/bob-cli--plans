@@ -1,46 +1,44 @@
 ---
 tier: epic
 title: Link to tasks from the same capture with ((
-goal: "Typing (( in a capture draft lists the draft's other new tasks first, under In
-  this capture. Picking one inserts an ordinary Obsidian block link that resolves once
-  the draft is captured, and Bob warns in the preview when a later edit breaks such a
-  link.
+goal: 'Typing (( in a capture draft lists the draft''s other new tasks first, under
+  In this capture. Picking one inserts an ordinary Obsidian block link that resolves
+  once the draft is captured, and Bob warns in the preview when a later edit breaks
+  such a link.
 
-  "
+  '
 decisions:
   decision_record:
     ask: Record this design as a new decisions:draft-task-links-are-plain strand?
     memory:
-      - decisions:draft-task-links-are-plain
+    - decisions:draft-task-links-are-plain
     default: false
     answer: false
 phases:
-  - id: draft-link-rows
-    title: In-draft rows for the (( completion context
-    depends_on: []
-    size: medium
-    description:
-      "draft-link-rows: make bob capture-complete --draft-candidates prepend the draft's
-      own new tasks to the wikilink_task context, each inserting a proven plain block
-      link, with an oracle test, docs, and before/after bench numbers."
-  - id: broken-link-warning
-    title: Warn when a captured block link finds nothing
-    depends_on: []
-    size: medium
-    description:
-      "broken-link-warning: add the non-blocking unresolved_block_link capture warning,
-      in dry runs and real captures, for block links typed in the draft whose note or
-      block ID does not exist in the settled result."
-  - id: mac-picker
-    title: In this capture section and link warnings on Mac
-    depends_on:
-      - draft-link-rows
-      - broken-link-warning
-    size: medium
-    description:
-      "mac-picker: request draft rows for (( in Bob Mac Capture and render them as the
-      In this capture section, with link-shaped locators, position badges, a single-undo
-      splice, batch preview warnings, real-bob fixtures, docs, and a green macOS CI run."
+- id: draft-link-rows
+  title: In-draft rows for the (( completion context
+  depends_on: []
+  size: medium
+  description: 'draft-link-rows: make bob capture-complete --draft-candidates prepend
+    the draft''s own new tasks to the wikilink_task context, each inserting a proven
+    plain block link, with an oracle test, docs, and before/after bench numbers.'
+- id: broken-link-warning
+  title: Warn when a captured block link finds nothing
+  depends_on: []
+  size: medium
+  description: 'broken-link-warning: add the non-blocking unresolved_block_link capture
+    warning, in dry runs and real captures, for block links typed in the draft whose
+    note or block ID does not exist in the settled result.'
+- id: mac-picker
+  title: In this capture section and link warnings on Mac
+  depends_on:
+  - draft-link-rows
+  - broken-link-warning
+  size: medium
+  description: 'mac-picker: request draft rows for (( in Bob Mac Capture and render
+    them as the In this capture section, with link-shaped locators, position badges,
+    a single-undo splice, batch preview warnings, real-bob fixtures, docs, and a green
+    macOS CI run.'
 proposed_by: bbugyi200.athena.bob-cli-134--review
 proposed_with: codex/gpt-6.3-astra
 parent_bead: bob-cli-134
@@ -48,10 +46,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-22 12:12:18
 status: wip
+bead_id: bob-cli-134.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/draft_task_links.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/draft_task_links.md)
+- **PROMPT:** [prompts/202612/draft_task_links.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/draft_task_links.md)
+- **BEAD:** [bob-cli-134.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-134/bob-cli-134.1.md)
 
 # Plan: Link to tasks from the same capture with `((`
 
