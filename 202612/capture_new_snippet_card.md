@@ -1,30 +1,28 @@
 ---
 tier: epic
 title: Save a new Snipstop snippet from the capture panel
-goal: "In Bob Mac Capture, selecting a phrase and pressing Control-G, T, a trigger, and
-  Return saves it as a Snipstop snippet that works on the next Tab. The chezmoi source
-  is applied, committed, and pushed automatically, and nothing the card did not show is
-  ever published.
+goal: 'In Bob Mac Capture, selecting a phrase and pressing Control-G, T, a trigger,
+  and Return saves it as a Snipstop snippet that works on the next Tab. The chezmoi
+  source is applied, committed, and pushed automatically, and nothing the card did
+  not show is ever published.
 
-  "
+  '
 decisions:
   auto_push:
-    ask:
-      After a save commits, should it also push to the public dotfiles repo on its own?
+    ask: After a save commits, should it also push to the public dotfiles repo on
+      its own?
     choices:
       guarded: Pushes by itself, but only when every waiting commit is snippets-only
       commit_only: Stops after the local commit; the receipt shows a Push button
     default: guarded
-    why:
-      Your other machines never get the snippet without a push, and SASE pushes to this
-      repo too
+    why: Your other machines never get the snippet without a push, and SASE pushes
+      to this repo too
     answer: guarded
   multiline_text:
     ask: Should the card accept snippet text with more than one line?
     default: true
-    why:
-      Global multiline snippets like cb and cbb already exist; the card says where Tab
-      skips them
+    why: Global multiline snippets like cb and cbb already exist; the card says where
+      Tab skips them
     answer: true
   empty_draft_after_save:
     ask: When the capture draft is empty, what should the panel do after a save?
@@ -42,75 +40,70 @@ decisions:
   record_publish_policy:
     ask: Add a decision record saying what a snippet save is allowed to publish?
     memory:
-      - decisions:snippet-saves-publish-only-the-catalog
+    - decisions:snippet-saves-publish-only-the-catalog
     default: false
     answer: false
 phases:
-  - id: snipstop-edits
-    title: Make snipstop add and edit safe for a GUI caller
-    size: medium
-    depends_on: []
-    description:
-      "snipstop-edits: in the snipstop repo, stop half-saves and hand-edit loss, make
-      retries idempotent, keep an entry's other fields on edit, add literal text
-      conversion, and return the facts the card shows as JSON."
-  - id: snipstop-publish
-    title: Add the guarded snipstop publish command
-    size: medium
-    depends_on:
-      - snipstop-edits
-    description:
-      "snipstop-publish: in the snipstop repo, add an idempotent publish command that
-      commits only the catalog file and pushes only when every waiting commit is
-      snippets-only, reporting published, held, or nothing_to_do with a reason."
-  - id: snipstop-rollout
-    title: Install the new snipstop on athena, apollo, and the Mac
-    size: small
-    depends_on:
-      - snipstop-publish
-    expect_commit: false
-    description:
-      "snipstop-rollout: install the landed snipstop on each machine and verify it with
-      read-only and dry-run commands. It only installs and checks, so it ends without a
-      commit."
-  - id: mac-authoring-core
-    title: Capture-side snipstop client, card state, and verified refresh
-    size: medium
-    depends_on:
-      - snipstop-publish
-    description:
-      "mac-authoring-core: in bob-mac-capture, add the snipstop write client, reply
-      models, card state machine, scope and status rules, fixtures from the real binary,
-      and a catalog refresh that proves a save is live. No visible UI."
-  - id: mac-snippet-card
-    title: The New snippet card, Control-G T, receipts, and publishing
-    size: medium
-    depends_on:
-      - mac-authoring-core
-    description:
-      "mac-snippet-card: in bob-mac-capture, build the card and its keys, open it from
-      Control-G T and the Edit menu, save, restore the editor exactly, publish in the
-      background, and show the receipt."
-  - id: mac-edit-and-picker
-    title: Edit an existing snippet, create from the picker, docs, and acceptance
-    size: medium
-    depends_on:
-      - mac-snippet-card
-      - snipstop-rollout
-    description:
-      "mac-edit-and-picker: in bob-mac-capture, add Command-E editing, the picker's
-      create row and Command-N, the Settings publish row, docs and images, and the Mac
-      latency and acceptance checks."
+- id: snipstop-edits
+  title: Make snipstop add and edit safe for a GUI caller
+  size: medium
+  depends_on: []
+  description: 'snipstop-edits: in the snipstop repo, stop half-saves and hand-edit
+    loss, make retries idempotent, keep an entry''s other fields on edit, add literal
+    text conversion, and return the facts the card shows as JSON.'
+- id: snipstop-publish
+  title: Add the guarded snipstop publish command
+  size: medium
+  depends_on:
+  - snipstop-edits
+  description: 'snipstop-publish: in the snipstop repo, add an idempotent publish
+    command that commits only the catalog file and pushes only when every waiting
+    commit is snippets-only, reporting published, held, or nothing_to_do with a reason.'
+- id: snipstop-rollout
+  title: Install the new snipstop on athena, apollo, and the Mac
+  size: small
+  depends_on:
+  - snipstop-publish
+  expect_commit: false
+  description: 'snipstop-rollout: install the landed snipstop on each machine and
+    verify it with read-only and dry-run commands. It only installs and checks, so
+    it ends without a commit.'
+- id: mac-authoring-core
+  title: Capture-side snipstop client, card state, and verified refresh
+  size: medium
+  depends_on:
+  - snipstop-publish
+  description: 'mac-authoring-core: in bob-mac-capture, add the snipstop write client,
+    reply models, card state machine, scope and status rules, fixtures from the real
+    binary, and a catalog refresh that proves a save is live. No visible UI.'
+- id: mac-snippet-card
+  title: The New snippet card, Control-G T, receipts, and publishing
+  size: medium
+  depends_on:
+  - mac-authoring-core
+  description: 'mac-snippet-card: in bob-mac-capture, build the card and its keys,
+    open it from Control-G T and the Edit menu, save, restore the editor exactly,
+    publish in the background, and show the receipt.'
+- id: mac-edit-and-picker
+  title: Edit an existing snippet, create from the picker, docs, and acceptance
+  size: medium
+  depends_on:
+  - mac-snippet-card
+  - snipstop-rollout
+  description: 'mac-edit-and-picker: in bob-mac-capture, add Command-E editing, the
+    picker''s create row and Command-N, the Settings publish row, docs and images,
+    and the Mac latency and acceptance checks.'
 proposed_by: bbugyi200.athena.research.bob-cli-13n.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: telegram
 create_time: 2026-12-22 15:37:26
 status: wip
+bead_id: bob-cli-13o
 ---
 
-- **PROMPT:**
-  [prompts/202612/capture_new_snippet_card.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_new_snippet_card.md)
+- **PROMPT:** [prompts/202612/capture_new_snippet_card.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_new_snippet_card.md)
+- **BEAD:** [bob-cli-13o](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-13o/README.md)
 
 <!-- sase:links:start -->
 
