@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "intel_precommit",
+      "kind": "toggle",
+      "ask": "Run precommit checks on GitHub's Intel Macs if a five-run trial passes?",
+      "why": "Almost no queue in the report's sample. Apple-silicon-only failures show later, on master",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "clean_rebase",
+      "kind": "toggle",
+      "ask": "Should a green precommit check still count after a conflict-free rebase?",
+      "why": "Repeat checks cost one agent 9.8 hours. The landing check still tests the merged files",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "speedup_task",
+      "kind": "toggle",
+      "ask": "Should the landing agent file a task to make the Mac tests themselves faster?",
+      "why": "The tests take 17 of the 35 minutes, but fixing that touches 116 test files",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "mac_hardware",
+      "kind": "toggle",
+      "ask": "Should the landing agent also file a task to plan a dedicated Mac for these checks?",
+      "why": "Try the free fixes first; revisit if waits stay above 30 minutes",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "rule_text",
+      "kind": "toggle",
+      "ask": "Also write the clean-rebase and docs-only rules into sase.yml and the Mac AGENTS.md?",
+      "why": "The script applies the clean-rebase rule itself, so agents behave correctly either way",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    }
+  ]
+}
