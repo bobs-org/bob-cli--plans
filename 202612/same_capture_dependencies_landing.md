@@ -2,16 +2,14 @@
 tier: tale
 size: medium
 title: Finish same-capture dependency gaps and land bob-cli-11x
-goal:
-  "Draft references work for every task the epic promised: an ID anywhere at the end of
-  a task's line, and existing tasks as targets and owners. Previews show the final
-  state, a draft makes one vault scan, Mac rows name their owning task, and epic
-  bob-cli-11x is closed."
+goal: 'Draft references work for every task the epic promised: an ID anywhere at the
+  end of a task''s line, and existing tasks as targets and owners. Previews show the
+  final state, a draft makes one vault scan, Mac rows name their owning task, and
+  epic bob-cli-11x is closed.'
 proposed_by: bbugyi200.athena.bob-cli-11x.land
 proposed_with: claude/opus
 bead: bob-cli-11x
-create_time: 2026-12-22 06:36:06
-status: wip
+status: done
 ---
 
 - **PARENT:**
