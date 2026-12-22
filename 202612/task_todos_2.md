@@ -1,141 +1,129 @@
 ---
 tier: epic
 title: Show and guard unfinished TODOs in Bob tasks
-goal: "A task that still has TODOs looks unfinished wherever Bryan sees it, every link
-  to it says how many TODOs it has, and Bob asks before it adds the agent tag to it.
+goal: 'A task that still has TODOs looks unfinished wherever Bryan sees it, every
+  link to it says how many TODOs it has, and Bob asks before it adds the agent tag
+  to it.
 
-  "
+  '
 decisions:
   marker_rule:
     ask: What should count as a TODO inside a task?
     choices:
-      colon:
-        "`TODO:`, `TODO(name):`, or a list item that says only `TODO`; prose about TODOs
-        stays quiet"
-      word:
-        Any standalone uppercase `TODO`, as SASE does; this task would then count one
-        itself
+      colon: '`TODO:`, `TODO(name):`, or a list item that says only `TODO`; prose
+        about TODOs stays quiet'
+      word: Any standalone uppercase `TODO`, as SASE does; this task would then count
+        one itself
     default: colon
-    why:
-      Every real TODO in open tasks has the colon; a false match would warn for as long
-      as the task lives
+    why: Every real TODO in open tasks has the colon; a false match would warn for
+      as long as the task lives
     answer: colon
   record_decision:
     ask: Record the TODO rule and the ask-but-never-block rule as a decision memory?
     default: false
     memory:
-      - decisions
+    - decisions
     answer: true
   glossary_term:
     ask: Add a glossary memory entry for Task TODO?
     default: false
     memory:
-      - glossary
+    - glossary
     answer: true
 phases:
-  - id: detector
-    title: Find and count a task's TODOs in bob
-    depends_on: []
-    size: medium
-    description:
-      "detector: add the one Rust TODO detector, its shared vectors, card wording and
-      contract page, and report each request's TODOs in bob agents requests."
-  - id: gate
-    title: Ask before capture arms a task with TODOs
-    depends_on:
-      - detector
-    size: medium
-    description:
-      "gate: make bob capture refuse to newly arm a task that has TODOs until the
-      preview digest is passed back, and report the same facts in dry runs."
-  - id: task-writes
-    title: Guard splits and explicit reopens in bob
-    depends_on:
-      - gate
-    size: medium
-    description:
-      "task-writes: reuse the TODO report and confirmation for task split, task restore
-      --reopen and the project task in projects reopen."
-  - id: marks
-    title: Highlight TODOs and count them on the task line
-    depends_on:
-      - detector
-    size: medium
-    description:
-      "marks: port the detector to Bob Ledger Tools, paint TODO markers in Live Preview,
-      Reading view and recipes, add the task-line count pill, and publish the taskTodos
-      API."
-  - id: links
-    title: Show the TODO count on every task link
-    depends_on:
-      - marks
-    size: medium
-    description:
-      "links: add a cross-note count store and paint the count pill on prose task links,
-      Pomodoro ledger rows, relationship chips and Tasks query rows."
-  - id: card
-    title: Ask before Obsidian arms a task with TODOs
-    depends_on:
-      - marks
-      - gate
-    size: medium
-    description:
-      "card: add a reusable confirmation to Bob Navigation Hotkeys, guard Tags and
-      Delegate inside the write, and keep refused Bob Mail drafts editable."
-  - id: promote
-    title: Warn when Obsidian turns tagged text into a task
-    depends_on:
-      - card
-    size: medium
-    description:
-      "promote: ask once when a split, requirement carry or bullet promotion creates a
-      live agent request."
-  - id: reopen
-    title: Warn on explicit Obsidian reopens
-    depends_on:
-      - promote
-      - task-writes
-      - links
-    size: medium
-    description:
-      "reopen: guard local and linked reopen gestures and handle bob's archive and
-      project reopen confirmations."
-  - id: mac
-    title: Ask before Mac Capture arms a task with TODOs
-    depends_on:
-      - gate
-    size: medium
-    description:
-      "mac: show bob's agent_todo report as a preview banner and a confirm card, and
-      resubmit once with its digest."
-  - id: bridge
-    title: Tell the agent about TODOs that were left in
-    depends_on:
-      - detector
-    size: small
-    description:
-      "bridge: add the count and a request to address open TODOs to dispatched worker
-      instructions and bound macro prompts."
-  - id: accept
-    title: Prove the whole flow and publish the guide
-    depends_on:
-      - reopen
-      - mac
-      - bridge
-    size: medium
-    description:
-      "accept: run the end-to-end cases on a scratch vault, confirm what is deployed,
-      publish the how-to guide, and write any approved memory records."
+- id: detector
+  title: Find and count a task's TODOs in bob
+  depends_on: []
+  size: medium
+  description: 'detector: add the one Rust TODO detector, its shared vectors, card
+    wording and contract page, and report each request''s TODOs in bob agents requests.'
+- id: gate
+  title: Ask before capture arms a task with TODOs
+  depends_on:
+  - detector
+  size: medium
+  description: 'gate: make bob capture refuse to newly arm a task that has TODOs until
+    the preview digest is passed back, and report the same facts in dry runs.'
+- id: task-writes
+  title: Guard splits and explicit reopens in bob
+  depends_on:
+  - gate
+  size: medium
+  description: 'task-writes: reuse the TODO report and confirmation for task split,
+    task restore --reopen and the project task in projects reopen.'
+- id: marks
+  title: Highlight TODOs and count them on the task line
+  depends_on:
+  - detector
+  size: medium
+  description: 'marks: port the detector to Bob Ledger Tools, paint TODO markers in
+    Live Preview, Reading view and recipes, add the task-line count pill, and publish
+    the taskTodos API.'
+- id: links
+  title: Show the TODO count on every task link
+  depends_on:
+  - marks
+  size: medium
+  description: 'links: add a cross-note count store and paint the count pill on prose
+    task links, Pomodoro ledger rows, relationship chips and Tasks query rows.'
+- id: card
+  title: Ask before Obsidian arms a task with TODOs
+  depends_on:
+  - marks
+  - gate
+  size: medium
+  description: 'card: add a reusable confirmation to Bob Navigation Hotkeys, guard
+    Tags and Delegate inside the write, and keep refused Bob Mail drafts editable.'
+- id: promote
+  title: Warn when Obsidian turns tagged text into a task
+  depends_on:
+  - card
+  size: medium
+  description: 'promote: ask once when a split, requirement carry or bullet promotion
+    creates a live agent request.'
+- id: reopen
+  title: Warn on explicit Obsidian reopens
+  depends_on:
+  - promote
+  - task-writes
+  - links
+  size: medium
+  description: 'reopen: guard local and linked reopen gestures and handle bob''s archive
+    and project reopen confirmations.'
+- id: mac
+  title: Ask before Mac Capture arms a task with TODOs
+  depends_on:
+  - gate
+  size: medium
+  description: 'mac: show bob''s agent_todo report as a preview banner and a confirm
+    card, and resubmit once with its digest.'
+- id: bridge
+  title: Tell the agent about TODOs that were left in
+  depends_on:
+  - detector
+  size: small
+  description: 'bridge: add the count and a request to address open TODOs to dispatched
+    worker instructions and bound macro prompts.'
+- id: accept
+  title: Prove the whole flow and publish the guide
+  depends_on:
+  - reopen
+  - mac
+  - bridge
+  size: medium
+  description: 'accept: run the end-to-end cases on a scratch vault, confirm what
+    is deployed, publish the how-to guide, and write any approved memory records.'
 proposed_by: bbugyi200.apollo.kg--review
 proposed_with: codex/gpt-6.3-astra
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-22 16:25:44
 status: wip
+bead_id: bob-cli-13p
 ---
 
-- **PROMPT:**
-  [prompts/202612/task_todos_2.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/task_todos_2.md)
+- **PROMPT:** [prompts/202612/task_todos_2.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/task_todos_2.md)
+- **BEAD:** [bob-cli-13p](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-13p/README.md)
 
 # Plan: Show and guard unfinished TODOs in Bob tasks
 
