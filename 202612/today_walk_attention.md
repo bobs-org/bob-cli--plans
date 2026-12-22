@@ -1,64 +1,58 @@
 ---
 tier: epic
 title: Light the Today walk when TODAY is red
-goal:
-  Obsidian and idle Mac Capture flag an over-limit Today plan, show the link excess and
-  clear at the cap without changing navigation.
+goal: Obsidian and idle Mac Capture flag an over-limit Today plan, show the link excess
+  and clear at the cap without changing navigation.
 phases:
-  - id: report
-    title: Make Bob report Today link excess
-    size: medium
-    depends_on: []
-    description:
-      "report: Share the saved TODAY budget projection across the walk report and idle
-      agenda. Pin the additive contract, parity vectors, fixtures, help and docs in
-      bob-cli."
-  - id: selector
-    title: Light the Obsidian t selector from the live TODAY budget
-    size: medium
-    depends_on:
-      - report
-    description:
-      "selector: Implement walkMode v9 and the cached red-only Today push in
-      bob-plugins. Prove refresh, accessibility and light/dark selector layout, update
-      plugin docs, build, verify and sync."
-  - id: capture
-    title: Show the excess beside t in the Mac idle agenda
-    size: medium
-    depends_on:
-      - report
-    description:
-      "capture: Render Bob's saved Today mark in selector order in bob-mac-capture.
-      Prove badge and mark change together, preserve other refreshes, update docs and
-      pass macOS checks."
-  - id: reference
-    title: Verify parity and publish the approved terminology
-    size: small
-    depends_on:
-      - selector
-      - capture
-    description:
-      "reference: Reconcile the final cross-client examples in bob-cli docs, verify
-      fixtures and behavior against both landed clients, apply accepted memory decisions
-      and regenerate the site."
+- id: report
+  title: Make Bob report Today link excess
+  size: medium
+  depends_on: []
+  description: 'report: Share the saved TODAY budget projection across the walk report
+    and idle agenda. Pin the additive contract, parity vectors, fixtures, help and
+    docs in bob-cli.'
+- id: selector
+  title: Light the Obsidian t selector from the live TODAY budget
+  size: medium
+  depends_on:
+  - report
+  description: 'selector: Implement walkMode v9 and the cached red-only Today push
+    in bob-plugins. Prove refresh, accessibility and light/dark selector layout, update
+    plugin docs, build, verify and sync.'
+- id: capture
+  title: Show the excess beside t in the Mac idle agenda
+  size: medium
+  depends_on:
+  - report
+  description: 'capture: Render Bob''s saved Today mark in selector order in bob-mac-capture.
+    Prove badge and mark change together, preserve other refreshes, update docs and
+    pass macOS checks.'
+- id: reference
+  title: Verify parity and publish the approved terminology
+  size: small
+  depends_on:
+  - selector
+  - capture
+  description: 'reference: Reconcile the final cross-client examples in bob-cli docs,
+    verify fixtures and behavior against both landed clients, apply accepted memory
+    decisions and regenerate the site.'
 decisions:
   walk_glossary:
     ask: Update Today Walk and Walker Footer to explain the new red selector signal?
     memory:
-      - glossary:today-walk
-      - glossary:walker-footer
+    - glossary:today-walk
+    - glossary:walker-footer
     default: true
-    corrects: "`t` and `n` carry no selector attention"
+    corrects: '`t` and `n` carry no selector attention'
     answer: true
   today_record:
     ask: Record the Today rule and mark the previous three-mark rule partly superseded?
     memory:
-      - decisions:idle-capture-mirrors-walk-attention
-      - decisions:today-walk-follows-the-badge
+    - decisions:idle-capture-mirrors-walk-attention
+    - decisions:today-walk-follows-the-badge
     default: true
-    corrects:
-      monospaced `s`, `w`, and `b` marks in that order, each with the report's tier hue
-      dot.
+    corrects: monospaced `s`, `w`, and `b` marks in that order, each with the report's
+      tier hue dot.
     answer: true
 proposed_by: bbugyi200.athena.bob-cli-129
 proposed_with: codex/gpt-6.3-astra
@@ -67,10 +61,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-21 21:58:27
 status: wip
+bead_id: bob-cli-129.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/today_walk_attention.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/today_walk_attention.md)
+- **PROMPT:** [prompts/202612/today_walk_attention.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/today_walk_attention.md)
+- **BEAD:** [bob-cli-129.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-129/bob-cli-129.1.md)
 
 # Light the Today walk when TODAY is red
 
