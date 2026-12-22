@@ -1,79 +1,72 @@
 ---
 tier: epic
 title: Walk the tasks whose agents need you with ]a
-goal: "Bryan sees how many agent-assigned tasks need an answer beside `a` in Obsidian
+goal: 'Bryan sees how many agent-assigned tasks need an answer beside `a` in Obsidian
   and in idle Mac Capture, and steps through exactly those tasks with ]a / [a, most
   urgent first.
 
-  "
+  '
 phases:
-  - id: report
-    title: Make Bob report the tasks whose agents need Bryan
-    size: medium
-    depends_on: []
-    description:
-      "report: Add the read-only `a` family to `bob walks` in bob-cli as an additive
-      top-level `agent_walk`, with its rule, label, shared vectors, client fixtures and
-      docs."
-  - id: engine
-    title: Build the live agent queue and its footer panel
-    size: medium
-    depends_on:
-      - report
-    description:
-      "engine: In bob-ledger-tools, build the memoized agent-walk queue API from live
-      Tasks and agent-note facts, prove it against Bob's vectors, push attention with a
-      count, and paint the `a` walker-footer panel."
-  - id: walk
-    title: Add the ]a keys, the lit a selector and the landing toast
-    size: medium
-    depends_on:
-      - engine
-    description:
-      "walk: In bob-navigation-hotkeys, add the `a` family to the keys, repeats,
-      selector and walkMode API, show the count beside the letter, land with an
-      informative toast, then build, verify and sync the plugins."
-  - id: capture
-    title: Show a and its count in the Mac idle agenda
-    size: medium
-    depends_on:
-      - report
-    description:
-      "capture: In bob-mac-capture, decode the optional `agent_walk` object and render
-      `a` with its hue and count in selector order, tolerate older Bob versions, update
-      docs and pass the macOS checks."
-  - id: reference
-    title: Prove the clients agree and publish the terminology
-    size: small
-    depends_on:
-      - walk
-      - capture
-    description:
-      "reference: Check the landed clients against one shared example, reconcile the
-      bob-cli docs, apply the accepted memory decisions and regenerate the site."
+- id: report
+  title: Make Bob report the tasks whose agents need Bryan
+  size: medium
+  depends_on: []
+  description: 'report: Add the read-only `a` family to `bob walks` in bob-cli as
+    an additive top-level `agent_walk`, with its rule, label, shared vectors, client
+    fixtures and docs.'
+- id: engine
+  title: Build the live agent queue and its footer panel
+  size: medium
+  depends_on:
+  - report
+  description: 'engine: In bob-ledger-tools, build the memoized agent-walk queue API
+    from live Tasks and agent-note facts, prove it against Bob''s vectors, push attention
+    with a count, and paint the `a` walker-footer panel.'
+- id: walk
+  title: Add the ]a keys, the lit a selector and the landing toast
+  size: medium
+  depends_on:
+  - engine
+  description: 'walk: In bob-navigation-hotkeys, add the `a` family to the keys, repeats,
+    selector and walkMode API, show the count beside the letter, land with an informative
+    toast, then build, verify and sync the plugins.'
+- id: capture
+  title: Show a and its count in the Mac idle agenda
+  size: medium
+  depends_on:
+  - report
+  description: 'capture: In bob-mac-capture, decode the optional `agent_walk` object
+    and render `a` with its hue and count in selector order, tolerate older Bob versions,
+    update docs and pass the macOS checks.'
+- id: reference
+  title: Prove the clients agree and publish the terminology
+  size: small
+  depends_on:
+  - walk
+  - capture
+  description: 'reference: Check the landed clients against one shared example, reconcile
+    the bob-cli docs, apply the accepted memory decisions and regenerate the site.'
 decisions:
   declined_runs:
     ask: Should a task whose agent declined the work also count and be walked?
     default: false
-    why:
-      The Dash and robot marks treat Declined as settled, though a dispatch can still be
-      redone.
+    why: The Dash and robot marks treat Declined as settled, though a dispatch can
+      still be redone.
     answer: false
   walk_glossary:
     ask: Define Agent Walk and add the a family to Walker Footer and Today Walk?
     memory:
-      - glossary:agent-walk
-      - glossary:walker-footer
-      - glossary:today-walk
+    - glossary:agent-walk
+    - glossary:walker-footer
+    - glossary:today-walk
     default: true
     corrects: chosen by the persisted bracket family (`s` / `t` / `w` / `n` / `b`)
     answer: true
   agent_record:
-    ask:
-      Record what the a count means and mark the older idle-mark list partly superseded?
+    ask: Record what the a count means and mark the older idle-mark list partly superseded?
     memory:
-      - decisions:agent-walk-counts-waiting-tasks
-      - decisions:idle-capture-mirrors-walk-attention
+    - decisions:agent-walk-counts-waiting-tasks
+    - decisions:idle-capture-mirrors-walk-attention
     default: true
     corrects: monospaced `s`, `w`, and `b` marks in that order
     answer: true
@@ -84,10 +77,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-22 00:06:26
 status: wip
+bead_id: bob-cli-12d.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/agent_walk.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/agent_walk.md)
+- **PROMPT:** [prompts/202612/agent_walk.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/agent_walk.md)
+- **BEAD:** [bob-cli-12d.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-12d/bob-cli-12d.1.md)
 
 # Walk the tasks whose agents need you with ]a
 
