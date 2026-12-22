@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "walk_glossary",
+      "kind": "toggle",
+      "ask": "Update Today Walk and Walker Footer to explain the new red selector signal?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:today-walk",
+          "glossary:walker-footer"
+        ]
+      },
+      "corrects": "`t` and `n` carry no selector attention",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:today-walk",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Today Walk",
+            "Pomodoro",
+            "Snoozed Task",
+            "Keep Streak",
+            "Task Link",
+            "Capture",
+            "Task Freshness",
+            "Task Type",
+            "Task Relation",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Walker Footer",
+            "Record",
+            "Task Successor",
+            "Note Bullet",
+            "Area Note",
+            "Root Parent",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Recipe",
+            "Task Requirement",
+            "Task Drawer",
+            "Album Track",
+            "Gap Time",
+            "Copy Chip",
+            "Root Album",
+            "Chapter Task",
+            "Off-Clock Pomodoro",
+            "Root Card",
+            "Cabinet",
+            "Reference Note",
+            "Event Task",
+            "Period Note",
+            "Prose Album",
+            "Prose Snapshot",
+            "Record Card",
+            "Record Link",
+            "Inbox File",
+            "Intention",
+            "Album Card",
+            "Album Note"
+          ]
+        },
+        {
+          "selector": "glossary:walker-footer",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Walker Footer",
+            "Record",
+            "Notebook",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Recipe",
+            "Note Bullet",
+            "Task Relation",
+            "Task Requirement",
+            "Keep Streak",
+            "Pomodoro",
+            "Task Type",
+            "Area Note",
+            "Project Note",
+            "Root Parent",
+            "Capture",
+            "Record Note",
+            "Gap Time",
+            "Task Drawer",
+            "Album Track",
+            "Task Link",
+            "Task Freshness",
+            "Task Successor",
+            "Copy Chip",
+            "Off-Clock Pomodoro",
+            "Root Album",
+            "Chapter Task",
+            "Snoozed Task",
+            "Event Task",
+            "Root Card",
+            "Cabinet",
+            "Reference Note",
+            "Period Note",
+            "Prose Album",
+            "Prose Snapshot",
+            "Record Card",
+            "Record Link",
+            "Inbox File",
+            "Intention",
+            "Album Card",
+            "Album Note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "today_record",
+      "kind": "toggle",
+      "ask": "Record the Today rule and mark the previous three-mark rule partly superseded?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:idle-capture-mirrors-walk-attention",
+          "decisions:today-walk-follows-the-badge"
+        ]
+      },
+      "corrects": "monospaced `s`, `w`, and `b` marks in that order, each with the report's tier hue dot.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:idle-capture-mirrors-walk-attention",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Idle Capture Mirrors Walk Attention"
+          ]
+        },
+        {
+          "selector": "decisions:today-walk-follows-the-badge",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/today-walk-follows-the-badge.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
