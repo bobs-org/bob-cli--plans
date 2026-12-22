@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "stale",
+      "kind": "choice",
+      "ask": "Should an email task that is only stale (ROTTEN today) also walk in GMAIL?",
+      "why": "The envelope already counts stale email tasks, so the group and the icon agree",
+      "choices": [
+        {
+          "key": "gmail",
+          "label": "Every due email task is in one place; stale ones become commitments, not optional upkeep"
+        },
+        {
+          "key": "rotten",
+          "label": "Stale email tasks stay in ROTTEN near the end; GMAIL holds new, replied and returned ones"
+        }
+      ],
+      "default": "gmail",
+      "effective_default": "gmail",
+      "requested_verified": false
+    },
+    {
+      "id": "lanes",
+      "kind": "choice",
+      "ask": "When should a due Next or In Progress email task walk in GMAIL?",
+      "why": "A reply is news, while a daily lane check is about your commitment",
+      "choices": [
+        {
+          "key": "replied",
+          "label": "Only when a newer reply is waiting; otherwise it stays in its daily lane review"
+        },
+        {
+          "key": "always",
+          "label": "Every due one, so the daily Next and WIP review loses its email tasks"
+        },
+        {
+          "key": "never",
+          "label": "Never; a reply on a Next task shows only on the row and the envelope"
+        }
+      ],
+      "default": "replied",
+      "effective_default": "replied",
+      "requested_verified": false
+    },
+    {
+      "id": "memory_walk_record",
+      "kind": "toggle",
+      "ask": "Add a decision record for the GMAIL group, and mark the two records that list nine groups superseded in part?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:gmail-tasks-walk-in-their-own-group",
+          "decisions:recurring-occurrences-walk-when-due",
+          "decisions:review-attention-follows-the-walk"
+        ]
+      },
+      "corrects": "The shared freshness walk is nine tiers: PRE \u2192 NEW \u2192 PROJECTS \u2192",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:gmail-tasks-walk-in-their-own-group",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/gmail-tasks-walk-in-their-own-group.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:recurring-occurrences-walk-when-due",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Recurring Occurrences Walk When Due"
+          ]
+        },
+        {
+          "selector": "decisions:review-attention-follows-the-walk",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Review Attention Follows The ]s Walk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memory_glossary",
+      "kind": "toggle",
+      "ask": "Correct the group order and the Alt+P chip rule in the two glossary entries that describe them?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:task-freshness",
+          "glossary:morning-gtd-review-footer"
+        ]
+      },
+      "corrects": "The `]s` walk visits one shared queue in tiers PRE \u2192 NEW \u2192 PROJECTS \u2192 PENDING \u2192 NEXT \u2192 RECURRING \u2192 TICKLER \u2192 ROTTEN \u2192 POST",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:task-freshness",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Task Freshness",
+            "Capture",
+            "Snoozed Task",
+            "Walker Footer",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Pomodoro",
+            "Task Link",
+            "Task Type",
+            "Record",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Keep Streak",
+            "Note Bullet",
+            "Area Note",
+            "Root Parent",
+            "Task Relation",
+            "Recipe",
+            "Task Requirement",
+            "Gap Time",
+            "Task Drawer",
+            "Album Track",
+            "Task Successor",
+            "Copy Chip",
+            "Off-Clock Pomodoro",
+            "Root Album",
+            "Chapter Task",
+            "Event Task",
+            "Root Card",
+            "Cabinet",
+            "Reference Note",
+            "Period Note",
+            "Prose Album",
+            "Prose Snapshot",
+            "Record Card",
+            "Record Link",
+            "Inbox File",
+            "Intention",
+            "Album Card",
+            "Album Note"
+          ]
+        },
+        {
+          "selector": "glossary:morning-gtd-review-footer",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Morning GTD Review Footer",
+            "Keep Streak",
+            "Copy Chip"
+          ]
+        }
+      ]
+    }
+  ]
+}
