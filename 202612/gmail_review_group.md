@@ -1,101 +1,92 @@
 ---
 tier: epic
 title: GMAIL review group, walked before NEW
-goal: "Email tasks that are due for review walk together in a GMAIL group, right after
-  PRE and before NEW, in `]s`, the review footer, `bob freshness`, `bob walks` and Bob
-  Mac Capture. No task becomes due or stops being due, every answer key does what it did
-  before, and the envelope in the status bar stays as it is.
+goal: 'Email tasks that are due for review walk together in a GMAIL group, right after
+  PRE and before NEW, in `]s`, the review footer, `bob freshness`, `bob walks` and
+  Bob Mac Capture. No task becomes due or stops being due, every answer key does what
+  it did before, and the envelope in the status bar stays as it is.
 
-  "
+  '
 decisions:
   stale:
     ask: Should an email task that is only stale (ROTTEN today) also walk in GMAIL?
     choices:
-      gmail:
-        Every due email task is in one place; stale ones become commitments, not
-        optional upkeep
-      rotten:
-        Stale email tasks stay in ROTTEN near the end; GMAIL holds new, replied and
-        returned ones
+      gmail: Every due email task is in one place; stale ones become commitments,
+        not optional upkeep
+      rotten: Stale email tasks stay in ROTTEN near the end; GMAIL holds new, replied
+        and returned ones
     default: gmail
-    why: The envelope already counts stale email tasks, so the group and the icon agree
+    why: The envelope already counts stale email tasks, so the group and the icon
+      agree
     answer: gmail
   lanes:
     ask: When should a due Next or In Progress email task walk in GMAIL?
     choices:
-      replied:
-        Only when a newer reply is waiting; otherwise it stays in its daily lane review
+      replied: Only when a newer reply is waiting; otherwise it stays in its daily
+        lane review
       always: Every due one, so the daily Next and WIP review loses its email tasks
       never: Never; a reply on a Next task shows only on the row and the envelope
     default: replied
     why: A reply is news, while a daily lane check is about your commitment
     answer: replied
   memory_walk_record:
-    ask:
-      Add a decision record for the GMAIL group, and mark the two records that list nine
-      groups superseded in part?
+    ask: Add a decision record for the GMAIL group, and mark the two records that
+      list nine groups superseded in part?
     memory:
-      - decisions:gmail-tasks-walk-in-their-own-group
-      - decisions:recurring-occurrences-walk-when-due
-      - decisions:review-attention-follows-the-walk
+    - decisions:gmail-tasks-walk-in-their-own-group
+    - decisions:recurring-occurrences-walk-when-due
+    - decisions:review-attention-follows-the-walk
     default: true
-    corrects: "The shared freshness walk is nine tiers: PRE → NEW → PROJECTS →"
+    corrects: 'The shared freshness walk is nine tiers: PRE → NEW → PROJECTS →'
     answer: true
   memory_glossary:
-    ask:
-      Correct the group order and the Alt+P chip rule in the two glossary entries that
-      describe them?
+    ask: Correct the group order and the Alt+P chip rule in the two glossary entries
+      that describe them?
     memory:
-      - glossary:task-freshness
-      - glossary:morning-gtd-review-footer
+    - glossary:task-freshness
+    - glossary:morning-gtd-review-footer
     default: true
-    corrects:
-      The `]s` walk visits one shared queue in tiers PRE → NEW → PROJECTS → PENDING →
-      NEXT → RECURRING → TICKLER → ROTTEN → POST
+    corrects: The `]s` walk visits one shared queue in tiers PRE → NEW → PROJECTS
+      → PENDING → NEXT → RECURRING → TICKLER → ROTTEN → POST
     answer: true
 phases:
-  - id: contract
-    title: GMAIL contract, Rust evaluator, bob freshness and bob walks
-    depends_on: []
-    size: medium
-    description:
-      "contract: write the GMAIL rules and shared GM vectors, add the Rust overlay,
-      order, counts and schema 17 output to bob freshness, and teach bob walks and the
-      docs the tenth group."
-  - id: nav
-    title: Navigation Hotkeys understands GMAIL rows
-    depends_on:
-      - contract
-    size: small
-    description:
-      "nav: teach the walk, group jumps, notices and keep rules about gmail rows and
-      their base group, before anything produces such rows."
-  - id: mac
-    title: Bob Mac Capture paints the GMAIL mark
-    depends_on:
-      - contract
-    size: small
-    description:
-      "mac: give the gmail tier the NEW red in the idle agenda walk marks, with tests
-      and a verified macOS CI run."
-  - id: ledger
-    title: Ledger Tools evaluator, live mail facts and review footer
-    depends_on:
-      - contract
-      - nav
-    size: medium
-    description:
-      "ledger: apply the GMAIL overlay in the Obsidian queue, keep it current as mail
-      changes, paint the footer group, and publish freshness namespace v15."
-  - id: rollout
-    title: Memory records, deploy and live check
-    depends_on:
-      - ledger
-      - mac
-    size: small
-    description:
-      "rollout: make the accepted memory edits, confirm the deployed versions, compare
-      Rust with Obsidian on real data, and write the check steps for Bryan."
+- id: contract
+  title: GMAIL contract, Rust evaluator, bob freshness and bob walks
+  depends_on: []
+  size: medium
+  description: 'contract: write the GMAIL rules and shared GM vectors, add the Rust
+    overlay, order, counts and schema 17 output to bob freshness, and teach bob walks
+    and the docs the tenth group.'
+- id: nav
+  title: Navigation Hotkeys understands GMAIL rows
+  depends_on:
+  - contract
+  size: small
+  description: 'nav: teach the walk, group jumps, notices and keep rules about gmail
+    rows and their base group, before anything produces such rows.'
+- id: mac
+  title: Bob Mac Capture paints the GMAIL mark
+  depends_on:
+  - contract
+  size: small
+  description: 'mac: give the gmail tier the NEW red in the idle agenda walk marks,
+    with tests and a verified macOS CI run.'
+- id: ledger
+  title: Ledger Tools evaluator, live mail facts and review footer
+  depends_on:
+  - contract
+  - nav
+  size: medium
+  description: 'ledger: apply the GMAIL overlay in the Obsidian queue, keep it current
+    as mail changes, paint the footer group, and publish freshness namespace v15.'
+- id: rollout
+  title: Memory records, deploy and live check
+  depends_on:
+  - ledger
+  - mac
+  size: small
+  description: 'rollout: make the accepted memory edits, confirm the deployed versions,
+    compare Rust with Obsidian on real data, and write the check steps for Bryan.'
 proposed_by: bbugyi200.apollo.bob-cli-13d
 proposed_with: claude/opus
 parent_bead: bob-cli-13d
@@ -103,10 +94,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-22 14:21:29
 status: wip
+bead_id: bob-cli-13d.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/gmail_review_group.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/gmail_review_group.md)
+- **PROMPT:** [prompts/202612/gmail_review_group.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/gmail_review_group.md)
+- **BEAD:** [bob-cli-13d.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-13d/bob-cli-13d.1.md)
 
 # Plan: GMAIL review group, walked before NEW
 
