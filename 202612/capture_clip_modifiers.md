@@ -1,65 +1,59 @@
 ---
 tier: epic
-title: "Capture clip modifiers: `%c!` files the clip, `%c*` expands it now"
-goal: "In a capture draft, `%c!` saves clipboard text as a linked file. Typing `%c*`
+title: 'Capture clip modifiers: `%c!` files the clip, `%c*` expands it now'
+goal: 'In a capture draft, `%c!` saves clipboard text as a linked file. Typing `%c*`
   puts the clip in the draft at once, so copying again leaves earlier items intact.
 
-  "
+  '
 phases:
-  - id: file-clips
-    title: "`%c!` saves clipboard text as a file"
-    depends_on: []
-    size: medium
-    description:
-      "file-clips: share the clip parser and add the file modifier, menu row and snippet
-      previews in bob-cli."
-  - id: pin-store
-    title: Save immutable clips outside the vault
-    depends_on:
-      - file-clips
-    size: medium
-    description:
-      "pin-store: share clip classification and build the private store with attachment
-      checks, retention and tests."
-  - id: pinned-clips
-    title: "`%c:<name>` reads a saved clip"
-    depends_on:
-      - pin-store
-    size: medium
-    description:
-      "pinned-clips: resolve pins across capture writers, preview, mixed drafts and
-      template refusals in bob-cli."
-  - id: expand-now
-    title: "`%c*` expands in the draft through capture-rewrite"
-    depends_on:
-      - pinned-clips
-    size: medium
-    description:
-      "expand-now: add the opt-in rewrite, bullet checks, menu row, timing tests and
-      docs in bob-cli."
-  - id: mac-preview
-    title: Show saved clips and snippet contents in Mac Capture
-    depends_on:
-      - expand-now
-    size: medium
-    description:
-      "mac-preview: present Bob’s clip data, gate live clipboard reads and polling, and
-      test restored drafts."
-  - id: mac-clips
-    title: Expand clips from the keyboard and menu
-    depends_on:
-      - mac-preview
-    size: medium
-    description:
-      "mac-clips: handle star typing and menu picks, undo, queued keys and submit."
-  - id: record
-    title: Record the clip modifier decision
-    depends_on:
-      - mac-clips
-    size: small
-    description:
-      "record: apply the approved decision edits after both repositories land and
-      regenerate the docs."
+- id: file-clips
+  title: '`%c!` saves clipboard text as a file'
+  depends_on: []
+  size: medium
+  description: 'file-clips: share the clip parser and add the file modifier, menu
+    row and snippet previews in bob-cli.'
+- id: pin-store
+  title: Save immutable clips outside the vault
+  depends_on:
+  - file-clips
+  size: medium
+  description: 'pin-store: share clip classification and build the private store with
+    attachment checks, retention and tests.'
+- id: pinned-clips
+  title: '`%c:<name>` reads a saved clip'
+  depends_on:
+  - pin-store
+  size: medium
+  description: 'pinned-clips: resolve pins across capture writers, preview, mixed
+    drafts and template refusals in bob-cli.'
+- id: expand-now
+  title: '`%c*` expands in the draft through capture-rewrite'
+  depends_on:
+  - pinned-clips
+  size: medium
+  description: 'expand-now: add the opt-in rewrite, bullet checks, menu row, timing
+    tests and docs in bob-cli.'
+- id: mac-preview
+  title: Show saved clips and snippet contents in Mac Capture
+  depends_on:
+  - expand-now
+  size: medium
+  description: 'mac-preview: present Bob’s clip data, gate live clipboard reads and
+    polling, and test restored drafts.'
+- id: mac-clips
+  title: Expand clips from the keyboard and menu
+  depends_on:
+  - mac-preview
+  size: medium
+  description: 'mac-clips: handle star typing and menu picks, undo, queued keys and
+    submit.'
+- id: record
+  title: Record the clip modifier decision
+  depends_on:
+  - mac-clips
+  size: small
+  description: 'record: apply the approved decision edits after both repositories
+    land and regenerate the docs.'
 decisions:
   file_body:
     ask: How should command output look when you open a `%c!` file?
@@ -73,14 +67,14 @@ decisions:
     ask: Record why the modifiers change when and how clips are filed?
     default: false
     memory:
-      - decisions:capture-clip-modifiers-say-file-and-now
+    - decisions:capture-clip-modifiers-say-file-and-now
     answer: true
   mark_superseded:
-    ask:
-      If the new record is accepted, mark the old shared-read rule superseded for pins?
+    ask: If the new record is accepted, mark the old shared-read rule superseded for
+      pins?
     default: true
     memory:
-      - decisions:capture-clip-is-line-owned
+    - decisions:capture-clip-is-line-owned
     corrects: all sites share one live read and one history read.
     answer: true
 proposed_by: bbugyi200.athena.bob-cli-13m--review
@@ -90,10 +84,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-22 14:48:38
 status: wip
+bead_id: bob-cli-13m.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/capture_clip_modifiers.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_clip_modifiers.md)
+- **PROMPT:** [prompts/202612/capture_clip_modifiers.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_clip_modifiers.md)
+- **BEAD:** [bob-cli-13m.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-13m/bob-cli-13m.1.md)
 
 # Plan: Capture clip modifiers `%c!` and `%c*`
 
