@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "auto_push",
+      "kind": "choice",
+      "ask": "After a save commits, should it also push to the public dotfiles repo on its own?",
+      "why": "Your other machines never get the snippet without a push, and SASE pushes to this repo too",
+      "choices": [
+        {
+          "key": "guarded",
+          "label": "Pushes by itself, but only when every waiting commit is snippets-only"
+        },
+        {
+          "key": "commit_only",
+          "label": "Stops after the local commit; the receipt shows a Push button"
+        }
+      ],
+      "default": "guarded",
+      "effective_default": "guarded",
+      "requested_verified": false
+    },
+    {
+      "id": "multiline_text",
+      "kind": "toggle",
+      "ask": "Should the card accept snippet text with more than one line?",
+      "why": "Global multiline snippets like cb and cbb already exist; the card says where Tab skips them",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "empty_draft_after_save",
+      "kind": "choice",
+      "ask": "When the capture draft is empty, what should the panel do after a save?",
+      "why": "A failed push is easy to miss if the panel is already gone",
+      "choices": [
+        {
+          "key": "stay_open",
+          "label": "Shows the receipt over the idle agenda until you dismiss the panel"
+        },
+        {
+          "key": "hide",
+          "label": "Closes the panel, so a held or failed publish is only visible in Settings"
+        }
+      ],
+      "default": "stay_open",
+      "effective_default": "stay_open",
+      "requested_verified": false
+    },
+    {
+      "id": "editor_command_n",
+      "kind": "toggle",
+      "ask": "Should Command-N in the editor also open the card, beside Control-G, T?",
+      "why": "The leader, the insert picker, and the Edit menu already cover it",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "record_publish_policy",
+      "kind": "toggle",
+      "ask": "Add a decision record saying what a snippet save is allowed to publish?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:snippet-saves-publish-only-the-catalog"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:snippet-saves-publish-only-the-catalog",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/snippet-saves-publish-only-the-catalog.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
