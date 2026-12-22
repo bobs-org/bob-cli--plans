@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "card_outlines",
+      "kind": "choice",
+      "ask": "Keep the thin card outlines that arrived with the frost?",
+      "why": "the lines are not transparency, and they still separate cards on a solid panel",
+      "choices": [
+        {
+          "key": "keep",
+          "label": "Editor, agenda, preview and card edges keep a faint line that Increase Contrast strengthens"
+        },
+        {
+          "key": "drop",
+          "label": "Every card edge goes back to exactly how it looked before the frost"
+        }
+      ],
+      "default": "keep",
+      "effective_default": "keep",
+      "requested_verified": false
+    }
+  ]
+}
