@@ -1,152 +1,138 @@
 ---
 tier: epic
 title: Make sync conflicts rare, impossible to miss, and one key to fix from the card
-goal: "Sync keeps Bryan's tasks and edits through harmless overlaps. Servers queue
+goal: 'Sync keeps Bryan''s tasks and edits through harmless overlaps. Servers queue
   dispatch and reading-task changes for the Mac. Anything sync still sets aside stays
   red in Obsidian and Mac Capture, with ]c and one key to restore a missing task.
 
-  "
+  '
 phases:
-  - id: blocks
-    title: Reconcile three versions of a Markdown note
-    depends_on: []
-    size: medium
-    description:
-      "blocks: Build the pure merge planner and synthetic fixtures in bob-cli,
-      accounting for every authored change and returning explicit disagreements."
-  - id: merge
-    title: Merge notes by task block instead of dropping one side
-    depends_on:
-      - blocks
-    size: medium
-    description:
-      "merge: Wire the planner into vault-sync, journal what was set aside in the merge
-      commit, audit clean merges too and replay the 15 incidents."
-  - id: record
-    title: Record what sync set aside and list it with bob conflicts
-    depends_on:
-      - merge
-    size: medium
-    description:
-      "record: Fold merge, clobber and loss records into read-only `bob conflicts`,
-      status and repeat notifications, and publish the client contract and fixtures."
-  - id: transaction
-    title: Commit guarded file and journal changes together
-    depends_on:
-      - merge
-    size: medium
-    description:
-      "transaction: Factor a lock-held, crash-recoverable write from vault_rewrite for
-      answers and queue application, including binary files and ignored journals."
-  - id: resolve
-    title: Restore, dismiss and undo from one Bob command
-    depends_on:
-      - record
-      - transaction
-    size: medium
-    description:
-      "resolve: In bob-cli, add guarded `bob conflicts resolve` and `bob conflicts
-      undo`, which put a change back where it belonged, keep the note as it is, or
-      reverse the last answer."
-  - id: card
-    title: Build the Conflict Card, ]c and the red footer chip
-    depends_on:
-      - resolve
-    size: medium
-    description:
-      "card: In bob-plugins, add a small bob-conflicts plugin with the footer alarm, the
-      ]c and [c keys, the Conflict Card and an Obsidian URI, all drawn from Bob's
-      report."
-  - id: note
-    title: Show set-aside changes where they belonged in the note
-    depends_on:
-      - card
-    size: medium
-    description:
-      "note: In bob-conflicts, add the red banner on affected notes and read-only ghost
-      rows at the exact place each change was lost, for any Markdown note."
-  - id: capture
-    title: Badge the menu bar and idle panel while a conflict is open
-    depends_on:
-      - card
-    size: medium
-    description:
-      "capture: In bob-mac-capture, show a red menu-bar badge and an idle-panel band
-      from Bob's conflict report, with one key that opens the Conflict Card in Obsidian."
-  - id: queue
-    title: Deliver queued note changes through vault-sync
-    depends_on:
-      - resolve
-    size: medium
-    description:
-      "queue: Add the durable per-host queue, Mac enrollment, drain, held-item recovery
-      and status to bob-cli. Test transport and retries without switching producers yet."
-  - id: dispatch
-    title: Queue dispatch writes without exposing a claimed request again
-    depends_on:
-      - queue
-    size: medium
-    description:
-      "dispatch: Queue anchors, claims and refusal changes, project pending work into
-      agent reads, and prove the dispatch contract through sleep, retry and
-      supersession."
-  - id: refs
-    title: Queue reading tasks created on servers
-    depends_on:
-      - dispatch
-    size: medium
-    description:
-      "refs: In bob-cli, route the reading task that `bob ref create` and server intake
-      add to an area or project note through the note queue, keeping the reference
-      itself filed at birth."
-  - id: prove
-    title: Drill a real conflict end to end and turn the queue on
-    depends_on:
-      - note
-      - capture
-      - refs
-    size: medium
-    description:
-      "prove: Drill conflict recovery and delivery in three clones, stage the plugin and
-      server config in a safe order, finish the docs and apply accepted memory
-      decisions."
+- id: blocks
+  title: Reconcile three versions of a Markdown note
+  depends_on: []
+  size: medium
+  description: 'blocks: Build the pure merge planner and synthetic fixtures in bob-cli,
+    accounting for every authored change and returning explicit disagreements.'
+- id: merge
+  title: Merge notes by task block instead of dropping one side
+  depends_on:
+  - blocks
+  size: medium
+  description: 'merge: Wire the planner into vault-sync, journal what was set aside
+    in the merge commit, audit clean merges too and replay the 15 incidents.'
+- id: record
+  title: Record what sync set aside and list it with bob conflicts
+  depends_on:
+  - merge
+  size: medium
+  description: 'record: Fold merge, clobber and loss records into read-only `bob conflicts`,
+    status and repeat notifications, and publish the client contract and fixtures.'
+- id: transaction
+  title: Commit guarded file and journal changes together
+  depends_on:
+  - merge
+  size: medium
+  description: 'transaction: Factor a lock-held, crash-recoverable write from vault_rewrite
+    for answers and queue application, including binary files and ignored journals.'
+- id: resolve
+  title: Restore, dismiss and undo from one Bob command
+  depends_on:
+  - record
+  - transaction
+  size: medium
+  description: 'resolve: In bob-cli, add guarded `bob conflicts resolve` and `bob
+    conflicts undo`, which put a change back where it belonged, keep the note as it
+    is, or reverse the last answer.'
+- id: card
+  title: Build the Conflict Card, ]c and the red footer chip
+  depends_on:
+  - resolve
+  size: medium
+  description: 'card: In bob-plugins, add a small bob-conflicts plugin with the footer
+    alarm, the ]c and [c keys, the Conflict Card and an Obsidian URI, all drawn from
+    Bob''s report.'
+- id: note
+  title: Show set-aside changes where they belonged in the note
+  depends_on:
+  - card
+  size: medium
+  description: 'note: In bob-conflicts, add the red banner on affected notes and read-only
+    ghost rows at the exact place each change was lost, for any Markdown note.'
+- id: capture
+  title: Badge the menu bar and idle panel while a conflict is open
+  depends_on:
+  - card
+  size: medium
+  description: 'capture: In bob-mac-capture, show a red menu-bar badge and an idle-panel
+    band from Bob''s conflict report, with one key that opens the Conflict Card in
+    Obsidian.'
+- id: queue
+  title: Deliver queued note changes through vault-sync
+  depends_on:
+  - resolve
+  size: medium
+  description: 'queue: Add the durable per-host queue, Mac enrollment, drain, held-item
+    recovery and status to bob-cli. Test transport and retries without switching producers
+    yet.'
+- id: dispatch
+  title: Queue dispatch writes without exposing a claimed request again
+  depends_on:
+  - queue
+  size: medium
+  description: 'dispatch: Queue anchors, claims and refusal changes, project pending
+    work into agent reads, and prove the dispatch contract through sleep, retry and
+    supersession.'
+- id: refs
+  title: Queue reading tasks created on servers
+  depends_on:
+  - dispatch
+  size: medium
+  description: 'refs: In bob-cli, route the reading task that `bob ref create` and
+    server intake add to an area or project note through the note queue, keeping the
+    reference itself filed at birth.'
+- id: prove
+  title: Drill a real conflict end to end and turn the queue on
+  depends_on:
+  - note
+  - capture
+  - refs
+  size: medium
+  description: 'prove: Drill conflict recovery and delivery in three clones, stage
+    the plugin and server config in a safe order, finish the docs and apply accepted
+    memory decisions.'
 decisions:
   sync_note:
-    ask:
-      Correct the vault note's conflict bullet to describe block merges and bob
+    ask: Correct the vault note's conflict bullet to describe block merges and bob
       conflicts?
     memory:
-      - obsidian.md
+    - obsidian.md
     default: true
-    corrects:
-      supported conflicts keep the remote version in place and preserve local copies
-      under
+    corrects: supported conflicts keep the remote version in place and preserve local
+      copies under
     answer: true
   queue_record:
-    ask:
-      Record that servers queue note changes, and mark the ingest-at-birth record partly
-      superseded?
+    ask: Record that servers queue note changes, and mark the ingest-at-birth record
+      partly superseded?
     memory:
-      - decisions:servers-queue-note-writes
-      - decisions:references-are-ingested-at-birth
+    - decisions:servers-queue-note-writes
+    - decisions:references-are-ingested-at-birth
     default: true
     corrects: Agents' creates commit to the vault, and parent-note merges rely on
     answer: true
   conflict_record:
-    ask:
-      Add decision records for block merges and for conflicts staying lit until
+    ask: Add decision records for block merges and for conflicts staying lit until
       answered?
     memory:
-      - decisions:sync-merges-task-blocks
-      - decisions:conflicts-stay-lit-until-answered
+    - decisions:sync-merges-task-blocks
+    - decisions:conflicts-stay-lit-until-answered
     default: false
     answer: true
   conflict_glossary:
     ask: Define Conflict, Conflict Card and Note Queue in the glossary?
     memory:
-      - glossary:conflict
-      - glossary:conflict-card
-      - glossary:note-queue
+    - glossary:conflict
+    - glossary:conflict-card
+    - glossary:note-queue
     default: false
     answer: true
 proposed_by: bbugyi200.athena.bob-cli-13q--review
@@ -156,10 +142,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-22 18:33:33
 status: wip
+bead_id: bob-cli-13q.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/conflict_recovery.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/conflict_recovery.md)
+- **PROMPT:** [prompts/202612/conflict_recovery.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/conflict_recovery.md)
+- **BEAD:** [bob-cli-13q.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-13q/bob-cli-13q.1.md)
 
 # Make sync conflicts rare, impossible to miss, and one key to fix from the card
 
