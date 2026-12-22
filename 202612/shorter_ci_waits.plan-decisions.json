@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "landed_check",
+      "kind": "choice",
+      "ask": "When may an agent stop watching the run after landing on Mac Capture master?",
+      "why": "A clean rebase can change the files. Even with matching files, 2 of 19 master runs failed.",
+      "choices": [
+        {
+          "key": "tree",
+          "label": "Stop on a verified file match, leaving the landed bundle stamp to master CI"
+        },
+        {
+          "key": "clean_rebase",
+          "label": "Stop after any conflict-free rebase, even if the landed files differ"
+        }
+      ],
+      "default": "tree",
+      "effective_default": "tree",
+      "requested_verified": false
+    },
+    {
+      "id": "bobcli_macos",
+      "kind": "choice",
+      "ask": "How often should bob-cli run its macOS tests outside the release train?",
+      "why": "An active master run can finish while newer pushes share one waiting spot",
+      "choices": [
+        {
+          "key": "coalesced",
+          "label": "One run at a time on the newest master commit; older waiting ones drop"
+        },
+        {
+          "key": "train_only",
+          "label": "Drop the master trigger. Keep the train, pull requests and explicit gates"
+        }
+      ],
+      "default": "coalesced",
+      "effective_default": "coalesced",
+      "requested_verified": false
+    },
+    {
+      "id": "sase_full_ci",
+      "kind": "toggle",
+      "ask": "Should this epic also speed up SASE's Full CI, the other wait you circled?",
+      "why": "That one agent has waited 20 hours, and none of the Bob changes would help it",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "bob_cli_rule",
+      "kind": "toggle",
+      "ask": "Change the \"watch every push\" rule in sase.yml, which regenerates AGENTS.md?",
+      "why": "The old rule would tell every bob-cli agent to wait for runs that are not needed",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
