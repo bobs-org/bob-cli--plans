@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "athena_navigation",
+      "kind": "choice",
+      "ask": "Allow a forced sync of athena's bob-navigation-hotkeys 2.118.0 if all Task Card changes are proven preserved?",
+      "why": "The approved rollout protects other agents' deployments and forbids forced overwrites.",
+      "choices": [
+        {
+          "key": "guarded",
+          "label": "Keep the original no-force rule and require normal sync or verified deployment by the owner."
+        },
+        {
+          "key": "recover",
+          "label": "Back up and replace only this build with a clean descendant that includes its changes."
+        }
+      ],
+      "default": "guarded",
+      "effective_default": "guarded",
+      "requested_verified": false
+    }
+  ]
+}
