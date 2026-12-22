@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "declined_runs",
+      "kind": "toggle",
+      "ask": "Should a task whose agent declined the work also count and be walked?",
+      "why": "The Dash and robot marks treat Declined as settled, though a dispatch can still be redone.",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "walk_glossary",
+      "kind": "toggle",
+      "ask": "Define Agent Walk and add the a family to Walker Footer and Today Walk?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:agent-walk",
+          "glossary:walker-footer",
+          "glossary:today-walk"
+        ]
+      },
+      "corrects": "chosen by the persisted bracket family (`s` / `t` / `w` / `n` / `b`)",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:agent-walk",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/glossary/agent-walk.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "glossary:walker-footer",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Walker Footer",
+            "Record",
+            "Notebook",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Recipe",
+            "Note Bullet",
+            "Task Relation",
+            "Task Requirement",
+            "Keep Streak",
+            "Pomodoro",
+            "Task Type",
+            "Area Note",
+            "Project Note",
+            "Root Parent",
+            "Capture",
+            "Record Note",
+            "Gap Time",
+            "Task Drawer",
+            "Album Track",
+            "Task Link",
+            "Task Freshness",
+            "Task Successor",
+            "Copy Chip",
+            "Off-Clock Pomodoro",
+            "Root Album",
+            "Chapter Task",
+            "Snoozed Task",
+            "Event Task",
+            "Root Card",
+            "Cabinet",
+            "Reference Note",
+            "Period Note",
+            "Prose Album",
+            "Prose Snapshot",
+            "Record Card",
+            "Record Link",
+            "Inbox File",
+            "Intention",
+            "Album Card",
+            "Album Note"
+          ]
+        },
+        {
+          "selector": "glossary:today-walk",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Today Walk",
+            "Pomodoro",
+            "Snoozed Task",
+            "Keep Streak",
+            "Task Link",
+            "Capture",
+            "Task Freshness",
+            "Task Type",
+            "Task Relation",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Walker Footer",
+            "Record",
+            "Task Successor",
+            "Note Bullet",
+            "Area Note",
+            "Root Parent",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Recipe",
+            "Task Requirement",
+            "Task Drawer",
+            "Album Track",
+            "Gap Time",
+            "Copy Chip",
+            "Root Album",
+            "Chapter Task",
+            "Off-Clock Pomodoro",
+            "Root Card",
+            "Cabinet",
+            "Reference Note",
+            "Event Task",
+            "Period Note",
+            "Prose Album",
+            "Prose Snapshot",
+            "Record Card",
+            "Record Link",
+            "Inbox File",
+            "Intention",
+            "Album Card",
+            "Album Note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agent_record",
+      "kind": "toggle",
+      "ask": "Record what the a count means and mark the older idle-mark list partly superseded?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:agent-walk-counts-waiting-tasks",
+          "decisions:idle-capture-mirrors-walk-attention"
+        ]
+      },
+      "corrects": "monospaced `s`, `w`, and `b` marks in that order",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:agent-walk-counts-waiting-tasks",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/agent-walk-counts-waiting-tasks.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:idle-capture-mirrors-walk-attention",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Idle Capture Mirrors Walk Attention"
+          ]
+        }
+      ]
+    }
+  ]
+}
