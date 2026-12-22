@@ -2,11 +2,10 @@
 tier: tale
 size: medium
 title: Finish same-capture dependency gaps and land bob-cli-11x
-goal:
-  "Draft references work for every task the epic promised: an ID anywhere at the end of
-  a task's line, and existing tasks as targets and owners. Previews show the final
-  state, a draft makes one vault scan, Mac rows name their owning task, and epic
-  bob-cli-11x is closed."
+goal: 'Draft references work for every task the epic promised: an ID anywhere at the
+  end of a task''s line, and existing tasks as targets and owners. Previews show the
+  final state, a draft makes one vault scan, Mac rows name their owning task, and
+  epic bob-cli-11x is closed.'
 proposed_by: bbugyi200.athena.bob-cli-11x.land
 proposed_with: claude/opus
 bead: bob-cli-11x
@@ -17,11 +16,6 @@ status: done
   [202612/same_capture_dependencies.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/same_capture_dependencies.md)
 - **BEAD:**
   [bob-cli-11x](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-11x/README.md)
-- **AGENTS:**
-  - [bbugyi200.athena.bob-cli-11x.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-11x.land.md)
-- **COMMITS:**
-  - [684995b](https://github.com/bobs-org/bob-cli/commit/684995b7835dffde2ccf8b892f8430c10bdc365b)
-    — fix(capture): close the remaining same-capture dependency gaps
 
 # Finish same-capture dependency gaps and land `bob-cli-11x`
 
