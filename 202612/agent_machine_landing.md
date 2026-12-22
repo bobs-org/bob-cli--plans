@@ -2,14 +2,13 @@
 tier: tale
 size: medium
 title: Finish machine routing for agent tasks and close bob-cli-122
-goal:
-  A task moved to another machine before its agent starts is dropped once and never runs
-  twice, the Live Preview speed regression is gone, and epic bob-cli-122 is closed.
+goal: A task moved to another machine before its agent starts is dropped once and
+  never runs twice, the Live Preview speed regression is gone, and epic bob-cli-122
+  is closed.
 proposed_by: bbugyi200.apollo.bob-cli-122.land
 proposed_with: claude/opus
 bead: bob-cli-122
-create_time: 2026-12-22 12:10:08
-status: wip
+status: done
 ---
 
 - **PARENT:**
