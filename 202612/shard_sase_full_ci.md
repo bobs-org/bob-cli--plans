@@ -1,21 +1,20 @@
 ---
 tier: tale
 title: Shorten SASE Full CI and document manual runs for a pinned commit
-goal:
-  Run all three Python suites in parallel shards while preserving coverage, timings and
-  release evidence, and let agents verify a manual Full CI run for the exact commit they
-  need.
+goal: Run all three Python suites in parallel shards while preserving coverage, timings
+  and release evidence, and let agents verify a manual Full CI run for the exact commit
+  they need.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-125.1.5
 proposed_with: codex/gpt-6.3-astra
 bead: bob-cli-125.1.5
-create_time: 2026-12-21 21:44:51
-status: wip
+status: done
 ---
 
 - **PARENT:**
   [202612/shorter_ci_waits.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/shorter_ci_waits.md)
-- **BEAD:** bob-cli-125.1.5
+- **BEAD:**
+  [bob-cli-125.1.5](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-125/bob-cli-125.1.5.md)
 
 # Shorten SASE Full CI and document how to run it for one commit
 
