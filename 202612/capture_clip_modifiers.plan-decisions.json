@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "file_body",
+      "kind": "choice",
+      "ask": "How should command output look when you open a `%c!` file?",
+      "why": "A code block keeps short terminal output readable in Obsidian",
+      "choices": [
+        {
+          "key": "fenced",
+          "label": "Inside a code block so columns line up and Markdown stays literal"
+        },
+        {
+          "key": "verbatim",
+          "label": "As ordinary Markdown using the existing long-clip format"
+        }
+      ],
+      "default": "fenced",
+      "effective_default": "fenced",
+      "requested_verified": false
+    },
+    {
+      "id": "record_decision",
+      "kind": "toggle",
+      "ask": "Record why the modifiers change when and how clips are filed?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:capture-clip-modifiers-say-file-and-now"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:capture-clip-modifiers-say-file-and-now",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/capture-clip-modifiers-say-file-and-now.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "mark_superseded",
+      "kind": "toggle",
+      "ask": "If the new record is accepted, mark the old shared-read rule superseded for pins?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:capture-clip-is-line-owned"
+        ]
+      },
+      "corrects": "all sites share one live read and one history read.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:capture-clip-is-line-owned",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capture Clip Lands On The Line It Is Typed On"
+          ]
+        }
+      ]
+    }
+  ]
+}
