@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "memory_sase_block_zone",
+      "kind": "toggle",
+      "ask": "Correct the zone number in the SASE Block glossary entry?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:sase-block"
+        ]
+      },
+      "corrects": "`#task` in Zone 3 (after managed links, before any [[task-requirement]]).",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:sase-block",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "SASE Block",
+            "Recipe",
+            "Keep Streak",
+            "Capture",
+            "Task Requirement",
+            "Task Drawer",
+            "Task Relation",
+            "Record",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Pomodoro",
+            "Task Freshness",
+            "Copy Chip",
+            "Task Successor",
+            "Task Type",
+            "Task Link",
+            "Note Bullet",
+            "Area Note",
+            "Root Parent",
+            "Snoozed Task",
+            "Gmail Task",
+            "Walker Footer",
+            "Question Task",
+            "Album Track",
+            "Agent Walk",
+            "Task Mention",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Root Album",
+            "Chapter Task",
+            "Rotten Log",
+            "Gap Time",
+            "Root Card",
+            "Cabinet",
+            "Reference Note",
+            "Work Log",
+            "Task Decay",
+            "Off-Clock Pomodoro",
+            "Period Note",
+            "Prose Album",
+            "Prose Snapshot",
+            "Record Card",
+            "Record Link",
+            "Inbox File",
+            "Event Task",
+            "Intention",
+            "Album Card",
+            "Album Note"
+          ]
+        }
+      ]
+    }
+  ]
+}
