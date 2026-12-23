@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "memory_notes_carry_edits",
+      "kind": "toggle",
+      "ask": "Add a decision record for notes that carry task edits, and mark the two records that forbid them superseded in part?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:capture-notes-carry-task-edits",
+          "decisions:capture-tags-existing-tasks",
+          "decisions:capture-edits-sase-blocks"
+        ]
+      },
+      "corrects": "Task text, children, drawers, toggles, retypes, relationships, and other operations cannot share the item.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:capture-notes-carry-task-edits",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/capture-notes-carry-task-edits.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:capture-tags-existing-tasks",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capture Tags Existing Tasks"
+          ]
+        },
+        {
+          "selector": "decisions:capture-edits-sase-blocks",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capture Edits A Task's SASE Block Through An Explicit Plus Target"
+          ]
+        }
+      ]
+    }
+  ]
+}
