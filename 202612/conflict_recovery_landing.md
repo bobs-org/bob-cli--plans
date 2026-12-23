@@ -1,20 +1,19 @@
 ---
 tier: tale
-title:
-  Keep text that sync rescued from an unfinished merge lit, and land the conflict epic
-goal: "Text that somebody typed into a note while a merge was unfinished stays red until
-  Bryan has answered it, the Mac is enrolled to make queued changes, and epic
+title: Keep text that sync rescued from an unfinished merge lit, and land the conflict
+  epic
+goal: 'Text that somebody typed into a note while a merge was unfinished stays red
+  until Bryan has answered it, the Mac is enrolled to make queued changes, and epic
   bob-cli-13q.1 and its task bob-cli-13q are closed.
 
-  "
+  '
 size: medium
 decisions:
   enroll_mac:
     ask: Enroll your Mac now as the machine that makes queued note changes?
     default: true
-    why:
-      It changes nothing until the servers are named, and it proves the real round trip
-      now.
+    why: It changes nothing until the servers are named, and it proves the real round
+      trip now.
     answer: true
 proposed_by: bbugyi200.athena.bob-cli-13q.1.land
 proposed_with: claude/opus
@@ -27,11 +26,6 @@ status: done
   [202612/conflict_recovery.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/conflict_recovery.md)
 - **BEAD:**
   [bob-cli-13q.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-13q/bob-cli-13q.1.md)
-- **AGENTS:**
-  - [bbugyi200.athena.bob-cli-13q.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-13q.1.land.md)
-- **COMMITS:**
-  - [13b4cd9](https://github.com/bobs-org/bob-cli/commit/13b4cd9f40c55849d66fd4d20080394ee9164d35)
-    — fix(vault-sync): keep text typed into an unfinished merge listed as a conflict
 
 # Keep text that sync rescued from an unfinished merge lit, and land the conflict epic
 
