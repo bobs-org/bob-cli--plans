@@ -45,7 +45,7 @@ parent_bead: bob-cli-134
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-22 12:12:18
-status: wip
+status: done
 bead_id: bob-cli-134.1
 ---
 
