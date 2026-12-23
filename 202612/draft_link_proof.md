@@ -2,15 +2,13 @@
 tier: tale
 size: medium
 title: Check the whole block address before offering a draft task link
-goal:
-  Enable a same-capture (( pick only when the inserted link is in live prose and names
-  exactly one block. Suggest a repair only when it is unambiguous. Finish landing
+goal: Enable a same-capture (( pick only when the inserted link is in live prose and
+  names exactly one block. Suggest a repair only when it is unambiguous. Finish landing
   bob-cli-134.1 and its sponsoring Bob task.
 proposed_by: bbugyi200.athena.bob-cli-134.1.land
 proposed_with: codex/gpt-6.3-astra
 bead: bob-cli-134.1
-create_time: 2026-12-23 03:11:45
-status: wip
+status: done
 ---
 
 - **PARENT:**
