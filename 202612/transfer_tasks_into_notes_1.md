@@ -1,96 +1,85 @@
 ---
 tier: epic
 title: Send tasks into records, notebooks, and prose with `>`
-goal:
-  "`>` and `bob task merge` accept records, notebooks, and prose sections. The task
-  becomes a note, written where plain capture at that address would write one, and the
-  original is cancelled with a link to its new home. A reading task is linked and stays
-  open. A `>` line that names a record can no longer create a stray record note."
+goal: '`>` and `bob task merge` accept records, notebooks, and prose sections. The
+  task becomes a note, written where plain capture at that address would write one,
+  and the original is cancelled with a link to its new home. A reading task is linked
+  and stays open. A `>` line that names a record can no longer create a stray record
+  note.'
 phases:
-  - id: guard
-    title: A `>` line is always a transfer
-    depends_on: []
-    size: small
-    description:
-      "guard: bob-cli fix(capture)! so a `>` line claims its item before notebooks and
-      records do, with teaching refusals for destinations not built yet, grammar 59, and
-      new `>` bench lanes. Lands and ships on its own."
-  - id: readings
-    title: Merging a reading task into a section links it
-    depends_on: []
-    size: medium
-    description:
-      "readings: bob-cli feat(task-merge)! adding the `linked` outcome, so a reading
-      task sent to a note section leaves one link bullet and stays open; gated by
-      readings."
-  - id: records
-    title: Merge tasks into records and prose sections
-    depends_on:
-      - readings
-    size: medium
-    description:
-      "records: bob-cli feat(task-merge) teaching the merge engine and `bob task merge
-      -i` to write into album records and prose sections, with checkbox conversion,
-      provenance, and album index staging."
-  - id: notebooks
-    title: Merge tasks into notebooks
-    depends_on:
-      - records
-    size: medium
-    description:
-      "notebooks: bob-cli feat(task-merge) adding notebook top-level, section, and
-      note-bullet containers to the merge engine and `bob task merge -i`."
-  - id: capture
-    title: Accept the new destinations after `>`
-    depends_on:
-      - guard
-      - notebooks
-    size: medium
-    description:
-      "capture: bob-cli feat(capture) parsing `@album/record`, notebook, and prose
-      destinations after `>`, previewing and committing them through the merge engine,
-      with Bob-authored card copy, grammar 60, and docs."
-  - id: menu
-    title: Completion rows that say what will happen
-    depends_on:
-      - capture
-    size: medium
-    description:
-      "menu: bob-cli feat(capture) making every row in the `>` slot name its outcome,
-      and making album rows pick an existing record instead of starting a new one."
-  - id: mac
-    title: Mac cards and pickers for note destinations
-    depends_on:
-      - capture
-      - menu
-    size: medium
-    description:
-      "mac: bob-mac-capture renders note destinations with their emoji, shows Link and
-      `stays Ready` for readings, picks records without field entry, and places the new
-      section cards."
+- id: guard
+  title: A `>` line is always a transfer
+  depends_on: []
+  size: small
+  description: 'guard: bob-cli fix(capture)! so a `>` line claims its item before
+    notebooks and records do, with teaching refusals for destinations not built yet,
+    grammar 59, and new `>` bench lanes. Lands and ships on its own.'
+- id: readings
+  title: Merging a reading task into a section links it
+  depends_on: []
+  size: medium
+  description: 'readings: bob-cli feat(task-merge)! adding the `linked` outcome, so
+    a reading task sent to a note section leaves one link bullet and stays open; gated
+    by readings.'
+- id: records
+  title: Merge tasks into records and prose sections
+  depends_on:
+  - readings
+  size: medium
+  description: 'records: bob-cli feat(task-merge) teaching the merge engine and `bob
+    task merge -i` to write into album records and prose sections, with checkbox conversion,
+    provenance, and album index staging.'
+- id: notebooks
+  title: Merge tasks into notebooks
+  depends_on:
+  - records
+  size: medium
+  description: 'notebooks: bob-cli feat(task-merge) adding notebook top-level, section,
+    and note-bullet containers to the merge engine and `bob task merge -i`.'
+- id: capture
+  title: Accept the new destinations after `>`
+  depends_on:
+  - guard
+  - notebooks
+  size: medium
+  description: 'capture: bob-cli feat(capture) parsing `@album/record`, notebook,
+    and prose destinations after `>`, previewing and committing them through the merge
+    engine, with Bob-authored card copy, grammar 60, and docs.'
+- id: menu
+  title: Completion rows that say what will happen
+  depends_on:
+  - capture
+  size: medium
+  description: 'menu: bob-cli feat(capture) making every row in the `>` slot name
+    its outcome, and making album rows pick an existing record instead of starting
+    a new one.'
+- id: mac
+  title: Mac cards and pickers for note destinations
+  depends_on:
+  - capture
+  - menu
+  size: medium
+  description: 'mac: bob-mac-capture renders note destinations with their emoji, shows
+    Link and `stays Ready` for readings, picks records without field entry, and places
+    the new section cards.'
 decisions:
   readings:
-    ask:
-      What should happen to a reading task sent to a note section, including today's `>
-      @dev#section`?
+    ask: What should happen to a reading task sent to a note section, including today's
+      `> @dev#section`?
     choices:
-      link:
-        The note gets one link to the reference and the reading task stays open,
+      link: The note gets one link to the reference and the reading task stays open,
         unchanged
-      merge:
-        The reading task is cancelled like any other task, which marks the reference
+      merge: The reading task is cancelled like any other task, which marks the reference
         abandoned
     default: link
     why: Filing a reading next to a question should not end the reading
     answer: link
   checkboxes:
-    ask:
-      What should happen to checkboxes in notes copied into a record, notebook, or prose
-      section?
+    ask: What should happen to checkboxes in notes copied into a record, notebook,
+      or prose section?
     choices:
-      convert:
-        They become plain bullets, the preview counts them, and the cancelled original
-        keeps the exact text
+      convert: They become plain bullets, the preview counts them, and the cancelled
+        original keeps the exact text
       refuse: The merge is refused until you remove the checkboxes yourself
     default: convert
     why: Records and notebooks fail their checks when they hold a checkbox
@@ -98,11 +87,11 @@ decisions:
   extras:
     ask: Should this epic also take on either extra that the research deferred?
     choices:
-      none:
-        Neither; other note types are refused by name, and a missing record must be
-        created first
+      none: Neither; other note types are refused by name, and a missing record must
+        be created first
       other_notes: Also accept a named section in reference and untyped notes
-      new_record: Also let `> @question/^new_name` create the record and merge into it
+      new_record: Also let `> @question/^new_name` create the record and merge into
+        it
       both: Take on both extras
     default: none
     why: Other types belong with `^better-ctrl-shift-m`; new records often need fields
@@ -110,17 +99,16 @@ decisions:
   memory_task_merge_glossary:
     ask: Correct the Task Merge glossary entry, which says every source is cancelled?
     memory:
-      - glossary
-      - glossary:task-merge
+    - glossary
+    - glossary:task-merge
     default: true
     corrects: Each source is retired as a cancelled tombstone that keeps them.
     answer: true
   memory_destination_rule_record:
-    ask:
-      Add a decision record stating which notes receive the task and which receive a
-      note?
+    ask: Add a decision record stating which notes receive the task and which receive
+      a note?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: false
 proposed_by: bbugyi200.apollo.research.bob-cli-152.plan
@@ -130,10 +118,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-23 14:47:44
 status: wip
+bead_id: bob-cli-152.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/transfer_tasks_into_notes_1.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/transfer_tasks_into_notes_1.md)
+- **PROMPT:** [prompts/202612/transfer_tasks_into_notes_1.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/transfer_tasks_into_notes_1.md)
+- **BEAD:** [bob-cli-152.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-152/bob-cli-152.1.md)
 
 <!-- sase:links:start -->
 
