@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "placement",
+      "kind": "choice",
+      "ask": "Where should the envelope sit in the capture panel's title row?",
+      "why": "the box you drew on the screenshot is right of the bulb",
+      "choices": [
+        {
+          "key": "after",
+          "label": "Right of the Keep bulb, in the empty spot you circled"
+        },
+        {
+          "key": "before",
+          "label": "Left of the Keep bulb, in the same order as Obsidian's status bar"
+        }
+      ],
+      "default": "after",
+      "effective_default": "after",
+      "requested_verified": false
+    }
+  ]
+}
