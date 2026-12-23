@@ -162,7 +162,7 @@ parent_bead: bob-cli-13r
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-22 20:33:14
-status: wip
+status: done
 bead_id: bob-cli-13r.1
 ---
 
