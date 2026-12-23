@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "memory_capture_panel",
+      "kind": "toggle",
+      "ask": "Correct the Capture Panel glossary strand so it names the new Go To keys?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:capture-panel"
+        ]
+      },
+      "corrects": "Go To (`/` tasks, `//` notes)",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:capture-panel",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capture Panel",
+            "Capture",
+            "Copy Chip",
+            "Pomodoro",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Task Link",
+            "Task Type",
+            "Keep Streak",
+            "Note Bullet",
+            "Area Note",
+            "Root Parent",
+            "Record",
+            "Task Relation",
+            "Question Task",
+            "Task Drawer",
+            "Task Requirement",
+            "Album Track",
+            "Agent Walk",
+            "Recipe",
+            "Task Freshness",
+            "Task Successor",
+            "Root Album",
+            "Chapter Task",
+            "Snoozed Task",
+            "Gmail Task",
+            "Walker Footer",
+            "Root Card",
+            "Cabinet",
+            "Reference Note",
+            "Task Mention",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Period Note",
+            "Prose Album",
+            "Prose Snapshot",
+            "Record Card",
+            "Record Link",
+            "Inbox File",
+            "Rotten Log",
+            "Gap Time",
+            "Intention",
+            "Album Card",
+            "Album Note",
+            "Event Task",
+            "Work Log",
+            "Task Decay",
+            "Off-Clock Pomodoro"
+          ]
+        }
+      ]
+    }
+  ]
+}
