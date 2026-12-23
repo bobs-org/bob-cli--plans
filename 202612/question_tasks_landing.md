@@ -1,20 +1,19 @@
 ---
 tier: tale
 title: Close the last gaps in question tasks and land the epic
-goal: "A question keeps its type when it moves, a merge into a question adopts the
+goal: 'A question keeps its type when it moves, a merge into a question adopts the
   answer, agents can answer on a server while its claim is still queued, both test
   suites pass on every machine, and epic bob-cli-13r.1 is closed.
 
-  "
+  '
 size: medium
 decisions:
   memory_sase_block_zone:
     ask: Correct the zone number in the SASE Block glossary entry?
     default: true
     memory:
-      - glossary:sase-block
-    corrects:
-      "`#task` in Zone 3 (after managed links, before any [[task-requirement]])."
+    - glossary:sase-block
+    corrects: '`#task` in Zone 3 (after managed links, before any [[task-requirement]]).'
     answer: true
 proposed_by: bbugyi200.athena.bob-cli-13r.1.land
 proposed_with: claude/opus
@@ -27,11 +26,6 @@ status: done
   [202612/question_tasks.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/question_tasks.md)
 - **BEAD:**
   [bob-cli-13r.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-13r/bob-cli-13r.1.md)
-- **AGENTS:**
-  - [bbugyi200.athena.bob-cli-13r.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-13r.1.land.md)
-- **COMMITS:**
-  - [bc37a7d](https://github.com/bobs-org/bob-plugins/commit/bc37a7d06d551bc41bea772a89bb8d1f44ee6579)
-    — test: keep the user's bob config out of unit and perf tests
 
 # Plan: Close the last gaps in question tasks and land the epic
 
