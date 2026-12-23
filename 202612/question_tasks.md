@@ -1,26 +1,24 @@
 ---
 tier: epic
 title: Question tasks that file their answer before they close
-goal: "A task typed QUESTION holds one answer bullet that Bryan or an agent can write.
+goal: 'A task typed QUESTION holds one answer bullet that Bryan or an agent can write.
   It becomes Done only after that answer is filed as a record in the question album,
   with links both ways. Agents answer with one command and cannot close the bead without
   it.
 
-  "
+  '
 decisions:
   close_without_saving:
     ask: Should Done also offer "close without saving" for throwaway questions?
     default: false
-    why:
-      One rule stays easy to trust, and Cancel or an ordinary task already covers
+    why: One rule stays easy to trust, and Cancel or an ordinary task already covers
       throwaways
     answer: false
   starter_topics:
     ask: Which topics should the question album have on day one?
     choices:
-      sase_and_bob:
-        Adds SASE and Bob under dev with `bob albums update`; most question chats fit
-        them
+      sase_and_bob: Adds SASE and Bob under dev with `bob albums update`; most question
+        chats fit them
       none_yet: Leaves the album alone; your first closes create each topic
     default: sase_and_bob
     why: 43 of the 71 question-titled chats belong to those two notes
@@ -29,151 +27,135 @@ decisions:
     ask: Add the Question Task glossary entry that your first requirement asks for?
     default: false
     memory:
-      - glossary:question-task
+    - glossary:question-task
     answer: true
   memory_glossary_fixes:
     ask: Correct the Task Type and Note Bullet entries that this work makes wrong?
     default: true
     memory:
-      - glossary:task-type
-      - glossary:note-bullet
-    corrects:
-      link as needed, while naming a linked entry retypes its open linked tasks. Writers
+    - glossary:task-type
+    - glossary:note-bullet
+    corrects: link as needed, while naming a linked entry retypes its open linked
+      tasks. Writers
     answer: true
   memory_decision_record:
-    ask:
-      Record the file-before-Done decision and mark the seven-zone record partly
+    ask: Record the file-before-Done decision and mark the seven-zone record partly
       superseded?
     default: false
     memory:
-      - decisions:questions-file-before-done
-      - decisions:task-owned-sase-blocks
+    - decisions:questions-file-before-done
+    - decisions:task-owned-sase-blocks
     answer: true
 phases:
-  - id: record-names
-    title: Shorten long record filenames and stop repeating the title in the index
-    depends_on: []
-    size: small
-    description:
-      "record-names: cap generated record filenames at a word boundary (fixes
-      bob-cli-11w) and drop an index value that only repeats the title."
-  - id: question-type
-    title: Give Bob a protected question type
-    depends_on: []
-    size: medium
-    description:
-      "question-type: add the questions config block, decide what counts as a question
-      task, and stop Pomodoro naming from changing its type."
-  - id: answer-row
-    title: Teach Bob the answer bullet
-    depends_on: []
-    size: medium
-    description:
-      "answer-row: add the answer row to the task anatomy, with its zone, shared
-      vectors, every transfer path, and the intent digest exclusion."
-  - id: answer-command
-    title: List questions and write answers from the command line
-    depends_on:
-      - question-type
-      - answer-row
-    size: medium
-    description:
-      "answer-command: add bob questions list and answer, and report question state on
-      agent requests without the answer text."
-  - id: file-record
-    title: File an answer as a linked record
-    depends_on:
-      - record-names
-      - answer-command
-    size: medium
-    description:
-      "file-record: add bob questions file and check, with topic creation, links both
-      ways and one form contract for every client."
-  - id: close-rule
-    title: Refuse Done on every Bob path until the answer is filed
-    depends_on:
-      - file-record
-    size: medium
-    description:
-      "close-rule: check every open-to-Done change in capture and bob agents accept with
-      one shared rule that names the question."
-  - id: capture-answer
-    title: Answer and close a question from a capture draft
-    depends_on:
-      - close-rule
-    size: medium
-    description:
-      "capture-answer: accept answer, topic and detail bullets under a question toggle,
-      complete them, and return the edit that adds missing ones."
-  - id: plugin-row
-    title: Draw the answer bullet in Obsidian and protect the type there
-    depends_on:
-      - question-type
-      - answer-row
-    size: medium
-    description:
-      "plugin-row: copy the vectors into each plugin twin, draw the A mark and ANSWERED
-      pill, and keep a question's type in every Pomodoro gesture."
-  - id: answer-card
-    title: Build the Answer Card
-    depends_on:
-      - file-record
-      - plugin-row
-    size: medium
-    description:
-      "answer-card: build the Obsidian card that confirms the answer, picks or creates a
-      topic, and files the record through bob."
-  - id: close-guard
-    title: Open the Answer Card from every Obsidian close
-    depends_on:
-      - answer-card
-      - close-rule
-    size: medium
-    description:
-      "close-guard: put the card between the mail guard and the Took card, hand Accept &
-      close to it, and refuse group closes that include an unfiled question."
-  - id: agent-answer
-    title: Let agents answer with sase bob answer
-    depends_on:
-      - answer-command
-    size: medium
-    description:
-      "agent-answer: add sase bob answer, tell workers to use it, and show a done
-      question bead without an answer as Failed."
-  - id: turn-on
-    title: Turn question tasks on and document them
-    depends_on:
-      - capture-answer
-      - close-guard
-      - agent-answer
-    size: medium
-    description:
-      "turn-on: check every machine, enable the type in chezmoi, add the chosen topics,
-      publish the docs and make the approved memory changes."
-  - id: mac-draft
-    title: Fill in and preview the answer in Mac Capture
-    depends_on:
-      - capture-answer
-    size: medium
-    description:
-      "mac-draft: apply Bob's draft edit on Return, preview the record, and draw the
-      answer row in Bob Mac Capture."
-  - id: bead-gate
-    title: Let a bead require an answer before a done close
-    depends_on: []
-    size: medium
-    description:
-      "bead-gate: add the per-bead answer requirement and the answer receipt to
-      sase-core and sase, checked in all three done-close paths."
-  - id: require-answer
-    title: Require an answer on question beads
-    depends_on:
-      - bead-gate
-      - agent-answer
-    size: small
-    description:
-      "require-answer: mark new question beads in sase-bob and send the receipt with
-      each answer, so a done close without one is refused."
+- id: record-names
+  title: Shorten long record filenames and stop repeating the title in the index
+  depends_on: []
+  size: small
+  description: 'record-names: cap generated record filenames at a word boundary (fixes
+    bob-cli-11w) and drop an index value that only repeats the title.'
+- id: question-type
+  title: Give Bob a protected question type
+  depends_on: []
+  size: medium
+  description: 'question-type: add the questions config block, decide what counts
+    as a question task, and stop Pomodoro naming from changing its type.'
+- id: answer-row
+  title: Teach Bob the answer bullet
+  depends_on: []
+  size: medium
+  description: 'answer-row: add the answer row to the task anatomy, with its zone,
+    shared vectors, every transfer path, and the intent digest exclusion.'
+- id: answer-command
+  title: List questions and write answers from the command line
+  depends_on:
+  - question-type
+  - answer-row
+  size: medium
+  description: 'answer-command: add bob questions list and answer, and report question
+    state on agent requests without the answer text.'
+- id: file-record
+  title: File an answer as a linked record
+  depends_on:
+  - record-names
+  - answer-command
+  size: medium
+  description: 'file-record: add bob questions file and check, with topic creation,
+    links both ways and one form contract for every client.'
+- id: close-rule
+  title: Refuse Done on every Bob path until the answer is filed
+  depends_on:
+  - file-record
+  size: medium
+  description: 'close-rule: check every open-to-Done change in capture and bob agents
+    accept with one shared rule that names the question.'
+- id: capture-answer
+  title: Answer and close a question from a capture draft
+  depends_on:
+  - close-rule
+  size: medium
+  description: 'capture-answer: accept answer, topic and detail bullets under a question
+    toggle, complete them, and return the edit that adds missing ones.'
+- id: plugin-row
+  title: Draw the answer bullet in Obsidian and protect the type there
+  depends_on:
+  - question-type
+  - answer-row
+  size: medium
+  description: 'plugin-row: copy the vectors into each plugin twin, draw the A mark
+    and ANSWERED pill, and keep a question''s type in every Pomodoro gesture.'
+- id: answer-card
+  title: Build the Answer Card
+  depends_on:
+  - file-record
+  - plugin-row
+  size: medium
+  description: 'answer-card: build the Obsidian card that confirms the answer, picks
+    or creates a topic, and files the record through bob.'
+- id: close-guard
+  title: Open the Answer Card from every Obsidian close
+  depends_on:
+  - answer-card
+  - close-rule
+  size: medium
+  description: 'close-guard: put the card between the mail guard and the Took card,
+    hand Accept & close to it, and refuse group closes that include an unfiled question.'
+- id: agent-answer
+  title: Let agents answer with sase bob answer
+  depends_on:
+  - answer-command
+  size: medium
+  description: 'agent-answer: add sase bob answer, tell workers to use it, and show
+    a done question bead without an answer as Failed.'
+- id: turn-on
+  title: Turn question tasks on and document them
+  depends_on:
+  - capture-answer
+  - close-guard
+  - agent-answer
+  size: medium
+  description: 'turn-on: check every machine, enable the type in chezmoi, add the
+    chosen topics, publish the docs and make the approved memory changes.'
+- id: mac-draft
+  title: Fill in and preview the answer in Mac Capture
+  depends_on:
+  - capture-answer
+  size: medium
+  description: 'mac-draft: apply Bob''s draft edit on Return, preview the record,
+    and draw the answer row in Bob Mac Capture.'
+- id: bead-gate
+  title: Let a bead require an answer before a done close
+  depends_on: []
+  size: medium
+  description: 'bead-gate: add the per-bead answer requirement and the answer receipt
+    to sase-core and sase, checked in all three done-close paths.'
+- id: require-answer
+  title: Require an answer on question beads
+  depends_on:
+  - bead-gate
+  - agent-answer
+  size: small
+  description: 'require-answer: mark new question beads in sase-bob and send the receipt
+    with each answer, so a done close without one is refused.'
 proposed_by: bbugyi200.athena.research.bob-cli-13r.plan
 proposed_with: claude/opus
 parent_bead: bob-cli-13r
@@ -181,10 +163,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-22 20:33:14
 status: wip
+bead_id: bob-cli-13r.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/question_tasks.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/question_tasks.md)
+- **PROMPT:** [prompts/202612/question_tasks.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/question_tasks.md)
+- **BEAD:** [bob-cli-13r.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-13r/bob-cli-13r.1.md)
 
 # Plan: Question tasks that file their answer before they close
 
