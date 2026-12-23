@@ -2,9 +2,9 @@
 tier: tale
 size: medium
 title: Close the last gaps in the task TODO epic and land it
-goal:
-  "Every Bob command that can make a live #agent request asks about the task's TODOs
-  first, an agent that claims a task is told about them, and epic bob-cli-13p is closed."
+goal: 'Every Bob command that can make a live #agent request asks about the task''s
+  TODOs first, an agent that claims a task is told about them, and epic bob-cli-13p
+  is closed.'
 proposed_by: bbugyi200.apollo.bob-cli-13p.land
 proposed_with: claude/opus
 bead: bob-cli-13p
@@ -15,11 +15,6 @@ status: done
   [202612/task_todos_2.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/task_todos_2.md)
 - **BEAD:**
   [bob-cli-13p](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-13p/README.md)
-- **AGENTS:**
-  - [bbugyi200.apollo.bob-cli-13p.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-13p.land.md)
-- **COMMITS:**
-  - [f43c487](https://github.com/bobs-org/bob-plugins/commit/f43c487ba4b66e446bde39ce0c2c4edab02d278d)
-    — feat(bank): ask on the Bank Flag Card before arming a task with TODOs
 
 # Close The Last Gaps In The Task TODO Epic And Land It
 
