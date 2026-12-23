@@ -1,27 +1,25 @@
 ---
 tier: tale
-title:
-  Keep text that sync rescued from an unfinished merge lit, and land the conflict epic
-goal: "Text that somebody typed into a note while a merge was unfinished stays red until
-  Bryan has answered it, the Mac is enrolled to make queued changes, and epic
+title: Keep text that sync rescued from an unfinished merge lit, and land the conflict
+  epic
+goal: 'Text that somebody typed into a note while a merge was unfinished stays red
+  until Bryan has answered it, the Mac is enrolled to make queued changes, and epic
   bob-cli-13q.1 and its task bob-cli-13q are closed.
 
-  "
+  '
 size: medium
 decisions:
   enroll_mac:
     ask: Enroll your Mac now as the machine that makes queued note changes?
     default: true
-    why:
-      It changes nothing until the servers are named, and it proves the real round trip
-      now.
+    why: It changes nothing until the servers are named, and it proves the real round
+      trip now.
     answer: true
 proposed_by: bbugyi200.athena.bob-cli-13q.1.land
 proposed_with: claude/opus
 bead: bob-cli-13q.1
 decided_by: auto
-create_time: 2026-12-23 13:57:35
-status: wip
+status: done
 ---
 
 - **PARENT:**
