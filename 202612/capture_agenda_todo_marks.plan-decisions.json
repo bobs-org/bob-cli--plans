@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "pill",
+      "kind": "choice",
+      "ask": "Should a task's title row also show Obsidian's `TODO 1` count pill?",
+      "why": "The agenda folds notes away first, and Obsidian's pill exists for that case",
+      "choices": [
+        {
+          "key": "show",
+          "label": "The pill follows the title, so a folded task still says it has a TODO"
+        },
+        {
+          "key": "marks_only",
+          "label": "Only the TODO text is painted; folding a task hides its TODOs"
+        }
+      ],
+      "default": "show",
+      "effective_default": "show",
+      "requested_verified": false
+    },
+    {
+      "id": "previews",
+      "kind": "choice",
+      "ask": "Should a follow-up task cover TODO marks in the live preview and the draft?",
+      "why": "They are the same panel, but your screenshot shows the agenda",
+      "choices": [
+        {
+          "key": "file",
+          "label": "File one task for both; they need new spans on the per-keystroke commands"
+        },
+        {
+          "key": "skip",
+          "label": "File nothing; previews and the draft stay plain source text"
+        }
+      ],
+      "default": "file",
+      "effective_default": "file",
+      "requested_verified": false
+    }
+  ]
+}
