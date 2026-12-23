@@ -2,8 +2,9 @@
 tier: tale
 size: medium
 title: Check the whole block address before offering a draft task link
-goal: Enable a same-capture (( pick only when the inserted link is in live prose and
-  names exactly one block. Suggest a repair only when it is unambiguous. Finish landing
+goal:
+  Enable a same-capture (( pick only when the inserted link is in live prose and names
+  exactly one block. Suggest a repair only when it is unambiguous. Finish landing
   bob-cli-134.1 and its sponsoring Bob task.
 proposed_by: bbugyi200.athena.bob-cli-134.1.land
 proposed_with: codex/gpt-6.3-astra
@@ -15,6 +16,11 @@ status: done
   [202612/draft_task_links.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/draft_task_links.md)
 - **BEAD:**
   [bob-cli-134.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-134/bob-cli-134.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-134.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-134.1.land.md)
+- **COMMITS:**
+  - [8a504ca](https://github.com/bobs-org/bob-cli/commit/8a504cafa8f7f2d5c1a230a9251b6c839afa9345)
+    — fix(capture): offer a draft task link only when it opens that one task
 
 # Finish the draft task link checks and land bob-cli-134.1
 
