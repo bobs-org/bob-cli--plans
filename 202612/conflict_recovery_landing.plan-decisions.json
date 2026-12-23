@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "enroll_mac",
+      "kind": "toggle",
+      "ask": "Enroll your Mac now as the machine that makes queued note changes?",
+      "why": "It changes nothing until the servers are named, and it proves the real round trip now.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
