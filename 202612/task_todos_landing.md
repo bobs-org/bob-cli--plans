@@ -2,14 +2,13 @@
 tier: tale
 size: medium
 title: Close the last gaps in the task TODO epic and land it
-goal:
-  "Every Bob command that can make a live #agent request asks about the task's TODOs
-  first, an agent that claims a task is told about them, and epic bob-cli-13p is closed."
+goal: 'Every Bob command that can make a live #agent request asks about the task''s
+  TODOs first, an agent that claims a task is told about them, and epic bob-cli-13p
+  is closed.'
 proposed_by: bbugyi200.apollo.bob-cli-13p.land
 proposed_with: claude/opus
 bead: bob-cli-13p
-create_time: 2026-12-23 04:31:59
-status: wip
+status: done
 ---
 
 - **PARENT:**
