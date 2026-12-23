@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "close_without_saving",
+      "kind": "toggle",
+      "ask": "Should Done also offer \"close without saving\" for throwaway questions?",
+      "why": "One rule stays easy to trust, and Cancel or an ordinary task already covers throwaways",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "starter_topics",
+      "kind": "choice",
+      "ask": "Which topics should the question album have on day one?",
+      "why": "43 of the 71 question-titled chats belong to those two notes",
+      "choices": [
+        {
+          "key": "sase_and_bob",
+          "label": "Adds SASE and Bob under dev with `bob albums update`; most question chats fit them"
+        },
+        {
+          "key": "none_yet",
+          "label": "Leaves the album alone; your first closes create each topic"
+        }
+      ],
+      "default": "sase_and_bob",
+      "effective_default": "sase_and_bob",
+      "requested_verified": false
+    },
+    {
+      "id": "memory_question_glossary",
+      "kind": "toggle",
+      "ask": "Add the Question Task glossary entry that your first requirement asks for?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "glossary:question-task"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "glossary:question-task",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/glossary/question-task.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "memory_glossary_fixes",
+      "kind": "toggle",
+      "ask": "Correct the Task Type and Note Bullet entries that this work makes wrong?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:task-type",
+          "glossary:note-bullet"
+        ]
+      },
+      "corrects": "link as needed, while naming a linked entry retypes its open linked tasks. Writers",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:task-type",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Task Type",
+            "Pomodoro",
+            "Task Link",
+            "Task Relation",
+            "Capture",
+            "Task Freshness",
+            "Record",
+            "Task Successor",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Snoozed Task",
+            "Walker Footer",
+            "Recipe",
+            "Note Bullet",
+            "Task Requirement",
+            "Keep Streak",
+            "Area Note",
+            "Root Parent",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Task Drawer",
+            "Album Track",
+            "Copy Chip",
+            "Gap Time",
+            "Root Album",
+            "Chapter Task",
+            "Off-Clock Pomodoro",
+            "Root Card",
+            "Cabinet",
+            "Reference Note",
+            "Event Task",
+            "Period Note",
+            "Prose Album",
+            "Prose Snapshot",
+            "Record Card",
+            "Record Link",
+            "Inbox File",
+            "Intention",
+            "Album Card",
+            "Album Note"
+          ]
+        },
+        {
+          "selector": "glossary:note-bullet",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Note Bullet",
+            "Notebook",
+            "Task Drawer",
+            "Task Requirement",
+            "Keep Streak",
+            "Project Note",
+            "Record",
+            "Record Note",
+            "Album Track",
+            "Pomodoro",
+            "Task Type",
+            "Area Note",
+            "Root Parent",
+            "Capture",
+            "Task Relation",
+            "Task Freshness",
+            "Copy Chip",
+            "Task Successor",
+            "Recipe",
+            "Root Album",
+            "Chapter Task",
+            "Task Link",
+            "Snoozed Task",
+            "Walker Footer",
+            "Root Card",
+            "Cabinet",
+            "Reference Note",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Period Note",
+            "Prose Album",
+            "Prose Snapshot",
+            "Record Card",
+            "Record Link",
+            "Inbox File",
+            "Gap Time",
+            "Intention",
+            "Album Card",
+            "Album Note",
+            "Event Task",
+            "Off-Clock Pomodoro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memory_decision_record",
+      "kind": "toggle",
+      "ask": "Record the file-before-Done decision and mark the seven-zone record partly superseded?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:questions-file-before-done",
+          "decisions:task-owned-sase-blocks"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:questions-file-before-done",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/questions-file-before-done.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:task-owned-sase-blocks",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "A Task Owns At Most One SASE Block, In Zone 3"
+          ]
+        }
+      ]
+    }
+  ]
+}
