@@ -1,27 +1,25 @@
 ---
 tier: tale
 title: Close the last gaps in question tasks and land the epic
-goal: "A question keeps its type when it moves, a merge into a question adopts the
+goal: 'A question keeps its type when it moves, a merge into a question adopts the
   answer, agents can answer on a server while its claim is still queued, both test
   suites pass on every machine, and epic bob-cli-13r.1 is closed.
 
-  "
+  '
 size: medium
 decisions:
   memory_sase_block_zone:
     ask: Correct the zone number in the SASE Block glossary entry?
     default: true
     memory:
-      - glossary:sase-block
-    corrects:
-      "`#task` in Zone 3 (after managed links, before any [[task-requirement]])."
+    - glossary:sase-block
+    corrects: '`#task` in Zone 3 (after managed links, before any [[task-requirement]]).'
     answer: true
 proposed_by: bbugyi200.athena.bob-cli-13r.1.land
 proposed_with: claude/opus
 bead: bob-cli-13r.1
 decided_by: auto
-create_time: 2026-12-23 12:47:59
-status: wip
+status: done
 ---
 
 - **PARENT:**
