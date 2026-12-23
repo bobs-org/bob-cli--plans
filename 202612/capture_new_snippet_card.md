@@ -98,7 +98,7 @@ proposed_with: claude/opus
 decided_by: reviewer
 decided_via: telegram
 create_time: 2026-12-22 15:37:26
-status: wip
+status: done
 bead_id: bob-cli-13o
 ---
 
