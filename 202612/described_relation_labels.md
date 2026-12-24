@@ -1,33 +1,31 @@
 ---
 tier: epic
 title: Relation labels that explain themselves
-goal: "Every reusable task relation label carries one short sentence saying what it
-  means. bob asks for that sentence before a new label's first use, and the capture
+goal: 'Every reusable task relation label carries one short sentence saying what it
+  means. bob asks for that sentence before a new label''s first use, and the capture
   panel, Obsidian, and the CLI show it wherever a label is picked or read.
 
-  "
+  '
 decisions:
   sentences:
-    ask:
-      Should the 11 drafted sentences be written to the vault's label journal as listed?
+    ask: Should the 11 drafted sentences be written to the vault's label journal as
+      listed?
     choices:
       drafted: Write all 11 as listed, in the “it / the other task” voice
       hold: Ship the code, but leave the 11 labels undescribed until you write them
     default: drafted
-    why:
-      One command replaces any sentence later; “verified by” and “extended by” are least
-      certain
+    why: One command replaces any sentence later; “verified by” and “extended by”
+      are least certain
     answer: drafted
   new_label_rule:
     ask: What should bob do with a new label that has no description?
     choices:
       refuse: Refuse it in capture and task relate; a one-off label is the way past
-      warn:
-        Let it through with a warning, so agents and typed drafts can skip the sentence
+      warn: Let it through with a warning, so agents and typed drafts can skip the
+        sentence
     default: refuse
-    why:
-      Refusing is the only part that makes a description required for agents and typed
-      drafts
+    why: Refusing is the only part that makes a description required for agents and
+      typed drafts
     answer: refuse
   task_types:
     ask: What should happen to descriptions for task types, which have the same gap?
@@ -35,93 +33,84 @@ decisions:
       tracked: Leave them to your existing ^theme-descs task; this epic adds nothing
       bead: File a follow-up task bead that reuses this epic's two-line row
     default: tracked
-    why:
-      Types live in config.yml, so their sentences belong there and need a separate
+    why: Types live in config.yml, so their sentences belong there and need a separate
       design
     answer: tracked
   label_record:
-    ask:
-      Add a decision record for described labels and mark the journal record partly
+    ask: Add a decision record for described labels and mark the journal record partly
       superseded?
     memory:
-      - decisions:relation-labels-carry-descriptions
-      - decisions:relation-label-prefs-live-in-per-host-journal
+    - decisions:relation-labels-carry-descriptions
+    - decisions:relation-label-prefs-live-in-per-host-journal
     default: false
     answer: true
   relation_glossary:
-    ask:
-      Add one line to the Task Relation glossary entry saying reusable labels carry a
-      sentence?
+    ask: Add one line to the Task Relation glossary entry saying reusable labels carry
+      a sentence?
     memory:
-      - glossary:task-relation
+    - glossary:task-relation
     default: false
     answer: true
 phases:
-  - id: contract
-    title: Label sentences in the journal, the CLI, and the shared vectors
-    depends_on: []
-    size: medium
-    description:
-      "contract: add the relation_label.describe event and its fold, the rename and
-      reverse fixes, bob relations describe, descriptions in list and shell completion,
-      the standing and closest-label rules, shared vectors, and docs. Additive only."
-  - id: capture
-    title: Descriptions and the ask flag on the capture lanes
-    depends_on:
-      - contract
-    size: medium
-    description:
-      "capture: send descriptions, needs_description, and did_you_mean on
-      capture-complete label rows, label_description on task rows, and warnings for
-      undescribed labels in capture and task relate, with before-and-after bench
-      numbers. Additive only."
-  - id: mirror
-    title: Obsidian label mirror, write API, and hover text
-    depends_on:
-      - contract
-    size: medium
-    description:
-      "mirror: teach Bob Ledger Tools the new event, rules, and vectors, add
-      api.relationLabels.describe, and show the stored direction and meaning when a
-      label pill is hovered or read aloud."
-  - id: stage
-    title: Obsidian label stage, naming question, and manager
-    depends_on:
-      - mirror
-    size: medium
-    description:
-      "stage: give the Obsidian label stage two-line rows and the naming question, show
-      meanings on Links stage badges, and add missing flags and a Describe action to the
-      Relation labels manager."
-  - id: mac
-    title: Mac relation card rows, naming question, and hover text
-    depends_on:
-      - capture
-    size: medium
-    description:
-      "mac: give the Mac relation card 48-point two-line rows and the naming question,
-      handle an undescribed label typed straight into a draft, and show meanings on
-      hover in the preview line and the already-linked badge."
-  - id: backfill
-    title: Write the 11 sentences to the live journal
-    depends_on:
-      - stage
-      - mac
-    size: small
-    expect_commit: false
-    description:
-      "backfill: confirm every machine runs a bob that knows the new event, write the
-      approved sentences with bob relations describe, and check every surface. It only
-      runs commands against the live vault, so it lands no commit."
-  - id: enforce
-    title: Refuse new undescribed labels, then record the rule
-    depends_on:
-      - backfill
-    size: small
-    description:
-      "enforce: turn the new-label warning into the relation_label_undescribed refusal
-      in capture and task relate as the one breaking commit, finish the docs, and apply
-      only the accepted memory decisions."
+- id: contract
+  title: Label sentences in the journal, the CLI, and the shared vectors
+  depends_on: []
+  size: medium
+  description: 'contract: add the relation_label.describe event and its fold, the
+    rename and reverse fixes, bob relations describe, descriptions in list and shell
+    completion, the standing and closest-label rules, shared vectors, and docs. Additive
+    only.'
+- id: capture
+  title: Descriptions and the ask flag on the capture lanes
+  depends_on:
+  - contract
+  size: medium
+  description: 'capture: send descriptions, needs_description, and did_you_mean on
+    capture-complete label rows, label_description on task rows, and warnings for
+    undescribed labels in capture and task relate, with before-and-after bench numbers.
+    Additive only.'
+- id: mirror
+  title: Obsidian label mirror, write API, and hover text
+  depends_on:
+  - contract
+  size: medium
+  description: 'mirror: teach Bob Ledger Tools the new event, rules, and vectors,
+    add api.relationLabels.describe, and show the stored direction and meaning when
+    a label pill is hovered or read aloud.'
+- id: stage
+  title: Obsidian label stage, naming question, and manager
+  depends_on:
+  - mirror
+  size: medium
+  description: 'stage: give the Obsidian label stage two-line rows and the naming
+    question, show meanings on Links stage badges, and add missing flags and a Describe
+    action to the Relation labels manager.'
+- id: mac
+  title: Mac relation card rows, naming question, and hover text
+  depends_on:
+  - capture
+  size: medium
+  description: 'mac: give the Mac relation card 48-point two-line rows and the naming
+    question, handle an undescribed label typed straight into a draft, and show meanings
+    on hover in the preview line and the already-linked badge.'
+- id: backfill
+  title: Write the 11 sentences to the live journal
+  depends_on:
+  - stage
+  - mac
+  size: small
+  expect_commit: false
+  description: 'backfill: confirm every machine runs a bob that knows the new event,
+    write the approved sentences with bob relations describe, and check every surface.
+    It only runs commands against the live vault, so it lands no commit.'
+- id: enforce
+  title: Refuse new undescribed labels, then record the rule
+  depends_on:
+  - backfill
+  size: small
+  description: 'enforce: turn the new-label warning into the relation_label_undescribed
+    refusal in capture and task relate as the one breaking commit, finish the docs,
+    and apply only the accepted memory decisions.'
 proposed_by: bbugyi200.athena.research.bob-cli-15m.plan
 proposed_with: claude/opus
 parent_bead: bob-cli-15m
@@ -129,10 +118,11 @@ decided_by: reviewer
 decided_via: telegram
 create_time: 2026-12-23 23:46:34
 status: wip
+bead_id: bob-cli-15m.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/described_relation_labels.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/described_relation_labels.md)
+- **PROMPT:** [prompts/202612/described_relation_labels.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/described_relation_labels.md)
+- **BEAD:** [bob-cli-15m.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-15m/bob-cli-15m.1.md)
 
 <!-- sase:links:start -->
 
