@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "sentences",
+      "kind": "choice",
+      "ask": "Should the 11 drafted sentences be written to the vault's label journal as listed?",
+      "why": "One command replaces any sentence later; \u201cverified by\u201d and \u201cextended by\u201d are least certain",
+      "choices": [
+        {
+          "key": "drafted",
+          "label": "Write all 11 as listed, in the \u201cit / the other task\u201d voice"
+        },
+        {
+          "key": "hold",
+          "label": "Ship the code, but leave the 11 labels undescribed until you write them"
+        }
+      ],
+      "default": "drafted",
+      "effective_default": "drafted",
+      "requested_verified": false
+    },
+    {
+      "id": "new_label_rule",
+      "kind": "choice",
+      "ask": "What should bob do with a new label that has no description?",
+      "why": "Refusing is the only part that makes a description required for agents and typed drafts",
+      "choices": [
+        {
+          "key": "refuse",
+          "label": "Refuse it in capture and task relate; a one-off label is the way past"
+        },
+        {
+          "key": "warn",
+          "label": "Let it through with a warning, so agents and typed drafts can skip the sentence"
+        }
+      ],
+      "default": "refuse",
+      "effective_default": "refuse",
+      "requested_verified": false
+    },
+    {
+      "id": "task_types",
+      "kind": "choice",
+      "ask": "What should happen to descriptions for task types, which have the same gap?",
+      "why": "Types live in config.yml, so their sentences belong there and need a separate design",
+      "choices": [
+        {
+          "key": "tracked",
+          "label": "Leave them to your existing ^theme-descs task; this epic adds nothing"
+        },
+        {
+          "key": "bead",
+          "label": "File a follow-up task bead that reuses this epic's two-line row"
+        }
+      ],
+      "default": "tracked",
+      "effective_default": "tracked",
+      "requested_verified": false
+    },
+    {
+      "id": "label_record",
+      "kind": "toggle",
+      "ask": "Add a decision record for described labels and mark the journal record partly superseded?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:relation-labels-carry-descriptions",
+          "decisions:relation-label-prefs-live-in-per-host-journal"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:relation-labels-carry-descriptions",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/relation-labels-carry-descriptions.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:relation-label-prefs-live-in-per-host-journal",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Relation Label Prefs Live In A Per-Host Journal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relation_glossary",
+      "kind": "toggle",
+      "ask": "Add one line to the Task Relation glossary entry saying reusable labels carry a sentence?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "glossary:task-relation"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "glossary:task-relation",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Task Relation",
+            "Capture",
+            "Pomodoro",
+            "Task Link",
+            "Task Freshness",
+            "Record",
+            "Task Successor",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Snoozed Task",
+            "Gmail Task",
+            "Walker Footer",
+            "Recipe",
+            "Note Bullet",
+            "Task Requirement",
+            "Keep Streak",
+            "Task Type",
+            "Area Note",
+            "Root Parent",
+            "Copy Chip",
+            "Task Mention",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Task Drawer",
+            "Question Task",
+            "Album Track",
+            "Agent Walk",
+            "Rotten Log",
+            "Gap Time",
+            "Root Album",
+            "Chapter Task",
+            "Work Log",
+            "Task Decay",
+            "Off-Clock Pomodoro",
+            "Root Card",
+            "Cabinet",
+            "Reference Note",
+            "Event Task",
+            "Period Note",
+            "Prose Album",
+            "Prose Snapshot",
+            "Record Card",
+            "Record Link",
+            "Inbox File",
+            "Intention",
+            "Album Card",
+            "Album Note"
+          ]
+        }
+      ]
+    }
+  ]
+}
