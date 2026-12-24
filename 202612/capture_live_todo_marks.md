@@ -1,45 +1,42 @@
 ---
 tier: epic
 title: Show task TODOs as you type in Mac Capture
-goal:
-  The draft and live preview match the idle agenda's TODO styling, each previewed task
-  shows its own accurate count, and the Mac preview settles within 150 ms at p95 without
-  changing editing or capture behavior.
+goal: The draft and live preview match the idle agenda's TODO styling, each previewed
+  task shows its own accurate count, and the Mac preview settles within 150 ms at
+  p95 without changing editing or capture behavior.
 phases:
-  - id: draft-marks
-    title: Map task TODOs to the exact draft in capture-parse
-    size: medium
-    depends_on: []
-    description:
-      "draft-marks: Add optional whole-input TODO marks from Bob's existing editor parse
-      and task detector. Own source mapping, parse fixtures and docs, and the parse
-      benchmarks."
-  - id: preview-marks
-    title: Mark new task rows and final task diffs in capture previews
-    size: medium
-    depends_on: []
-    description:
-      "preview-marks: Annotate staged task text and task headlines with the agenda's
-      marks and counts. Own preview contract tests, preview docs, and the dry-run
-      benchmarks."
-  - id: mac-paint
-    title: Paint both surfaces in Mac Capture and verify the experience
-    size: medium
-    depends_on:
-      - draft-marks
-      - preview-marks
-    description:
-      "mac-paint: Consume both contracts in bob-mac-capture with shared styling, real
-      Bob fixtures, hosted editing and layout tests, visual review, before/after Mac
-      timings, and both monitored CI gates."
+- id: draft-marks
+  title: Map task TODOs to the exact draft in capture-parse
+  size: medium
+  depends_on: []
+  description: 'draft-marks: Add optional whole-input TODO marks from Bob''s existing
+    editor parse and task detector. Own source mapping, parse fixtures and docs, and
+    the parse benchmarks.'
+- id: preview-marks
+  title: Mark new task rows and final task diffs in capture previews
+  size: medium
+  depends_on: []
+  description: 'preview-marks: Annotate staged task text and task headlines with the
+    agenda''s marks and counts. Own preview contract tests, preview docs, and the
+    dry-run benchmarks.'
+- id: mac-paint
+  title: Paint both surfaces in Mac Capture and verify the experience
+  size: medium
+  depends_on:
+  - draft-marks
+  - preview-marks
+  description: 'mac-paint: Consume both contracts in bob-mac-capture with shared styling,
+    real Bob fixtures, hosted editing and layout tests, visual review, before/after
+    Mac timings, and both monitored CI gates.'
 proposed_by: bbugyi200.athena.bob-cli-15e.w0--review
 proposed_with: codex/gpt-6.3-astra
 create_time: 2026-12-23 22:33:15
 status: wip
+bead_id: bob-cli-15n
 ---
 
-- **PROMPT:**
-  [prompts/202612/capture_live_todo_marks.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_live_todo_marks.md)
+- **PROMPT:** [prompts/202612/capture_live_todo_marks.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_live_todo_marks.md)
+- **BEAD:** [bob-cli-15n](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-15n/README.md)
 
 # Show unfinished TODOs as you type in Mac Capture
 
