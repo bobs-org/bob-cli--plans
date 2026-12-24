@@ -1,61 +1,56 @@
 ---
 tier: epic
 title: Give returned agent work its own REVIEW lane
-goal: "Tasks whose agent has come back appear in a REVIEW lane with their own badge
+goal: 'Tasks whose agent has come back appear in a REVIEW lane with their own badge
   between TODAY and PENDING (limit 8), their own row look, and their own dashboard
   section, while PENDING counts only work that is still moving. No task line is ever
   written to do it.
 
-  "
+  '
 phases:
-  - id: review_rule
-    title: Split REVIEW out of PENDING in bob
-    size: medium
-    depends_on: []
-    description:
-      "review_rule: share the agent walk's waiting test, add plan.max_review, split the
-      lane in bob plan and bob walks, and publish shared vectors and docs."
-  - id: review_badge
-    title: Add the REVIEW lane and badge to Obsidian
-    size: medium
-    depends_on:
-      - review_rule
-    description:
-      "review_badge: add isInReview, split the lane model, paint the badge between TODAY
-      and PENDING, and repaint badges and task lists when an agent returns."
-  - id: review_rows
-    title: Give REVIEW rows their look and fit the badge row
-    size: medium
-    depends_on:
-      - review_badge
-    description:
-      "review_rows: paint blue rows with an eye checkbox in Live Preview, Reading view,
-      and Tasks lists, and fit five badges on one line, checked by screenshots."
-  - id: review_notices
-    title: Teach navigation notices and task cards about REVIEW
-    size: small
-    depends_on:
-      - review_badge
-    description:
-      "review_notices: keep PENDING and REVIEW counts right in release and pause
-      notices, and show REVIEW on the task card's lane chip."
-  - id: review_rollout
-    title: Set the limit, check the live vault, and hand over the dashboard edit
-    size: small
-    depends_on:
-      - review_rule
-      - review_badge
-      - review_rows
-      - review_notices
-    description:
-      "review_rollout: set max_review to 8 in chezmoi, check live counts read-only, and
-      document the exact dash.md edits for Bryan to paste."
+- id: review_rule
+  title: Split REVIEW out of PENDING in bob
+  size: medium
+  depends_on: []
+  description: 'review_rule: share the agent walk''s waiting test, add plan.max_review,
+    split the lane in bob plan and bob walks, and publish shared vectors and docs.'
+- id: review_badge
+  title: Add the REVIEW lane and badge to Obsidian
+  size: medium
+  depends_on:
+  - review_rule
+  description: 'review_badge: add isInReview, split the lane model, paint the badge
+    between TODAY and PENDING, and repaint badges and task lists when an agent returns.'
+- id: review_rows
+  title: Give REVIEW rows their look and fit the badge row
+  size: medium
+  depends_on:
+  - review_badge
+  description: 'review_rows: paint blue rows with an eye checkbox in Live Preview,
+    Reading view, and Tasks lists, and fit five badges on one line, checked by screenshots.'
+- id: review_notices
+  title: Teach navigation notices and task cards about REVIEW
+  size: small
+  depends_on:
+  - review_badge
+  description: 'review_notices: keep PENDING and REVIEW counts right in release and
+    pause notices, and show REVIEW on the task card''s lane chip.'
+- id: review_rollout
+  title: Set the limit, check the live vault, and hand over the dashboard edit
+  size: small
+  depends_on:
+  - review_rule
+  - review_badge
+  - review_rows
+  - review_notices
+  description: 'review_rollout: set max_review to 8 in chezmoi, check live counts
+    read-only, and document the exact dash.md edits for Bryan to paste.'
 decisions:
   review_members:
     ask: Which agent results should count as REVIEW?
     choices:
-      waiting:
-        Returned, failed, and asking runs count, so the badge and ]a share one rule
+      waiting: Returned, failed, and asking runs count, so the badge and ]a share
+        one rule
       returned_only: Only returned runs count; failed and asking runs stay in PENDING
       with_declined: Declined and unknown runs also count, although ]a skips them
     default: waiting
@@ -66,7 +61,8 @@ decisions:
     choices:
       unchanged: They stay in its PENDING group and can still reach the decay card
       own_group: A follow-up is filed to give them their own REVIEW group in ]s
-      skip_decay: A follow-up is filed so the decay card never offers to step them down
+      skip_decay: A follow-up is filed so the decay card never offers to step them
+        down
       both: Follow-ups are filed for the REVIEW group and for skipping decay
     default: unchanged
     why: Nothing has aged into decay yet; add these only if the overlap annoys you
@@ -75,20 +71,21 @@ decisions:
     ask: What should clicking the REVIEW badge open?
     choices:
       dash_section: The REVIEW Tasks section on the dashboard, like the other badges
-      custom_list: The dashboard for now; a follow-up is filed for a richer results list
+      custom_list: The dashboard for now; a follow-up is filed for a richer results
+        list
     default: dash_section
     why: The dashboard section and ]a already cover the job
     answer: custom_list
   memory_review_record:
     ask: Add a decision record that REVIEW is a lane Bob reads, never a stored status?
     memory:
-      - decisions:review-is-read-from-the-agent
+    - decisions:review-is-read-from-the-agent
     default: false
     answer: true
   memory_sticky_lanes_mark:
     ask: Mark the sticky-lanes record as partly superseded by the REVIEW record?
     memory:
-      - decisions:task-lanes-are-sticky
+    - decisions:task-lanes-are-sticky
     default: false
     answer: true
 proposed_by: bbugyi200.apollo.research.bob-cli-15t.plan
@@ -98,10 +95,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-24 11:17:23
 status: wip
+bead_id: bob-cli-15t.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/needs_review_lane_1.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/needs_review_lane_1.md)
+- **PROMPT:** [prompts/202612/needs_review_lane_1.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/needs_review_lane_1.md)
+- **BEAD:** [bob-cli-15t.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-15t/bob-cli-15t.1.md)
 
 # Give returned agent work its own REVIEW lane
 
