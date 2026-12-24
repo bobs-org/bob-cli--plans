@@ -2,14 +2,12 @@
 tier: tale
 size: small
 title: Keep slash text in record notes and finish the Go To landing
-goal:
-  Accept /fix as literal text in a record, verify capture, and close bob-cli-12c.1 and
-  bob-cli-12c.
+goal: Accept /fix as literal text in a record, verify capture, and close bob-cli-12c.1
+  and bob-cli-12c.
 proposed_by: bbugyi200.athena.bob-cli-12c.1.land
 proposed_with: codex/gpt-6.3-astra
 bead: bob-cli-12c.1
-create_time: 2026-12-23 20:45:30
-status: wip
+status: done
 ---
 
 - **PARENT:**
