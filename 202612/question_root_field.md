@@ -1,24 +1,22 @@
 ---
 tier: epic
 title: File each question's answer under its task's root
-goal: "Closing an answered question files its record under the task's root area or
-  project, with no topic to pick, and the question album stores one `root` link in place
-  of `topic` and `area`.
+goal: 'Closing an answered question files its record under the task''s root area or
+  project, with no topic to pick, and the question album stores one `root` link in
+  place of `topic` and `area`.
 
-  "
+  '
 decisions:
   filing_gap:
-    ask:
-      How should filing work between the new code reaching a computer and the album
+    ask: How should filing work between the new code reaching a computer and the album
       switch?
     choices:
-      pause: Filing waits on updated computers; questions stay open and nothing is lost
-      keep_topics:
-        Filing keeps asking for topics; topic code stays in three repos until a cleanup
-        task
+      pause: Filing waits on updated computers; questions stay open and nothing is
+        lost
+      keep_topics: Filing keeps asking for topics; topic code stays in three repos
+        until a cleanup task
     default: pause
-    why:
-      Four records do not justify keeping two filing paths and their tests in three
+    why: Four records do not justify keeping two filing paths and their tests in three
       repositories
     answer: pause
   legends_root:
@@ -36,91 +34,82 @@ decisions:
     why: The card is where you read an agent's answer before you accept it
     answer: false
   memory_decision_record:
-    ask:
-      Record the new filing rule as a decision, and mark the two decisions it partly
+    ask: Record the new filing rule as a decision, and mark the two decisions it partly
       replaces?
     default: false
     memory:
-      - decisions
-      - decisions:questions-file-before-done
-      - decisions:root-albums-hang-from-vault-root
+    - decisions
+    - decisions:questions-file-before-done
+    - decisions:root-albums-hang-from-vault-root
     answer: true
   memory_root_album_entry:
-    ask:
-      Update the Root Album glossary entry to say that a root album can use a root
+    ask: Update the Root Album glossary entry to say that a root album can use a root
       field?
     default: false
     memory:
-      - glossary:root-album
+    - glossary:root-album
     answer: true
 phases:
-  - id: root-kind
-    title: The root field kind
-    depends_on: []
-    size: medium
-    description:
-      "root-kind: bob-cli. Add `values: root`, let a root album use either `area` or
-      `root`, validate and complete its values, and lock the field."
-  - id: root-views
-    title: Walk, index, and Area Card counts by root
-    depends_on:
-      - root-kind
-    size: medium
-    description:
-      "root-views: bob-cli. Group the album walk and index by root, count records under
-      the nearest area, report the choosable roots, and add the capability and host
-      probe."
-  - id: root-cards
-    title: Record Card and Schema Card support
-    depends_on:
-      - root-views
-    size: medium
-    description:
-      "root-cards: bob-plugins. Edit a record's root from the Record Card, show and lock
-      the field on the Schema Card, and label root groups in the walk footer."
-  - id: bare-close
-    title: A complete question files on a bare close
-    depends_on: []
-    size: medium
-    description:
-      "bare-close: bob-cli. Let a bare `!note:id` file and finish one answered question
-      when nothing is missing, without slowing ordinary closes."
-  - id: root-filing
-    title: Questions file under their task's root
-    depends_on:
-      - root-cards
-      - bare-close
-    size: medium
-    description:
-      "root-filing: bob-cli. Replace topics with the task's root parent in the form, the
-      CLI, drafts, completion, and docs. A breaking CLI and JSON change."
-  - id: answer-card
-    title: The Answer Card shows a root
-    depends_on:
-      - root-filing
-    size: medium
-    description:
-      "answer-card: bob-plugins. Replace the topic field with a root field that is
-      filled in, can be changed, and creates nothing."
-  - id: mac-capture
-    title: Mac preview of the root, and a guard on Return
-    depends_on:
-      - root-filing
-    size: medium
-    description:
-      "mac-capture: bob-mac-capture. Preview the root, and never file an answer the
-      draft did not write until its preview has been on screen."
-  - id: switch
-    title: Switch the live album
-    depends_on:
-      - answer-card
-      - mac-capture
-    size: medium
-    expect_commit: false
-    description:
-      "switch: update every computer, then change the question album and its four
-      records in one vault commit after Bryan approves the exact diff. It edits only the
-      vault, so it lands no repository commit."
+- id: root-kind
+  title: The root field kind
+  depends_on: []
+  size: medium
+  description: 'root-kind: bob-cli. Add `values: root`, let a root album use either
+    `area` or `root`, validate and complete its values, and lock the field.'
+- id: root-views
+  title: Walk, index, and Area Card counts by root
+  depends_on:
+  - root-kind
+  size: medium
+  description: 'root-views: bob-cli. Group the album walk and index by root, count
+    records under the nearest area, report the choosable roots, and add the capability
+    and host probe.'
+- id: root-cards
+  title: Record Card and Schema Card support
+  depends_on:
+  - root-views
+  size: medium
+  description: 'root-cards: bob-plugins. Edit a record''s root from the Record Card,
+    show and lock the field on the Schema Card, and label root groups in the walk
+    footer.'
+- id: bare-close
+  title: A complete question files on a bare close
+  depends_on: []
+  size: medium
+  description: 'bare-close: bob-cli. Let a bare `!note:id` file and finish one answered
+    question when nothing is missing, without slowing ordinary closes.'
+- id: root-filing
+  title: Questions file under their task's root
+  depends_on:
+  - root-cards
+  - bare-close
+  size: medium
+  description: 'root-filing: bob-cli. Replace topics with the task''s root parent
+    in the form, the CLI, drafts, completion, and docs. A breaking CLI and JSON change.'
+- id: answer-card
+  title: The Answer Card shows a root
+  depends_on:
+  - root-filing
+  size: medium
+  description: 'answer-card: bob-plugins. Replace the topic field with a root field
+    that is filled in, can be changed, and creates nothing.'
+- id: mac-capture
+  title: Mac preview of the root, and a guard on Return
+  depends_on:
+  - root-filing
+  size: medium
+  description: 'mac-capture: bob-mac-capture. Preview the root, and never file an
+    answer the draft did not write until its preview has been on screen.'
+- id: switch
+  title: Switch the live album
+  depends_on:
+  - answer-card
+  - mac-capture
+  size: medium
+  expect_commit: false
+  description: 'switch: update every computer, then change the question album and
+    its four records in one vault commit after Bryan approves the exact diff. It edits
+    only the vault, so it lands no repository commit.'
 proposed_by: bbugyi200.athena.research.bob-cli-15o.plan
 proposed_with: claude/opus
 parent_bead: bob-cli-15o
@@ -128,10 +117,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-24 08:42:46
 status: wip
+bead_id: bob-cli-15o.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/question_root_field.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/question_root_field.md)
+- **PROMPT:** [prompts/202612/question_root_field.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/question_root_field.md)
+- **BEAD:** [bob-cli-15o.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-15o/bob-cli-15o.1.md)
 
 <!-- sase:links:start -->
 
