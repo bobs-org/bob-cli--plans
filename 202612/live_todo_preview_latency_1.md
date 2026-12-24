@@ -2,34 +2,32 @@
 tier: epic
 title: Finish live TODO previews within the Mac latency budget
 parent_bead: bob-cli-15n
-goal:
-  Mac Capture paints only the current draft's TODOs and settles new and edited task
-  previews within 150 ms at p95, including large notes, with unchanged task counts,
+goal: Mac Capture paints only the current draft's TODOs and settles new and edited
+  task previews within 150 ms at p95, including large notes, with unchanged task counts,
   editing and capture behavior.
 phases:
-  - id: preview-index
-    title: Reuse each capture note's structure across task previews
-    depends_on: []
-    size: medium
-    description:
-      "preview-index: Remove repeated whole-note work from Rust diff and TODO
-      annotations, prove output parity and add a reproducible large-note measurement."
-  - id: mac-settle
-    title: Keep TODO paint current and settle previews within 150 ms on the Mac
-    size: medium
-    depends_on:
-      - preview-index
-    description:
-      "mac-settle: Guard deferred and restored marks, profile and fix scheduling with
-      the optimized CLI, and prove paired end-to-end Mac timings and hosted behavior."
+- id: preview-index
+  title: Reuse each capture note's structure across task previews
+  depends_on: []
+  size: medium
+  description: 'preview-index: Remove repeated whole-note work from Rust diff and
+    TODO annotations, prove output parity and add a reproducible large-note measurement.'
+- id: mac-settle
+  title: Keep TODO paint current and settle previews within 150 ms on the Mac
+  size: medium
+  depends_on:
+  - preview-index
+  description: 'mac-settle: Guard deferred and restored marks, profile and fix scheduling
+    with the optimized CLI, and prove paired end-to-end Mac timings and hosted behavior.'
 proposed_by: bbugyi200.athena.bob-cli-15n.land
 proposed_with: claude/opus
 create_time: 2026-12-24 10:29:22
 status: wip
+bead_id: bob-cli-15n.4
 ---
 
-- **PROMPT:**
-  [prompts/202612/live_todo_preview_latency_1.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/live_todo_preview_latency_1.md)
+- **PROMPT:** [prompts/202612/live_todo_preview_latency_1.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/live_todo_preview_latency_1.md)
+- **BEAD:** [bob-cli-15n.4](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-15n/bob-cli-15n.4.md)
 
 # Finish live TODO previews within the Mac latency budget
 
