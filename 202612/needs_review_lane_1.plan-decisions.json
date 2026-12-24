@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "review_members",
+      "kind": "choice",
+      "ask": "Which agent results should count as REVIEW?",
+      "why": "Failed runs wait on you too, and ]a already visits them",
+      "choices": [
+        {
+          "key": "waiting",
+          "label": "Returned, failed, and asking runs count, so the badge and ]a share one rule"
+        },
+        {
+          "key": "returned_only",
+          "label": "Only returned runs count; failed and asking runs stay in PENDING"
+        },
+        {
+          "key": "with_declined",
+          "label": "Declined and unknown runs also count, although ]a skips them"
+        }
+      ],
+      "default": "waiting",
+      "effective_default": "waiting",
+      "requested_verified": false
+    },
+    {
+      "id": "morning_walk",
+      "kind": "choice",
+      "ask": "Should the ]s morning walk treat returned tasks differently?",
+      "why": "Nothing has aged into decay yet; add these only if the overlap annoys you",
+      "choices": [
+        {
+          "key": "unchanged",
+          "label": "They stay in its PENDING group and can still reach the decay card"
+        },
+        {
+          "key": "own_group",
+          "label": "A follow-up is filed to give them their own REVIEW group in ]s"
+        },
+        {
+          "key": "skip_decay",
+          "label": "A follow-up is filed so the decay card never offers to step them down"
+        },
+        {
+          "key": "both",
+          "label": "Follow-ups are filed for the REVIEW group and for skipping decay"
+        }
+      ],
+      "default": "unchanged",
+      "effective_default": "unchanged",
+      "requested_verified": false
+    },
+    {
+      "id": "badge_opens",
+      "kind": "choice",
+      "ask": "What should clicking the REVIEW badge open?",
+      "why": "The dashboard section and ]a already cover the job",
+      "choices": [
+        {
+          "key": "dash_section",
+          "label": "The REVIEW Tasks section on the dashboard, like the other badges"
+        },
+        {
+          "key": "custom_list",
+          "label": "The dashboard for now; a follow-up is filed for a richer results list"
+        }
+      ],
+      "default": "dash_section",
+      "effective_default": "dash_section",
+      "requested_verified": false
+    },
+    {
+      "id": "memory_review_record",
+      "kind": "toggle",
+      "ask": "Add a decision record that REVIEW is a lane Bob reads, never a stored status?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:review-is-read-from-the-agent"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:review-is-read-from-the-agent",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/review-is-read-from-the-agent.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "memory_sticky_lanes_mark",
+      "kind": "toggle",
+      "ask": "Mark the sticky-lanes record as partly superseded by the REVIEW record?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:task-lanes-are-sticky"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:task-lanes-are-sticky",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Next And Pending Are Sticky Lanes; Only Blocked Is Derived"
+          ]
+        }
+      ]
+    }
+  ]
+}
