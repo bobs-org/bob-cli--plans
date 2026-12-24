@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "vault_note",
+      "kind": "choice",
+      "ask": "How should the new `fleet` note get into the vault?",
+      "why": "The bead bars agents from editing the vault, so Bryan should approve the exact text",
+      "choices": [
+        {
+          "key": "gate",
+          "label": "A gate shows Bryan the exact note and `dev.md` edits, and writes them once he approves"
+        },
+        {
+          "key": "draft",
+          "label": "Bryan gets the exact text and instructions in the final reply to paste himself"
+        }
+      ],
+      "default": "gate",
+      "effective_default": "gate",
+      "requested_verified": false
+    },
+    {
+      "id": "old_name",
+      "kind": "toggle",
+      "ask": "Should `tailnet` keep working as an alias of the `fleet` project?",
+      "why": "Keeps old recipes working and lets the Fleet note accept the old Keep label",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "dev_memory",
+      "kind": "toggle",
+      "ask": "Change `tailnet` to `fleet` in the dev repo's `public_research_links.md` memory note?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "public_research_links.md"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "public_research_links.md",
+          "kind": "note",
+          "scope": "project",
+          "path": "sase/memory/public_research_links.md",
+          "type": "reference",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "fleet_memory",
+      "kind": "toggle",
+      "ask": "Change `tailnet` to `fleet` in the renamed repo's `fleet_alerting.md` memory note?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "fleet_alerting.md"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "fleet_alerting.md",
+          "kind": "note",
+          "scope": "project",
+          "path": "sase/memory/fleet_alerting.md",
+          "type": "reference",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
