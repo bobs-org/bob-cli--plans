@@ -1,11 +1,12 @@
 ---
 tier: epic
 title: Launch SASE agents from Google Keep notes
-goal: "A Google Keep note tagged `#sase #+project` becomes one Bob task that launches
-  one agent, the note's title shows what happened and when, and `bob gkeep pull` clears
-  it without importing it again. `#+project` alone files a note in the right place.
+goal: 'A Google Keep note tagged `#sase #+project` becomes one Bob task that launches
+  one agent, the note''s title shows what happened and when, and `bob gkeep pull`
+  clears it without importing it again. `#+project` alone files a note in the right
+  place.
 
-  "
+  '
 decisions:
   clear_notes:
     ask: What should `bob gkeep pull` do with a note whose agent has launched?
@@ -18,13 +19,12 @@ decisions:
   public_notes:
     ask: Which projects may a Keep note launch an agent in?
     choices:
-      same:
-        Any project `#agent` reaches; bob-cli, sase, dev and actstat beads are public
+      same: Any project `#agent` reaches; bob-cli, sase, dev and actstat beads are
+        public
       listed: Only notes you list in the config; the rest become tasks without `#agent`
     default: same
-    why:
-      It matches `#agent` in Obsidian; body, cash, job and love already refuse public
-      projects
+    why: It matches `#agent` in Obsidian; body, cash, job and love already refuse
+      public projects
     answer: same
   sase_bob_route:
     ask: Where should agents for tasks in `sase_bob.md` run?
@@ -33,14 +33,13 @@ decisions:
       sase_bob: In sase-bob; bob-cli work filed there then needs a typed `+bob-cli`
       dev: In dev, as today; you type a `+project` whenever that is wrong
     default: bob_cli
-    why: "Without a route, `#sase #+sase_bob` from the phone runs in the dev project"
+    why: 'Without a route, `#sase #+sase_bob` from the phone runs in the dev project'
     answer: dev
   phone_names:
     ask: Should roost, snipstop, actstat, sase-bob and sase-spotify work as `#+name`?
     choices:
-      aliases:
-        You paste five aliases at rollout; four file in `dev.md`, sase-bob in
-        `sase_bob.md`
+      aliases: You paste five aliases at rollout; four file in `dev.md`, sase-bob
+        in `sase_bob.md`
       skip: They stay unknown, and the note's title says so, until a note claims them
     default: aliases
     why: No note answers to these names today, and only bob-cli and tailnet are aliases
@@ -49,80 +48,71 @@ decisions:
     ask: Record the Keep tag rules and "receipts decide, marks display" as a decision?
     default: false
     memory:
-      - decisions
+    - decisions
     answer: true
 phases:
-  - id: shared
-    title: Keep shared notes and typed tags from launching agents
-    depends_on: []
-    size: small
-    description:
-      "shared: fix bob-cli-15h so a cached note still knows it is shared, and escape a
-      typed request tag in imported Keep text."
-  - id: times
-    title: Show the real launch time
-    depends_on: []
-    size: small
-    description:
-      "times: fix bob-cli-139 in sase-bob so launched_at is read as New York time, not
-      UTC."
-  - id: tags
-    title: Read the tags and show where each note will go
-    depends_on: []
-    size: medium
-    description:
-      "tags: add one pure parser for the Keep tag group, resolve its project and
-      machine, and show the destination or the problem in bob gkeep list."
-  - id: routing
-    title: File each note where its tag says
-    depends_on:
-      - tags
-    size: medium
-    description:
-      "routing: split the pull writer into one reusable batch per destination note,
-      recover every destination, and file #+project notes there."
-  - id: handoff
-    title: Hand tagged notes to agents from athena
-    depends_on:
-      - shared
-      - routing
-    size: medium
-    description:
-      "handoff: add bob gkeep sync, which files one armed task per quiet tagged note,
-      exactly once, on the agents.writer host only."
-  - id: marks
-    title: Show the agent and its start time in the note's title
-    depends_on:
-      - handoff
-    size: medium
-    description:
-      "marks: add the guarded title edit, the mark grammar, and the one function that
-      says how far a handed-over note has got."
-  - id: pull
-    title: Clear launched notes and say so plainly
-    depends_on:
-      - marks
-    size: medium
-    description:
-      "pull: group the pull output, archive launched notes without importing them, and
-      update list, status, the badge and doctor."
-  - id: drill
-    title: Prove the crash and two-machine cases, and write the guide
-    depends_on:
-      - pull
-    size: medium
-    description:
-      "drill: run the whole flow against a stateful fake Keep on two hosts with a crash
-      at every step, and add the phone guide."
-  - id: rollout
-    title: Update every machine and install the job switched off
-    depends_on:
-      - times
-      - drill
-    size: small
-    description:
-      "rollout: confirm all three hosts run the new builds, then commit the chezmoi
-      config, cron job and route with the switch off."
+- id: shared
+  title: Keep shared notes and typed tags from launching agents
+  depends_on: []
+  size: small
+  description: 'shared: fix bob-cli-15h so a cached note still knows it is shared,
+    and escape a typed request tag in imported Keep text.'
+- id: times
+  title: Show the real launch time
+  depends_on: []
+  size: small
+  description: 'times: fix bob-cli-139 in sase-bob so launched_at is read as New York
+    time, not UTC.'
+- id: tags
+  title: Read the tags and show where each note will go
+  depends_on: []
+  size: medium
+  description: 'tags: add one pure parser for the Keep tag group, resolve its project
+    and machine, and show the destination or the problem in bob gkeep list.'
+- id: routing
+  title: File each note where its tag says
+  depends_on:
+  - tags
+  size: medium
+  description: 'routing: split the pull writer into one reusable batch per destination
+    note, recover every destination, and file #+project notes there.'
+- id: handoff
+  title: Hand tagged notes to agents from athena
+  depends_on:
+  - shared
+  - routing
+  size: medium
+  description: 'handoff: add bob gkeep sync, which files one armed task per quiet
+    tagged note, exactly once, on the agents.writer host only.'
+- id: marks
+  title: Show the agent and its start time in the note's title
+  depends_on:
+  - handoff
+  size: medium
+  description: 'marks: add the guarded title edit, the mark grammar, and the one function
+    that says how far a handed-over note has got.'
+- id: pull
+  title: Clear launched notes and say so plainly
+  depends_on:
+  - marks
+  size: medium
+  description: 'pull: group the pull output, archive launched notes without importing
+    them, and update list, status, the badge and doctor.'
+- id: drill
+  title: Prove the crash and two-machine cases, and write the guide
+  depends_on:
+  - pull
+  size: medium
+  description: 'drill: run the whole flow against a stateful fake Keep on two hosts
+    with a crash at every step, and add the phone guide.'
+- id: rollout
+  title: Update every machine and install the job switched off
+  depends_on:
+  - times
+  - drill
+  size: small
+  description: 'rollout: confirm all three hosts run the new builds, then commit the
+    chezmoi config, cron job and route with the switch off.'
 proposed_by: bbugyi200.athena.research.bob-cli-15g.plan
 proposed_with: claude/opus
 parent_bead: bob-cli-15g
@@ -130,10 +120,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-23 21:07:25
 status: wip
+bead_id: bob-cli-15g.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/keep_notes_launch_agents.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/keep_notes_launch_agents.md)
+- **PROMPT:** [prompts/202612/keep_notes_launch_agents.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/keep_notes_launch_agents.md)
+- **BEAD:** [bob-cli-15g.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-15g/bob-cli-15g.1.md)
 
 <!-- sase:links:start -->
 
