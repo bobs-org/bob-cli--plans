@@ -1,138 +1,125 @@
 ---
 tier: epic
 title: Bob task edits reach the running agent, and tagged tasks start in minutes
-goal: "An edit to an Obsidian task replaces the text on its Bob bead and reminds the
-  working agent once, and half of all #agent tags are admitted within 90 seconds, with
-  no new sync conflicts.
+goal: 'An edit to an Obsidian task replaces the text on its Bob bead and reminds the
+  working agent once, and half of all #agent tags are admitted within 90 seconds,
+  with no new sync conflicts.
 
-  "
+  '
 phases:
-  - id: harvest
-    title: Make the dispatch tick cheap
-    depends_on: []
-    size: medium
-    description:
-      "harvest: in sase-bob, open each project's bead store once per run, read the agent
-      index once per run, and report how long every stage took."
-  - id: queue
-    title: Turn on the note queue
-    depends_on: []
-    size: small
-    description:
-      "queue: in chezmoi, set notes.servers after checking all three machines, so
-      servers queue note changes for the Mac instead of writing them."
-  - id: admit
-    title: Admit an approved launch at once
-    depends_on: []
-    size: medium
-    description:
-      "admit: in sase, give approved-launch admission its own job, woken by a grant,
-      that shares one host-wide lock with TaskTriage."
-  - id: fields
-    title: Let a bridge update a bead's task text
-    depends_on: []
-    size: medium
-    description:
-      "fields: in sase-core and sase, add a mutable mark to task-type fields that only
-      host and bridge origins may use, and a structured answer to how far one change
-      got."
-  - id: claim
-    title: Let a claim land on an edited task
-    depends_on: []
-    size: medium
-    description:
-      "claim: in bob-cli, add claim_task v2, which no longer compares the full task
-      text, and queue v1 while the enrolled Mac only knows v1."
-  - id: signals
-    title: Vault-sync marker and task-change facts
-    depends_on: []
-    size: medium
-    description:
-      "signals: in bob-cli, touch one marker file when a sync changes an agent's task,
-      and let agent notes carry sparse facts about sent, read and missed task changes."
-  - id: asks
-    title: Compare two versions of a task
-    depends_on: []
-    size: medium
-    description:
-      "asks: in sase-bob, add the pure code that parses a rendered task, decides whether
-      what it asks for changed, and writes the note with the differences."
-  - id: live
-    title: Keep the bead's task text current
-    depends_on:
-      - harvest
-      - fields
-      - asks
-    size: medium
-    description:
-      "live: in sase-bob, replace the bead's bob_task text and add one bridge note when
-      a task's text has settled, with the dispatch privacy checks repeated before every
-      write."
-  - id: reach
-    title: Reach epics, closed tasks and the agent note
-    depends_on:
-      - live
-      - signals
-    size: medium
-    description:
-      "reach: in sase-bob, send the same note to an open child epic, remind once when
-      the task is done, and record sent, read, blocked and missed changes on the agent
-      note."
-  - id: marks
-    title: Show task changes in Obsidian
-    depends_on:
-      - signals
-    size: medium
-    description:
-      "marks: in bob-plugins, draw the pencil on the agent chip, the Task changes row on
-      the Agent Card, and move Checking from 3 to 25 minutes."
-  - id: lane
-    title: A short lane for new tags and edits
-    depends_on:
-      - queue
-      - claim
-      - signals
-      - reach
-    size: medium
-    description:
-      "lane: in sase-bob, run new tags and live updates in their own job woken by the
-      marker, confirm after 10 seconds and one completed sync, and measure
-      tag-to-admission time."
-  - id: early_sync
-    title: Sync the Mac when an agent's task was edited
-    depends_on:
-      - marks
-      - lane
-    size: small
-    description:
-      "early_sync: in bob-plugins, run bob vault-sync five seconds after the last edit
-      of a task that has #agent or a live agent, behind a plugin setting."
-  - id: quiet
-    title: Stop committing heartbeats
-    depends_on:
-      - reach
-      - marks
-    size: small
-    description:
-      "quiet: in sase-bob, write observed_at together with another change or every ten
-      minutes instead of on every tick."
-  - id: prove
-    title: Drill, roll out and document
-    depends_on:
-      - admit
-      - early_sync
-      - quiet
-    size: medium
-    description:
-      "prove: run the end-to-end drills on scratch data, switch each part on in order,
-      measure real start times, and finish the docs and accepted memory records."
+- id: harvest
+  title: Make the dispatch tick cheap
+  depends_on: []
+  size: medium
+  description: 'harvest: in sase-bob, open each project''s bead store once per run,
+    read the agent index once per run, and report how long every stage took.'
+- id: queue
+  title: Turn on the note queue
+  depends_on: []
+  size: small
+  description: 'queue: in chezmoi, set notes.servers after checking all three machines,
+    so servers queue note changes for the Mac instead of writing them.'
+- id: admit
+  title: Admit an approved launch at once
+  depends_on: []
+  size: medium
+  description: 'admit: in sase, give approved-launch admission its own job, woken
+    by a grant, that shares one host-wide lock with TaskTriage.'
+- id: fields
+  title: Let a bridge update a bead's task text
+  depends_on: []
+  size: medium
+  description: 'fields: in sase-core and sase, add a mutable mark to task-type fields
+    that only host and bridge origins may use, and a structured answer to how far
+    one change got.'
+- id: claim
+  title: Let a claim land on an edited task
+  depends_on: []
+  size: medium
+  description: 'claim: in bob-cli, add claim_task v2, which no longer compares the
+    full task text, and queue v1 while the enrolled Mac only knows v1.'
+- id: signals
+  title: Vault-sync marker and task-change facts
+  depends_on: []
+  size: medium
+  description: 'signals: in bob-cli, touch one marker file when a sync changes an
+    agent''s task, and let agent notes carry sparse facts about sent, read and missed
+    task changes.'
+- id: asks
+  title: Compare two versions of a task
+  depends_on: []
+  size: medium
+  description: 'asks: in sase-bob, add the pure code that parses a rendered task,
+    decides whether what it asks for changed, and writes the note with the differences.'
+- id: live
+  title: Keep the bead's task text current
+  depends_on:
+  - harvest
+  - fields
+  - asks
+  size: medium
+  description: 'live: in sase-bob, replace the bead''s bob_task text and add one bridge
+    note when a task''s text has settled, with the dispatch privacy checks repeated
+    before every write.'
+- id: reach
+  title: Reach epics, closed tasks and the agent note
+  depends_on:
+  - live
+  - signals
+  size: medium
+  description: 'reach: in sase-bob, send the same note to an open child epic, remind
+    once when the task is done, and record sent, read, blocked and missed changes
+    on the agent note.'
+- id: marks
+  title: Show task changes in Obsidian
+  depends_on:
+  - signals
+  size: medium
+  description: 'marks: in bob-plugins, draw the pencil on the agent chip, the Task
+    changes row on the Agent Card, and move Checking from 3 to 25 minutes.'
+- id: lane
+  title: A short lane for new tags and edits
+  depends_on:
+  - queue
+  - claim
+  - signals
+  - reach
+  size: medium
+  description: 'lane: in sase-bob, run new tags and live updates in their own job
+    woken by the marker, confirm after 10 seconds and one completed sync, and measure
+    tag-to-admission time.'
+- id: early_sync
+  title: Sync the Mac when an agent's task was edited
+  depends_on:
+  - marks
+  - lane
+  size: small
+  description: 'early_sync: in bob-plugins, run bob vault-sync five seconds after
+    the last edit of a task that has #agent or a live agent, behind a plugin setting.'
+- id: quiet
+  title: Stop committing heartbeats
+  depends_on:
+  - reach
+  - marks
+  size: small
+  description: 'quiet: in sase-bob, write observed_at together with another change
+    or every ten minutes instead of on every tick.'
+- id: prove
+  title: Drill, roll out and document
+  depends_on:
+  - admit
+  - early_sync
+  - quiet
+  size: medium
+  description: 'prove: run the end-to-end drills on scratch data, switch each part
+    on in order, measure real start times, and finish the docs and accepted memory
+    records.'
 decisions:
   public_updates:
     ask: May later edits go to public beads without asking you first?
     default: true
-    why:
-      Every write repeats the dispatch privacy checks, but Git history keeps a line you
-      remove.
+    why: Every write repeats the dispatch privacy checks, but Git history keeps a
+      line you remove.
     answer: true
   done_reminds:
     ask: Should marking a task done in Obsidian remind its running agent?
@@ -147,13 +134,13 @@ decisions:
   edits_record:
     ask: Add a decision record for which task changes reach the bead?
     memory:
-      - decisions:task-text-stays-live-on-its-bead
+    - decisions:task-text-stays-live-on-its-bead
     default: false
     answer: true
   claim_record:
     ask: Add a decision record for when a queued claim may land on an edited task?
     memory:
-      - decisions:queued-claims-land-on-edited-tasks
+    - decisions:queued-claims-land-on-edited-tasks
     default: false
     answer: true
 proposed_by: bbugyi200.athena.research.bob-cli-16u.plan
@@ -163,10 +150,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-25 10:16:11
 status: wip
+bead_id: bob-cli-16u.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/bob_task_live_updates.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/bob_task_live_updates.md)
+- **PROMPT:** [prompts/202612/bob_task_live_updates.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/bob_task_live_updates.md)
+- **BEAD:** [bob-cli-16u.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-16u/bob-cli-16u.1.md)
 
 <!-- sase:links:start -->
 
