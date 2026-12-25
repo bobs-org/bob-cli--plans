@@ -1,13 +1,13 @@
 ---
 tier: epic
 title: Raise the REVIEW limit, give it a walk group, and split the lane sections
-goal: "The REVIEW limit is 13. Tasks waiting on Bryan's review walk together in their
+goal: 'The REVIEW limit is 13. Tasks waiting on Bryan''s review walk together in their
   own REVIEW group in `]s`. Area and project notes keep Review, In Progress, and Next
   tasks under three separate headings instead of one. No task line changes, no task
   becomes due or stops being due, and the new headings can be turned on and off without
   damaging a note.
 
-  "
+  '
 decisions:
   walk_place:
     ask: Where should the REVIEW group sit in the ]s walk?
@@ -18,109 +18,99 @@ decisions:
     why: One order everywhere, and finished work gets answered before work still moving
     answer: before_pending
   memory_records:
-    ask:
-      Record the REVIEW walk group and the stored sections, and mark the two older
+    ask: Record the REVIEW walk group and the stored sections, and mark the two older
       records?
     memory:
-      - decisions:review-walks-in-its-own-group
-      - decisions:lane-sections-follow-the-lanes
-      - decisions:gmail-tasks-walk-in-their-own-group
-      - decisions:review-is-read-from-the-agent
+    - decisions:review-walks-in-its-own-group
+    - decisions:lane-sections-follow-the-lanes
+    - decisions:gmail-tasks-walk-in-their-own-group
+    - decisions:review-is-read-from-the-agent
     default: true
-    corrects:
-      "**The walk has ten groups:** PRE → GMAIL → NEW → PROJECTS → PENDING → NEXT →"
+    corrects: '**The walk has ten groups:** PRE → GMAIL → NEW → PROJECTS → PENDING
+      → NEXT →'
     answer: true
   memory_glossary:
     ask: Correct the walk order and the shared-color rule in the two glossary entries?
     memory:
-      - glossary:task-freshness
-      - glossary:morning-gtd-review-footer
+    - glossary:task-freshness
+    - glossary:morning-gtd-review-footer
     default: true
-    corrects:
-      The `]s` walk visits one shared queue in tiers PRE → GMAIL → NEW → PROJECTS →
-      PENDING → NEXT → RECURRING → TICKLER → ROTTEN → POST
+    corrects: The `]s` walk visits one shared queue in tiers PRE → GMAIL → NEW → PROJECTS
+      → PENDING → NEXT → RECURRING → TICKLER → ROTTEN → POST
     answer: true
 phases:
-  - id: limit
-    title: Raise the REVIEW limit to 13
-    size: xsmall
-    depends_on: []
-    description:
-      "limit: change plan.max_review from 8 to 13 in the chezmoi bob config, apply it,
-      and check that bob plan reports the new cap."
-  - id: walk_rule
-    title: REVIEW walk group in bob
-    size: medium
-    depends_on: []
-    description:
-      "walk_rule: add the in_review tier, its order, row words, and schema 18 output to
-      bob freshness, teach bob walks the eleventh group, and publish shared vectors and
-      docs."
-  - id: walk_nav
-    title: Navigation Hotkeys understands REVIEW rows
-    size: small
-    depends_on:
-      - walk_rule
-    description:
-      "walk_nav: teach the walk keys, group jumps, notices, and selector color about
-      in_review rows before Ledger Tools produces them."
-  - id: walk_mac
-    title: Bob Mac Capture paints the REVIEW mark
-    size: small
-    depends_on:
-      - walk_rule
-    description:
-      "walk_mac: give the in_review tier the same blue as REVIEW rows in the idle
-      agenda's s mark, with tests and a verified macOS CI run."
-  - id: walk_ledger
-    title: Ledger Tools builds and shows the REVIEW group
-    size: medium
-    depends_on:
-      - walk_rule
-      - walk_nav
-    description:
-      "walk_ledger: move due waiting rows into REVIEW in the live queue, keep it current
-      when an agent returns, and paint the footer group with its eye."
-  - id: sections_rule
-    title: Read both layouts and prove the section changes preserve tasks
-    size: medium
-    depends_on:
-      - walk_rule
-    description:
-      "sections_rule: add both layouts and safe repair to the pure grouping transform,
-      update merge, capture and snapshot readers, and publish shared vectors. Keep
-      production writers on the existing layout of each container."
-  - id: sections_writers
-    title: Connect the section switch and agent facts to Bob's writers
-    size: medium
-    depends_on:
-      - sections_rule
-    description:
-      "sections_writers: wire plan.split_lane_sections and guarded agent lookups into
-      settlement, reconcile, archive and reroll. Verify writer parity and preview speed,
-      then document the switch and reconcile output."
-  - id: sections_plugins
-    title: Three lane sections in the Obsidian plugins
-    size: medium
-    depends_on:
-      - sections_rule
-      - walk_ledger
-    description:
-      "sections_plugins: bring the plugins' copy of the grouping code to the same rules
-      and vectors, with live agent facts, and teach the open-line keys the new headings."
-  - id: rollout
-    title: Turn the sections on, check the live vault, and record the decisions
-    size: medium
-    depends_on:
-      - limit
-      - walk_mac
-      - walk_ledger
-      - sections_writers
-      - sections_plugins
-    description:
-      "rollout: confirm every machine can read the new sections, turn them on in
-      chezmoi, check walk and lane counts against the live vault read-only, and make the
-      accepted memory edits."
+- id: limit
+  title: Raise the REVIEW limit to 13
+  size: xsmall
+  depends_on: []
+  description: 'limit: change plan.max_review from 8 to 13 in the chezmoi bob config,
+    apply it, and check that bob plan reports the new cap.'
+- id: walk_rule
+  title: REVIEW walk group in bob
+  size: medium
+  depends_on: []
+  description: 'walk_rule: add the in_review tier, its order, row words, and schema
+    18 output to bob freshness, teach bob walks the eleventh group, and publish shared
+    vectors and docs.'
+- id: walk_nav
+  title: Navigation Hotkeys understands REVIEW rows
+  size: small
+  depends_on:
+  - walk_rule
+  description: 'walk_nav: teach the walk keys, group jumps, notices, and selector
+    color about in_review rows before Ledger Tools produces them.'
+- id: walk_mac
+  title: Bob Mac Capture paints the REVIEW mark
+  size: small
+  depends_on:
+  - walk_rule
+  description: 'walk_mac: give the in_review tier the same blue as REVIEW rows in
+    the idle agenda''s s mark, with tests and a verified macOS CI run.'
+- id: walk_ledger
+  title: Ledger Tools builds and shows the REVIEW group
+  size: medium
+  depends_on:
+  - walk_rule
+  - walk_nav
+  description: 'walk_ledger: move due waiting rows into REVIEW in the live queue,
+    keep it current when an agent returns, and paint the footer group with its eye.'
+- id: sections_rule
+  title: Read both layouts and prove the section changes preserve tasks
+  size: medium
+  depends_on:
+  - walk_rule
+  description: 'sections_rule: add both layouts and safe repair to the pure grouping
+    transform, update merge, capture and snapshot readers, and publish shared vectors.
+    Keep production writers on the existing layout of each container.'
+- id: sections_writers
+  title: Connect the section switch and agent facts to Bob's writers
+  size: medium
+  depends_on:
+  - sections_rule
+  description: 'sections_writers: wire plan.split_lane_sections and guarded agent
+    lookups into settlement, reconcile, archive and reroll. Verify writer parity and
+    preview speed, then document the switch and reconcile output.'
+- id: sections_plugins
+  title: Three lane sections in the Obsidian plugins
+  size: medium
+  depends_on:
+  - sections_rule
+  - walk_ledger
+  description: 'sections_plugins: bring the plugins'' copy of the grouping code to
+    the same rules and vectors, with live agent facts, and teach the open-line keys
+    the new headings.'
+- id: rollout
+  title: Turn the sections on, check the live vault, and record the decisions
+  size: medium
+  depends_on:
+  - limit
+  - walk_mac
+  - walk_ledger
+  - sections_writers
+  - sections_plugins
+  description: 'rollout: confirm every machine can read the new sections, turn them
+    on in chezmoi, check walk and lane counts against the live vault read-only, and
+    make the accepted memory edits.'
 proposed_by: bbugyi200.apollo.bob-cli-16k--review
 proposed_with: codex/gpt-6.3-astra
 parent_bead: bob-cli-16k
@@ -128,10 +118,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-25 08:28:17
 status: wip
+bead_id: bob-cli-16k.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/better_review_lane.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/better_review_lane.md)
+- **PROMPT:** [prompts/202612/better_review_lane.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/better_review_lane.md)
+- **BEAD:** [bob-cli-16k.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-16k/bob-cli-16k.1.md)
 
 # Give REVIEW more room, its own walk group, and its own section
 
