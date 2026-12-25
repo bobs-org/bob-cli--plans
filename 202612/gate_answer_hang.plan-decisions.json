@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "after_answer",
+      "kind": "choice",
+      "ask": "What should the Agent Card do when the gateway confirms your answer?",
+      "why": "Nothing is left to do in the window, and closing it is the clearest sign that the answer worked",
+      "choices": [
+        {
+          "key": "close",
+          "label": "The window goes away and a short notice appears"
+        },
+        {
+          "key": "stay",
+          "label": "The window waits, locked, until the task's note updates"
+        }
+      ],
+      "default": "close",
+      "effective_default": "close",
+      "requested_verified": false
+    }
+  ]
+}
