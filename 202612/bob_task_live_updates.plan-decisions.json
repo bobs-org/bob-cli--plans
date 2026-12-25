@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "public_updates",
+      "kind": "toggle",
+      "ask": "May later edits go to public beads without asking you first?",
+      "why": "Every write repeats the dispatch privacy checks, but Git history keeps a line you remove.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "done_reminds",
+      "kind": "toggle",
+      "ask": "Should marking a task done in Obsidian remind its running agent?",
+      "why": "The agent can wrap up sooner, and nothing stops it.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "fail_ignored",
+      "kind": "toggle",
+      "ask": "Should a run fail when its agent still ignores a change after its extra turn?",
+      "why": "SASE only logs this today, and the log should be read before enforcing it.",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "edits_record",
+      "kind": "toggle",
+      "ask": "Add a decision record for which task changes reach the bead?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:task-text-stays-live-on-its-bead"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:task-text-stays-live-on-its-bead",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/task-text-stays-live-on-its-bead.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "claim_record",
+      "kind": "toggle",
+      "ask": "Add a decision record for when a queued claim may land on an edited task?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:queued-claims-land-on-edited-tasks"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:queued-claims-land-on-edited-tasks",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/queued-claims-land-on-edited-tasks.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
