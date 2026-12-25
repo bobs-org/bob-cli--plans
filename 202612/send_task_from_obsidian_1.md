@@ -1,95 +1,85 @@
 ---
 tier: epic
 title: File a task as a note with Ctrl+Shift+M
-goal:
-  Ctrl+Shift+M in Obsidian still moves a task instantly, and can now also file it as a
-  note bullet under any H2 in this note or another one, creating the heading when it is
-  missing. The original is cancelled with a link to its new home, the cursor lands on
-  the new bullet, and Undo restores every file that changed.
+goal: Ctrl+Shift+M in Obsidian still moves a task instantly, and can now also file
+  it as a note bullet under any H2 in this note or another one, creating the heading
+  when it is missing. The original is cancelled with a link to its new home, the cursor
+  lands on the new bullet, and Undo restores every file that changed.
 phases:
-  - id: repair
-    title: Fix what `bob task merge` gets wrong for sections
-    depends_on: []
-    size: medium
-    description:
-      "repair: bob-cli fix(task-merge) so a task filed into a section leaves Today in
-      the same write, quoted headings keep their exact spelling in every note type,
-      bullets land above the first subheading, repeats name the real heading, and custom
-      merge labels work. Ships on its own."
-  - id: rows
-    title: Work out what each picker row says and does
-    depends_on: []
-    size: medium
-    description:
-      "rows: bob-plugins feat(navigation) adding the pure, fully tested model behind the
-      picker: reading the box, ranking and grouping rows, the create and near-miss rows,
-      and when Enter must ask twice. No visible change yet."
-  - id: contract
-    title: Let bob file tasks with no ID and report exactly what it wrote
-    depends_on:
-      - repair
-    size: medium
-    description:
-      "contract: bob-cli feat(task-merge) accepting `note@hex8` sources for note
-      destinations, and adding planned paths, before and after hashes, final line
-      numbers, and a one-line summary to the JSON."
-  - id: bridge
-    title: Give the plugins every merge destination and a complete Undo
-    depends_on:
-      - contract
-    size: medium
-    description:
-      "bridge: bob-plugins feat(ledger-tools) extending `api.taskMerge` to sections,
-      notes, and tasks with no ID, adding a reader for the places inside a note, and
-      fixing the Undo on Ctrl+Shift+L merges so it restores every changed file."
-  - id: picker
-    title: Send task to… files tasks as notes
-    depends_on:
-      - rows
-      - bridge
-    size: medium
-    description:
-      "picker: bob-plugins feat(navigation) turning the Ctrl+Shift+M picker into Send
-      task to…, with `#` and Tab for sections, filing into sections, notebooks, prose
-      notes and records, landing on the bullet, review parking, and Undo."
-  - id: preview
-    title: Show the real result before Enter
-    depends_on:
-      - picker
-    size: small
-    description:
-      "preview: bob-plugins feat(navigation) adding the strip that shows the dry run's
-      heading, bullets, effects, and refusals without slowing typing, plus a test of the
-      whole gesture in real Obsidian."
-  - id: tasks
-    title: Merge into tasks and drawers from the same box
-    depends_on:
-      - preview
-    size: medium
-    description:
-      "tasks: bob-plugins feat(navigation) adding `+` for tasks and drawers, the
-      pre-filled ID prompt, Today successor offers, and filing from a project's own
-      `^prj` task. Cut first if it needs special cases."
-  - id: guide
-    title: Document the new key
-    depends_on:
-      - tasks
-    size: small
-    description:
-      "guide: bob-cli docs adding a short how-to for sending a task from Obsidian and
-      correcting every page that says Ctrl+Shift+M only moves tasks."
+- id: repair
+  title: Fix what `bob task merge` gets wrong for sections
+  depends_on: []
+  size: medium
+  description: 'repair: bob-cli fix(task-merge) so a task filed into a section leaves
+    Today in the same write, quoted headings keep their exact spelling in every note
+    type, bullets land above the first subheading, repeats name the real heading,
+    and custom merge labels work. Ships on its own.'
+- id: rows
+  title: Work out what each picker row says and does
+  depends_on: []
+  size: medium
+  description: 'rows: bob-plugins feat(navigation) adding the pure, fully tested model
+    behind the picker: reading the box, ranking and grouping rows, the create and
+    near-miss rows, and when Enter must ask twice. No visible change yet.'
+- id: contract
+  title: Let bob file tasks with no ID and report exactly what it wrote
+  depends_on:
+  - repair
+  size: medium
+  description: 'contract: bob-cli feat(task-merge) accepting `note@hex8` sources for
+    note destinations, and adding planned paths, before and after hashes, final line
+    numbers, and a one-line summary to the JSON.'
+- id: bridge
+  title: Give the plugins every merge destination and a complete Undo
+  depends_on:
+  - contract
+  size: medium
+  description: 'bridge: bob-plugins feat(ledger-tools) extending `api.taskMerge` to
+    sections, notes, and tasks with no ID, adding a reader for the places inside a
+    note, and fixing the Undo on Ctrl+Shift+L merges so it restores every changed
+    file.'
+- id: picker
+  title: Send task to… files tasks as notes
+  depends_on:
+  - rows
+  - bridge
+  size: medium
+  description: 'picker: bob-plugins feat(navigation) turning the Ctrl+Shift+M picker
+    into Send task to…, with `#` and Tab for sections, filing into sections, notebooks,
+    prose notes and records, landing on the bullet, review parking, and Undo.'
+- id: preview
+  title: Show the real result before Enter
+  depends_on:
+  - picker
+  size: small
+  description: 'preview: bob-plugins feat(navigation) adding the strip that shows
+    the dry run''s heading, bullets, effects, and refusals without slowing typing,
+    plus a test of the whole gesture in real Obsidian.'
+- id: tasks
+  title: Merge into tasks and drawers from the same box
+  depends_on:
+  - preview
+  size: medium
+  description: 'tasks: bob-plugins feat(navigation) adding `+` for tasks and drawers,
+    the pre-filled ID prompt, Today successor offers, and filing from a project''s
+    own `^prj` task. Cut first if it needs special cases.'
+- id: guide
+  title: Document the new key
+  depends_on:
+  - tasks
+  size: small
+  description: 'guide: bob-cli docs adding a short how-to for sending a task from
+    Obsidian and correcting every page that says Ctrl+Shift+M only moves tasks.'
 decisions:
   other_notes:
     ask: Which other notes may a task be filed into?
     choices:
-      current:
-        Areas, projects, notebooks, prose notes and records, the same as `>` today
-      named_sections:
-        Also a named section of a reference or untyped note, here and in `>`; daily
-        notes stay refused
+      current: Areas, projects, notebooks, prose notes and records, the same as `>`
+        today
+      named_sections: Also a named section of a reference or untyped note, here and
+        in `>`; daily notes stay refused
     default: current
-    why:
-      Nearly every open task lives in an area or project, and the rest can be added
+    why: Nearly every open task lives in an area or project, and the rest can be added
       later
     answer: current
   enter:
@@ -97,12 +87,11 @@ decisions:
     choices:
       file_and_follow: One Enter files it, and the cursor goes to the new bullet
       file_and_stay: One Enter files it, and the cursor stays on the cancelled task
-      confirm_and_follow:
-        Every filing asks for a second Enter, then the cursor goes to the new bullet
+      confirm_and_follow: Every filing asks for a second Enter, then the cursor goes
+        to the new bullet
     default: file_and_follow
-    why:
-      The row names the outcome, Undo is one click away, and moves already follow the
-      task
+    why: The row names the outcome, Undo is one click away, and moves already follow
+      the task
     answer: file_and_follow
   keep_without_id:
     ask: Should a task with no block ID be filed without getting one?
@@ -115,11 +104,10 @@ decisions:
     why: About 1.7 s behind a clear "Filing…" is fine for an occasional action
     answer: false
   memory_send_task_record:
-    ask:
-      Add a decision record saying moves stay in the plugin and everything else on this
-      key goes through `bob task merge`?
+    ask: Add a decision record saying moves stay in the plugin and everything else
+      on this key goes through `bob task merge`?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: true
 proposed_by: bbugyi200.apollo.research.bob-cli-16l.plan
@@ -129,10 +117,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-25 09:39:55
 status: wip
+bead_id: bob-cli-16l.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/send_task_from_obsidian_1.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/send_task_from_obsidian_1.md)
+- **PROMPT:** [prompts/202612/send_task_from_obsidian_1.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/send_task_from_obsidian_1.md)
+- **BEAD:** [bob-cli-16l.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-16l/bob-cli-16l.1.md)
 
 <!-- sase:links:start -->
 
