@@ -116,7 +116,7 @@ parent_bead: bob-cli-15o
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-24 08:42:46
-status: wip
+status: done
 bead_id: bob-cli-15o.1
 ---
 
