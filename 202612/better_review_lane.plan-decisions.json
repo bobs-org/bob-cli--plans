@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "walk_place",
+      "kind": "choice",
+      "ask": "Where should the REVIEW group sit in the ]s walk?",
+      "why": "One order everywhere, and finished work gets answered before work still moving",
+      "choices": [
+        {
+          "key": "before_pending",
+          "label": "Right before PENDING, the order the badges and dashboard use"
+        },
+        {
+          "key": "after_pending",
+          "label": "Right after PENDING, as bob-cli-16d proposed"
+        }
+      ],
+      "default": "before_pending",
+      "effective_default": "before_pending",
+      "requested_verified": false
+    },
+    {
+      "id": "memory_records",
+      "kind": "toggle",
+      "ask": "Record the REVIEW walk group and the stored sections, and mark the two older records?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:review-walks-in-its-own-group",
+          "decisions:lane-sections-follow-the-lanes",
+          "decisions:gmail-tasks-walk-in-their-own-group",
+          "decisions:review-is-read-from-the-agent"
+        ]
+      },
+      "corrects": "**The walk has ten groups:** PRE \u2192 GMAIL \u2192 NEW \u2192 PROJECTS \u2192 PENDING \u2192 NEXT \u2192",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:review-walks-in-its-own-group",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/review-walks-in-its-own-group.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:lane-sections-follow-the-lanes",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/lane-sections-follow-the-lanes.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:gmail-tasks-walk-in-their-own-group",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Gmail Tasks Walk In Their Own Group"
+          ]
+        },
+        {
+          "selector": "decisions:review-is-read-from-the-agent",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Review Is Read From The Agent"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memory_glossary",
+      "kind": "toggle",
+      "ask": "Correct the walk order and the shared-color rule in the two glossary entries?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:task-freshness",
+          "glossary:morning-gtd-review-footer"
+        ]
+      },
+      "corrects": "The `]s` walk visits one shared queue in tiers PRE \u2192 GMAIL \u2192 NEW \u2192 PROJECTS \u2192 PENDING \u2192 NEXT \u2192 RECURRING \u2192 TICKLER \u2192 ROTTEN \u2192 POST",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:task-freshness",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Task Freshness",
+            "Capture",
+            "Snoozed Task",
+            "Gmail Task",
+            "Walker Footer",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Pomodoro",
+            "Task Link",
+            "Task Type",
+            "Copy Chip",
+            "Task Mention",
+            "Note Bullet",
+            "Record",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Keep Streak",
+            "Area Note",
+            "Root Parent",
+            "Task Relation",
+            "Rotten Log",
+            "Question Task",
+            "Task Drawer",
+            "Task Requirement",
+            "Album Track",
+            "Recipe",
+            "Gap Time",
+            "Agent Walk",
+            "Task Successor",
+            "Work Log",
+            "Task Decay",
+            "Root Album",
+            "Chapter Task",
+            "Off-Clock Pomodoro",
+            "Record Link",
+            "Root Card",
+            "Cabinet",
+            "Reference Note",
+            "Event Task",
+            "Album Note",
+            "Period Note",
+            "Prose Album",
+            "Prose Snapshot",
+            "Record Card",
+            "Inbox File",
+            "Intention",
+            "Album Card"
+          ]
+        },
+        {
+          "selector": "glossary:morning-gtd-review-footer",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Morning GTD Review Footer",
+            "Keep Streak",
+            "Question Task",
+            "Gmail Task",
+            "Copy Chip",
+            "Task Type",
+            "Pomodoro",
+            "Capture",
+            "Task Link",
+            "Task Mention",
+            "Note Bullet",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Task Relation",
+            "Rotten Log",
+            "Task Drawer",
+            "Task Requirement",
+            "Record",
+            "Album Track",
+            "Area Note",
+            "Root Parent",
+            "Task Freshness",
+            "Task Successor",
+            "Work Log",
+            "Task Decay",
+            "Recipe",
+            "Root Album",
+            "Chapter Task",
+            "Agent Walk",
+            "Snoozed Task",
+            "Walker Footer",
+            "Record Link",
+            "Root Card",
+            "Cabinet",
+            "Reference Note",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Album Note",
+            "Period Note",
+            "Prose Album",
+            "Prose Snapshot",
+            "Record Card",
+            "Inbox File",
+            "Gap Time",
+            "Intention",
+            "Album Card",
+            "Event Task",
+            "Off-Clock Pomodoro"
+          ]
+        }
+      ]
+    }
+  ]
+}
