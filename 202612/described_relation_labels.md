@@ -117,7 +117,7 @@ parent_bead: bob-cli-15m
 decided_by: reviewer
 decided_via: telegram
 create_time: 2026-12-23 23:46:34
-status: wip
+status: done
 bead_id: bob-cli-15m.1
 ---
 
