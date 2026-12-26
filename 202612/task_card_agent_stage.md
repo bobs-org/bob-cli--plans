@@ -3,8 +3,8 @@ tier: epic
 title: One Agent key on the Task Card
 goal: 'Pressing `a` on the Task Card always answers "what about an agent for this
   task?". A task with no SASE metadata gets a fast recipe composer that shows exactly
-  what it will write. A task with a waiting, running or finished agent shows that agent
-  and the right next step. No retired tag or macro is ever offered.
+  what it will write. A task with a waiting, running or finished agent shows that
+  agent and the right next step. No retired tag or macro is ever offered.
 
   '
 decisions:
@@ -22,74 +22,68 @@ decisions:
       panel: The Agent stage with the run on top; Enter then opens the Agent Card
       card: The Agent Card straight away; the stage is skipped until that run is settled
     default: panel
-    why:
-      The same key always lands in the same place, and the next recipe is one key away
+    why: The same key always lands in the same place, and the next recipe is one key
+      away
     answer: panel
   decision_record:
     ask: Record the Agent stage and its configured recipes as a decision?
     default: false
     memory:
-      - decisions:task-card-agent-stage
+    - decisions:task-card-agent-stage
     answer: true
 phases:
-  - id: agents_api
-    title: Ledger Tools taskAgents API
-    depends_on: []
-    size: small
-    description:
-      "agents_api: add a read-only, versioned API that lists a task's agents in
-      attention order, says which allow a new run, and opens the Agent Card."
-  - id: recipe_check
-    title: Recipe highlighting and read-only arming checks
-    depends_on: []
-    size: medium
-    description:
-      "recipe_check: expose safe arming checks for a desktop that does not own dispatch
-      in sase-bob preview, and add the bob-sase API for recipe highlighting and unknown
-      macros."
-  - id: recipe_model
-    title: Configured recipes and the pure composer
-    depends_on: []
-    size: medium
-    description:
-      "recipe_model: read recipes, extras and models from shared Bob config, and build
-      the pure parse and compose rules with property tests; ship Bryan's config."
-  - id: compose
-    title: The `a` key and the composer
-    depends_on:
-      - recipe_check
-      - recipe_model
-    size: medium
-    description:
-      "compose: replace Delegate and `d` with Agent and `a`; build the composer and the
-      waiting face, instant paint, queued Enter, styles and the preview gallery."
-  - id: runs
-    title: Agents on the card and in the stage
-    depends_on:
-      - agents_api
-      - compose
-    size: medium
-    description:
-      "runs: show agent state on the card's first screen, add the run face with epic and
-      swarm progress and several agents, and guard Run again using the linked notes and
-      preview."
-  - id: linked
-    title: One linked task
-    depends_on:
-      - runs
-    size: small
-    description:
-      "linked: make the Agent stage work on a Task Link with one target through a
-      guarded write to the target's note."
-  - id: finish
-    title: Docs, live proof and deploy
-    depends_on:
-      - linked
-    size: medium
-    description:
-      "finish: finish the docs, prove every state in real Obsidian on a scratch vault,
-      review the screenshots, deploy with bob plugins sync, and gather the bead's
-      evidence."
+- id: agents_api
+  title: Ledger Tools taskAgents API
+  depends_on: []
+  size: small
+  description: 'agents_api: add a read-only, versioned API that lists a task''s agents
+    in attention order, says which allow a new run, and opens the Agent Card.'
+- id: recipe_check
+  title: Recipe highlighting and read-only arming checks
+  depends_on: []
+  size: medium
+  description: 'recipe_check: expose safe arming checks for a desktop that does not
+    own dispatch in sase-bob preview, and add the bob-sase API for recipe highlighting
+    and unknown macros.'
+- id: recipe_model
+  title: Configured recipes and the pure composer
+  depends_on: []
+  size: medium
+  description: 'recipe_model: read recipes, extras and models from shared Bob config,
+    and build the pure parse and compose rules with property tests; ship Bryan''s
+    config.'
+- id: compose
+  title: The `a` key and the composer
+  depends_on:
+  - recipe_check
+  - recipe_model
+  size: medium
+  description: 'compose: replace Delegate and `d` with Agent and `a`; build the composer
+    and the waiting face, instant paint, queued Enter, styles and the preview gallery.'
+- id: runs
+  title: Agents on the card and in the stage
+  depends_on:
+  - agents_api
+  - compose
+  size: medium
+  description: 'runs: show agent state on the card''s first screen, add the run face
+    with epic and swarm progress and several agents, and guard Run again using the
+    linked notes and preview.'
+- id: linked
+  title: One linked task
+  depends_on:
+  - runs
+  size: small
+  description: 'linked: make the Agent stage work on a Task Link with one target through
+    a guarded write to the target''s note.'
+- id: finish
+  title: Docs, live proof and deploy
+  depends_on:
+  - linked
+  size: medium
+  description: 'finish: finish the docs, prove every state in real Obsidian on a scratch
+    vault, review the screenshots, deploy with bob plugins sync, and gather the bead''s
+    evidence.'
 proposed_by: bbugyi200.athena.bob-cli-17y--review
 proposed_with: codex/gpt-6.3-astra
 parent_bead: bob-cli-17y
@@ -97,10 +91,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-26 13:23:38
 status: wip
+bead_id: bob-cli-17y.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/task_card_agent_stage.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/task_card_agent_stage.md)
+- **PROMPT:** [prompts/202612/task_card_agent_stage.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/task_card_agent_stage.md)
+- **BEAD:** [bob-cli-17y.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-17y/bob-cli-17y.1.md)
 
 # One Agent key on the Task Card
 
