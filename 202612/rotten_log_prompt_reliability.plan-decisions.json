@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "first_keep",
+      "kind": "choice",
+      "ask": "Should the first due keep of a WIP or Next task with no valid stamp ask why and count toward decay?",
+      "why": "The walk already marks these tasks due. They account for 32 of 40 silent keeps outside NEW.",
+      "choices": [
+        {
+          "key": "count",
+          "label": "Prompt, log and use one allowed keep, even for a task created today"
+        },
+        {
+          "key": "quiet",
+          "label": "Stamp without counting on that first keep and fix only the moved-row failure"
+        }
+      ],
+      "default": "count",
+      "effective_default": "count",
+      "requested_verified": false
+    }
+  ]
+}
