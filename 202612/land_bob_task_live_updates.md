@@ -1,9 +1,10 @@
 ---
 tier: tale
 title: Finish and land the live updates for Bob tasks
-goal: Archived tasks with files no longer keep live updates busy, the tests that the
-  epic broke pass again, the Mac runs the new plugin or the open point is recorded,
-  and bob-cli-16u.1 is closed.
+goal:
+  Archived tasks with files no longer keep live updates busy, the tests that the epic
+  broke pass again, the Mac runs the new plugin or the open point is recorded, and
+  bob-cli-16u.1 is closed.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-16u.1.land
 proposed_with: claude/opus
@@ -15,6 +16,11 @@ status: done
   [202612/bob_task_live_updates.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/bob_task_live_updates.md)
 - **BEAD:**
   [bob-cli-16u.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-16u/bob-cli-16u.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-16u.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-16u.1.land.md)
+- **COMMITS:**
+  - [5ad50db](https://github.com/bobs-org/bob-cli--plans/commit/5ad50db07575c5d75889d428b73d2ac4da4e34b5)
+    — docs(plans): mark the live updates of Bob tasks as done
 
 # Finish and land the live updates for Bob tasks
 
