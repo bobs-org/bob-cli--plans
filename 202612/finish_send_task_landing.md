@@ -2,8 +2,7 @@
 tier: tale
 title: Finish filing tasks from Ctrl+Shift+M
 size: small
-goal:
-  A task filed under a heading never runs into the text around it, `bob task restore`
+goal: A task filed under a heading never runs into the text around it, `bob task restore`
   knows a merged task under any merge label, and epic bob-cli-16l.1 is closed.
 proposed_by: bbugyi200.apollo.bob-cli-16l.1.land
 proposed_with: claude/opus
@@ -15,11 +14,6 @@ status: done
   [202612/send_task_from_obsidian_1.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/send_task_from_obsidian_1.md)
 - **BEAD:**
   [bob-cli-16l.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-16l/bob-cli-16l.1.md)
-- **AGENTS:**
-  - [bbugyi200.apollo.bob-cli-16l.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-16l.1.land.md)
-- **COMMITS:**
-  - [25c268b](https://github.com/bobs-org/bob-cli/commit/25c268ba109efc9ad276a78a226e8e40e9335e0f)
-    — fix(capture): keep a filed bullet apart from the text beside it
 
 # Finish filing tasks from Ctrl+Shift+M
 
