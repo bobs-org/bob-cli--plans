@@ -1,10 +1,9 @@
 ---
 tier: tale
 title: Finish and land the live updates for Bob tasks
-goal:
-  Archived tasks with files no longer keep live updates busy, the tests that the epic
-  broke pass again, the Mac runs the new plugin or the open point is recorded, and
-  bob-cli-16u.1 is closed.
+goal: Archived tasks with files no longer keep live updates busy, the tests that the
+  epic broke pass again, the Mac runs the new plugin or the open point is recorded,
+  and bob-cli-16u.1 is closed.
 size: medium
 proposed_by: bbugyi200.athena.bob-cli-16u.1.land
 proposed_with: claude/opus
@@ -16,11 +15,6 @@ status: done
   [202612/bob_task_live_updates.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/bob_task_live_updates.md)
 - **BEAD:**
   [bob-cli-16u.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-16u/bob-cli-16u.1.md)
-- **AGENTS:**
-  - [bbugyi200.athena.bob-cli-16u.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-16u.1.land.md)
-- **COMMITS:**
-  - [dd1b3c9](https://github.com/sase-org/sase/commit/dd1b3c94c6194854e73fc856273334251f2281b0)
-    — build(core): pin sase-core 094cbc3d, which knows mutable fields
 
 # Finish and land the live updates for Bob tasks
 
