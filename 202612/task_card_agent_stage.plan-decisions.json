@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "digit_keys",
+      "kind": "choice",
+      "ask": "What should a digit do in the composer?",
+      "why": "Launching costs an agent run, so one key owns it and you see the recipe first",
+      "choices": [
+        {
+          "key": "select",
+          "label": "Picks the workflow; Enter launches, so extras can still be added"
+        },
+        {
+          "key": "launch",
+          "label": "Launches that workflow at once, as today; extras must be toggled first"
+        }
+      ],
+      "default": "select",
+      "effective_default": "select",
+      "requested_verified": false
+    },
+    {
+      "id": "single_agent",
+      "kind": "choice",
+      "ask": "What should `a` open when one agent is at work or waiting on you?",
+      "why": "The same key always lands in the same place, and the next recipe is one key away",
+      "choices": [
+        {
+          "key": "panel",
+          "label": "The Agent stage with the run on top; Enter then opens the Agent Card"
+        },
+        {
+          "key": "card",
+          "label": "The Agent Card straight away; the stage is skipped until that run is settled"
+        }
+      ],
+      "default": "panel",
+      "effective_default": "panel",
+      "requested_verified": false
+    },
+    {
+      "id": "decision_record",
+      "kind": "toggle",
+      "ask": "Record the Agent stage and its configured recipes as a decision?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:task-card-agent-stage"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:task-card-agent-stage",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/task-card-agent-stage.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
