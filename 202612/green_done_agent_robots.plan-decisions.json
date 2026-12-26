@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "failed_robot",
+      "kind": "choice",
+      "ask": "Should a failed agent's robot turn fully red too?",
+      "why": "you asked for green, and the red \u2715 already stands out",
+      "choices": [
+        {
+          "key": "badge",
+          "label": "No change; the robot stays grey with today's red \u2715"
+        },
+        {
+          "key": "robot",
+          "label": "The whole mark turns red, so every ended run shows its result in color"
+        }
+      ],
+      "default": "badge",
+      "effective_default": "badge",
+      "requested_verified": false
+    }
+  ]
+}
