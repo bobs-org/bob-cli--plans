@@ -1,42 +1,38 @@
 ---
 tier: epic
 title: Make the review walk open the next note at once
-goal: "Answering a row in the morning review walk opens the next note right away,
+goal: 'Answering a row in the morning review walk opens the next note right away,
   because Obsidian no longer repaints every open tab for reports that did not change.
 
-  "
+  '
 decisions:
   speed_target:
     ask: How fast must the next note appear after the roll notice?
     choices:
       half_second: Median under 0.5 s and worst under 1 s; a miss gets a follow-up
-      one_second:
-        Median under 1 s and worst under 2 s; easier to pass, hides small slowdowns
+      one_second: Median under 1 s and worst under 2 s; easier to pass, hides small
+        slowdowns
     default: half_second
-    why:
-      The athena prototype landed in 0.54 s from the keypress itself, with less than
-      this plan builds
+    why: The athena prototype landed in 0.54 s from the keypress itself, with less
+      than this plan builds
     answer: half_second
   report_age:
     ask: How old may a report get before a note switch refetches it?
     choices:
-      five_minutes:
-        A switch refetches a report older than 5 minutes; window focus still refetches
-      one_minute:
-        Fresher bank data, but most walk steps after a pause start bob processes again
+      five_minutes: A switch refetches a report older than 5 minutes; window focus
+        still refetches
+      one_minute: Fresher bank data, but most walk steps after a pause start bob processes
+        again
       focus_only: Switches never refetch by age; only writes and window focus do
     default: five_minutes
-    why:
-      Only bank data changes outside the vault, and coming back to Obsidian already
+    why: Only bank data changes outside the vault, and coming back to Obsidian already
       refreshes it
     answer: five_minutes
   overnight_followup:
-    ask:
-      If the Mac is still slow after a night left open, open a separate memory
+    ask: If the Mac is still slow after a night left open, open a separate memory
       investigation?
     default: true
-    why:
-      Memory pressure is the likely multiplier that morning, and these fixes stand
+    why: Memory pressure is the likely multiplier that morning, and these fixes stand
       without it
     answer: true
   failure_backoff:
@@ -48,60 +44,55 @@ decisions:
     ask: Record the walk's speed target as a decision in memory?
     default: false
     memory:
-      - decisions
+    - decisions
     answer: true
 phases:
-  - id: landing-hold
-    title: Hold background refreshes until the walk lands
-    depends_on: []
-    size: medium
-    description:
-      "landing-hold: add a bounded refresh hold to bob-ledger-tools, take it from every
-      walk landing and answer, and keep the review walk locked until its landing
-      finishes."
-  - id: quiet-reports
-    title: Recheck the vault reports quietly
-    depends_on: []
-    size: medium
-    description:
-      "quiet-reports: areas, projects, notebooks, and albums keep their last good report
-      on screen, refetch only when needed, and notify only when something shown changed."
-  - id: quiet-bank
-    title: Recheck bank data quietly
-    depends_on:
-      - quiet-reports
-    size: small
-    description:
-      "quiet-bank: apply the same refetch, compare, and notify rules to the bank data
-      service and its badges, cards, and period panels."
-  - id: cheap-repaints
-    title: Repaint only visible tabs and make the inbox check instant
-    depends_on: []
-    size: medium
-    description:
-      "cheap-repaints: skip hidden editors when property cards refresh, catch them up
-      when they are shown, and replace the inbox check's vault scans with direct
-      lookups."
-  - id: landing-proof
-    title: Prove it with five open tabs
-    depends_on:
-      - landing-hold
-      - quiet-reports
-      - quiet-bank
-      - cheap-repaints
-    size: medium
-    description:
-      "landing-proof: add count tests with five open tabs, an in-memory landing timer,
-      and a real Obsidian before-and-after run on athena."
-  - id: mac-rollout
-    title: Deploy to the Mac and check the build
-    depends_on:
-      - landing-proof
-    size: small
-    expect_commit: false
-    description:
-      "mac-rollout: deploy the landed plugins to the Mac and confirm they match. It only
-      runs commands and records results, so it makes no commit."
+- id: landing-hold
+  title: Hold background refreshes until the walk lands
+  depends_on: []
+  size: medium
+  description: 'landing-hold: add a bounded refresh hold to bob-ledger-tools, take
+    it from every walk landing and answer, and keep the review walk locked until its
+    landing finishes.'
+- id: quiet-reports
+  title: Recheck the vault reports quietly
+  depends_on: []
+  size: medium
+  description: 'quiet-reports: areas, projects, notebooks, and albums keep their last
+    good report on screen, refetch only when needed, and notify only when something
+    shown changed.'
+- id: quiet-bank
+  title: Recheck bank data quietly
+  depends_on:
+  - quiet-reports
+  size: small
+  description: 'quiet-bank: apply the same refetch, compare, and notify rules to the
+    bank data service and its badges, cards, and period panels.'
+- id: cheap-repaints
+  title: Repaint only visible tabs and make the inbox check instant
+  depends_on: []
+  size: medium
+  description: 'cheap-repaints: skip hidden editors when property cards refresh, catch
+    them up when they are shown, and replace the inbox check''s vault scans with direct
+    lookups.'
+- id: landing-proof
+  title: Prove it with five open tabs
+  depends_on:
+  - landing-hold
+  - quiet-reports
+  - quiet-bank
+  - cheap-repaints
+  size: medium
+  description: 'landing-proof: add count tests with five open tabs, an in-memory landing
+    timer, and a real Obsidian before-and-after run on athena.'
+- id: mac-rollout
+  title: Deploy to the Mac and check the build
+  depends_on:
+  - landing-proof
+  size: small
+  expect_commit: false
+  description: 'mac-rollout: deploy the landed plugins to the Mac and confirm they
+    match. It only runs commands and records results, so it makes no commit.'
 proposed_by: bbugyi200.apollo.research.bob-cli-17p.plan
 proposed_with: claude/opus
 parent_bead: bob-cli-17p
@@ -109,10 +100,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-26 08:04:49
 status: wip
+bead_id: bob-cli-17p.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/review_walk_landing_speed_1.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/review_walk_landing_speed_1.md)
+- **PROMPT:** [prompts/202612/review_walk_landing_speed_1.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/review_walk_landing_speed_1.md)
+- **BEAD:** [bob-cli-17p.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-17p/bob-cli-17p.1.md)
 
 # Plan: Make the review walk open the next note at once
 
