@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "leads",
+      "kind": "choice",
+      "ask": "Should an answer's time and author show once, on the Answers bullet?",
+      "why": "Six equal leads bury six short facts, and the task's own answer already shows one lead",
+      "choices": [
+        {
+          "key": "once",
+          "label": "The Answers bullet says who answered and when; a detail repeats that only if it differs"
+        },
+        {
+          "key": "each",
+          "label": "Details keep the lead they have today, and the Answers bullet keeps the filing time"
+        }
+      ],
+      "default": "once",
+      "effective_default": "once",
+      "requested_verified": false
+    },
+    {
+      "id": "filed_records",
+      "kind": "choice",
+      "ask": "Should `bob records tidy` also nest the details of records that are already filed?",
+      "why": "The record in the screenshot is one of the 10, and tidy already repairs old record shapes",
+      "choices": [
+        {
+          "key": "tidy",
+          "label": "The nightly run fixes the 10 flat records by itself, in one commit"
+        },
+        {
+          "key": "leave",
+          "label": "New details nest on every filing. Existing flat details stay where they are"
+        }
+      ],
+      "default": "tidy",
+      "effective_default": "tidy",
+      "requested_verified": false
+    }
+  ]
+}
