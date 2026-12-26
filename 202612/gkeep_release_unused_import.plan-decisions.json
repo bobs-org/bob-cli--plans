@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "yanked_crate",
+      "kind": "choice",
+      "ask": "Should this change also clear the yanked `pin-project-lite` warning from the same install log?",
+      "why": "the task names only the `unused_imports` warning, and a dependency bump is a separate change",
+      "choices": [
+        {
+          "key": "leave",
+          "label": "Only the unused import is fixed; installs still print the yanked-crate line"
+        },
+        {
+          "key": "update",
+          "label": "One lockfile entry moves from 0.2.17 to 0.2.19, and the install log is clean"
+        }
+      ],
+      "default": "leave",
+      "effective_default": "leave",
+      "requested_verified": false
+    }
+  ]
+}
