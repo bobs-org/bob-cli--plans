@@ -1,29 +1,28 @@
 ---
 tier: epic
 title: Every task an agent picks up lands in today's note
-goal: "When Bryan hands a task to an agent, today's daily note gets that task's link
-  without a second gesture, whichever surface launched the agent. Capture never writes
-  `#agent` on a task that has no block ID or still sits in an inbox; it asks for what is
-  missing.
+goal: 'When Bryan hands a task to an agent, today''s daily note gets that task''s
+  link without a second gesture, whichever surface launched the agent. Capture never
+  writes `#agent` on a task that has no block ID or still sits in an inbox; it asks
+  for what is missing.
 
-  "
+  '
 decisions:
   running_session:
     ask: Should an automatic link join a running session of the same type?
     default: false
-    why:
-      126 of your 127 first links went under an untimed Pomodoro, often with a timer
-      running
+    why: 126 of your 127 first links went under an untimed Pomodoro, often with a
+      timer running
     answer: false
   inbox_on_card:
-    ask:
-      What should the Task Card do when you hand over a task that is still in an inbox?
+    ask: What should the Task Card do when you hand over a task that is still in an
+      inbox?
     choices:
       dim: Dims `#agent` and says to file the task first with Ctrl+Shift+M
       picker: Opens the note picker, moves the task, then returns to the Agent stage
     default: dim
-    why:
-      No agent has worked on an inbox task yet, so a second picker would rarely be used
+    why: No agent has worked on an inbox task yet, so a second picker would rarely
+      be used
     answer: dim
   take_back_unlinks:
     ask: Should taking back a request also remove the link Bob added?
@@ -33,70 +32,66 @@ decisions:
   record_today_link_rule:
     ask: Record the automatic agent link and the home rule as a decision?
     memory:
-      - decisions:agent-tasks-land-in-today
-      - decisions:capture-tags-existing-tasks
-      - decisions:capture-edits-sase-blocks
-      - decisions:capture-notes-carry-task-edits
+    - decisions:agent-tasks-land-in-today
+    - decisions:capture-tags-existing-tasks
+    - decisions:capture-edits-sase-blocks
+    - decisions:capture-notes-carry-task-edits
     default: false
     answer: true
 phases:
-  - id: today_links
-    title: The link planner and bob agents today
-    depends_on: []
-    size: medium
-    description:
-      "today_links: build the one planner that decides whether and where an agent task
-      links into today, the once-a-day receipt, and the `bob agents today` command."
-  - id: tick_step
-    title: Link at pickup from bob tick
-    depends_on:
-      - today_links
-    size: small
-    description:
-      "tick_step: run `bob agents today -w` as a five-minute `agents` step in `bob
-      tick`, right after `snooze`, with its receipt summary, off switch and docs."
-  - id: capture_link
-    title: Link when Capture adds the tag
-    depends_on:
-      - today_links
-    size: medium
-    description:
-      "capture_link: link every task a capture newly tags `#agent` in the same write,
-      and report the outcome in previews, JSON and the terminal."
-  - id: capture_home
-    title: No agent tag without a home and a block ID
-    depends_on:
-      - capture_link
-    size: medium
-    description:
-      "capture_home: report what a tagged task is missing, refuse the real write until
-      it is answered, and move an inbox task before it is tagged and linked."
-  - id: mac_card
-    title: The home and name card in Mac Capture
-    depends_on:
-      - capture_home
-    size: medium
-    description:
-      "mac_card: adapt the File under card to ask for a home, a name or both, show Bob's
-      link line in the preview and notice, and drop Keep for tasks being handed over."
-  - id: task_card
-    title: Agent stage and Tags in Obsidian
-    depends_on:
-      - today_links
-    size: medium
-    description:
-      "task_card: show the link and any new block ID before Enter, ask bob to add the
-      link after the edit, handle inbox tasks, and update the `#agent` tooltip."
-  - id: finish
-    title: End-to-end proof, guides and evidence
-    depends_on:
-      - tick_step
-      - mac_card
-      - task_card
-    size: medium
-    description:
-      "finish: prove every launch path in throwaway vaults, finish the cross-surface
-      guides, apply the memory decision if approved, and gather the bead's evidence."
+- id: today_links
+  title: The link planner and bob agents today
+  depends_on: []
+  size: medium
+  description: 'today_links: build the one planner that decides whether and where
+    an agent task links into today, the once-a-day receipt, and the `bob agents today`
+    command.'
+- id: tick_step
+  title: Link at pickup from bob tick
+  depends_on:
+  - today_links
+  size: small
+  description: 'tick_step: run `bob agents today -w` as a five-minute `agents` step
+    in `bob tick`, right after `snooze`, with its receipt summary, off switch and
+    docs.'
+- id: capture_link
+  title: Link when Capture adds the tag
+  depends_on:
+  - today_links
+  size: medium
+  description: 'capture_link: link every task a capture newly tags `#agent` in the
+    same write, and report the outcome in previews, JSON and the terminal.'
+- id: capture_home
+  title: No agent tag without a home and a block ID
+  depends_on:
+  - capture_link
+  size: medium
+  description: 'capture_home: report what a tagged task is missing, refuse the real
+    write until it is answered, and move an inbox task before it is tagged and linked.'
+- id: mac_card
+  title: The home and name card in Mac Capture
+  depends_on:
+  - capture_home
+  size: medium
+  description: 'mac_card: adapt the File under card to ask for a home, a name or both,
+    show Bob''s link line in the preview and notice, and drop Keep for tasks being
+    handed over.'
+- id: task_card
+  title: Agent stage and Tags in Obsidian
+  depends_on:
+  - today_links
+  size: medium
+  description: 'task_card: show the link and any new block ID before Enter, ask bob
+    to add the link after the edit, handle inbox tasks, and update the `#agent` tooltip.'
+- id: finish
+  title: End-to-end proof, guides and evidence
+  depends_on:
+  - tick_step
+  - mac_card
+  - task_card
+  size: medium
+  description: 'finish: prove every launch path in throwaway vaults, finish the cross-surface
+    guides, apply the memory decision if approved, and gather the bead''s evidence.'
 proposed_by: bbugyi200.athena.research.bob-cli-183.plan
 proposed_with: claude/opus
 parent_bead: bob-cli-183
@@ -104,10 +99,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-26 16:16:02
 status: wip
+bead_id: bob-cli-183.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/agent_task_today_links_1.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/agent_task_today_links_1.md)
+- **PROMPT:** [prompts/202612/agent_task_today_links_1.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/agent_task_today_links_1.md)
+- **BEAD:** [bob-cli-183.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-183/bob-cli-183.1.md)
 
 # Every task an agent picks up lands in today's note
 
