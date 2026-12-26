@@ -2,14 +2,12 @@
 tier: tale
 title: Finish filing tasks from Ctrl+Shift+M
 size: small
-goal:
-  A task filed under a heading never runs into the text around it, `bob task restore`
+goal: A task filed under a heading never runs into the text around it, `bob task restore`
   knows a merged task under any merge label, and epic bob-cli-16l.1 is closed.
 proposed_by: bbugyi200.apollo.bob-cli-16l.1.land
 proposed_with: claude/opus
 bead: bob-cli-16l.1
-create_time: 2026-12-25 19:32:32
-status: wip
+status: done
 ---
 
 - **PARENT:**
