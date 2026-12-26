@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "running_session",
+      "kind": "toggle",
+      "ask": "Should an automatic link join a running session of the same type?",
+      "why": "126 of your 127 first links went under an untimed Pomodoro, often with a timer running",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "inbox_on_card",
+      "kind": "choice",
+      "ask": "What should the Task Card do when you hand over a task that is still in an inbox?",
+      "why": "No agent has worked on an inbox task yet, so a second picker would rarely be used",
+      "choices": [
+        {
+          "key": "dim",
+          "label": "Dims `#agent` and says to file the task first with Ctrl+Shift+M"
+        },
+        {
+          "key": "picker",
+          "label": "Opens the note picker, moves the task, then returns to the Agent stage"
+        }
+      ],
+      "default": "dim",
+      "effective_default": "dim",
+      "requested_verified": false
+    },
+    {
+      "id": "take_back_unlinks",
+      "kind": "toggle",
+      "ask": "Should taking back a request also remove the link Bob added?",
+      "why": "You may still plan to do the task yourself today",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "record_today_link_rule",
+      "kind": "toggle",
+      "ask": "Record the automatic agent link and the home rule as a decision?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:agent-tasks-land-in-today",
+          "decisions:capture-tags-existing-tasks",
+          "decisions:capture-edits-sase-blocks",
+          "decisions:capture-notes-carry-task-edits"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:agent-tasks-land-in-today",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/agent-tasks-land-in-today.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:capture-tags-existing-tasks",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capture Tags Existing Tasks"
+          ]
+        },
+        {
+          "selector": "decisions:capture-edits-sase-blocks",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capture Edits A Task's SASE Block Through An Explicit Plus Target"
+          ]
+        },
+        {
+          "selector": "decisions:capture-notes-carry-task-edits",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capture Notes Carry Task Edits"
+          ]
+        }
+      ]
+    }
+  ]
+}
