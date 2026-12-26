@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "ctrl_keys_mode",
+      "kind": "choice",
+      "ask": "On Mac, should Ctrl+A and Ctrl+E also move to the text edges in Vim Normal mode?",
+      "why": "Insert mode is where I and A leave you, and Normal mode already has 0 and $ for the real ends",
+      "choices": [
+        {
+          "key": "insert",
+          "label": "Insert mode only. Normal mode keeps Ctrl+A (add 1 to a number) and Ctrl+E (scroll down)"
+        },
+        {
+          "key": "both",
+          "label": "Normal mode too. Ctrl+A no longer adds to numbers and Ctrl+E no longer scrolls, in every note"
+        }
+      ],
+      "default": "insert",
+      "effective_default": "insert",
+      "requested_verified": false
+    }
+  ]
+}
