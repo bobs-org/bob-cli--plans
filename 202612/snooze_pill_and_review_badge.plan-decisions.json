@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "memory_day_card_glossary",
+      "kind": "toggle",
+      "ask": "Should the \"Day and Period Card\" glossary note also mention the snooze pill?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "glossary:intention-card"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "glossary:intention-card",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Day and Period Card",
+            "Copy Chip",
+            "Intention",
+            "Pomodoro",
+            "Task Link",
+            "Task Relation",
+            "Capture",
+            "Task Freshness",
+            "Record",
+            "Task Successor",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Snoozed Task",
+            "Gmail Task",
+            "Walker Footer",
+            "Recipe",
+            "Note Bullet",
+            "Task Requirement",
+            "Keep Streak",
+            "Task Type",
+            "Area Note",
+            "Root Parent",
+            "Task Mention",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Task Drawer",
+            "Question Task",
+            "Album Track",
+            "Agent Walk",
+            "Rotten Log",
+            "Gap Time",
+            "Root Album",
+            "Chapter Task",
+            "Work Log",
+            "Task Decay",
+            "Off-Clock Pomodoro",
+            "Record Link",
+            "Root Card",
+            "Cabinet",
+            "Reference Note",
+            "Event Task",
+            "Album Note",
+            "Period Note",
+            "Prose Album",
+            "Prose Snapshot",
+            "Record Card",
+            "Inbox File",
+            "Album Card"
+          ]
+        }
+      ]
+    }
+  ]
+}
