@@ -1,30 +1,30 @@
 ---
 tier: epic
 title: Task templates, and a task chip that adds their tasks
-goal: 'One key adds a named set of tasks from Obsidian or the capture panel, with real
-  dates, agent tags, recipes and "starts after" links already filled in. A pink task
-  chip does the same from inside a task. Adding twice never makes a duplicate. The seven
-  agent-prompt copy chips in gtd_daily become task chips.
+goal: 'One key adds a named set of tasks from Obsidian or the capture panel, with
+  real dates, agent tags, recipes and "starts after" links already filled in. A pink
+  task chip does the same from inside a task. Adding twice never makes a duplicate.
+  The seven agent-prompt copy chips in gtd_daily become task chips.
 
   '
 decisions:
   keys:
     ask: Which keys should add a chip's tasks and finish the chore it sits on?
     choices:
-      cmd_enter:
-        ⌘↵ anywhere on the row adds; Ctrl+Enter then finishes the chore, as today
+      cmd_enter: ⌘↵ anywhere on the row adds; Ctrl+Enter then finishes the chore,
+        as today
       cmd_enter_finish: ⌘↵ adds and also finishes the chore, in one press
-      ctrl_enter:
-        Ctrl+Enter adds while the cursor is in the chip; elsewhere it finishes the chore
+      ctrl_enter: Ctrl+Enter adds while the cursor is in the chip; elsewhere it finishes
+        the chore
     default: cmd_enter
-    why:
-      Each key keeps one meaning, and ⌘↵ already runs command chips from anywhere on the
-      row
+    why: Each key keeps one meaning, and ⌘↵ already runs command chips from anywhere
+      on the row
     answer: cmd_enter
   gtd_project:
     ask: Create a private `gtd` SASE project so tasks in gtd_daily can start agents?
     default: true
-    why: No project covers gtd_daily today, so its seven chores can't move without one
+    why: No project covers gtd_daily today, so its seven chores can't move without
+      one
     answer: true
   forever_tasks:
     ask: Keep the "forever tasks" task open, but only for counts and red badges?
@@ -35,82 +35,74 @@ decisions:
     ask: Record that a task chip names a template and never holds task text?
     default: false
     memory:
-      - decisions:task-chips-name-a-template
+    - decisions:task-chips-name-a-template
     answer: true
   command_chip_note:
     ask: Correct the Command Chip glossary entry, since ⌘↵ will also count task chips?
     default: true
     memory:
-      - glossary:command-chip
-    corrects:
-      "`⌘↵` (Meta+Enter) when the chip is under the cursor, is the cursor line's only"
+    - glossary:command-chip
+    corrects: '`⌘↵` (Meta+Enter) when the chip is under the cursor, is the cursor
+      line''s only'
     answer: true
 phases:
-  - id: route
-    title: Prove one gtd_daily agent task by hand
-    depends_on: []
-    size: small
-    description:
-      "route: create the private gtd project through a gate, mark gtd_daily as a private
-      source, and have Bryan add one summary task by hand to see whether its worker
-      saves the draft."
-  - id: core
-    title: Template config, dates, and bob templates list, show and check
-    depends_on: []
-    size: medium
-    description:
-      "core: read task_templates from Bob's config, turn date names into real dates,
-      find which tasks already exist, and ship the read-only bob templates commands with
-      their JSON."
-  - id: add
-    title: bob templates add
-    depends_on:
-      - core
-    size: medium
-    description:
-      "add: capture only the missing tasks in one write, make a second press harmless,
-      and finish the catalog, completion, docs and host probe."
-  - id: panel
-    title: Named templates in the capture panel
-    depends_on:
-      - core
-    size: medium
-    description:
-      "panel: put named templates above the recent ones on the Control-T shelf of Bob
-      Mac Capture, each with its own letter."
-  - id: card
-    title: Ctrl+T in Obsidian
-    depends_on:
-      - add
-    size: medium
-    description:
-      "card: give Bob Chips a cached template store and a small Ctrl+T card that
-      previews a template and adds it with Return."
-  - id: chip
-    title: The task chip
-    depends_on:
-      - card
-    size: medium
-    description:
-      "chip: draw add: spans as pink chips that know whether their tasks exist, and add
-      or open those tasks with ⌘↵ or a click."
-  - id: author
-    title: Making chips, docs, and a look review
-    depends_on:
-      - chip
-    size: medium
-    description:
-      "author: teach the make-or-edit card to write task chips, finish the docs, and
-      review every chip state in real Obsidian in both themes."
-  - id: chores
-    title: Move the gtd_daily chores
-    depends_on:
-      - route
-      - author
-    size: small
-    description:
-      "chores: ship Bryan's four templates in chezmoi, bring each computer up to date,
-      and move the seven chores through a gate that shows the exact diff."
+- id: route
+  title: Prove one gtd_daily agent task by hand
+  depends_on: []
+  size: small
+  description: 'route: create the private gtd project through a gate, mark gtd_daily
+    as a private source, and have Bryan add one summary task by hand to see whether
+    its worker saves the draft.'
+- id: core
+  title: Template config, dates, and bob templates list, show and check
+  depends_on: []
+  size: medium
+  description: 'core: read task_templates from Bob''s config, turn date names into
+    real dates, find which tasks already exist, and ship the read-only bob templates
+    commands with their JSON.'
+- id: add
+  title: bob templates add
+  depends_on:
+  - core
+  size: medium
+  description: 'add: capture only the missing tasks in one write, make a second press
+    harmless, and finish the catalog, completion, docs and host probe.'
+- id: panel
+  title: Named templates in the capture panel
+  depends_on:
+  - core
+  size: medium
+  description: 'panel: put named templates above the recent ones on the Control-T
+    shelf of Bob Mac Capture, each with its own letter.'
+- id: card
+  title: Ctrl+T in Obsidian
+  depends_on:
+  - add
+  size: medium
+  description: 'card: give Bob Chips a cached template store and a small Ctrl+T card
+    that previews a template and adds it with Return.'
+- id: chip
+  title: The task chip
+  depends_on:
+  - card
+  size: medium
+  description: 'chip: draw add: spans as pink chips that know whether their tasks
+    exist, and add or open those tasks with ⌘↵ or a click.'
+- id: author
+  title: Making chips, docs, and a look review
+  depends_on:
+  - chip
+  size: medium
+  description: 'author: teach the make-or-edit card to write task chips, finish the
+    docs, and review every chip state in real Obsidian in both themes.'
+- id: chores
+  title: Move the gtd_daily chores
+  depends_on:
+  - route
+  - author
+  size: small
+  description: 'chores: ship Bryan''s four templates in chezmoi, bring each computer
+    up to date, and move the seven chores through a gate that shows the exact diff.'
 proposed_by: bbugyi200.apollo.research.bob-cli-18s.plan
 proposed_with: claude/opus
 parent_bead: bob-cli-18s
@@ -118,10 +110,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-27 09:11:32
 status: wip
+bead_id: bob-cli-18s.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/task_templates_and_task_chips_1.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/task_templates_and_task_chips_1.md)
+- **PROMPT:** [prompts/202612/task_templates_and_task_chips_1.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/task_templates_and_task_chips_1.md)
+- **BEAD:** [bob-cli-18s.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-18s/bob-cli-18s.1.md)
 
 # Task templates, and a task chip that adds their tasks
 
