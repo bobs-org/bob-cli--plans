@@ -2,16 +2,15 @@
 tier: tale
 size: small
 title: Let framed swarm recipes switch to Do, Plan and Fix, then close the epic
-goal: "On a saved recipe such as `#research_swarm(…):: text`, picking Do, Plan or Fix if
-  worth it in the Task Card's Agent stage gives a recipe that SASE accepts. Then epic
-  bob-cli-17y.1 and its parent task are closed.
+goal: 'On a saved recipe such as `#research_swarm(…):: text`, picking Do, Plan or
+  Fix if worth it in the Task Card''s Agent stage gives a recipe that SASE accepts.
+  Then epic bob-cli-17y.1 and its parent task are closed.
 
-  "
+  '
 proposed_by: bbugyi200.athena.bob-cli-17y.1.land
 proposed_with: claude/opus
 bead: bob-cli-17y.1
-create_time: 2026-12-26 19:28:58
-status: wip
+status: done
 ---
 
 - **PARENT:**
