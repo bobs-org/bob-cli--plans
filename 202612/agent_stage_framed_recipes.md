@@ -2,11 +2,11 @@
 tier: tale
 size: small
 title: Let framed swarm recipes switch to Do, Plan and Fix, then close the epic
-goal: 'On a saved recipe such as `#research_swarm(…):: text`, picking Do, Plan or
-  Fix if worth it in the Task Card''s Agent stage gives a recipe that SASE accepts.
-  Then epic bob-cli-17y.1 and its parent task are closed.
+goal: "On a saved recipe such as `#research_swarm(…):: text`, picking Do, Plan or Fix if
+  worth it in the Task Card's Agent stage gives a recipe that SASE accepts. Then epic
+  bob-cli-17y.1 and its parent task are closed.
 
-  '
+  "
 proposed_by: bbugyi200.athena.bob-cli-17y.1.land
 proposed_with: claude/opus
 bead: bob-cli-17y.1
@@ -17,6 +17,11 @@ status: done
   [202612/task_card_agent_stage.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/task_card_agent_stage.md)
 - **BEAD:**
   [bob-cli-17y.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-17y/bob-cli-17y.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.bob-cli-17y.1.land](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.athena.bob-cli-17y.1.land.md)
+- **COMMITS:**
+  - [1373b9a](https://github.com/bobs-org/bob-plugins/commit/1373b9afc84da85ff76ff56584c6a275e56f8da0)
+    — fix(task-card): let framed recipes switch to Do, Plan and Fix
 
 # Let framed swarm recipes switch workflow, then close the epic
 
