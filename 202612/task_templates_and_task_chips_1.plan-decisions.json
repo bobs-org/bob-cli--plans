@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "keys",
+      "kind": "choice",
+      "ask": "Which keys should add a chip's tasks and finish the chore it sits on?",
+      "why": "Each key keeps one meaning, and \u2318\u21b5 already runs command chips from anywhere on the row",
+      "choices": [
+        {
+          "key": "cmd_enter",
+          "label": "\u2318\u21b5 anywhere on the row adds; Ctrl+Enter then finishes the chore, as today"
+        },
+        {
+          "key": "cmd_enter_finish",
+          "label": "\u2318\u21b5 adds and also finishes the chore, in one press"
+        },
+        {
+          "key": "ctrl_enter",
+          "label": "Ctrl+Enter adds while the cursor is in the chip; elsewhere it finishes the chore"
+        }
+      ],
+      "default": "cmd_enter",
+      "effective_default": "cmd_enter",
+      "requested_verified": false
+    },
+    {
+      "id": "gtd_project",
+      "kind": "toggle",
+      "ask": "Create a private `gtd` SASE project so tasks in gtd_daily can start agents?",
+      "why": "No project covers gtd_daily today, so its seven chores can't move without one",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "forever_tasks",
+      "kind": "toggle",
+      "ask": "Keep the \"forever tasks\" task open, but only for counts and red badges?",
+      "why": "Templates add tasks on demand; they don't count repeats or show what is overdue",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "record",
+      "kind": "toggle",
+      "ask": "Record that a task chip names a template and never holds task text?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:task-chips-name-a-template"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:task-chips-name-a-template",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/task-chips-name-a-template.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "command_chip_note",
+      "kind": "toggle",
+      "ask": "Correct the Command Chip glossary entry, since \u2318\u21b5 will also count task chips?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:command-chip"
+        ]
+      },
+      "corrects": "`\u2318\u21b5` (Meta+Enter) when the chip is under the cursor, is the cursor line's only",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:command-chip",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Command Chip",
+            "Copy Chip",
+            "Command Mode",
+            "Record",
+            "Capture",
+            "Recipe",
+            "Note Bullet",
+            "Task Relation",
+            "Task Requirement",
+            "Keep Streak",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Pomodoro",
+            "Task Drawer",
+            "Question Task",
+            "Album Track",
+            "Task Link",
+            "Task Freshness",
+            "Task Successor",
+            "Task Type",
+            "Area Note",
+            "Root Parent",
+            "Root Album",
+            "Chapter Task",
+            "Snoozed Task",
+            "Gmail Task",
+            "Walker Footer",
+            "Agent Walk",
+            "Record Link",
+            "Root Card",
+            "Cabinet",
+            "Reference Note",
+            "Task Mention",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Album Note",
+            "Period Note",
+            "Prose Album",
+            "Prose Snapshot",
+            "Record Card",
+            "Inbox File",
+            "Rotten Log",
+            "Gap Time",
+            "Intention",
+            "Album Card",
+            "Event Task",
+            "Work Log",
+            "Task Decay",
+            "Off-Clock Pomodoro"
+          ]
+        }
+      ]
+    }
+  ]
+}
