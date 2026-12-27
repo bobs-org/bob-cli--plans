@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "vault_page",
+      "kind": "choice",
+      "ask": "How should the two-line fix to `dash_projects.md` get into the vault?",
+      "why": "The bead bars agent vault edits, so Bryan should approve the exact text",
+      "choices": [
+        {
+          "key": "gate",
+          "label": "A gate shows Bryan the exact diff, and its command writes it once he approves"
+        },
+        {
+          "key": "draft",
+          "label": "Bryan pastes the two lines himself; the page stays broken until he does"
+        }
+      ],
+      "default": "gate",
+      "effective_default": "gate",
+      "requested_verified": false
+    }
+  ]
+}
