@@ -90,7 +90,7 @@ parent_bead: bob-cli-17y
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-26 13:23:38
-status: wip
+status: done
 bead_id: bob-cli-17y.1
 ---
 
