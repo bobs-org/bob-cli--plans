@@ -1,165 +1,151 @@
 ---
 tier: epic
 title: Name any row under a task, and keep that name when it becomes a task and back
-goal: "A requirement or nested note can carry an ordinary ^id that capture, promote,
+goal: 'A requirement or nested note can carry an ordinary ^id that capture, promote,
   demote, recurrence, and moves all keep intact, so a link such as [[db#^empty-input]]
   keeps opening the same work while it changes from requirement to task and back.
 
-  "
+  '
 decisions:
   dropped_fields:
     ask: What should demoting do with a task's priority, schedule, and type?
     choices:
-      drop:
-        The preview lists each one, then Bob removes them; about 389 of 690 open tasks
-        qualify
-      refuse:
-        A task that has any of them can only be merged, so very few tasks can be demoted
+      drop: The preview lists each one, then Bob removes them; about 389 of 690 open
+        tasks qualify
+      refuse: A task that has any of them can only be merged, so very few tasks can
+        be demoted
     default: drop
-    why:
-      A requirement cannot hold them, and nearly every backlog task has a priority or
-      schedule
+    why: A requirement cannot hold them, and nearly every backlog task has a priority
+      or schedule
     answer: drop
   pomodoro_links:
     ask: Which Pomodoro links should stop a task from being demoted?
     choices:
       any_day: One link on any day keeps it a task; you can still merge it
-      today_only:
-        Only today's links count; older sessions would then link to a requirement
+      today_only: Only today's links count; older sessions would then link to a requirement
     default: any_day
     why: Recorded time belongs to a task, and merge already covers tasks with history
     answer: any_day
   nested_id_strand:
-    ask:
-      'You asked for this: add a "Nested Block ID" glossary strand, with "local block
-      ID" as an alias?'
+    ask: 'You asked for this: add a "Nested Block ID" glossary strand, with "local
+      block ID" as an alias?'
     default: false
     memory:
-      - glossary:nested-block-id
+    - glossary:nested-block-id
     answer: true
   req_strand_fix:
     ask: Correct the Task Requirement strand's list of what Bob writes to a requirement?
     default: true
     memory:
-      - glossary:task-requirement
+    - glossary:task-requirement
     corrects: The only Bob writes are drop
     answer: true
   decision_records:
     ask: Write two decision records, and mark the two older records they partly replace?
     default: false
     memory:
-      - decisions:nested-ids-are-obsidian-block-ids
-      - decisions:demote-moves-merge-retires
-      - decisions:filing-a-task-goes-through-bob
-      - decisions:task-reqs-are-met-with-their-task
+    - decisions:nested-ids-are-obsidian-block-ids
+    - decisions:demote-moves-merge-retires
+    - decisions:filing-a-task-goes-through-bob
+    - decisions:task-reqs-are-met-with-their-task
     answer: true
 phases:
-  - id: safe-cli
-    title: One in-use check, and four CLI bugs fixed
-    depends_on: []
-    size: medium
-    description:
-      'safe-cli: add one case-insensitive "IDs in use" check in bob-cli, then fix the
-      recurrence reset copy (fused lines, copied note IDs) and task split (cross-note
-      clashes, duplicate IDs), with vectors and contract docs.'
-  - id: safe-plugins
-    title: The same rules in Obsidian, with link repair
-    depends_on:
-      - safe-cli
-    size: medium
-    description:
-      "safe-plugins: port the split and recurrence fixes to the JavaScript twins, make a
-      cross-note Ctrl+Shift+T repair links in every note, and repair links to nested
-      rows when a task is promoted to a project."
-  - id: capture-ids
-    title: "Capture: ^ names the row it ends"
-    depends_on:
-      - safe-cli
-    size: medium
-    description:
-      "capture-ids: let a trailing ^id name any requirement or nested note in task
-      drafts, open the ID prompt for that row on a lone ^, and refuse clashes with a
-      free name. Breaking grammar change."
-  - id: mac-prompt
-    title: Prove the Mac prompt on nested rows
-    depends_on:
-      - capture-ids
-    size: small
-    description:
-      "mac-prompt: record the new bob answers as fixtures and test that the capture
-      panel's ID prompt names the nested row itself, with no new parser in Swift."
-  - id: name-rows
-    title: Name a requirement from the Copy card and Ctrl+6
-    depends_on:
-      - safe-plugins
-    size: small
-    description:
-      "name-rows: offer the Copy card's B row on an unnamed requirement as it is for a
-      note, and make Ctrl+6 refuse a name that differs only in case."
-  - id: demote-plan
-    title: Demote planner, refusals, and contract
-    depends_on:
-      - safe-cli
-    size: medium
-    description:
-      "demote-plan: write docs/task-demote.md and the pure planner that moves a task
-      back to its row or under a chosen task with its IDs, including every refusal and
-      shared vectors."
-  - id: demote-cli
-    title: bob task demote
-    depends_on:
-      - demote-plan
-    size: medium
-    description:
-      "demote-cli: add the bob task demote command with preview, JSON report, guarded
-      writes, completion, docs, and a two-machine sync test."
-  - id: bring-back
-    title: Ctrl+Shift+T brings a task back
-    depends_on:
-      - safe-plugins
-      - demote-cli
-    size: medium
-    description:
-      "bring-back: open a Bring back card with Ctrl+Shift+T on the row a promotion left,
-      show bob's dry run, write through bob task demote, and offer Undo."
-  - id: send-demote
-    title: Alt+Enter on the Send card
-    depends_on:
-      - bring-back
-    size: small
-    description:
-      "send-demote: let Alt+Enter on a task row of the Ctrl+Shift+M picker demote
-      instead of merge when bob allows it, and say why when it does not. Enter still
-      merges."
-  - id: req-marks
-    title: A diamond on links to requirements
-    depends_on: []
-    size: small
-    description:
-      "req-marks: draw the requirement diamond in front of a link whose target is a
-      requirement, with the same states and limits as the task link ring."
-  - id: memory
-    title: Glossary strand and decision records
-    depends_on:
-      - capture-ids
-      - demote-cli
-      - send-demote
-    size: small
-    description:
-      "memory: write the memory changes the approved decisions allow, checked against
-      what actually shipped, and republish."
-  - id: round-trip
-    title: Follow one link through the whole trip
-    depends_on:
-      - mac-prompt
-      - name-rows
-      - send-demote
-      - req-marks
-    size: medium
-    description:
-      "round-trip: add a real-Obsidian test that follows one pasted link before
-      promoting, after promoting, and after bringing it back, in one note and across
-      two, and fix what it finds."
+- id: safe-cli
+  title: One in-use check, and four CLI bugs fixed
+  depends_on: []
+  size: medium
+  description: 'safe-cli: add one case-insensitive "IDs in use" check in bob-cli,
+    then fix the recurrence reset copy (fused lines, copied note IDs) and task split
+    (cross-note clashes, duplicate IDs), with vectors and contract docs.'
+- id: safe-plugins
+  title: The same rules in Obsidian, with link repair
+  depends_on:
+  - safe-cli
+  size: medium
+  description: 'safe-plugins: port the split and recurrence fixes to the JavaScript
+    twins, make a cross-note Ctrl+Shift+T repair links in every note, and repair links
+    to nested rows when a task is promoted to a project.'
+- id: capture-ids
+  title: 'Capture: ^ names the row it ends'
+  depends_on:
+  - safe-cli
+  size: medium
+  description: 'capture-ids: let a trailing ^id name any requirement or nested note
+    in task drafts, open the ID prompt for that row on a lone ^, and refuse clashes
+    with a free name. Breaking grammar change.'
+- id: mac-prompt
+  title: Prove the Mac prompt on nested rows
+  depends_on:
+  - capture-ids
+  size: small
+  description: 'mac-prompt: record the new bob answers as fixtures and test that the
+    capture panel''s ID prompt names the nested row itself, with no new parser in
+    Swift.'
+- id: name-rows
+  title: Name a requirement from the Copy card and Ctrl+6
+  depends_on:
+  - safe-plugins
+  size: small
+  description: 'name-rows: offer the Copy card''s B row on an unnamed requirement
+    as it is for a note, and make Ctrl+6 refuse a name that differs only in case.'
+- id: demote-plan
+  title: Demote planner, refusals, and contract
+  depends_on:
+  - safe-cli
+  size: medium
+  description: 'demote-plan: write docs/task-demote.md and the pure planner that moves
+    a task back to its row or under a chosen task with its IDs, including every refusal
+    and shared vectors.'
+- id: demote-cli
+  title: bob task demote
+  depends_on:
+  - demote-plan
+  size: medium
+  description: 'demote-cli: add the bob task demote command with preview, JSON report,
+    guarded writes, completion, docs, and a two-machine sync test.'
+- id: bring-back
+  title: Ctrl+Shift+T brings a task back
+  depends_on:
+  - safe-plugins
+  - demote-cli
+  size: medium
+  description: 'bring-back: open a Bring back card with Ctrl+Shift+T on the row a
+    promotion left, show bob''s dry run, write through bob task demote, and offer
+    Undo.'
+- id: send-demote
+  title: Alt+Enter on the Send card
+  depends_on:
+  - bring-back
+  size: small
+  description: 'send-demote: let Alt+Enter on a task row of the Ctrl+Shift+M picker
+    demote instead of merge when bob allows it, and say why when it does not. Enter
+    still merges.'
+- id: req-marks
+  title: A diamond on links to requirements
+  depends_on: []
+  size: small
+  description: 'req-marks: draw the requirement diamond in front of a link whose target
+    is a requirement, with the same states and limits as the task link ring.'
+- id: memory
+  title: Glossary strand and decision records
+  depends_on:
+  - capture-ids
+  - demote-cli
+  - send-demote
+  size: small
+  description: 'memory: write the memory changes the approved decisions allow, checked
+    against what actually shipped, and republish.'
+- id: round-trip
+  title: Follow one link through the whole trip
+  depends_on:
+  - mac-prompt
+  - name-rows
+  - send-demote
+  - req-marks
+  size: medium
+  description: 'round-trip: add a real-Obsidian test that follows one pasted link
+    before promoting, after promoting, and after bringing it back, in one note and
+    across two, and fix what it finds.'
 proposed_by: bbugyi200.athena.research.bob-cli-18w.plan
 proposed_with: claude/opus
 parent_bead: bob-cli-18w
@@ -167,10 +153,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-27 13:49:10
 status: wip
+bead_id: bob-cli-18w.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/nested_block_ids.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/nested_block_ids.md)
+- **PROMPT:** [prompts/202612/nested_block_ids.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/nested_block_ids.md)
+- **BEAD:** [bob-cli-18w.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-18w/bob-cli-18w.1.md)
 
 <!-- sase:links:start -->
 
