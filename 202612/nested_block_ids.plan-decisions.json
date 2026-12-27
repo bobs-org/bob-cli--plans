@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "dropped_fields",
+      "kind": "choice",
+      "ask": "What should demoting do with a task's priority, schedule, and type?",
+      "why": "A requirement cannot hold them, and nearly every backlog task has a priority or schedule",
+      "choices": [
+        {
+          "key": "drop",
+          "label": "The preview lists each one, then Bob removes them; about 389 of 690 open tasks qualify"
+        },
+        {
+          "key": "refuse",
+          "label": "A task that has any of them can only be merged, so very few tasks can be demoted"
+        }
+      ],
+      "default": "drop",
+      "effective_default": "drop",
+      "requested_verified": false
+    },
+    {
+      "id": "pomodoro_links",
+      "kind": "choice",
+      "ask": "Which Pomodoro links should stop a task from being demoted?",
+      "why": "Recorded time belongs to a task, and merge already covers tasks with history",
+      "choices": [
+        {
+          "key": "any_day",
+          "label": "One link on any day keeps it a task; you can still merge it"
+        },
+        {
+          "key": "today_only",
+          "label": "Only today's links count; older sessions would then link to a requirement"
+        }
+      ],
+      "default": "any_day",
+      "effective_default": "any_day",
+      "requested_verified": false
+    },
+    {
+      "id": "nested_id_strand",
+      "kind": "toggle",
+      "ask": "You asked for this: add a \"Nested Block ID\" glossary strand, with \"local block ID\" as an alias?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "glossary:nested-block-id"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "glossary:nested-block-id",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/glossary/nested-block-id.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "req_strand_fix",
+      "kind": "toggle",
+      "ask": "Correct the Task Requirement strand's list of what Bob writes to a requirement?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:task-requirement"
+        ]
+      },
+      "corrects": "The only Bob writes are drop",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:task-requirement",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Task Requirement",
+            "Task Freshness",
+            "Capture",
+            "Keep Streak",
+            "Copy Chip",
+            "Task Drawer",
+            "Task Successor",
+            "Pomodoro",
+            "Snoozed Task",
+            "Gmail Task",
+            "Walker Footer",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Record",
+            "Task Relation",
+            "Task Type",
+            "Task Link",
+            "Task Mention",
+            "Note Bullet",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Area Note",
+            "Root Parent",
+            "Recipe",
+            "Rotten Log",
+            "Question Task",
+            "Album Track",
+            "Gap Time",
+            "Agent Walk",
+            "Work Log",
+            "Task Decay",
+            "Root Album",
+            "Chapter Task",
+            "Off-Clock Pomodoro",
+            "Record Link",
+            "Root Card",
+            "Cabinet",
+            "Reference Note",
+            "Event Task",
+            "Album Note",
+            "Period Note",
+            "Prose Album",
+            "Prose Snapshot",
+            "Record Card",
+            "Inbox File",
+            "Intention",
+            "Album Card"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision_records",
+      "kind": "toggle",
+      "ask": "Write two decision records, and mark the two older records they partly replace?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:nested-ids-are-obsidian-block-ids",
+          "decisions:demote-moves-merge-retires",
+          "decisions:filing-a-task-goes-through-bob",
+          "decisions:task-reqs-are-met-with-their-task"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:nested-ids-are-obsidian-block-ids",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/nested-ids-are-obsidian-block-ids.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:demote-moves-merge-retires",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/demote-moves-merge-retires.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:filing-a-task-goes-through-bob",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Filing A Task Goes Through Bob"
+          ]
+        },
+        {
+          "selector": "decisions:task-reqs-are-met-with-their-task",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Task Requirements Are Met With Their Task"
+          ]
+        }
+      ]
+    }
+  ]
+}
