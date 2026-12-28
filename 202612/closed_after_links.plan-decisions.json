@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "canceled_target",
+      "kind": "choice",
+      "ask": "When the other task is cancelled with no replacement, what should happen to the tasks waiting on it?",
+      "why": "Cancelled work can still leave a report worth reading, and only Bryan can tell",
+      "choices": [
+        {
+          "key": "open",
+          "label": "They stay open, and the notice names them"
+        },
+        {
+          "key": "cancel",
+          "label": "They are cancelled too, which marks an unread report as abandoned"
+        }
+      ],
+      "default": "open",
+      "effective_default": "open",
+      "requested_verified": false
+    },
+    {
+      "id": "question_reports",
+      "kind": "choice",
+      "ask": "Should a report that answers a question task keep a plain link instead of the closing label?",
+      "why": "6 of the 11 reports made for questions outlived the question",
+      "choices": [
+        {
+          "key": "plain",
+          "label": "Closing the question leaves its report open to read"
+        },
+        {
+          "key": "closing",
+          "label": "Every report closes with the task that asked for it, questions included"
+        }
+      ],
+      "default": "plain",
+      "effective_default": "plain",
+      "requested_verified": false
+    },
+    {
+      "id": "closed_after_record",
+      "kind": "toggle",
+      "ask": "Add a decision record for the closed after rule and its limits?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:closed-after-links-close-the-waiting-task"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:closed-after-links-close-the-waiting-task",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/closed-after-links-close-the-waiting-task.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
