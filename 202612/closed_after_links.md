@@ -2,25 +2,24 @@
 tier: epic
 title: A closed after link that finishes the waiting task
 goal: 'When a task is finished through Bob, every open task linked to it with a "closed
-  after" label finishes with it, or says why it stays open. Reports made by agents for
-  Bob tasks get that label by default.
+  after" label finishes with it, or says why it stays open. Reports made by agents
+  for Bob tasks get that label by default.
 
   '
 decisions:
   canceled_target:
-    ask:
-      When the other task is cancelled with no replacement, what should happen to the
-      tasks waiting on it?
+    ask: When the other task is cancelled with no replacement, what should happen
+      to the tasks waiting on it?
     choices:
       open: They stay open, and the notice names them
       cancel: They are cancelled too, which marks an unread report as abandoned
     default: open
-    why: Cancelled work can still leave a report worth reading, and only Bryan can tell
+    why: Cancelled work can still leave a report worth reading, and only Bryan can
+      tell
     answer: open
   question_reports:
-    ask:
-      Should a report that answers a question task keep a plain link instead of the
-      closing label?
+    ask: Should a report that answers a question task keep a plain link instead of
+      the closing label?
     choices:
       plain: Closing the question leaves its report open to read
       closing: Every report closes with the task that asked for it, questions included
@@ -30,86 +29,79 @@ decisions:
   closed_after_record:
     ask: Add a decision record for the closed after rule and its limits?
     memory:
-      - decisions:closed-after-links-close-the-waiting-task
+    - decisions:closed-after-links-close-the-waiting-task
     default: false
     answer: true
 phases:
-  - id: rule
-    title: The label setting, the rule, and its shared test vectors
-    depends_on: []
-    size: medium
-    description:
-      "rule: add relations.close_after_labels, the shared replacement follower, a pure
-      planner that decides which waiting tasks close or stay open and why, the
-      close_after vectors, and docs section 25. Nothing calls the planner yet, and
-      nothing changes for a vault without the setting."
-  - id: close
-    title: Capture and bob task close-after finish waiting tasks
-    depends_on:
-      - rule
-    size: medium
-    description:
-      "close: run the planner once at the end of every capture batch and in bob task
-      relate, add the bob task close-after command with a dry run and JSON, and show
-      closed and held tasks in the preview, with before-and-after bench numbers."
-  - id: agents
-    title: Accept closes waiting tasks, and reports get the label
-    depends_on:
-      - rule
-    size: medium
-    description:
-      "agents: make bob agents accept finish waiting tasks in its own locked change, and
-      add highlights.report_task_relation so bob ref create -R labels a report's reading
-      task, with a plain link for question tasks and bad settings."
-  - id: words
-    title: Say what the label does before it is added
-    depends_on:
-      - rule
-    size: small
-    description:
-      "words: send the completes-later badge and the before-you-add sentences through
-      capture-complete, relation_updates, and bob relations list, so every picker can
-      show them without its own copy of the rule."
-  - id: obsidian
-    title: Obsidian closes finish waiting tasks and can undo it
-    depends_on:
-      - close
-    size: medium
-    description:
-      "obsidian: add closeAfter to Bob Ledger Tools and call it from Task Status Cycler
-      after a close has settled, with an in-memory check that skips ordinary closes, one
-      calm notice, undo, and the three copies of the label policy brought up to date."
-  - id: labels
-    title: Obsidian pickers, chips, and the Agent Card show the effect
-    depends_on:
-      - obsidian
-      - words
-      - agents
-    size: medium
-    description:
-      'labels: show the badge and sentences in the Obsidian label stage, read the link
-      as "closes" on the other task, and tell Bryan on the Agent Card what accepting
-      will also close.'
-  - id: mac
-    title: The Mac panel shows the badge and what closed
-    depends_on:
-      - close
-      - words
-    size: small
-    description:
-      "mac: add the completes-later badge to the relation card and show bob's closed and
-      held lines in the capture preview, using bob's text as sent."
-  - id: turn_on
-    title: Turn the label on and check every route
-    depends_on:
-      - agents
-      - labels
-      - mac
-    size: small
-    description:
-      "turn_on: once every machine runs the new bob and plugins, commit the closed after
-      settings to the chezmoi config, describe the label, and check each closing route
-      from end to end."
+- id: rule
+  title: The label setting, the rule, and its shared test vectors
+  depends_on: []
+  size: medium
+  description: 'rule: add relations.close_after_labels, the shared replacement follower,
+    a pure planner that decides which waiting tasks close or stay open and why, the
+    close_after vectors, and docs section 25. Nothing calls the planner yet, and nothing
+    changes for a vault without the setting.'
+- id: close
+  title: Capture and bob task close-after finish waiting tasks
+  depends_on:
+  - rule
+  size: medium
+  description: 'close: run the planner once at the end of every capture batch and
+    in bob task relate, add the bob task close-after command with a dry run and JSON,
+    and show closed and held tasks in the preview, with before-and-after bench numbers.'
+- id: agents
+  title: Accept closes waiting tasks, and reports get the label
+  depends_on:
+  - rule
+  size: medium
+  description: 'agents: make bob agents accept finish waiting tasks in its own locked
+    change, and add highlights.report_task_relation so bob ref create -R labels a
+    report''s reading task, with a plain link for question tasks and bad settings.'
+- id: words
+  title: Say what the label does before it is added
+  depends_on:
+  - rule
+  size: small
+  description: 'words: send the completes-later badge and the before-you-add sentences
+    through capture-complete, relation_updates, and bob relations list, so every picker
+    can show them without its own copy of the rule.'
+- id: obsidian
+  title: Obsidian closes finish waiting tasks and can undo it
+  depends_on:
+  - close
+  size: medium
+  description: 'obsidian: add closeAfter to Bob Ledger Tools and call it from Task
+    Status Cycler after a close has settled, with an in-memory check that skips ordinary
+    closes, one calm notice, undo, and the three copies of the label policy brought
+    up to date.'
+- id: labels
+  title: Obsidian pickers, chips, and the Agent Card show the effect
+  depends_on:
+  - obsidian
+  - words
+  - agents
+  size: medium
+  description: 'labels: show the badge and sentences in the Obsidian label stage,
+    read the link as "closes" on the other task, and tell Bryan on the Agent Card
+    what accepting will also close.'
+- id: mac
+  title: The Mac panel shows the badge and what closed
+  depends_on:
+  - close
+  - words
+  size: small
+  description: 'mac: add the completes-later badge to the relation card and show bob''s
+    closed and held lines in the capture preview, using bob''s text as sent.'
+- id: turn_on
+  title: Turn the label on and check every route
+  depends_on:
+  - agents
+  - labels
+  - mac
+  size: small
+  description: 'turn_on: once every machine runs the new bob and plugins, commit the
+    closed after settings to the chezmoi config, describe the label, and check each
+    closing route from end to end.'
 proposed_by: bbugyi200.apollo.bob-cli-195.plan
 proposed_with: claude/opus
 parent_bead: bob-cli-195
@@ -117,10 +109,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-27 23:03:53
 status: wip
+bead_id: bob-cli-195.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/closed_after_links.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/closed_after_links.md)
+- **PROMPT:** [prompts/202612/closed_after_links.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/closed_after_links.md)
+- **BEAD:** [bob-cli-195.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-195/bob-cli-195.1.md)
 
 <!-- sase:links:start -->
 
