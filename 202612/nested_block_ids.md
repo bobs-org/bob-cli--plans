@@ -152,7 +152,7 @@ parent_bead: bob-cli-18w
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-27 13:49:10
-status: wip
+status: done
 bead_id: bob-cli-18w.1
 ---
 
