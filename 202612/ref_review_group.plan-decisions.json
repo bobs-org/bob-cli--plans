@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "stale_refs",
+      "kind": "choice",
+      "ask": "Should a reading task whose confirmation has gone stale walk in REF too?",
+      "why": "One rule to remember, and GMAIL treats stale email tasks the same way",
+      "choices": [
+        {
+          "key": "ref",
+          "label": "All reading sits in one place. Stale rows then count as commitments, not upkeep"
+        },
+        {
+          "key": "rotten",
+          "label": "Stale rows stay in ROTTEN, where stopping early is fine"
+        }
+      ],
+      "default": "ref",
+      "effective_default": "ref",
+      "requested_verified": false
+    },
+    {
+      "id": "memory_records",
+      "kind": "toggle",
+      "ask": "Record the REF group, and mark the two older records whose group lists it changes?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:ref-tasks-walk-after-review",
+          "decisions:review-walks-in-its-own-group",
+          "decisions:recurring-occurrences-walk-when-due"
+        ]
+      },
+      "corrects": "**The walk has eleven groups:** PRE \u2192 GMAIL \u2192 NEW \u2192 PROJECTS \u2192 REVIEW \u2192 PENDING \u2192 NEXT",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:ref-tasks-walk-after-review",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/ref-tasks-walk-after-review.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:review-walks-in-its-own-group",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Review Walks In Its Own Group"
+          ]
+        },
+        {
+          "selector": "decisions:recurring-occurrences-walk-when-due",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Recurring Occurrences Walk When Due"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memory_glossary",
+      "kind": "toggle",
+      "ask": "Correct the walk order and the shared-color rule in the two glossary entries?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:task-freshness",
+          "glossary:morning-gtd-review-footer"
+        ]
+      },
+      "corrects": "tiers PRE \u2192 GMAIL \u2192 NEW \u2192 PROJECTS \u2192 REVIEW \u2192 PENDING \u2192 NEXT \u2192 RECURRING \u2192 TICKLER \u2192 ROTTEN \u2192 POST",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:task-freshness",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Task Freshness",
+            "Pomodoro",
+            "Capture",
+            "Snoozed Task",
+            "Gmail Task",
+            "Walker Footer",
+            "Task Link",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Task Type",
+            "Copy Chip",
+            "Task Mention",
+            "Note Bullet",
+            "Record",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Task Relation",
+            "Keep Streak",
+            "Area Note",
+            "Root Parent",
+            "Rotten Log",
+            "Question Task",
+            "Task Drawer",
+            "Task Requirement",
+            "Album Track",
+            "Recipe",
+            "Gap Time",
+            "Task Successor",
+            "Agent Walk",
+            "Work Log",
+            "Task Decay",
+            "Root Album",
+            "Chapter Task",
+            "Off-Clock Pomodoro",
+            "Record Link",
+            "Root Card",
+            "Cabinet",
+            "Reference Note",
+            "Event Task",
+            "Album Note",
+            "Period Note",
+            "Prose Album",
+            "Prose Snapshot",
+            "Record Card",
+            "Inbox File",
+            "Intention",
+            "Album Card"
+          ]
+        },
+        {
+          "selector": "glossary:morning-gtd-review-footer",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Morning GTD Review Footer",
+            "Keep Streak",
+            "Question Task",
+            "Gmail Task",
+            "Copy Chip",
+            "Task Type",
+            "Pomodoro",
+            "Capture",
+            "Task Link",
+            "Task Mention",
+            "Note Bullet",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Task Relation",
+            "Rotten Log",
+            "Task Drawer",
+            "Task Requirement",
+            "Record",
+            "Album Track",
+            "Area Note",
+            "Root Parent",
+            "Task Freshness",
+            "Task Successor",
+            "Work Log",
+            "Task Decay",
+            "Recipe",
+            "Root Album",
+            "Chapter Task",
+            "Agent Walk",
+            "Snoozed Task",
+            "Walker Footer",
+            "Record Link",
+            "Root Card",
+            "Cabinet",
+            "Reference Note",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Album Note",
+            "Period Note",
+            "Prose Album",
+            "Prose Snapshot",
+            "Record Card",
+            "Inbox File",
+            "Gap Time",
+            "Intention",
+            "Album Card",
+            "Event Task",
+            "Off-Clock Pomodoro"
+          ]
+        }
+      ]
+    }
+  ]
+}
