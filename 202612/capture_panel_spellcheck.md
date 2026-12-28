@@ -1,16 +1,17 @@
 ---
 tier: epic
 title: Quiet spellcheck for the capture panel
-goal: "The Mac capture panel underlines likely typos in the draft and fixes the nearest
+goal: 'The Mac capture panel underlines likely typos in the draft and fixes the nearest
   one with Command-semicolon, while macOS never rewrites a draft and Return captures
   exactly as it does today.
 
-  "
+  '
 decisions:
   text_replacements:
     ask: Should Capture stop macOS text replacements in the draft editor?
     default: true
-    why: One was seen turning 7 typed characters into 17, and Snipstop covers the need.
+    why: One was seen turning 7 typed characters into 17, and Snipstop covers the
+      need.
     answer: true
   marks_at_launch:
     ask: Should spelling marks be on or off when this ships?
@@ -28,66 +29,61 @@ decisions:
   pause_mark:
     ask: Should the word at the caret get a mark when you pause on it?
     default: false
-    why:
-      Only 2 of 20 real typos were the last word, and Command-semicolon still covers it.
+    why: Only 2 of 20 real typos were the last word, and Command-semicolon still covers
+      it.
     answer: false
   record_decision:
     ask: Record a decision that spelling marks are advisory and never change a draft?
     default: false
     memory:
-      - decisions
+    - decisions
     answer: false
 phases:
-  - id: underlines
-    title: Drafts stay as typed, and editor underlines really show
-    depends_on: []
-    size: medium
-    description:
-      "underlines: in bob-mac-capture, turn off macOS rewriting in the draft editor and
-      move every editor underline to the SwiftUI type that is actually drawn and
-      cleared."
-  - id: words
-    title: bob lists the words worth checking
-    depends_on: []
-    size: medium
-    description:
-      "words: in bob-cli, add the shared word splitter and the always-present
-      spelling.words byte ranges to capture-parse, with the contract, tests, and lane
-      bench."
-  - id: lexicon
-    title: bob lists the words your vault already uses
-    depends_on:
-      - words
-    size: small
-    description:
-      "lexicon: in bob-cli, add the read-only capture-lexicon command, built on the same
-      word splitter, listing words found in three or more notes."
-  - id: marks
-    title: Red dots, the status hint, and the setting
-    depends_on:
-      - underlines
-      - words
-      - lexicon
-    size: medium
-    description:
-      "marks: in bob-mac-capture, check bob's words with the macOS spell checker, apply
-      the vault-word guard, and paint dots plus one status hint behind one setting."
-  - id: strip
-    title: The Command-semicolon strip, fixes, and Learn
-    depends_on:
-      - marks
-    size: medium
-    description:
-      "strip: in bob-mac-capture, add the one-row strip that fixes the nearest typo as
-      one undo step and can learn a word or take that back."
-  - id: menu
-    title: Right-click always offers the fixes
-    depends_on:
-      - strip
-    size: small
-    description:
-      "menu: in bob-mac-capture, make a right-click on a marked word offer the same
-      fixes and Learn at the top of the macOS menu."
+- id: underlines
+  title: Drafts stay as typed, and editor underlines really show
+  depends_on: []
+  size: medium
+  description: 'underlines: in bob-mac-capture, turn off macOS rewriting in the draft
+    editor and move every editor underline to the SwiftUI type that is actually drawn
+    and cleared.'
+- id: words
+  title: bob lists the words worth checking
+  depends_on: []
+  size: medium
+  description: 'words: in bob-cli, add the shared word splitter and the always-present
+    spelling.words byte ranges to capture-parse, with the contract, tests, and lane
+    bench.'
+- id: lexicon
+  title: bob lists the words your vault already uses
+  depends_on:
+  - words
+  size: small
+  description: 'lexicon: in bob-cli, add the read-only capture-lexicon command, built
+    on the same word splitter, listing words found in three or more notes.'
+- id: marks
+  title: Red dots, the status hint, and the setting
+  depends_on:
+  - underlines
+  - words
+  - lexicon
+  size: medium
+  description: 'marks: in bob-mac-capture, check bob''s words with the macOS spell
+    checker, apply the vault-word guard, and paint dots plus one status hint behind
+    one setting.'
+- id: strip
+  title: The Command-semicolon strip, fixes, and Learn
+  depends_on:
+  - marks
+  size: medium
+  description: 'strip: in bob-mac-capture, add the one-row strip that fixes the nearest
+    typo as one undo step and can learn a word or take that back.'
+- id: menu
+  title: Right-click always offers the fixes
+  depends_on:
+  - strip
+  size: small
+  description: 'menu: in bob-mac-capture, make a right-click on a marked word offer
+    the same fixes and Learn at the top of the macOS menu.'
 proposed_by: bbugyi200.athena.bob-cli-19k.plan
 proposed_with: claude/opus
 parent_bead: bob-cli-19k
@@ -95,10 +91,11 @@ decided_by: reviewer
 decided_via: telegram
 create_time: 2026-12-28 11:36:53
 status: wip
+bead_id: bob-cli-19k.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/capture_panel_spellcheck.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_panel_spellcheck.md)
+- **PROMPT:** [prompts/202612/capture_panel_spellcheck.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_panel_spellcheck.md)
+- **BEAD:** [bob-cli-19k.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-19k/bob-cli-19k.1.md)
 
 <!-- sase:links:start -->
 
