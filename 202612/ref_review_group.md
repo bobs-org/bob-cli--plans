@@ -1,86 +1,80 @@
 ---
 tier: epic
 title: Walk reading tasks in their own REF group, right after REVIEW
-goal: "Due reading tasks walk together in a REF group right after REVIEW in the morning
+goal: 'Due reading tasks walk together in a REF group right after REVIEW in the morning
   review, so reports can close with the work they were for before Bryan reaches them.
   The same rows are due as before and each row keeps its usual answers.
 
-  "
+  '
 decisions:
   stale_refs:
     ask: Should a reading task whose confirmation has gone stale walk in REF too?
     choices:
-      ref:
-        All reading sits in one place. Stale rows then count as commitments, not upkeep
+      ref: All reading sits in one place. Stale rows then count as commitments, not
+        upkeep
       rotten: Stale rows stay in ROTTEN, where stopping early is fine
     default: ref
     why: One rule to remember, and GMAIL treats stale email tasks the same way
     answer: ref
   memory_records:
-    ask:
-      Record the REF group, and mark the two older records whose group lists it changes?
+    ask: Record the REF group, and mark the two older records whose group lists it
+      changes?
     memory:
-      - decisions:ref-tasks-walk-after-review
-      - decisions:review-walks-in-its-own-group
-      - decisions:recurring-occurrences-walk-when-due
+    - decisions:ref-tasks-walk-after-review
+    - decisions:review-walks-in-its-own-group
+    - decisions:recurring-occurrences-walk-when-due
     default: true
-    corrects:
-      "**The walk has eleven groups:** PRE → GMAIL → NEW → PROJECTS → REVIEW → PENDING →
-      NEXT"
+    corrects: '**The walk has eleven groups:** PRE → GMAIL → NEW → PROJECTS → REVIEW
+      → PENDING → NEXT'
     answer: true
   memory_glossary:
     ask: Correct the walk order and the shared-color rule in the two glossary entries?
     memory:
-      - glossary:task-freshness
-      - glossary:morning-gtd-review-footer
+    - glossary:task-freshness
+    - glossary:morning-gtd-review-footer
     default: true
-    corrects:
-      tiers PRE → GMAIL → NEW → PROJECTS → REVIEW → PENDING → NEXT → RECURRING → TICKLER
-      → ROTTEN → POST
+    corrects: tiers PRE → GMAIL → NEW → PROJECTS → REVIEW → PENDING → NEXT → RECURRING
+      → TICKLER → ROTTEN → POST
     answer: true
 phases:
-  - id: rule
-    title: REF walk group in bob
-    size: medium
-    depends_on: []
-    description:
-      "rule: add the ref tier, its order, row words and schema 19 output to bob
-      freshness, teach bob walks the twelfth group, and publish shared vectors and docs."
-  - id: nav
-    title: The walk keys understand REF and pass reports about to close
-    size: medium
-    depends_on: []
-    description:
-      "nav: teach Navigation Hotkeys the ref tier before Ledger Tools sends it, and stop
-      an answer from landing on a likely closing report when another landing is
-      available."
-  - id: mac
-    title: Bob Mac Capture paints the REF mark
-    size: small
-    depends_on: []
-    description:
-      "mac: give the ref tier its color in the idle agenda's s mark, with tests and a
-      verified macOS CI run."
-  - id: ledger
-    title: Ledger Tools builds and shows the REF group
-    size: medium
-    depends_on:
-      - rule
-      - nav
-    description:
-      "ledger: move due reading tasks into REF in the live queue, keep them current when
-      an agent returns, and paint the footer group with the open book."
-  - id: finish
-    title: Check the live queue and record the decision
-    size: small
-    depends_on:
-      - rule
-      - nav
-      - mac
-      - ledger
-    description:
-      "finish: compare the old and new queue read-only, confirm every machine runs the
-      new code, and make the accepted memory edits."
+- id: rule
+  title: REF walk group in bob
+  size: medium
+  depends_on: []
+  description: 'rule: add the ref tier, its order, row words and schema 19 output
+    to bob freshness, teach bob walks the twelfth group, and publish shared vectors
+    and docs.'
+- id: nav
+  title: The walk keys understand REF and pass reports about to close
+  size: medium
+  depends_on: []
+  description: 'nav: teach Navigation Hotkeys the ref tier before Ledger Tools sends
+    it, and stop an answer from landing on a likely closing report when another landing
+    is available.'
+- id: mac
+  title: Bob Mac Capture paints the REF mark
+  size: small
+  depends_on: []
+  description: 'mac: give the ref tier its color in the idle agenda''s s mark, with
+    tests and a verified macOS CI run.'
+- id: ledger
+  title: Ledger Tools builds and shows the REF group
+  size: medium
+  depends_on:
+  - rule
+  - nav
+  description: 'ledger: move due reading tasks into REF in the live queue, keep them
+    current when an agent returns, and paint the footer group with the open book.'
+- id: finish
+  title: Check the live queue and record the decision
+  size: small
+  depends_on:
+  - rule
+  - nav
+  - mac
+  - ledger
+  description: 'finish: compare the old and new queue read-only, confirm every machine
+    runs the new code, and make the accepted memory edits.'
 proposed_by: bbugyi200.apollo.bob-cli-19i--review
 proposed_with: codex/gpt-6.3-astra
 parent_bead: bob-cli-19i
@@ -88,10 +82,11 @@ decided_by: reviewer
 decided_via: mobile
 create_time: 2026-12-28 11:12:38
 status: wip
+bead_id: bob-cli-19i.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/ref_review_group.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/ref_review_group.md)
+- **PROMPT:** [prompts/202612/ref_review_group.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/ref_review_group.md)
+- **BEAD:** [bob-cli-19i.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-19i/bob-cli-19i.1.md)
 
 # Walk reading tasks in their own REF group, right after REVIEW
 
