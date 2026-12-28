@@ -1,75 +1,71 @@
 ---
 tier: epic
-title: "Vault root: root.md becomes life.md, and config names the file"
-goal: "Bryan's vault root is `life.md`. One key in Bob's config, `vault.root_file`,
+title: 'Vault root: root.md becomes life.md, and config names the file'
+goal: 'Bryan''s vault root is `life.md`. One key in Bob''s config, `vault.root_file`,
   names it for both bob and the Obsidian plugins, so a later rename needs no code
   change.
 
-  "
+  '
 decisions:
   vault_move:
     ask: Who renames root.md in the vault?
     choices:
-      bryan:
-        You press F2 in Obsidian and fix two templates from a checklist; no agent edits
-        the vault
-      agent: The cutover agent renames the file and edits the notes listed in this plan
+      bryan: You press F2 in Obsidian and fix two templates from a checklist; no agent
+        edits the vault
+      agent: The cutover agent renames the file and edits the notes listed in this
+        plan
     default: bryan
-    why:
-      The task bead forbids vault edits, so only your explicit choice should lift that.
+    why: The task bead forbids vault edits, so only your explicit choice should lift
+      that.
     answer: agent
   glossary_updates:
     ask: Update the eight glossary strands that name root.md?
     default: true
     memory:
-      - glossary:root-card
-      - glossary:root-note
-      - glossary:root-album
-      - glossary:area-note
-      - glossary:album-note
-      - glossary:property-card
-      - glossary:cabinet
-      - glossary:period-note
+    - glossary:root-card
+    - glossary:root-note
+    - glossary:root-album
+    - glossary:area-note
+    - glossary:album-note
+    - glossary:property-card
+    - glossary:cabinet
+    - glossary:period-note
     corrects: The [[property-card]] for the vault root, `root.md` (formerly `org.md`),
     answer: true
   decision_record:
-    ask:
-      Record that config names the vault root, and mark the four records it partly
+    ask: Record that config names the vault root, and mark the four records it partly
       replaces?
     default: true
     memory:
-      - decisions:vault-root-file-is-configured
-      - decisions:vault-root-is-path-canonical
-      - decisions:areas-hang-from-the-vault-root
-      - decisions:root-albums-hang-from-vault-root
-      - decisions:route-scopes-cover-task-homes
-    corrects: "`root.md` is the vault's one untyped, parentless, taskless"
+    - decisions:vault-root-file-is-configured
+    - decisions:vault-root-is-path-canonical
+    - decisions:areas-hang-from-the-vault-root
+    - decisions:root-albums-hang-from-vault-root
+    - decisions:route-scopes-cover-task-homes
+    corrects: '`root.md` is the vault''s one untyped, parentless, taskless'
     answer: true
 phases:
-  - id: cli-name
-    title: bob reads the vault root's file name from config
-    depends_on: []
-    size: medium
-    description:
-      "cli-name: resolve `vault.root_file` in bob-cli, key three caches by the name,
-      rehearse host mismatches and add a host probe."
-  - id: plugins-name
-    title: The Obsidian plugins read the same key
-    depends_on: []
-    size: medium
-    description:
-      "plugins-name: replace the hard-coded root.md in bob-ledger-tools and
-      bob-navigation-hotkeys with the configured name, and relabel the Root Card and its
-      LIFE row."
-  - id: cutover
-    title: Rename the note, switch the config, and update memory
-    depends_on:
-      - cli-name
-      - plugins-name
-    size: medium
-    description:
-      "cutover: wait for every host, move root.md to life.md, set `vault.root_file:
-      life`, verify against a baseline, then update the glossary and decision records."
+- id: cli-name
+  title: bob reads the vault root's file name from config
+  depends_on: []
+  size: medium
+  description: 'cli-name: resolve `vault.root_file` in bob-cli, key three caches by
+    the name, rehearse host mismatches and add a host probe.'
+- id: plugins-name
+  title: The Obsidian plugins read the same key
+  depends_on: []
+  size: medium
+  description: 'plugins-name: replace the hard-coded root.md in bob-ledger-tools and
+    bob-navigation-hotkeys with the configured name, and relabel the Root Card and
+    its LIFE row.'
+- id: cutover
+  title: Rename the note, switch the config, and update memory
+  depends_on:
+  - cli-name
+  - plugins-name
+  size: medium
+  description: 'cutover: wait for every host, move root.md to life.md, set `vault.root_file:
+    life`, verify against a baseline, then update the glossary and decision records.'
 proposed_by: bbugyi200.apollo.bob-cli-19o--review
 proposed_with: codex/gpt-6.3-astra
 parent_bead: bob-cli-19o
@@ -77,10 +73,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-28 16:18:02
 status: wip
+bead_id: bob-cli-19o.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/vault_root_named_life.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/vault_root_named_life.md)
+- **PROMPT:** [prompts/202612/vault_root_named_life.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/vault_root_named_life.md)
+- **BEAD:** [bob-cli-19o.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-19o/bob-cli-19o.1.md)
 
 # Plan: the vault root becomes `life.md`, and config names it
 
