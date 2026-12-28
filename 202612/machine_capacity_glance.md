@@ -1,19 +1,22 @@
 ---
 tier: epic
 title: Show each machine's free agent room in the menu bar and Obsidian
-goal: "Bryan can see at a glance how many more agents athena, apollo and the Mac can
-  each start now, in the Mac menu bar, in the Obsidian footer, and in the menus where he
-  picks a machine. A number that cannot be trusted never looks like room or like zero.
+goal: 'Bryan can see at a glance how many more agents athena, apollo and the Mac can
+  each start now, in the Mac menu bar, in the Obsidian footer, and in the menus where
+  he picks a machine. A number that cannot be trusted never looks like room or like
+  zero.
 
-  "
+  '
 decisions:
   access:
     ask: How should bob prove to each gateway that it may read the capacity numbers?
     choices:
       login: No setup. This one read-only route opens to your exact Tailscale login
-      token: You pair bob once with each machine, and three tokens are stored on the Mac
+      token: You pair bob once with each machine, and three tokens are stored on the
+        Mac
     default: login
-    why: It exposes only counts, needs no stored secret, and works on a new Mac at once
+    why: It exposes only counts, needs no stored secret, and works on a new Mac at
+      once
     answer: login
   glance:
     ask: What should the number for each machine say?
@@ -22,8 +25,8 @@ decisions:
       tenths: Free units with one decimal, so room for small swarm agents shows. Wider
       queue_dot: Whole default agents, plus a dot when work is already queued there
     default: room
-    why:
-      It answers "can I send one there?" in one digit; a sliver of color hints at less
+    why: It answers "can I send one there?" in one digit; a sliver of color hints
+      at less
     answer: room
   warnings_now:
     ask: Should this epic also warn when a machine's disk is too full to start work?
@@ -31,103 +34,91 @@ decisions:
     why: The format has a slot for warnings, so they can follow without another redesign
     answer: false
   record_decisions:
-    ask:
-      Add two decision records, that the glance shows room and that bob reads the
+    ask: Add two decision records, that the glance shows room and that bob reads the
       gateway?
     default: false
     memory:
-      - decisions
+    - decisions
     answer: true
 phases:
-  - id: apollo_capacity
-    title: Set apollo's configured capacity to 10
-    depends_on: []
-    size: small
-    description:
-      "apollo_capacity: set max_running_agents to 10 in apollo's chezmoi config, apply
-      it, and tell Bryan that the saved limit of 5 can now be cleared."
-  - id: prove_login
-    title: Prove that the gateways see Bryan's login
-    depends_on: []
-    size: small
-    expect_commit: false
-    description:
-      "prove_login: check with a temporary listener that Tailscale Serve passes Bryan's
-      login from the Mac to all three machines. It only observes and records, so it ends
-      without a commit."
-  - id: capacity_file
-    title: SASE publishes its capacity every 15 seconds
-    depends_on: []
-    size: medium
-    description:
-      "capacity_file: add a publisher thread to the SASE scheduler that writes a small
-      capacity file, and the gateway setting that names the allowed login."
-  - id: gateway_route
-    title: The gateway serves the capacity file
-    depends_on:
-      - prove_login
-    size: medium
-    description:
-      "gateway_route: add GET /api/v1/capacity to sase-core's gateway with its narrow
-      access rule, tests and contract snapshot."
-  - id: bob_command
-    title: bob agents capacity asks all machines at once
-    depends_on:
-      - prove_login
-    size: medium
-    description:
-      "bob_command: add the bob agents capacity command, its shared cache, its JSON for
-      the two apps, and its docs."
-  - id: rollout
-    title: Turn it on for athena, apollo and the Mac
-    depends_on:
-      - capacity_file
-      - gateway_route
-    size: small
-    description:
-      "rollout: get the new SASE onto all three machines through gates, then commit the
-      chezmoi setting, restart the services and compare each answer with SASE's own
-      count."
-  - id: picker
-    title: The machine menu shows room
-    depends_on:
-      - bob_command
-    size: small
-    description:
-      "picker: add the free count to the rows of the %sase: machine menu from bob's
-      cache file, with a benchmark before and after."
-  - id: mac_store
-    title: The Mac app reads capacity and lists it in its menu
-    depends_on:
-      - bob_command
-    size: medium
-    description:
-      "mac_store: decode bob's capacity JSON, refresh it at the right moments, add the
-      menu rows and the setting that turns it off."
-  - id: mac_glance
-    title: Digits and gauges beside the menu bar b
-    depends_on:
-      - mac_store
-    size: medium
-    description:
-      "mac_glance: widen the status item, draw one digit and gauge per machine, and keep
-      the existing badges on the b."
-  - id: footer
-    title: Capacity at the far right of the Obsidian footer
-    depends_on:
-      - bob_command
-    size: medium
-    description:
-      "footer: add the Bob Ledger Tools status bar item with its hover, click and
-      refresh rules, plus a small versioned API for other Bob plugins."
-  - id: task_card
-    title: The Task Card shows room for the chosen machine
-    depends_on:
-      - footer
-    size: small
-    description:
-      "task_card: show the free count beside the machine in the Task Card's Agent stage,
-      read from the footer's API."
+- id: apollo_capacity
+  title: Set apollo's configured capacity to 10
+  depends_on: []
+  size: small
+  description: 'apollo_capacity: set max_running_agents to 10 in apollo''s chezmoi
+    config, apply it, and tell Bryan that the saved limit of 5 can now be cleared.'
+- id: prove_login
+  title: Prove that the gateways see Bryan's login
+  depends_on: []
+  size: small
+  expect_commit: false
+  description: 'prove_login: check with a temporary listener that Tailscale Serve
+    passes Bryan''s login from the Mac to all three machines. It only observes and
+    records, so it ends without a commit.'
+- id: capacity_file
+  title: SASE publishes its capacity every 15 seconds
+  depends_on: []
+  size: medium
+  description: 'capacity_file: add a publisher thread to the SASE scheduler that writes
+    a small capacity file, and the gateway setting that names the allowed login.'
+- id: gateway_route
+  title: The gateway serves the capacity file
+  depends_on:
+  - prove_login
+  size: medium
+  description: 'gateway_route: add GET /api/v1/capacity to sase-core''s gateway with
+    its narrow access rule, tests and contract snapshot.'
+- id: bob_command
+  title: bob agents capacity asks all machines at once
+  depends_on:
+  - prove_login
+  size: medium
+  description: 'bob_command: add the bob agents capacity command, its shared cache,
+    its JSON for the two apps, and its docs.'
+- id: rollout
+  title: Turn it on for athena, apollo and the Mac
+  depends_on:
+  - capacity_file
+  - gateway_route
+  size: small
+  description: 'rollout: get the new SASE onto all three machines through gates, then
+    commit the chezmoi setting, restart the services and compare each answer with
+    SASE''s own count.'
+- id: picker
+  title: The machine menu shows room
+  depends_on:
+  - bob_command
+  size: small
+  description: 'picker: add the free count to the rows of the %sase: machine menu
+    from bob''s cache file, with a benchmark before and after.'
+- id: mac_store
+  title: The Mac app reads capacity and lists it in its menu
+  depends_on:
+  - bob_command
+  size: medium
+  description: 'mac_store: decode bob''s capacity JSON, refresh it at the right moments,
+    add the menu rows and the setting that turns it off.'
+- id: mac_glance
+  title: Digits and gauges beside the menu bar b
+  depends_on:
+  - mac_store
+  size: medium
+  description: 'mac_glance: widen the status item, draw one digit and gauge per machine,
+    and keep the existing badges on the b.'
+- id: footer
+  title: Capacity at the far right of the Obsidian footer
+  depends_on:
+  - bob_command
+  size: medium
+  description: 'footer: add the Bob Ledger Tools status bar item with its hover, click
+    and refresh rules, plus a small versioned API for other Bob plugins.'
+- id: task_card
+  title: The Task Card shows room for the chosen machine
+  depends_on:
+  - footer
+  size: small
+  description: 'task_card: show the free count beside the machine in the Task Card''s
+    Agent stage, read from the footer''s API.'
 proposed_by: bbugyi200.apollo.bob-cli-19n.plan
 proposed_with: claude/opus
 parent_bead: bob-cli-19n
@@ -135,10 +126,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-28 15:50:41
 status: wip
+bead_id: bob-cli-19n.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/machine_capacity_glance.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/machine_capacity_glance.md)
+- **PROMPT:** [prompts/202612/machine_capacity_glance.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/machine_capacity_glance.md)
+- **BEAD:** [bob-cli-19n.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-19n/bob-cli-19n.1.md)
 
 <!-- sase:links:start -->
 
