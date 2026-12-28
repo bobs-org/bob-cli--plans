@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "task_template_term",
+      "kind": "toggle",
+      "ask": "Add a \"Task Template\" entry to the glossary?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "glossary:task-template"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "glossary:task-template",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/glossary/task-template.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "task_chip_term",
+      "kind": "toggle",
+      "ask": "Add a \"Task Chip\" entry to the glossary?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "glossary:task-chip"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "glossary:task-chip",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/glossary/task-chip.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
