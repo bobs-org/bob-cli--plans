@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "note_stamps",
+      "kind": "choice",
+      "ask": "Should the copy leave out Bob's note timestamps and any signer in the stamp?",
+      "why": "Bob adds no automatic stamp to plain notes captured with a new task.",
+      "choices": [
+        {
+          "key": "drop",
+          "label": "Notes read as if you had just typed them. The original keeps its stamps."
+        },
+        {
+          "key": "keep",
+          "label": "The new task keeps each note's original date and any signer."
+        }
+      ],
+      "default": "drop",
+      "effective_default": "drop",
+      "requested_verified": false
+    }
+  ]
+}
