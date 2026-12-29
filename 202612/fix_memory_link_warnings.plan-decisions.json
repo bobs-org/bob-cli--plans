@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "fix_record_links",
+      "kind": "toggle",
+      "ask": "Correct two link targets and quote one example link in two accepted decision records?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:capture-sigils-say-where-what-how",
+          "decisions:flagged-bank-rows-link-to-flag-tasks"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:capture-sigils-say-where-what-how",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capture Sigils Say Where What How"
+          ]
+        },
+        {
+          "selector": "decisions:flagged-bank-rows-link-to-flag-tasks",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Flagged Bank Rows Link To Flag Tasks"
+          ]
+        }
+      ]
+    }
+  ]
+}
