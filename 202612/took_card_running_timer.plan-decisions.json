@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "running_links",
+      "kind": "toggle",
+      "ask": "Should the card also open for a single link under an open timed Pomodoro, even a future one?",
+      "why": "A running Pomodoro already clocks that work, so recording it again risks double counting",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "running_zero",
+      "kind": "choice",
+      "ask": "What should `0` do while a timer is running?",
+      "why": "Keeps today's result one key away and leaves a trace of when the work happened",
+      "choices": [
+        {
+          "key": "join",
+          "label": "The struck link joins the running row when safe, otherwise it is consumed"
+        },
+        {
+          "key": "consume",
+          "label": "The link leaves today's plan, the same as `0` with no timer running"
+        }
+      ],
+      "default": "join",
+      "effective_default": "join",
+      "requested_verified": false
+    },
+    {
+      "id": "memory_took_decision",
+      "kind": "toggle",
+      "ask": "Record the new rule as a decision and mark the old no-card rule superseded in part?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:took-card-opens-while-a-timer-runs",
+          "decisions:closing-a-planned-task-asks-how-long-it-took"
+        ]
+      },
+      "corrects": "When any timed row is open, no card opens",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:took-card-opens-while-a-timer-runs",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/took-card-opens-while-a-timer-runs.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:closing-a-planned-task-asks-how-long-it-took",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Closing A Planned Task Asks How Long It Took"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memory_took_glossary",
+      "kind": "toggle",
+      "ask": "Correct the Took Panel glossary entry, which says the card needs no running timer?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:took-panel"
+        ]
+      },
+      "corrects": "task with a single dedicated link under an open `()` [[pomodoro]] today and no running",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:took-panel",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Took Panel",
+            "Capture",
+            "Record",
+            "Pomodoro",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Recipe",
+            "Note Bullet",
+            "Task Relation",
+            "Task Requirement",
+            "Keep Streak",
+            "Task Link",
+            "Task Type",
+            "Area Note",
+            "Root Parent",
+            "Task Drawer",
+            "Question Task",
+            "Album Track",
+            "Task Freshness",
+            "Task Successor",
+            "Copy Chip",
+            "Root Card",
+            "Agent Walk",
+            "Root Album",
+            "Chapter Task",
+            "Snoozed Task",
+            "Gmail Task",
+            "Walker Footer",
+            "Period Note",
+            "Cabinet",
+            "Record Link",
+            "Reference Note",
+            "Task Mention",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Intention",
+            "Prose Album",
+            "Prose Snapshot",
+            "Record Card",
+            "Album Note",
+            "Inbox File",
+            "Rotten Log",
+            "Gap Time",
+            "Album Card",
+            "Event Task",
+            "Work Log",
+            "Task Decay",
+            "Off-Clock Pomodoro"
+          ]
+        }
+      ]
+    }
+  ]
+}
