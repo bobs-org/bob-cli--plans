@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "memory_records",
+      "kind": "toggle",
+      "ask": "Record that question reports close with their question, and mark the two records it changes?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:question-reports-close-with-their-question",
+          "decisions:closed-after-links-close-the-waiting-task",
+          "decisions:ref-tasks-walk-after-review"
+        ]
+      },
+      "corrects": "non-question tasks get that label by default",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:question-reports-close-with-their-question",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/question-reports-close-with-their-question.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:closed-after-links-close-the-waiting-task",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Closed-After Links Close the Waiting Task"
+          ]
+        },
+        {
+          "selector": "decisions:ref-tasks-walk-after-review",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Ref Tasks Walk After Review"
+          ]
+        }
+      ]
+    }
+  ]
+}
