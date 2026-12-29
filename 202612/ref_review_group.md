@@ -81,7 +81,7 @@ parent_bead: bob-cli-19i
 decided_by: reviewer
 decided_via: mobile
 create_time: 2026-12-28 11:12:38
-status: wip
+status: done
 bead_id: bob-cli-19i.1
 ---
 
