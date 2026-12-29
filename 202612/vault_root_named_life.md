@@ -72,7 +72,7 @@ parent_bead: bob-cli-19o
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-28 16:18:02
-status: wip
+status: done
 bead_id: bob-cli-19o.1
 ---
 
