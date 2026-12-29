@@ -90,7 +90,7 @@ parent_bead: bob-cli-19k
 decided_by: reviewer
 decided_via: telegram
 create_time: 2026-12-28 11:36:53
-status: wip
+status: done
 bead_id: bob-cli-19k.1
 ---
 
