@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "streak",
+      "kind": "choice",
+      "ask": "What should a keep in REVIEW do to the task's keep count?",
+      "why": "Waiting on you says nothing about stalled work. Unblocked tasks already work this way",
+      "choices": [
+        {
+          "key": "hold",
+          "label": "Preserves the count without a prompt or log entry. Counting resumes after REVIEW"
+        },
+        {
+          "key": "restart",
+          "label": "Clears the count on a due keep without a prompt or log entry"
+        },
+        {
+          "key": "count",
+          "label": "Asks why and logs each keep. After REVIEW the card opens only if the limit is reached"
+        }
+      ],
+      "default": "hold",
+      "effective_default": "hold",
+      "requested_verified": false
+    },
+    {
+      "id": "memory_record",
+      "kind": "toggle",
+      "ask": "Record that REVIEW tasks do not decay, and mark the two older records it narrows?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:review-tasks-do-not-decay",
+          "decisions:task-decay-is-one-ladder",
+          "decisions:review-walks-in-its-own-group"
+        ]
+      },
+      "corrects": "decay, and Alt+F, Alt+N, and Alt+P act as they do on a PENDING row",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:review-tasks-do-not-decay",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/review-tasks-do-not-decay.md",
+          "type": "strand",
+          "exists": false
+        },
+        {
+          "selector": "decisions:task-decay-is-one-ladder",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Task Decay Is One Ladder"
+          ]
+        },
+        {
+          "selector": "decisions:review-walks-in-its-own-group",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Review Walks In Its Own Group"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memory_glossary",
+      "kind": "toggle",
+      "ask": "Correct the Task Decay and Keep Streak glossary entries?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:task-decay",
+          "glossary:keep-streak"
+        ]
+      },
+      "corrects": "A rung's N+1th due keep writes nothing and opens the",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:task-decay",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Task Decay",
+            "Keep Streak"
+          ]
+        },
+        {
+          "selector": "glossary:keep-streak",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Keep Streak"
+          ]
+        }
+      ]
+    }
+  ]
+}
