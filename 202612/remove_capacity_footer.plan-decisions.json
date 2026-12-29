@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "drop_panel",
+      "kind": "toggle",
+      "ask": "Also remove the \"Show machine capacity\" command and the panel it opens?",
+      "why": "The Mac menu lists the same rows, and clicking the footer item was the main way in",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "record_decision",
+      "kind": "toggle",
+      "ask": "Record in the decisions web that Obsidian's footer shows no capacity?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:capacity-glance-shows-room",
+          "decisions:capacity-stays-out-of-the-footer"
+        ]
+      },
+      "corrects": "`%sase:` machine menu, Bob Mac Capture's menu bar item and menu rows, the Obsidian footer",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:capacity-glance-shows-room",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capacity Glance Shows Room"
+          ]
+        },
+        {
+          "selector": "decisions:capacity-stays-out-of-the-footer",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/capacity-stays-out-of-the-footer.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
