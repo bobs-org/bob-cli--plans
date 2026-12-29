@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "label_only",
+      "kind": "toggle",
+      "ask": "Without `##`, should macros that are only Keep labels make a SASE block too?",
+      "why": "Labels have no order, and one like `errands` on an ordinary note would become a macro",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "name_machine",
+      "kind": "choice",
+      "ask": "Which blocks from Keep should spell out the default machine?",
+      "why": "Adding `##` to the example keeps the same visible machine",
+      "choices": [
+        {
+          "key": "all",
+          "label": "Pin the current default on nonempty recipes without a machine, with or without `##`"
+        },
+        {
+          "key": "without_hash",
+          "label": "Leave the default implicit on `##` notes so it follows later writer changes"
+        }
+      ],
+      "default": "all",
+      "effective_default": "all",
+      "requested_verified": false
+    },
+    {
+      "id": "record_rule",
+      "kind": "toggle",
+      "ask": "Record the new rule in the decision records, and mark the one it changes?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:keep-notes-launch-one-agent",
+          "decisions:macros-make-a-keep-recipe"
+        ]
+      },
+      "corrects": "**A pull obeys `#+name` alone.**",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:keep-notes-launch-one-agent",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Keep Notes Launch One Agent"
+          ]
+        },
+        {
+          "selector": "decisions:macros-make-a-keep-recipe",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/macros-make-a-keep-recipe.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
