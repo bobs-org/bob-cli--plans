@@ -1,93 +1,84 @@
 ---
 tier: epic
 title: Obsidian's task marks in the capture panel
-goal: "Show the robot, state, machine and other fast Obsidian marks on capture panel
+goal: 'Show the robot, state, machine and other fast Obsidian marks on capture panel
   task rows. Bob decides the marks and the app draws them. Keep capture within budget
   and make every new daily Task Link mark an explicit choice for the panel.
 
-  "
+  '
 phases:
-  - id: core
-    title: Task marks in bob and in the agenda JSON
-    depends_on: []
-    size: medium
-    description:
-      "core: write the marks contract, catalog, and vectors, build the one module in bob
-      that computes a task's marks, and add them to the agenda JSON."
-  - id: previews
-    title: Marks in capture previews
-    depends_on:
-      - core
-    size: medium
-    description:
-      "previews: add marks to ledger rows, task cards, task blocks, new tasks, and
-      offers in the capture dry run, within the preview budget."
-  - id: pickers
-    title: Marks on picker and similar-task rows
-    depends_on:
-      - core
-    size: medium
-    description:
-      "pickers: add agent marks to capture-complete and capture-related task rows from
-      cached facts, with no extra task note reads per row."
-  - id: mac_agenda
-    title: Robot, mark view, and agenda in the Mac app
-    depends_on:
-      - core
-    size: medium
-    description:
-      "mac_agenda: decode marks, draw the robot and the shared mark view, and show them
-      on every agenda task row."
-  - id: parity
-    title: Keep Obsidian, bob, and the app in step
-    depends_on:
-      - core
-    size: small
-    description:
-      "parity: run bob's vectors through the Obsidian plugin, fail its tests when a new
-      link mark is not in the catalog, and write the decision record if approved."
-  - id: mac_previews
-    title: Marks in the app's previews
-    depends_on:
-      - previews
-      - mac_agenda
-    size: medium
-    description:
-      "mac_previews: draw marks around the link on Pomodoro block rows and after the
-      title on preview cards, task blocks, and offers."
-  - id: mac_pickers
-    title: Marks in the app's pickers
-    depends_on:
-      - pickers
-      - mac_agenda
-    size: medium
-    description:
-      "mac_pickers: draw agent marks on picker rows and similar tasks, and keep agent
-      names searchable."
-  - id: planning_marks
-    title: Unblocked and frees marks in bob walks
-    depends_on:
-      - parity
-    size: medium
-    description:
-      "planning_marks: compute both marks from the walks snapshot and verify them
-      against the plugin."
-  - id: mac_planning_marks
-    title: Planning marks on the agenda
-    depends_on:
-      - planning_marks
-      - mac_agenda
-    size: small
-    description:
-      "mac_planning_marks: merge same-day walks marks into the matching agenda rows
-      without delaying the agenda."
+- id: core
+  title: Task marks in bob and in the agenda JSON
+  depends_on: []
+  size: medium
+  description: 'core: write the marks contract, catalog, and vectors, build the one
+    module in bob that computes a task''s marks, and add them to the agenda JSON.'
+- id: previews
+  title: Marks in capture previews
+  depends_on:
+  - core
+  size: medium
+  description: 'previews: add marks to ledger rows, task cards, task blocks, new tasks,
+    and offers in the capture dry run, within the preview budget.'
+- id: pickers
+  title: Marks on picker and similar-task rows
+  depends_on:
+  - core
+  size: medium
+  description: 'pickers: add agent marks to capture-complete and capture-related task
+    rows from cached facts, with no extra task note reads per row.'
+- id: mac_agenda
+  title: Robot, mark view, and agenda in the Mac app
+  depends_on:
+  - core
+  size: medium
+  description: 'mac_agenda: decode marks, draw the robot and the shared mark view,
+    and show them on every agenda task row.'
+- id: parity
+  title: Keep Obsidian, bob, and the app in step
+  depends_on:
+  - core
+  size: small
+  description: 'parity: run bob''s vectors through the Obsidian plugin, fail its tests
+    when a new link mark is not in the catalog, and write the decision record if approved.'
+- id: mac_previews
+  title: Marks in the app's previews
+  depends_on:
+  - previews
+  - mac_agenda
+  size: medium
+  description: 'mac_previews: draw marks around the link on Pomodoro block rows and
+    after the title on preview cards, task blocks, and offers.'
+- id: mac_pickers
+  title: Marks in the app's pickers
+  depends_on:
+  - pickers
+  - mac_agenda
+  size: medium
+  description: 'mac_pickers: draw agent marks on picker rows and similar tasks, and
+    keep agent names searchable.'
+- id: planning_marks
+  title: Unblocked and frees marks in bob walks
+  depends_on:
+  - parity
+  size: medium
+  description: 'planning_marks: compute both marks from the walks snapshot and verify
+    them against the plugin.'
+- id: mac_planning_marks
+  title: Planning marks on the agenda
+  depends_on:
+  - planning_marks
+  - mac_agenda
+  size: small
+  description: 'mac_planning_marks: merge same-day walks marks into the matching agenda
+    rows without delaying the agenda.'
 decisions:
   record_direction:
-    ask:
-      Add a decision record that the capture panel leans toward Obsidian's task marks?
+    ask: Add a decision record that the capture panel leans toward Obsidian's task
+      marks?
     default: false
     memory:
-      - decisions:capture-leans-toward-obsidian-marks
+    - decisions:capture-leans-toward-obsidian-marks
     answer: true
 proposed_by: bbugyi200.apollo.bob-cli-1ax--review
 proposed_with: codex/gpt-6.3-astra
@@ -96,10 +87,11 @@ decided_by: reviewer
 decided_via: telegram
 create_time: 2026-12-29 23:10:04
 status: wip
+bead_id: bob-cli-1ax.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/capture_panel_task_marks.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_panel_task_marks.md)
+- **PROMPT:** [prompts/202612/capture_panel_task_marks.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_panel_task_marks.md)
+- **BEAD:** [bob-cli-1ax.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-1ax/bob-cli-1ax.1.md)
 
 # Plan: Obsidian's task marks in the capture panel
 
