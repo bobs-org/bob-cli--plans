@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "picker_scope_record",
+      "kind": "toggle",
+      "ask": "Record the Duplicate card's rules and mark the older picker-scope decision as partly replaced?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:task-pickers-toggle-closed-with-cmd-x",
+          "decisions:duplicate-inserts-a-checked-copy"
+        ]
+      },
+      "corrects": "Every other task picker is open-only: Mac `&`, `*`, `:`, `^`, `!`, and `+`",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:task-pickers-toggle-closed-with-cmd-x",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Task Pickers Toggle Closed With Cmd X"
+          ]
+        },
+        {
+          "selector": "decisions:duplicate-inserts-a-checked-copy",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/duplicate-inserts-a-checked-copy.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
