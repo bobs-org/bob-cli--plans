@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "zero_clock",
+      "kind": "choice",
+      "ask": "At 22:13, which minute should `x=question0` write?",
+      "why": "It matches your `2215-2215` example and keeps one rule for every count.",
+      "choices": [
+        {
+          "key": "mark",
+          "label": "`2215-2215`, the five-minute mark every other `x=` ends on"
+        },
+        {
+          "key": "exact",
+          "label": "`2213-2213`, the real minute, so no row is dated ahead of now"
+        }
+      ],
+      "default": "mark",
+      "effective_default": "mark",
+      "requested_verified": false
+    }
+  ]
+}
