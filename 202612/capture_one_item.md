@@ -1,80 +1,76 @@
 ---
 tier: epic
 title: Capture just the item at the caret with Ctrl-G Return
-goal: "In a bulk draft, Ctrl-G then Return captures only the item under the caret, sends
-  the usual notification, and leaves the panel open on the other items, ready to edit.
-  No text is ever lost and no other item changes meaning.
+goal: 'In a bulk draft, Ctrl-G then Return captures only the item under the caret,
+  sends the usual notification, and leaves the panel open on the other items, ready
+  to edit. No text is ever lost and no other item changes meaning.
 
-  "
+  '
 decisions:
   record_decision:
     ask: Record why Bob splits and the panel submits one item through its normal path?
     default: false
     memory:
-      - decisions:one-item-leaves-through-bobs-split
+    - decisions:one-item-leaves-through-bobs-split
     answer: true
   mark_thin_client:
-    ask: If the new record is approved, mark the thin-client record superseded in part?
+    ask: If the new record is approved, mark the thin-client record superseded in
+      part?
     default: true
     memory:
-      - decisions:mac-capture-is-a-thin-client
+    - decisions:mac-capture-is-a-thin-client
     corrects: and the panel hides only after `bob` reports success for the whole draft.
     answer: true
   fix_glossary_terms:
-    ask:
-      Correct three glossary entries that say the panel always submits the whole draft
-      and then hides?
+    ask: Correct three glossary entries that say the panel always submits the whole
+      draft and then hides?
     default: true
     memory:
-      - glossary:bulk-capture
-      - glossary:capture
-      - glossary:capture-panel
-    corrects:
-      which submits the whole draft as exactly one `bob capture` call and hides only
+    - glossary:bulk-capture
+    - glossary:capture
+    - glossary:capture-panel
+    corrects: which submits the whole draft as exactly one `bob capture` call and
+      hides only
     answer: true
 phases:
-  - id: split-command
-    title: bob capture-split takes one item off a draft
-    depends_on: []
-    size: medium
-    description:
-      "split-command: add the read-only bob capture-split command, which finds the item
-      at a byte offset, returns that item and the remaining draft as two standalone
-      drafts, and refuses when either would change meaning."
-  - id: held-draft
-    title: Split client and lossless draft recovery
-    depends_on:
-      - split-command
-    size: medium
-    description:
-      "held-draft: in bob-mac-capture, add the split client and a testable held draft
-      that can rejoin edits safely or preserve both parts through stash and restore."
-  - id: one-item-submit
-    title: Ctrl-G Return submits one item and keeps the rest
-    depends_on:
-      - held-draft
-    size: medium
-    description:
-      "one-item-submit: in bob-mac-capture, route Ctrl-G Return through bob
-      capture-split and the existing submit path, hold the other items safely, and
-      restore them on success, cancel, hide, stash, and quit."
-  - id: spotlight
-    title: Spotlight, steady hand-off, and the waiting row
-    depends_on:
-      - one-item-submit
-    size: medium
-    description:
-      "spotlight: in bob-mac-capture, light the aimed item and dim the others, hold the
-      picture steady while one item is sent, show the waiting row when Bob asks
-      something, and add the Edit menu item and docs."
-  - id: record-and-prove
-    title: Memory, guides, and an end-to-end check
-    depends_on:
-      - spotlight
-    size: small
-    description:
-      "record-and-prove: apply the accepted memory changes, update the bob-cli guides,
-      and prove split-then-capture against the real bob and the Mac app."
+- id: split-command
+  title: bob capture-split takes one item off a draft
+  depends_on: []
+  size: medium
+  description: 'split-command: add the read-only bob capture-split command, which
+    finds the item at a byte offset, returns that item and the remaining draft as
+    two standalone drafts, and refuses when either would change meaning.'
+- id: held-draft
+  title: Split client and lossless draft recovery
+  depends_on:
+  - split-command
+  size: medium
+  description: 'held-draft: in bob-mac-capture, add the split client and a testable
+    held draft that can rejoin edits safely or preserve both parts through stash and
+    restore.'
+- id: one-item-submit
+  title: Ctrl-G Return submits one item and keeps the rest
+  depends_on:
+  - held-draft
+  size: medium
+  description: 'one-item-submit: in bob-mac-capture, route Ctrl-G Return through bob
+    capture-split and the existing submit path, hold the other items safely, and restore
+    them on success, cancel, hide, stash, and quit.'
+- id: spotlight
+  title: Spotlight, steady hand-off, and the waiting row
+  depends_on:
+  - one-item-submit
+  size: medium
+  description: 'spotlight: in bob-mac-capture, light the aimed item and dim the others,
+    hold the picture steady while one item is sent, show the waiting row when Bob
+    asks something, and add the Edit menu item and docs.'
+- id: record-and-prove
+  title: Memory, guides, and an end-to-end check
+  depends_on:
+  - spotlight
+  size: small
+  description: 'record-and-prove: apply the accepted memory changes, update the bob-cli
+    guides, and prove split-then-capture against the real bob and the Mac app.'
 proposed_by: bbugyi200.apollo.bob-cli-1ar--review
 proposed_with: codex/gpt-6.3-astra
 parent_bead: bob-cli-1ar
@@ -82,10 +78,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-30 01:31:16
 status: wip
+bead_id: bob-cli-1ar.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/capture_one_item.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_one_item.md)
+- **PROMPT:** [prompts/202612/capture_one_item.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/capture_one_item.md)
+- **BEAD:** [bob-cli-1ar.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-1ar/bob-cli-1ar.1.md)
 
 # Plan: Capture just the item at the caret with Ctrl-G Return
 
