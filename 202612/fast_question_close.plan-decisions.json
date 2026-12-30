@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "empty_close",
+      "kind": "choice",
+      "ask": "May a question close with neither an answer nor a record?",
+      "why": "You asked for a faster close, and the task still shows what happened",
+      "choices": [
+        {
+          "key": "allow",
+          "label": "One key closes it, and the task keeps a dated line that says there is no record"
+        },
+        {
+          "key": "need_answer",
+          "label": "The card asks for a short answer first and cancelling stays the way to drop a question"
+        }
+      ],
+      "default": "allow",
+      "effective_default": "allow",
+      "requested_verified": false
+    },
+    {
+      "id": "record_rule",
+      "kind": "toggle",
+      "ask": "Add a decision explaining when a question can close without a record?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:questions-can-close-without-a-record"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:questions-can-close-without-a-record",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/questions-can-close-without-a-record.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "update_memory",
+      "kind": "toggle",
+      "ask": "If you record the new rule, link it from the old rule as a partial replacement?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:questions-file-before-done"
+        ]
+      },
+      "corrects": "No option skips this.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:questions-file-before-done",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Questions File Their Answer Before Done"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "update_glossary",
+      "kind": "toggle",
+      "ask": "Correct the Question Task definition to include closing without a record?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:question-task"
+        ]
+      },
+      "corrects": "The task becomes Done only once the answer is filed",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:question-task",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Question Task",
+            "Task Type",
+            "Pomodoro",
+            "Task Link",
+            "Task Relation",
+            "Capture",
+            "Task Freshness",
+            "Record",
+            "Task Successor",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Snoozed Task",
+            "Gmail Task",
+            "Walker Footer",
+            "Recipe",
+            "Note Bullet",
+            "Task Requirement",
+            "Keep Streak",
+            "Area Note",
+            "Root Parent",
+            "Copy Chip",
+            "Task Mention",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Task Drawer",
+            "Album Track",
+            "Root Card",
+            "Agent Walk",
+            "Rotten Log",
+            "Gap Time",
+            "Root Album",
+            "Chapter Task",
+            "Period Note",
+            "Cabinet",
+            "Work Log",
+            "Task Decay",
+            "Off-Clock Pomodoro",
+            "Record Link",
+            "Reference Note",
+            "Intention",
+            "Prose Album",
+            "Prose Snapshot",
+            "Record Card",
+            "Event Task",
+            "Album Note",
+            "Inbox File",
+            "Album Card"
+          ]
+        }
+      ]
+    }
+  ]
+}
