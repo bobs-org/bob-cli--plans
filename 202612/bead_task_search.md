@@ -1,49 +1,46 @@
 ---
 tier: epic
 title: Find a task by its bead, everywhere
-goal:
-  Typing a bead ID such as sase-281 in any task search, in Obsidian or the capture
+goal: Typing a bead ID such as sase-281 in any task search, in Obsidian or the capture
   panel, puts that bead's Bob task first and shows the ID on the row.
 phases:
-  - id: core
-    title: Agent IDs and their rank in bob
-    depends_on: []
-    size: medium
-    description:
-      "core: write the contract and shared vectors, collect each task's agent IDs from
-      its line and the agent notes, send agent_ids on searchable task rows in completion
-      and capture replies, and rank them in bob's own search."
-  - id: obsidian
-    title: Bead search in every Obsidian task picker
-    depends_on:
-      - core
-    size: medium
-    description:
-      "obsidian: give block-id-prompt and bob-navigation-hotkeys one shared agent ID
-      index and ranker, use it in all ten task searches, and show the matched ID."
-  - id: mac_search
-    title: Bead search in every capture panel task picker
-    depends_on:
-      - core
-    size: medium
-    description:
-      "mac_search: decode agent_ids, match them in all task pickers and the Move and
-      Pull-In cards, lift the task title limit, and pin the matched ID on the row."
-  - id: closed_count
-    title: Say when the bead's task is closed
-    depends_on:
-      - mac_search
-      - obsidian
-    size: medium
-    description:
-      "closed_count: count closed matches on an Open miss in the four pickers sharing
-      the scope cache, offer Command-X, then write the decision record if approved."
+- id: core
+  title: Agent IDs and their rank in bob
+  depends_on: []
+  size: medium
+  description: 'core: write the contract and shared vectors, collect each task''s
+    agent IDs from its line and the agent notes, send agent_ids on searchable task
+    rows in completion and capture replies, and rank them in bob''s own search.'
+- id: obsidian
+  title: Bead search in every Obsidian task picker
+  depends_on:
+  - core
+  size: medium
+  description: 'obsidian: give block-id-prompt and bob-navigation-hotkeys one shared
+    agent ID index and ranker, use it in all ten task searches, and show the matched
+    ID.'
+- id: mac_search
+  title: Bead search in every capture panel task picker
+  depends_on:
+  - core
+  size: medium
+  description: 'mac_search: decode agent_ids, match them in all task pickers and the
+    Move and Pull-In cards, lift the task title limit, and pin the matched ID on the
+    row.'
+- id: closed_count
+  title: Say when the bead's task is closed
+  depends_on:
+  - mac_search
+  - obsidian
+  size: medium
+  description: 'closed_count: count closed matches on an Open miss in the four pickers
+    sharing the scope cache, offer Command-X, then write the decision record if approved.'
 decisions:
   record_agent_ids:
     ask: Add a decision record that every task search matches agent IDs?
     default: false
     memory:
-      - decisions:task-search-finds-agent-ids
+    - decisions:task-search-finds-agent-ids
     answer: true
 proposed_by: bbugyi200.apollo.bob-cli-1aq--review
 proposed_with: codex/gpt-6.3-astra
@@ -52,10 +49,11 @@ decided_by: reviewer
 decided_via: telegram
 create_time: 2026-12-30 01:12:30
 status: wip
+bead_id: bob-cli-1aq.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/bead_task_search.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/bead_task_search.md)
+- **PROMPT:** [prompts/202612/bead_task_search.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/bead_task_search.md)
+- **BEAD:** [bob-cli-1aq.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-1aq/bob-cli-1aq.1.md)
 
 # Plan: Find a task by its bead, everywhere
 
