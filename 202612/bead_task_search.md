@@ -48,7 +48,7 @@ parent_bead: bob-cli-1aq
 decided_by: reviewer
 decided_via: telegram
 create_time: 2026-12-30 01:12:30
-status: wip
+status: done
 bead_id: bob-cli-1aq.1
 ---
 
