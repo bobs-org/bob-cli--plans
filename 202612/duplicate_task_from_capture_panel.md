@@ -1,40 +1,37 @@
 ---
 tier: epic
 title: Duplicate a task into the capture draft
-goal: "Command-D in the Mac capture panel copies a selected task's words, notes, drawers
-  and requirements into the draft in one undoable step, and nothing already typed
-  changes.
+goal: 'Command-D in the Mac capture panel copies a selected task''s words, notes,
+  drawers and requirements into the draft in one undoable step, and nothing already
+  typed changes.
 
-  "
+  '
 phases:
-  - id: bob
-    title: Bob copies a saved task and places it in a draft
-    depends_on: []
-    size: medium
-    description:
-      "bob: let capture-draft read a saved task by picker ref, place the copy in a draft
-      and prove nothing else changed; let capture-related leave out copied tasks. Tests,
-      docs, timings."
-  - id: mac
-    title: The Duplicate card in Mac Capture
-    depends_on:
-      - bob
-    size: medium
-    description:
-      "mac: add Command-D and Edit > Duplicate Task to bob-mac-capture as a second verb
-      on the Go To task list, with recorded fixtures, tests, docs and macOS CI. Update
-      the decision record if approved."
+- id: bob
+  title: Bob copies a saved task and places it in a draft
+  depends_on: []
+  size: medium
+  description: 'bob: let capture-draft read a saved task by picker ref, place the
+    copy in a draft and prove nothing else changed; let capture-related leave out
+    copied tasks. Tests, docs, timings.'
+- id: mac
+  title: The Duplicate card in Mac Capture
+  depends_on:
+  - bob
+  size: medium
+  description: 'mac: add Command-D and Edit > Duplicate Task to bob-mac-capture as
+    a second verb on the Go To task list, with recorded fixtures, tests, docs and
+    macOS CI. Update the decision record if approved.'
 decisions:
   picker_scope_record:
-    ask:
-      Record the Duplicate card's rules and mark the older picker-scope decision as
-      partly replaced?
+    ask: Record the Duplicate card's rules and mark the older picker-scope decision
+      as partly replaced?
     default: true
     memory:
-      - decisions:task-pickers-toggle-closed-with-cmd-x
-      - decisions:duplicate-inserts-a-checked-copy
-    corrects:
-      "Every other task picker is open-only: Mac `&`, `*`, `:`, `^`, `!`, and `+`"
+    - decisions:task-pickers-toggle-closed-with-cmd-x
+    - decisions:duplicate-inserts-a-checked-copy
+    corrects: 'Every other task picker is open-only: Mac `&`, `*`, `:`, `^`, `!`,
+      and `+`'
     answer: true
 proposed_by: bbugyi200.apollo.bob-cli-1au--review
 proposed_with: codex/gpt-6.3-astra
@@ -43,10 +40,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-29 21:56:20
 status: wip
+bead_id: bob-cli-1au.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/duplicate_task_from_capture_panel.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/duplicate_task_from_capture_panel.md)
+- **PROMPT:** [prompts/202612/duplicate_task_from_capture_panel.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/duplicate_task_from_capture_panel.md)
+- **BEAD:** [bob-cli-1au.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-1au/bob-cli-1au.1.md)
 
 # Duplicate a task into the capture draft
 
