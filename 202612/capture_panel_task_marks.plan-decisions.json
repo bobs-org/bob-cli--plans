@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "record_direction",
+      "kind": "toggle",
+      "ask": "Add a decision record that the capture panel leans toward Obsidian's task marks?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:capture-leans-toward-obsidian-marks"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:capture-leans-toward-obsidian-marks",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/capture-leans-toward-obsidian-marks.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
