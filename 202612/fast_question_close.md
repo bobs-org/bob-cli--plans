@@ -1,19 +1,18 @@
 ---
 tier: epic
 title: Close questions fast, with or without a record
-goal: "One key on the Answer Card closes a question without a record. Closing with a
-  record feels immediate, and capture offers the same choice.
+goal: 'One key on the Answer Card closes a question without a record. Closing with
+  a record feels immediate, and capture offers the same choice.
 
-  "
+  '
 decisions:
   empty_close:
     ask: May a question close with neither an answer nor a record?
     choices:
-      allow:
-        One key closes it, and the task keeps a dated line that says there is no record
-      need_answer:
-        The card asks for a short answer first and cancelling stays the way to drop a
-        question
+      allow: One key closes it, and the task keeps a dated line that says there is
+        no record
+      need_answer: The card asks for a short answer first and cancelling stays the
+        way to drop a question
     default: allow
     why: You asked for a faster close, and the task still shows what happened
     answer: allow
@@ -21,79 +20,72 @@ decisions:
     ask: Add a decision explaining when a question can close without a record?
     default: false
     memory:
-      - decisions:questions-can-close-without-a-record
+    - decisions:questions-can-close-without-a-record
     answer: false
   update_memory:
     ask: If you record the new rule, link it from the old rule as a partial replacement?
     default: true
     memory:
-      - decisions:questions-file-before-done
+    - decisions:questions-file-before-done
     corrects: No option skips this.
     answer: true
   update_glossary:
     ask: Correct the Question Task definition to include closing without a record?
     default: true
     memory:
-      - glossary:question-task
+    - glossary:question-task
     corrects: The task becomes Done only once the answer is filed
     answer: true
 phases:
-  - id: fast
-    title: Filing reads only what it needs
-    depends_on: []
-    size: medium
-    description:
-      "fast: make bob's question form, filing and !note:id preview several times faster,
-      with no change to what they write or return."
-  - id: decline
-    title: Decline a record in bob
-    depends_on:
-      - fast
-    size: medium
-    description:
-      "decline: add the no-record mark, bob questions decline, the relaxed close rule,
-      and note edits that Obsidian can apply itself."
-  - id: draft
-    title: Decline a record from a capture draft
-    depends_on:
-      - decline
-    size: medium
-    description:
-      "draft: accept `- record:: no` under !note:id, offer it in completion, and return
-      the draft edit that adds it."
-  - id: card
-    title: Answer Card that paints at once and can decline
-    depends_on:
-      - decline
-    size: medium
-    description:
-      "card: show the answer immediately, drop the second dry run, add the no-record key
-      and publish api.answers v3."
-  - id: close
-    title: Obsidian writes the note, so the close stops waiting
-    depends_on:
-      - card
-    size: medium
-    description:
-      "close: apply bob's note edit in the editor, carry a declined record through every
-      closing gesture, and time it in real Obsidian."
-  - id: mac
-    title: Decline a record in Bob Mac Capture
-    depends_on:
-      - draft
-    size: medium
-    description:
-      "mac: add the no-record button and key to the question previews by applying bob's
-      draft edit."
-  - id: prove
-    title: Roll out, time it on the Mac, and record the rule
-    depends_on:
-      - close
-      - mac
-    size: small
-    description:
-      "prove: check every host, sync the plugins, publish before and after timings,
-      finish the guide, and update memory if approved."
+- id: fast
+  title: Filing reads only what it needs
+  depends_on: []
+  size: medium
+  description: 'fast: make bob''s question form, filing and !note:id preview several
+    times faster, with no change to what they write or return.'
+- id: decline
+  title: Decline a record in bob
+  depends_on:
+  - fast
+  size: medium
+  description: 'decline: add the no-record mark, bob questions decline, the relaxed
+    close rule, and note edits that Obsidian can apply itself.'
+- id: draft
+  title: Decline a record from a capture draft
+  depends_on:
+  - decline
+  size: medium
+  description: 'draft: accept `- record:: no` under !note:id, offer it in completion,
+    and return the draft edit that adds it.'
+- id: card
+  title: Answer Card that paints at once and can decline
+  depends_on:
+  - decline
+  size: medium
+  description: 'card: show the answer immediately, drop the second dry run, add the
+    no-record key and publish api.answers v3.'
+- id: close
+  title: Obsidian writes the note, so the close stops waiting
+  depends_on:
+  - card
+  size: medium
+  description: 'close: apply bob''s note edit in the editor, carry a declined record
+    through every closing gesture, and time it in real Obsidian.'
+- id: mac
+  title: Decline a record in Bob Mac Capture
+  depends_on:
+  - draft
+  size: medium
+  description: 'mac: add the no-record button and key to the question previews by
+    applying bob''s draft edit.'
+- id: prove
+  title: Roll out, time it on the Mac, and record the rule
+  depends_on:
+  - close
+  - mac
+  size: small
+  description: 'prove: check every host, sync the plugins, publish before and after
+    timings, finish the guide, and update memory if approved.'
 proposed_by: bbugyi200.athena.bob-cli-1az--review
 proposed_with: codex/gpt-6.3-astra
 parent_bead: bob-cli-1az
@@ -101,10 +93,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-30 14:44:40
 status: wip
+bead_id: bob-cli-1az.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/fast_question_close.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/fast_question_close.md)
+- **PROMPT:** [prompts/202612/fast_question_close.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/fast_question_close.md)
+- **BEAD:** [bob-cli-1az.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-1az/bob-cli-1az.1.md)
 
 # Plan: Close questions fast, with or without a record
 
