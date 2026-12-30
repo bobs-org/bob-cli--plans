@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "record_agent_ids",
+      "kind": "toggle",
+      "ask": "Add a decision record that every task search matches agent IDs?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:task-search-finds-agent-ids"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:task-search-finds-agent-ids",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/task-search-finds-agent-ids.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
