@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "reports",
+      "kind": "toggle",
+      "ask": "Should Daily also show PDFs tied to a listed task by a relation or dependency, such as an agent's report?",
+      "why": "On December 30, 8 of the 12 PDFs were reports. Without them Daily shows 4.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "ref_panel_glossary",
+      "kind": "toggle",
+      "ask": "Add one sentence about Daily to the Ref Panel glossary entry?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "glossary:ref-panel"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "glossary:ref-panel",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Ref Panel"
+          ]
+        }
+      ]
+    }
+  ]
+}
