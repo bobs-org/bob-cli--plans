@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "build_memory_note",
+      "kind": "toggle",
+      "ask": "Add compiling_bob.md to steer builds off the 8 GB MacBook and recommend at least 16 GB of RAM?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "compiling_bob.md"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "compiling_bob.md",
+          "kind": "note",
+          "scope": "project",
+          "path": "sase/memory/compiling_bob.md",
+          "type": "reference",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
