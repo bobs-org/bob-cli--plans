@@ -86,7 +86,7 @@ parent_bead: bob-cli-1ax
 decided_by: reviewer
 decided_via: telegram
 create_time: 2026-12-29 23:10:04
-status: wip
+status: done
 bead_id: bob-cli-1ax.1
 ---
 
