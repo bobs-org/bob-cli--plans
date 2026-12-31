@@ -1,0 +1,292 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "due_tasks",
+      "kind": "choice",
+      "ask": "May a task whose date arrives wait in the idea note until you answer it or the day ends?",
+      "why": "256 of 288 trips home ended with the task parked again within three days",
+      "choices": [
+        {
+          "key": "wait",
+          "label": "Stays under Due today until answered; about 116 moves in the replayed history"
+        },
+        {
+          "key": "go_home",
+          "label": "Goes home as soon as it is due; about 611 moves, and most park again within 3 days"
+        }
+      ],
+      "default": "wait",
+      "effective_default": "wait",
+      "requested_verified": false
+    },
+    {
+      "id": "no_gain",
+      "kind": "choice",
+      "ask": "If the first phase shows no speed gain you could feel, should the work go on?",
+      "why": "The main note drops to about half its size, and archiving saves far less",
+      "choices": [
+        {
+          "key": "carry_on",
+          "label": "Continue, because the main note is easier to read either way"
+        },
+        {
+          "key": "ask_first",
+          "label": "The first phase asks you before any other phase starts"
+        }
+      ],
+      "default": "carry_on",
+      "effective_default": "carry_on",
+      "requested_verified": false
+    },
+    {
+      "id": "old_notebook",
+      "kind": "choice",
+      "ask": "May the old sase_ideas notebook be renamed so the new idea note can use that name?",
+      "why": "sase_ideas is the name you asked for, and a notebook can never hold tasks",
+      "choices": [
+        {
+          "key": "rename",
+          "label": "You rename it in Obsidian before turning sase on, and its links follow"
+        },
+        {
+          "key": "other_name",
+          "label": "The notebook stays, and the sase idea note becomes sase_parked"
+        }
+      ],
+      "default": "rename",
+      "effective_default": "rename",
+      "requested_verified": false
+    },
+    {
+      "id": "idea_note_strand",
+      "kind": "toggle",
+      "ask": "Add the \"idea note\" glossary strand that requirement 2 asks for (off until you turn it on)?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "glossary:idea-note"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "glossary:idea-note",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/glossary/idea-note.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "related_memory",
+      "kind": "toggle",
+      "ask": "Also update three related glossary strands and record the one-home rule as a decision?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "glossary:area-note",
+          "glossary:area-card",
+          "glossary:project-card",
+          "decisions:idea-notes-share-one-home"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "glossary:area-note",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Area Note",
+            "Root Card",
+            "Project Note",
+            "Capture",
+            "Task Type",
+            "Copy Chip",
+            "Period Note",
+            "Cabinet",
+            "Notebook",
+            "Record Note",
+            "Pomodoro",
+            "Task Link",
+            "Intention",
+            "Root Parent",
+            "Album Track",
+            "Prose Album",
+            "Prose Snapshot",
+            "Record",
+            "Record Card",
+            "Record Link",
+            "Keep Streak",
+            "Note Bullet",
+            "Task Relation",
+            "Agent Walk",
+            "Root Album",
+            "Chapter Task",
+            "Album Card",
+            "Reference Note",
+            "Recipe",
+            "Task Requirement",
+            "Task Drawer",
+            "Album Note",
+            "Question Task",
+            "Task Freshness",
+            "Task Successor",
+            "Inbox File",
+            "Snoozed Task",
+            "Gmail Task",
+            "Walker Footer",
+            "Event Task",
+            "Task Mention",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Rotten Log",
+            "Gap Time",
+            "Work Log",
+            "Task Decay",
+            "Off-Clock Pomodoro"
+          ]
+        },
+        {
+          "selector": "glossary:area-card",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Area Card",
+            "Cabinet",
+            "Notebook",
+            "Task Type",
+            "Area Note",
+            "Copy Chip",
+            "Album Track",
+            "Prose Album",
+            "Root Card",
+            "Prose Snapshot",
+            "Record",
+            "Record Card",
+            "Record Link",
+            "Keep Streak",
+            "Note Bullet",
+            "Pomodoro",
+            "Project Note",
+            "Root Parent",
+            "Capture",
+            "Task Link",
+            "Root Album",
+            "Chapter Task",
+            "Record Note",
+            "Album Card",
+            "Period Note",
+            "Reference Note",
+            "Recipe",
+            "Task Relation",
+            "Task Requirement",
+            "Task Drawer",
+            "Album Note",
+            "Question Task",
+            "Agent Walk",
+            "Intention",
+            "Inbox File",
+            "Task Freshness",
+            "Task Successor",
+            "Event Task",
+            "Snoozed Task",
+            "Gmail Task",
+            "Walker Footer",
+            "Task Mention",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Rotten Log",
+            "Gap Time",
+            "Work Log",
+            "Task Decay",
+            "Off-Clock Pomodoro"
+          ]
+        },
+        {
+          "selector": "glossary:project-card",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Project Card",
+            "Cabinet",
+            "Notebook",
+            "Task Type",
+            "Copy Chip",
+            "Album Track",
+            "Prose Album",
+            "Root Card",
+            "Prose Snapshot",
+            "Record",
+            "Record Card",
+            "Record Link",
+            "Keep Streak",
+            "Note Bullet",
+            "Pomodoro",
+            "Area Note",
+            "Project Note",
+            "Root Parent",
+            "Capture",
+            "Task Link",
+            "Root Album",
+            "Chapter Task",
+            "Record Note",
+            "Album Card",
+            "Period Note",
+            "Reference Note",
+            "Recipe",
+            "Task Relation",
+            "Task Requirement",
+            "Task Drawer",
+            "Album Note",
+            "Question Task",
+            "Agent Walk",
+            "Intention",
+            "Inbox File",
+            "Task Freshness",
+            "Task Successor",
+            "Event Task",
+            "Snoozed Task",
+            "Gmail Task",
+            "Walker Footer",
+            "Task Mention",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Rotten Log",
+            "Gap Time",
+            "Work Log",
+            "Task Decay",
+            "Off-Clock Pomodoro"
+          ]
+        },
+        {
+          "selector": "decisions:idea-notes-share-one-home",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/idea-notes-share-one-home.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
