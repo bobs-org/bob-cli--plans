@@ -92,7 +92,7 @@ parent_bead: bob-cli-1az
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-30 14:44:40
-status: wip
+status: done
 bead_id: bob-cli-1az.1
 ---
 
