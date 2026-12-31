@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "room_below_last_tasks",
+      "kind": "toggle",
+      "ask": "Should a task near the end of a note also reach the top, with blank space below it?",
+      "why": "Without it, tasks near the end of a note stop partway down the pane.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "record_landing_rule",
+      "kind": "toggle",
+      "ask": "Record \"a jump to a task puts its headline on top\" as a project decision?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:task-jumps-put-the-headline-on-top"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:task-jumps-put-the-headline-on-top",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/task-jumps-put-the-headline-on-top.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
