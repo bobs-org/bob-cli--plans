@@ -1,33 +1,31 @@
 ---
 tier: epic
 title: Idea notes for parked tasks
-goal: "A large area or project note can name an idea note that holds its parked tasks. A
-  background pass moves tasks in and out by what they are now, every Bob tool still
-  treats them as the owner's tasks, and the owner's card links to the note with a count
-  for each priority.
+goal: 'A large area or project note can name an idea note that holds its parked tasks.
+  A background pass moves tasks in and out by what they are now, every Bob tool still
+  treats them as the owner''s tasks, and the owner''s card links to the note with
+  a count for each priority.
 
-  "
+  '
 research:
-  - ref: research:202612/idea_notes_for_parked_tasks/idea_notes_for_parked_tasks__final.md
-    why:
-      Sets the placement rule, the background mover and its safety limits, the note's
-      type and frontmatter key, the card row, and the rollout order
+- ref: research:202612/idea_notes_for_parked_tasks/idea_notes_for_parked_tasks__final.md
+  why: Sets the placement rule, the background mover and its safety limits, the note's
+    type and frontmatter key, the card row, and the rollout order
 decisions:
   due_tasks:
-    ask:
-      May a task whose date arrives wait in the idea note until you answer it or the day
-      ends?
+    ask: May a task whose date arrives wait in the idea note until you answer it or
+      the day ends?
     choices:
-      wait:
-        Stays under Due today until answered; about 116 moves in the replayed history
-      go_home:
-        Goes home as soon as it is due; about 611 moves, and most park again within 3
-        days
+      wait: Stays under Due today until answered; about 116 moves in the replayed
+        history
+      go_home: Goes home as soon as it is due; about 611 moves, and most park again
+        within 3 days
     default: wait
     why: 256 of 288 trips home ended with the task parked again within three days
     answer: wait
   no_gain:
-    ask: If the first phase shows no speed gain you could feel, should the work go on?
+    ask: If the first phase shows no speed gain you could feel, should the work go
+      on?
     choices:
       carry_on: Continue, because the main note is easier to read either way
       ask_first: The first phase asks you before any other phase starts
@@ -35,8 +33,8 @@ decisions:
     why: The main note drops to about half its size, and archiving saves far less
     answer: carry_on
   old_notebook:
-    ask:
-      May the old sase_ideas notebook be renamed so the new idea note can use that name?
+    ask: May the old sase_ideas notebook be renamed so the new idea note can use that
+      name?
     choices:
       rename: You rename it in Obsidian before turning sase on, and its links follow
       other_name: The notebook stays, and the sase idea note becomes sase_parked
@@ -44,152 +42,138 @@ decisions:
     why: sase_ideas is the name you asked for, and a notebook can never hold tasks
     answer: rename
   idea_note_strand:
-    ask:
-      Add the "idea note" glossary strand that requirement 2 asks for (off until you
-      turn it on)?
+    ask: Add the "idea note" glossary strand that requirement 2 asks for (off until
+      you turn it on)?
     memory:
-      - glossary:idea-note
+    - glossary:idea-note
     default: false
     answer: true
   related_memory:
-    ask:
-      Also update three related glossary strands and record the one-home rule as a
-      decision?
+    ask: Also update three related glossary strands and record the one-home rule as
+      a decision?
     memory:
-      - glossary:area-note
-      - glossary:area-card
-      - glossary:project-card
-      - decisions:idea-notes-share-one-home
+    - glossary:area-note
+    - glossary:area-card
+    - glossary:project-card
+    - decisions:idea-notes-share-one-home
     default: false
     answer: true
 phases:
-  - id: profile
-    title: Measure big notes in real Obsidian
-    depends_on: []
-    size: medium
-    description:
-      "profile: in bob-plugins, add a big-note mode to the Obsidian profiler, record
-      typing, saving and priority-roll times for sase and bob whole and split, and speed
-      up the note-settle pass."
-  - id: pair
-    title: The idea note type and its owner
-    depends_on:
-      - profile
-    size: medium
-    description:
-      "pair: in bob-cli, recognise the idea_note type and key, add one shared owner
-      lookup with test vectors, read per-note settings from the owner, and write the
-      contract doc."
-  - id: blocking
-    title: Project blocking reaches the idea note
-    depends_on:
-      - pair
-    size: medium
-    description:
-      "blocking: in bob-cli, treat tasks in a project's idea note as residents for
-      blocking, unblocking, close recovery, and successor offers."
-  - id: locate
-    title: Find a task in either note
-    depends_on:
-      - pair
-    size: large
-    description:
-      "locate: in bob-cli, make @owner+id and owner:id find a task in either note on
-      every capture and task command, and refuse the idea note as a capture route."
-  - id: gates
-    title: One ID space, and the right gates
-    depends_on:
-      - pair
-    size: medium
-    description:
-      "gates: in bob-cli, keep block IDs unique across the pair, teach merge, split,
-      sync-merge and agent notes about idea notes, and refuse hand moves into one."
-  - id: plugin_projects
-    title: Project rules in the plugins
-    depends_on:
-      - pair
-    size: medium
-    description:
-      "plugin_projects: in bob-plugins, add the owner lookup twin and use it for project
-      blocking, recovery, keep-moving offers, and link checks."
-  - id: lifecycle
-    title: Project cancel, reopen, and counts
-    depends_on:
-      - blocking
-    size: medium
-    description:
-      "lifecycle: in bob-cli, include idea-note tasks when a project is canceled or
-      reopened, in its open-task count, and when deciding that a project is empty."
-  - id: pickers
-    title: Capture pickers and completion
-    depends_on:
-      - locate
-    size: medium
-    description:
-      "pickers: in bob-cli, list parked tasks under their owner in every capture picker
-      and completion, and prove the capture speed budgets still hold."
-  - id: plugin_labels
-    title: Labels, pickers, and a tolerant settings reader
-    depends_on:
-      - plugin_projects
-    size: medium
-    description:
-      "plugin_labels: in bob-plugins, show owner › ideas in walk chips and pickers, read
-      owner settings, and accept a settings report with or without the new idea_note
-      row."
-  - id: mover
-    title: The mover and bob ideas sync, list, check
-    depends_on:
-      - gates
-    size: large
-    description:
-      "mover: in bob-cli, build the placement rule and the two-way mover with replay,
-      quiet check, brake and one-machine guard, behind bob ideas sync, list and check."
-  - id: enable
-    title: Turning a pair on and off, and the tick step
-    depends_on:
-      - lifecycle
-      - pickers
-      - plugin_labels
-      - mover
-    size: medium
-    description:
-      "enable: in bob-cli, add bob ideas enable and disable with previews, and run the
-      sync as a bob tick step between tasks and tidy."
-  - id: card
-    title: The card row and the idea note's own card
-    depends_on:
-      - plugin_labels
-    size: medium
-    description:
-      "card: in bob-plugins, add the Ideas row with P1 to P4 counts to Area and Project
-      Cards, and a small card for the idea note."
-  - id: settings
-    title: The idea note setting
-    depends_on:
-      - enable
-      - plugin_labels
-    size: medium
-    description:
-      "settings: in both repos, add an Idea note row to the = settings editor that
-      previews the moves, then turns the pair on or off through bob ideas."
-  - id: drill
-    title: End-to-end drills and the guide
-    depends_on:
-      - card
-      - settings
-    size: medium
-    description:
-      "drill: test interrupted, repeated and two-machine runs, rehearse sase and bob on
-      a scratch vault copy, and write the user guide with the turn-on steps."
-  - id: memory
-    title: Glossary strand
-    depends_on:
-      - drill
-    size: small
-    description:
-      "memory: add the idea-note glossary strand and the related memory notes, each only
-      if its own memory decision was accepted."
+- id: profile
+  title: Measure big notes in real Obsidian
+  depends_on: []
+  size: medium
+  description: 'profile: in bob-plugins, add a big-note mode to the Obsidian profiler,
+    record typing, saving and priority-roll times for sase and bob whole and split,
+    and speed up the note-settle pass.'
+- id: pair
+  title: The idea note type and its owner
+  depends_on:
+  - profile
+  size: medium
+  description: 'pair: in bob-cli, recognise the idea_note type and key, add one shared
+    owner lookup with test vectors, read per-note settings from the owner, and write
+    the contract doc.'
+- id: blocking
+  title: Project blocking reaches the idea note
+  depends_on:
+  - pair
+  size: medium
+  description: 'blocking: in bob-cli, treat tasks in a project''s idea note as residents
+    for blocking, unblocking, close recovery, and successor offers.'
+- id: locate
+  title: Find a task in either note
+  depends_on:
+  - pair
+  size: large
+  description: 'locate: in bob-cli, make @owner+id and owner:id find a task in either
+    note on every capture and task command, and refuse the idea note as a capture
+    route.'
+- id: gates
+  title: One ID space, and the right gates
+  depends_on:
+  - pair
+  size: medium
+  description: 'gates: in bob-cli, keep block IDs unique across the pair, teach merge,
+    split, sync-merge and agent notes about idea notes, and refuse hand moves into
+    one.'
+- id: plugin_projects
+  title: Project rules in the plugins
+  depends_on:
+  - pair
+  size: medium
+  description: 'plugin_projects: in bob-plugins, add the owner lookup twin and use
+    it for project blocking, recovery, keep-moving offers, and link checks.'
+- id: lifecycle
+  title: Project cancel, reopen, and counts
+  depends_on:
+  - blocking
+  size: medium
+  description: 'lifecycle: in bob-cli, include idea-note tasks when a project is canceled
+    or reopened, in its open-task count, and when deciding that a project is empty.'
+- id: pickers
+  title: Capture pickers and completion
+  depends_on:
+  - locate
+  size: medium
+  description: 'pickers: in bob-cli, list parked tasks under their owner in every
+    capture picker and completion, and prove the capture speed budgets still hold.'
+- id: plugin_labels
+  title: Labels, pickers, and a tolerant settings reader
+  depends_on:
+  - plugin_projects
+  size: medium
+  description: 'plugin_labels: in bob-plugins, show owner › ideas in walk chips and
+    pickers, read owner settings, and accept a settings report with or without the
+    new idea_note row.'
+- id: mover
+  title: The mover and bob ideas sync, list, check
+  depends_on:
+  - gates
+  size: large
+  description: 'mover: in bob-cli, build the placement rule and the two-way mover
+    with replay, quiet check, brake and one-machine guard, behind bob ideas sync,
+    list and check.'
+- id: enable
+  title: Turning a pair on and off, and the tick step
+  depends_on:
+  - lifecycle
+  - pickers
+  - plugin_labels
+  - mover
+  size: medium
+  description: 'enable: in bob-cli, add bob ideas enable and disable with previews,
+    and run the sync as a bob tick step between tasks and tidy.'
+- id: card
+  title: The card row and the idea note's own card
+  depends_on:
+  - plugin_labels
+  size: medium
+  description: 'card: in bob-plugins, add the Ideas row with P1 to P4 counts to Area
+    and Project Cards, and a small card for the idea note.'
+- id: settings
+  title: The idea note setting
+  depends_on:
+  - enable
+  - plugin_labels
+  size: medium
+  description: 'settings: in both repos, add an Idea note row to the = settings editor
+    that previews the moves, then turns the pair on or off through bob ideas.'
+- id: drill
+  title: End-to-end drills and the guide
+  depends_on:
+  - card
+  - settings
+  size: medium
+  description: 'drill: test interrupted, repeated and two-machine runs, rehearse sase
+    and bob on a scratch vault copy, and write the user guide with the turn-on steps.'
+- id: memory
+  title: Glossary strand
+  depends_on:
+  - drill
+  size: small
+  description: 'memory: add the idea-note glossary strand and the related memory notes,
+    each only if its own memory decision was accepted.'
 proposed_by: bbugyi200.apollo.bob-cli-1bq.plan
 proposed_with: claude/opus
 parent_bead: bob-cli-1bq
@@ -197,10 +181,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-31 13:25:21
 status: wip
+bead_id: bob-cli-1bq.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/idea_notes.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/idea_notes.md)
+- **PROMPT:** [prompts/202612/idea_notes.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202612/idea_notes.md)
+- **BEAD:** [bob-cli-1bq.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-1bq/bob-cli-1bq.1.md)
 
 # Idea notes for parked tasks
 
