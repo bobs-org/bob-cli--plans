@@ -39,7 +39,7 @@ parent_bead: bob-cli-1au
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-29 21:56:20
-status: wip
+status: done
 bead_id: bob-cli-1au.1
 ---
 
