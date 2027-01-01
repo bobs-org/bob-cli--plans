@@ -2,19 +2,17 @@
 tier: tale
 size: medium
 title: Find a task in either note
-goal:
-  "`@sase+id`, `&sase:id` and `sase:id` find a task in `sase.md` or in its idea note on
-  every capture and task command, and `@sase_ideas` is refused as a place for new work."
+goal: '`@sase+id`, `&sase:id` and `sase:id` find a task in `sase.md` or in its idea
+  note on every capture and task command, and `@sase_ideas` is refused as a place
+  for new work.'
 research:
-  - ref: research:202612/idea_notes_for_parked_tasks/idea_notes_for_parked_tasks__final.md
-    why:
-      Sets that the owner stays the only capture route and that owner+id reaches both
-      notes
+- ref: research:202612/idea_notes_for_parked_tasks/idea_notes_for_parked_tasks__final.md
+  why: Sets that the owner stays the only capture route and that owner+id reaches
+    both notes
 proposed_by: bbugyi200.apollo.bob-cli-1bq.1.4
 proposed_with: claude/opus
 bead: bob-cli-1bq.1.4
-create_time: 2026-12-31 18:04:46
-status: wip
+status: done
 ---
 
 - **PARENT:**
