@@ -2,13 +2,14 @@
 tier: tale
 size: medium
 title: Find a task in either note
-goal: '`@sase+id`, `&sase:id` and `sase:id` find a task in `sase.md` or in its idea
-  note on every capture and task command, and `@sase_ideas` is refused as a place
-  for new work.'
+goal:
+  "`@sase+id`, `&sase:id` and `sase:id` find a task in `sase.md` or in its idea note on
+  every capture and task command, and `@sase_ideas` is refused as a place for new work."
 research:
-- ref: research:202612/idea_notes_for_parked_tasks/idea_notes_for_parked_tasks__final.md
-  why: Sets that the owner stays the only capture route and that owner+id reaches
-    both notes
+  - ref: research:202612/idea_notes_for_parked_tasks/idea_notes_for_parked_tasks__final.md
+    why:
+      Sets that the owner stays the only capture route and that owner+id reaches both
+      notes
 proposed_by: bbugyi200.apollo.bob-cli-1bq.1.4
 proposed_with: claude/opus
 bead: bob-cli-1bq.1.4
@@ -19,6 +20,11 @@ status: done
   [202612/idea_notes.md](https://github.com/bobs-org/bob-cli--plans/blob/main/202612/idea_notes.md)
 - **BEAD:**
   [bob-cli-1bq.1.4](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-1bq/bob-cli-1bq.1.4.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.bob-cli-1bq.1.4](https://github.com/bobs-org/bob-cli--agents/blob/main/sessions/bbugyi200.apollo.bob-cli-1bq.1.4.md)
+- **COMMITS:**
+  - [bef91be](https://github.com/bobs-org/bob-cli/commit/bef91be7ebcf27b38e21933547816ac48339473f)
+    — feat(capture): find a task in either note of an idea note pair
 
 # Find a task in either note
 
