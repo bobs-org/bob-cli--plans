@@ -2,20 +2,18 @@
 tier: tale
 size: medium
 title: The mover and bob ideas sync, list, check
-goal:
-  "`bob ideas sync` puts every task of a sound idea-note pair where it belongs, in one
-  guarded commit, and a second run changes nothing. `bob ideas list` and `bob ideas
-  check` show the pairs and what is wrong with them. No vault note uses a pair yet."
+goal: '`bob ideas sync` puts every task of a sound idea-note pair where it belongs,
+  in one guarded commit, and a second run changes nothing. `bob ideas list` and `bob
+  ideas check` show the pairs and what is wrong with them. No vault note uses a pair
+  yet.'
 research:
-  - ref: research:202612/idea_notes_for_parked_tasks/idea_notes_for_parked_tasks__final.md
-    why:
-      Sets the placement rule, the due-day exception, and the seven safety limits of the
-      mover
+- ref: research:202612/idea_notes_for_parked_tasks/idea_notes_for_parked_tasks__final.md
+  why: Sets the placement rule, the due-day exception, and the seven safety limits
+    of the mover
 proposed_by: bbugyi200.apollo.bob-cli-1bq.1.10
 proposed_with: claude/opus
 bead: bob-cli-1bq.1.10
-create_time: 2027-01-01 06:45:44
-status: wip
+status: done
 ---
 
 - **PARENT:**
