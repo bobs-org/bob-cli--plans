@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "blocked_too",
+      "kind": "toggle",
+      "ask": "Should Blocked tasks tagged `#agent` keep `@auto` too, not only \"starts after\" ones?",
+      "why": "Their pick goes stale the same way, and one rule is easier to remember",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "partial_starts_next",
+      "kind": "toggle",
+      "ask": "Should an agent that ends `partial` also start the next one?",
+      "why": "Only 5 of 313 finished runs ended that way, and the missing part may matter",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "review_templates",
+      "kind": "toggle",
+      "ask": "Should the week and quarter review templates switch to `%sase:auto` now?",
+      "why": "They name no machine today and run on athena; move them once the new pick has proved itself",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "pick_record",
+      "kind": "toggle",
+      "ask": "Should a new decision record replace \"never `@auto`\" for waiting tasks?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:capacity-pacing-picks-at-capture",
+          "decisions:waiting-agents-pick-late"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:capacity-pacing-picks-at-capture",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capacity Pacing Picks At Capture"
+          ]
+        },
+        {
+          "selector": "decisions:waiting-agents-pick-late",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/waiting-agents-pick-late.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "pacing_term",
+      "kind": "toggle",
+      "ask": "Should the Capacity Pacing glossary term say that waiting tasks get their machine later?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "glossary:capacity-pacing"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "glossary:capacity-pacing",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capacity Pacing",
+            "Capture",
+            "Keep Streak",
+            "Project Note",
+            "Notebook",
+            "Record Note",
+            "Pomodoro",
+            "Task Type",
+            "Note Bullet",
+            "Area Note",
+            "Root Parent",
+            "Record",
+            "Task Link",
+            "Question Task",
+            "Task Drawer",
+            "Task Requirement",
+            "Album Track",
+            "Root Card",
+            "Agent Walk",
+            "Recipe",
+            "Task Relation",
+            "Task Freshness",
+            "Copy Chip",
+            "Task Successor",
+            "Root Album",
+            "Chapter Task",
+            "Period Note",
+            "Cabinet",
+            "Snoozed Task",
+            "Gmail Task",
+            "Walker Footer",
+            "Record Link",
+            "Reference Note",
+            "Intention",
+            "Prose Album",
+            "Prose Snapshot",
+            "Record Card",
+            "Task Mention",
+            "Prose Note",
+            "Bank Row",
+            "Stats Strip",
+            "Album Note",
+            "Inbox File",
+            "Album Card",
+            "Rotten Log",
+            "Gap Time",
+            "Event Task",
+            "Daily Tally",
+            "Work Log",
+            "Task Decay",
+            "Off-Clock Pomodoro"
+          ]
+        }
+      ]
+    }
+  ]
+}
