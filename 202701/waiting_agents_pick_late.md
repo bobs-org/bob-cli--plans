@@ -1,20 +1,18 @@
 ---
 tier: epic
 title: Waiting agents get their machine when they can start
-goal: "A task that has to wait keeps `sase @auto` in its block. Once nothing holds it,
-  athena picks the machine and the agent starts, and the waiting chip says what will
-  start it.
+goal: 'A task that has to wait keeps `sase @auto` in its block. Once nothing holds
+  it, athena picks the machine and the agent starts, and the waiting chip says what
+  will start it.
 
-  "
+  '
 research:
-  - ref: research:202701/starts_after_deferred_machine_pick/starts_after_deferred_machine_pick__final.md
-    why:
-      Sets the rule (pick when nothing holds the agent), athena as the only picker, the
-      readers-first order, the edge cases and the seven key tests
+- ref: research:202701/starts_after_deferred_machine_pick/starts_after_deferred_machine_pick__final.md
+  why: Sets the rule (pick when nothing holds the agent), athena as the only picker,
+    the readers-first order, the edge cases and the seven key tests
 decisions:
   blocked_too:
-    ask:
-      Should Blocked tasks tagged `#agent` keep `@auto` too, not only "starts after"
+    ask: Should Blocked tasks tagged `#agent` keep `@auto` too, not only "starts after"
       ones?
     default: true
     why: Their pick goes stale the same way, and one rule is easier to remember
@@ -27,85 +25,77 @@ decisions:
   review_templates:
     ask: Should the week and quarter review templates switch to `%sase:auto` now?
     default: false
-    why:
-      They name no machine today and run on athena; move them once the new pick has
-      proved itself
+    why: They name no machine today and run on athena; move them once the new pick
+      has proved itself
     answer: false
   pick_record:
     ask: Should a new decision record replace "never `@auto`" for waiting tasks?
     default: false
     memory:
-      - decisions:capacity-pacing-picks-at-capture
-      - decisions:waiting-agents-pick-late
+    - decisions:capacity-pacing-picks-at-capture
+    - decisions:waiting-agents-pick-late
     answer: true
   pacing_term:
-    ask:
-      Should the Capacity Pacing glossary term say that waiting tasks get their machine
-      later?
+    ask: Should the Capacity Pacing glossary term say that waiting tasks get their
+      machine later?
     default: false
     memory:
-      - glossary:capacity-pacing
+    - glossary:capacity-pacing
     answer: true
 phases:
-  - id: words
-    title: Say what starts a waiting agent
-    depends_on: []
-    size: small
-    description:
-      "words: add one line to the waiting chip's tooltip and to `bob agents requests`
-      that says what will start the agent, held in the shared vectors, then deploy the
-      plugin."
-  - id: contract
-    title: Teach bob to read @auto
-    depends_on:
-      - words
-    size: medium
-    description:
-      "contract: report `auto: true` for a stored `sase @auto`, give it its own
-      sentences and mark, and stop the start preview from skipping tasks with an open
-      TODO."
-  - id: place
-    title: bob agents place and its queue change
-    depends_on:
-      - contract
-    size: medium
-    description:
-      "place: add the command that picks a machine for a released `@auto` task and the
-      `place_task` note-queue change that carries the name to the vault."
-  - id: dispatch
-    title: sase-bob asks for the pick
-    depends_on:
-      - place
-    size: medium
-    description:
-      "dispatch: accept `@auto` in sase-bob and call `bob agents place` once a settled
-      task has nothing left to wait for, before any reservation."
-  - id: pill
-    title: A calm @auto pill in Obsidian
-    depends_on:
-      - contract
-    size: medium
-    description:
-      "pill: draw `@auto` as a muted dashed pill everywhere the plugins show a task's
-      machine, fix the twin start check, and deploy the plugins."
-  - id: write
-    title: Capture keeps @auto for waiting tasks
-    depends_on:
-      - place
-    size: medium
-    description:
-      "write: make `bob capture` save `sase @auto` for tasks that cannot start yet,
-      behind a switch that is off by default, within the preview's latency budget."
-  - id: turn-on
-    title: Update the machines and turn it on
-    depends_on:
-      - dispatch
-      - pill
-      - write
-    size: medium
-    description:
-      "turn-on: update bob, sase-bob and the plugins on every machine, confirm the Mac
-      can make `place_task`, turn the switch on in chezmoi, and check the chain."
+- id: words
+  title: Say what starts a waiting agent
+  depends_on: []
+  size: small
+  description: 'words: add one line to the waiting chip''s tooltip and to `bob agents
+    requests` that says what will start the agent, held in the shared vectors, then
+    deploy the plugin.'
+- id: contract
+  title: Teach bob to read @auto
+  depends_on:
+  - words
+  size: medium
+  description: 'contract: report `auto: true` for a stored `sase @auto`, give it its
+    own sentences and mark, and stop the start preview from skipping tasks with an
+    open TODO.'
+- id: place
+  title: bob agents place and its queue change
+  depends_on:
+  - contract
+  size: medium
+  description: 'place: add the command that picks a machine for a released `@auto`
+    task and the `place_task` note-queue change that carries the name to the vault.'
+- id: dispatch
+  title: sase-bob asks for the pick
+  depends_on:
+  - place
+  size: medium
+  description: 'dispatch: accept `@auto` in sase-bob and call `bob agents place` once
+    a settled task has nothing left to wait for, before any reservation.'
+- id: pill
+  title: A calm @auto pill in Obsidian
+  depends_on:
+  - contract
+  size: medium
+  description: 'pill: draw `@auto` as a muted dashed pill everywhere the plugins show
+    a task''s machine, fix the twin start check, and deploy the plugins.'
+- id: write
+  title: Capture keeps @auto for waiting tasks
+  depends_on:
+  - place
+  size: medium
+  description: 'write: make `bob capture` save `sase @auto` for tasks that cannot
+    start yet, behind a switch that is off by default, within the preview''s latency
+    budget.'
+- id: turn-on
+  title: Update the machines and turn it on
+  depends_on:
+  - dispatch
+  - pill
+  - write
+  size: medium
+  description: 'turn-on: update bob, sase-bob and the plugins on every machine, confirm
+    the Mac can make `place_task`, turn the switch on in chezmoi, and check the chain.'
 proposed_by: bbugyi200.apollo.bob-cli-1by.plan
 proposed_with: claude/opus
 parent_bead: bob-cli-1by
@@ -113,10 +103,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2027-01-01 18:56:27
 status: wip
+bead_id: bob-cli-1by.1
 ---
 
-- **PROMPT:**
-  [prompts/202701/waiting_agents_pick_late.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202701/waiting_agents_pick_late.md)
+- **PROMPT:** [prompts/202701/waiting_agents_pick_late.md](https://github.com/bobs-org/bob-cli--agents/blob/main/prompts/202701/waiting_agents_pick_late.md)
+- **BEAD:** [bob-cli-1by.1](https://github.com/bobs-org/bob-cli--beads/blob/main/pages/bob-cli-1by/bob-cli-1by.1.md)
 
 # Plan: Waiting agents get their machine when they can start
 
