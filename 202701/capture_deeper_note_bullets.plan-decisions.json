@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "depth_record",
+      "kind": "toggle",
+      "ask": "Record that capture notes nest at any depth, replacing the two-level rule?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:capture-bullets-mirror-the-task-block",
+          "decisions:capture-notes-nest-at-any-depth"
+        ]
+      },
+      "corrects": "each under the two-level authored grammar",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:capture-bullets-mirror-the-task-block",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Capture Bullets Mirror The Task Block"
+          ]
+        },
+        {
+          "selector": "decisions:capture-notes-nest-at-any-depth",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/capture-notes-nest-at-any-depth.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
